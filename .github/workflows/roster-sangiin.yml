@@ -1,0 +1,99 @@
+name: roster-sangiin
+
+# 参院議員名簿の収集。一覧＋各議員プロフィールの2フェーズ。
+# プロフィール巡回は248件×3秒 ≒ 13分かかるため、まず --no-profile で
+# 一覧だけ確認してから本収集する使い方も可。
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "true でプロフィールも巡回（当選回数・委員会を取得／約13分）"
+        required: false
+        default: "true"
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  roster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Collect roster
+        run: |
+          if [ "${{ github.event.inputs.profile }}" = "true" ]; then
+            python pipeline/stage2_sangiin_roster.py
+          else
+            python pipeline/stage2_sangiin_roster.py --no-profile
+          fi
+
+      - name: Quick validation
+        run: |
+          python - <<'EOF'
+          import json, sys
+          d = json.load(open("src/data/members_sangiin.json", encoding="utf-8"))
+          ms = d["members"]; n = len(ms)
+          types = {}
+          for m in ms: types[m["districtType"]] = types.get(m["districtType"], 0) + 1
+          alias   = [m["name"] for m in ms if "[" in m["name"] or "］" in m["name"]]
+          badurl  = [m["name"] for m in ms if not m["profileUrl"].startswith("https://")]
+          noterm  = [m["name"] for m in ms if not m["termEnd"]]
+          dirty   = [m["name"] for m in ms if "\n" in m["name"] or "\n" in m["yomi"]]
+          print(f"総数: {n}名（定数248に対し欠員があれば少なくなる）")
+          print(f"区分: {types}")
+          print(f"一覧URL: {d['meta']['listUrl']}")
+          print(f"氏名に括弧残り: {len(alias)}件 {alias[:5]}")
+          print(f"profileUrl未絶対化: {len(badurl)}件 {badurl[:5]}")
+          print(f"任期満了パース失敗: {len(noterm)}件 {noterm[:5]}")
+          print(f"氏名/よみに改行残り: {len(dirty)}件 {dirty[:5]}")
+          if d["meta"]["withProfile"]:
+              nocnt = [m["name"] for m in ms if m["electionCount"] is None]
+              nocom = [m["name"] for m in ms if not m["committees"]]
+              nogrp = [m["name"] for m in ms if not m["groupFull"]]
+              print(f"当選回数取得失敗: {len(nocnt)}件 {nocnt[:5]}")
+              print(f"正式会派名なし: {len(nogrp)}件 {nogrp[:5]}")
+              print(f"委員会なし（役職なし議員含む・参考値）: {len(nocom)}件")
+              if len(nocnt) > n * 0.05: sys.exit("NG: 当選回数の取得失敗が多すぎます")
+          for m in ms[:3]: print(m)
+          if alias:  sys.exit("NG: 氏名に本名の括弧が残っています")
+          if badurl: sys.exit("NG: profileUrl が絶対URLになっていません")
+          if dirty:  sys.exit("NG: 氏名/よみに改行が残っています")
+          if n < 200: sys.exit("NG: 件数が少なすぎます（取得漏れの可能性）")
+          EOF
+
+      - name: Upload artifact (review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: members-sangiin-json
+          path: src/data/members_sangiin.json
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/members_sangiin.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: refresh members_sangiin.json"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
