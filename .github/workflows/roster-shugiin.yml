@@ -44,13 +44,19 @@ jobs:
           types = {}
           for m in ms: types[m["districtType"]] = types.get(m["districtType"], 0) + 1
           nocount = [m["name"] for m in ms if m["electionCount"] is None]
+          badurl = [m["name"] for m in ms if not m["profileUrl"].startswith("https://")]
+          dirty  = [m["name"] for m in ms if "\n" in m["name"] or "\n" in m["yomi"]]
           print(f"総数: {n}名（定数465に対し欠員があれば少なくなる）")
           print(f"区分: {types}")
           print(f"『君』残り: {len(kimi)}件 {kimi[:5]}")
           print(f"当選回数パース失敗: {len(nocount)}件 {nocount[:5]}")
+          print(f"profileUrl未絶対化: {len(badurl)}件 {badurl[:5]}")
+          print(f"氏名/よみに改行残り: {len(dirty)}件 {dirty[:5]}")
           # サンプル3名を目視用に表示
           for m in ms[:3]: print(m)
           if kimi: sys.exit("NG: 敬称『君』が残っています")
+          if badurl: sys.exit("NG: profileUrl が絶対URLになっていません")
+          if dirty: sys.exit("NG: 氏名/よみに改行が残っています")
           if n < 400: sys.exit("NG: 件数が少なすぎます（取得漏れの可能性）")
           EOF
 
