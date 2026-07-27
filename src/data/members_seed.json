@@ -1,0 +1,8 @@
+{
+  "_note": "対象議員の種リスト。name で API を検索するので、会議録上の表記に合わせる。id は半角英数のスラッグ（重複不可）。同姓同名がいる場合は stage1 出力の groups/houses で要確認。下記はサンプルなので実際の対象に置換・追加すること。",
+  "members": [
+    { "id": "ishiba-shigeru",    "name": "石破茂",       "nameYomi": "いしばしげる" },
+    { "id": "noda-yoshihiko",    "name": "野田佳彦",     "nameYomi": "のだよしひこ" },
+    { "id": "tamaki-yuichiro",   "name": "玉木雄一郎",   "nameYomi": "たまきゆういちろう" }
+  ]
+}

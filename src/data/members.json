@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "lastCollected": null,
+    "dateFrom": "2024-01-01",
+    "dateUntil": "2024-12-31",
+    "source": "国会会議録検索システム（国立国会図書館）"
+  },
+  "members": [
+    { "id": "ishiba-shigeru",  "name": "石破茂",     "nameYomi": "いしばしげる",       "collected": false, "speechCount": null, "questionCount": null, "answerCount": null, "charCount": null, "groups": [], "houses": [], "roleBreakdown": {}, "topMeetings": [] },
+    { "id": "noda-yoshihiko",  "name": "野田佳彦",   "nameYomi": "のだよしひこ",       "collected": false, "speechCount": null, "questionCount": null, "answerCount": null, "charCount": null, "groups": [], "houses": [], "roleBreakdown": {}, "topMeetings": [] },
+    { "id": "tamaki-yuichiro", "name": "玉木雄一郎", "nameYomi": "たまきゆういちろう", "collected": false, "speechCount": null, "questionCount": null, "answerCount": null, "charCount": null, "groups": [], "houses": [], "roleBreakdown": {}, "topMeetings": [] }
+  ]
+}
