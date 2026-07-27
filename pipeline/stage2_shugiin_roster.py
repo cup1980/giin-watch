@@ -41,6 +41,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -60,6 +61,18 @@ def fetch(url):
 
 def norm(s):
     return re.sub(r"\s+", "", (s or "").replace("\u3000", " ")).strip()
+
+
+def clean_name(s):
+    """表示用の氏名：改行を除き、連続する全角/半角スペースを全角1つに。"""
+    s = re.sub(r"\s+", " ", (s or "").strip())          # 改行含む空白を半角1つへ
+    s = re.sub(r"[ \u3000]+", "\u3000", s)               # 区切りは全角スペース1つに統一
+    return s.strip()
+
+
+def clean_yomi(s):
+    """ふりがな：改行・連続空白を除去して全角スペース1つ区切りに。"""
+    return clean_name(s)
 
 
 def parse_district(raw):
@@ -82,7 +95,7 @@ def parse_count(raw):
     return count, note
 
 
-def parse_page(html):
+def parse_page(html, base_url):
     soup = BeautifulSoup(html, "html.parser")
     out = []
     for tr in soup.find_all("tr"):
@@ -97,7 +110,9 @@ def parse_page(html):
         # 列順: 氏名 / ふりがな / 会派 / 選挙区 / 当選回数
         name = a.get_text(" ", strip=True)
         name = re.sub(r"君\s*$", "", name).strip()  # 敬称「君」を除去（会議録API名寄せのため必須）
-        yomi, group, district_raw, count_raw = cells[1], cells[2], cells[3], cells[4]
+        name = clean_name(name)                      # 見た目揃えの連続全角スペースを1つに
+        yomi = clean_yomi(cells[1])   # 改行・連続空白を除去
+        group, district_raw, count_raw = cells[2], cells[3], cells[4]
         district, dtype = parse_district(district_raw)
         count, note = parse_count(count_raw)
         out.append({
@@ -111,7 +126,7 @@ def parse_page(html):
             "districtType": dtype,
             "electionCount": count,
             "electionNote": note,
-            "profileUrl": "https://www.shugiin.go.jp" + a["href"] if a["href"].startswith("/") else a["href"],
+            "profileUrl": urljoin(base_url, a["href"]),  # 相対パス(../../..)を確実に絶対URL化
         })
     return out
 
@@ -121,7 +136,7 @@ def main():
     for i in range(1, 11):
         url = BASE.format(i)
         try:
-            rows = parse_page(fetch(url))
+            rows = parse_page(fetch(url), url)
             for m in rows:
                 if m["id"] in seen:
                     continue
