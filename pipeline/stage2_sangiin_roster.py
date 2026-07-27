@@ -69,6 +69,13 @@ OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "members_sangiin
 # 和暦→西暦の起点（元年=起点+1年）
 ERA_BASE = {"令和": 2018, "平成": 1988, "昭和": 1925}
 
+# 委員会名の判定。経歴文にも「委員会」「委員長」の語が現れるため、
+# 「含むか」ではなく「委員会/調査会/審査会/本会議 で終わるか」で判定する。
+# 末尾の役職括弧（理）（長）等は許容。
+COMMITTEE_RE = re.compile(
+    r"^.{2,40}?(?:委員会|調査会|審査会|本会議)(?:[（(][^）)]{1,6}[）)])?$"
+)
+
 
 def fetch(url):
     r = requests.get(url, timeout=TIMEOUT)
@@ -228,7 +235,7 @@ def parse_profile(html):
             line = clean_text(line)
             if not line or re.search(r"現在$", line):
                 continue
-            if "委員会" in line or "調査会" in line or "審査会" in line or "本会議" in line:
+            if COMMITTEE_RE.match(line):
                 res["committees"].append(line)
     return res
 
