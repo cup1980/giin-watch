@@ -127,6 +127,9 @@ def main():
     nonmember_recs = 0           # 議員以外（会派が空）の発言数
     position_counter = Counter() # 議員の肩書き分布（質疑／答弁の判定材料）
     q_a = Counter()              # 質疑側／答弁側の内訳
+    # 議事進行（委員長・議長）の検出用：会議ごとの発言者別に「回数」と「本文長」を集める
+    per_meeting = defaultdict(list)   # (会議, 発言者) -> [本文長, ...]
+    short_samples = []                # 短い発言のサンプル
 
     for r in recs:
         raw = r.get("speaker", "")
@@ -160,6 +163,11 @@ def main():
             group_pairs[(m["group"], group_api)] += 1
             position_counter[position or "(空＝質疑側)"] += 1
             q_a["答弁側（肩書きあり）" if position else "質疑側（肩書きなし）"] += 1
+            body = (r.get("speech") or "").strip()
+            per_meeting[(r.get("issueID") or r.get("nameOfMeeting", ""), key)].append(len(body))
+            if not position and len(body) < 60:
+                short_samples.append({"speaker": raw, "meeting": r.get("nameOfMeeting", ""),
+                                      "len": len(body), "text": body[:70]})
         else:
             unmatched[key] += 1
             if key not in unmatched_detail:
@@ -189,6 +197,30 @@ def main():
     for a in ambiguous[:5]:
         print(f"    {a['name']}（{a['apiGroup']}）→ {a['resolvedId']}")
 
+    # ── 議事進行（委員長・議長）の検出診断 ──
+    # 同一会議で「発言回数が多く」「1回あたりが極端に短い」発言者は議事進行役の可能性が高い
+    import statistics
+    suspects = []
+    for (meeting, key), lens in per_meeting.items():
+        if len(lens) >= 5 and statistics.median(lens) < 60:
+            suspects.append((key, meeting, len(lens), int(statistics.median(lens)), sum(lens)))
+    suspects.sort(key=lambda x: -x[2])
+
+    print(f"\n■ 議事進行役とみられる発言者（同一会議で5回以上かつ本文中央値60字未満）: {len(suspects)}件")
+    for key, meeting, cnt, med, tot in suspects[:10]:
+        print(f"    {key}／{meeting}: {cnt}回・中央値{med}字")
+
+    print(f"\n■ 短い発言のサンプル（肩書きなし・60字未満）: {len(short_samples)}件中 上位10")
+    for x in short_samples[:10]:
+        print(f"    {x['speaker']}（{x['meeting']}／{x['len']}字）: {x['text']}")
+
+    all_lens = [l for lens in per_meeting.values() for l in lens]
+    if all_lens:
+        all_lens.sort()
+        q = lambda p: all_lens[int(len(all_lens) * p)]
+        print(f"\n■ 発言本文長の分布: 最小{all_lens[0]} / 25%={q(.25)} / 中央={q(.5)} / 75%={q(.75)} / 最大{all_lens[-1]}")
+        print(f"■ 60字未満の発言: {sum(1 for l in all_lens if l < 60)}件 / {len(all_lens)}件")
+
     print(f"\n■ 質疑／答弁の判定（speakerPosition の有無）: {dict(q_a)}")
     print("■ 肩書きの内訳 上位12:")
     for pos, cnt in position_counter.most_common(12):
@@ -208,6 +240,9 @@ def main():
                  "memberRecords": member_recs, "matchRate": round(rate, 1)},
         "unmatchedNeedsCheck": [{"key": k, "count": c, **d} for k, c, d in needs_check],
         "positionBreakdown": dict(position_counter.most_common()),
+        "procedureSuspects": [{"speaker": k, "meeting": mt, "count": c, "medianLen": md}
+                              for k, mt, c, md, _ in suspects],
+        "shortSpeechSamples": short_samples[:50],
         "groupMapping": [{"master": a, "api": b, "count": c} for (a, b), c in group_pairs.most_common()],
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nレポート出力: {OUT}")
