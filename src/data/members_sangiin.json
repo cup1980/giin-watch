@@ -1,0 +1,6210 @@
+{
+  "meta": {
+    "source": "参議院 議員一覧（50音順）",
+    "house": "参",
+    "count": 247,
+    "listUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/giin.htm",
+    "withProfile": true
+  },
+  "members": [
+    {
+      "id": "san-5986024",
+      "name": "中曽根　弘文",
+      "nameKey": "中曽根弘文",
+      "realName": "",
+      "yomi": "なかそね　ひろふみ",
+      "group": "自民",
+      "house": "参",
+      "district": "群馬",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5986024.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 7,
+      "electionYears": [
+        1986,
+        1992,
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1986,
+      "committees": [
+        "外交防衛委員会"
+      ]
+    },
+    {
+      "id": "san-5992051",
+      "name": "山崎　正昭",
+      "nameKey": "山崎正昭",
+      "realName": "",
+      "yomi": "やまざき　まさあき",
+      "group": "自民",
+      "house": "参",
+      "district": "福井",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5992051.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 6,
+      "electionYears": [
+        1992,
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1992,
+      "committees": [
+        "法務委員会"
+      ]
+    },
+    {
+      "id": "san-5995054",
+      "name": "橋本　聖子",
+      "nameKey": "橋本聖子",
+      "realName": "石崎　聖子",
+      "yomi": "はしもと　せいこ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5995054.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 6,
+      "electionYears": [
+        1995,
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 1995,
+      "committees": [
+        "文教科学委員会",
+        "行政監視委員会",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-5998003",
+      "name": "浅尾　慶一郎",
+      "nameKey": "浅尾慶一郎",
+      "realName": "",
+      "yomi": "あさお　けいいちろう",
+      "group": "自民",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998003.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        1998,
+        2004,
+        2022
+      ],
+      "firstElected": 1998,
+      "committees": [
+        "経済産業委員会",
+        "行政監視委員会（理）",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-5998022",
+      "name": "小池　晃",
+      "nameKey": "小池晃",
+      "realName": "",
+      "yomi": "こいけ　あきら",
+      "group": "共産",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998022.htm",
+      "groupFull": "日本共産党",
+      "electionCount": 5,
+      "electionYears": [
+        1998,
+        2004,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 1998,
+      "committees": [
+        "財政金融委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-5998030",
+      "name": "櫻井　充",
+      "nameKey": "櫻井充",
+      "realName": "",
+      "yomi": "さくらい　みつる",
+      "group": "自民",
+      "house": "参",
+      "district": "宮城",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998030.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 5,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
+      "committees": [
+        "財政金融委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "政治改革に関する特別委員会（長）"
+      ]
+    },
+    {
+      "id": "san-5998036",
+      "name": "鶴保　庸介",
+      "nameKey": "鶴保庸介",
+      "realName": "",
+      "yomi": "つるほ　ようすけ",
+      "group": "自民",
+      "house": "参",
+      "district": "和歌山",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998036.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 5,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
+      "committees": [
+        "内閣委員会",
+        "行政監視委員会（理）"
+      ]
+    },
+    {
+      "id": "san-5998049",
+      "name": "福島　みずほ",
+      "nameKey": "福島みずほ",
+      "realName": "福島　瑞穂",
+      "yomi": "ふくしま　みずほ",
+      "group": "社民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998049.htm",
+      "groupFull": "社会民主党",
+      "electionCount": 5,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
+      "committees": [
+        "外交防衛委員会",
+        "行政監視委員会",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-5998050",
+      "name": "福山　哲郎",
+      "nameKey": "福山哲郎",
+      "realName": "",
+      "yomi": "ふくやま　てつろう",
+      "group": "無所属",
+      "house": "参",
+      "district": "京都",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998050.htm",
+      "groupFull": "各派に属しない議員",
+      "electionCount": 5,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
+      "committees": [
+        "法務委員会"
+      ]
+    },
+    {
+      "id": "san-7001001",
+      "name": "大門　実紀史",
+      "nameKey": "大門実紀史",
+      "realName": "",
+      "yomi": "だいもん　みきし",
+      "group": "共産",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001001.htm",
+      "groupFull": "日本共産党",
+      "electionCount": 5,
+      "electionYears": [
+        2001,
+        2004,
+        2010,
+        2016,
+        2024
+      ],
+      "firstElected": 2001,
+      "committees": [
+        "内閣委員会",
+        "予算委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7001006",
+      "name": "有村　治子",
+      "nameKey": "有村治子",
+      "realName": "",
+      "yomi": "ありむら　はるこ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001006.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 5,
+      "electionYears": [
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2001,
+      "committees": [
+        "法務委員会",
+        "懲罰委員会"
+      ]
+    },
+    {
+      "id": "san-7001027",
+      "name": "榛葉　賀津也",
+      "nameKey": "榛葉賀津也",
+      "realName": "",
+      "yomi": "しんば　かづや",
+      "group": "民主",
+      "house": "参",
+      "district": "静岡",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001027.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 5,
+      "electionYears": [
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2001,
+      "committees": [
+        "外交防衛委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7001037",
+      "name": "野上　浩太郎",
+      "nameKey": "野上浩太郎",
+      "realName": "",
+      "yomi": "のがみ　こうたろう",
+      "group": "自民",
+      "house": "参",
+      "district": "富山",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001037.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2001,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2001,
+      "committees": [
+        "経済産業委員会",
+        "行政監視委員会",
+        "国民生活・経済に関する調査会（長）"
+      ]
+    },
+    {
+      "id": "san-7001046",
+      "name": "松山　政司",
+      "nameKey": "松山政司",
+      "realName": "",
+      "yomi": "まつやま　まさじ",
+      "group": "自民",
+      "house": "参",
+      "district": "福岡",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001046.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 5,
+      "electionYears": [
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2001,
+      "committees": [
+        "環境委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7001047",
+      "name": "森　ゆうこ",
+      "nameKey": "森ゆうこ",
+      "realName": "森　裕子",
+      "yomi": "もり　ゆうこ",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001047.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 4,
+      "electionYears": [
+        2001,
+        2007,
+        2016,
+        2025
+      ],
+      "firstElected": 2001,
+      "committees": [
+        "財政金融委員会（理）",
+        "北朝鮮による拉致問題等に関する特別委員会",
+        "情報監視審査会"
+      ]
+    },
+    {
+      "id": "san-7003005",
+      "name": "関口　昌一",
+      "nameKey": "関口昌一",
+      "realName": "",
+      "yomi": "せきぐち　まさかず",
+      "group": "無所属",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7003005.htm",
+      "groupFull": "各派に属しない議員",
+      "electionCount": 5,
+      "electionYears": [
+        2003,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2003,
+      "committees": [
+        "法務委員会"
+      ]
+    },
+    {
+      "id": "san-7004012",
+      "name": "岡田　直樹",
+      "nameKey": "岡田直樹",
+      "realName": "",
+      "yomi": "おかだ　なおき",
+      "group": "自民",
+      "house": "参",
+      "district": "石川",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004012.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "法務委員会",
+        "懲罰委員会"
+      ]
+    },
+    {
+      "id": "san-7004013",
+      "name": "山谷　えり子",
+      "nameKey": "山谷えり子",
+      "realName": "小川　惠里子",
+      "yomi": "やまたに　えりこ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004013.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "法務委員会",
+        "行政監視委員会",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7004033",
+      "name": "末松　信介",
+      "nameKey": "末松信介",
+      "realName": "",
+      "yomi": "すえまつ　しんすけ",
+      "group": "自民",
+      "house": "参",
+      "district": "兵庫",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004033.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "文教科学委員会",
+        "決算委員会"
+      ]
+    },
+    {
+      "id": "san-7004036",
+      "name": "谷合　正明",
+      "nameKey": "谷合正明",
+      "realName": "",
+      "yomi": "たにあい　まさあき",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004036.htm",
+      "groupFull": "公明党",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "文教科学委員会",
+        "憲法審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7004043",
+      "name": "西田　実仁",
+      "nameKey": "西田実仁",
+      "realName": "",
+      "yomi": "にしだ　まこと",
+      "group": "公明",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004043.htm",
+      "groupFull": "公明党",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "国土交通委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7004045",
+      "name": "仁比　聡平",
+      "nameKey": "仁比聡平",
+      "realName": "",
+      "yomi": "にひ　そうへい",
+      "group": "共産",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004045.htm",
+      "groupFull": "日本共産党",
+      "electionCount": 3,
+      "electionYears": [
+        2004,
+        2013,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "法務委員会",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7004046",
+      "name": "野村　哲郎",
+      "nameKey": "野村哲郎",
+      "realName": "",
+      "yomi": "のむら　てつろう",
+      "group": "自民",
+      "house": "参",
+      "district": "鹿児島",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004046.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "農林水産委員会",
+        "懲罰委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7004050",
+      "name": "広田　一",
+      "nameKey": "広田一",
+      "realName": "",
+      "yomi": "ひろた　はじめ",
+      "group": "立憲",
+      "house": "参",
+      "district": "徳島・高知",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004050.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2023,
+        2025
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "外交防衛委員会",
+        "予算委員会（理）",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7004056",
+      "name": "松下　新平",
+      "nameKey": "松下新平",
+      "realName": "",
+      "yomi": "まつした　しんぺい",
+      "group": "自民",
+      "house": "参",
+      "district": "宮崎",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004056.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "環境委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7004057",
+      "name": "松村　祥史",
+      "nameKey": "松村祥史",
+      "realName": "",
+      "yomi": "まつむら　よしふみ",
+      "group": "自民",
+      "house": "参",
+      "district": "熊本",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004057.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "経済産業委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+        "政治倫理審査会（長）"
+      ]
+    },
+    {
+      "id": "san-7004058",
+      "name": "水岡　俊一",
+      "nameKey": "水岡俊一",
+      "realName": "",
+      "yomi": "みずおか　しゅんいち",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004058.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2019,
+        2025
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "環境委員会"
+      ]
+    },
+    {
+      "id": "san-7004060",
+      "name": "蓮舫",
+      "nameKey": "蓮舫",
+      "realName": "齊藤　蓮舫",
+      "yomi": "れんほう",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004060.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 5,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022,
+        2025
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "国土交通委員会（理）",
+        "懲罰委員会"
+      ]
+    },
+    {
+      "id": "san-7004062",
+      "name": "山本　順三",
+      "nameKey": "山本順三",
+      "realName": "",
+      "yomi": "やまもと　じゅんぞう",
+      "group": "自民",
+      "house": "参",
+      "district": "愛媛",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004062.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
+      "committees": [
+        "国土交通委員会",
+        "決算委員会"
+      ]
+    },
+    {
+      "id": "san-7007006",
+      "name": "青木　愛",
+      "nameKey": "青木愛",
+      "realName": "",
+      "yomi": "あおき　あい",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007006.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 3,
+      "electionYears": [
+        2007,
+        2016,
+        2022
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "外交防衛委員会（理）",
+        "国家基本政策委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7007007",
+      "name": "石井　準一",
+      "nameKey": "石井準一",
+      "realName": "",
+      "yomi": "いしい　じゅんいち",
+      "group": "自民",
+      "house": "参",
+      "district": "千葉",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007007.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "環境委員会",
+        "懲罰委員会",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7007017",
+      "name": "大島　九州男",
+      "nameKey": "大島九州男",
+      "realName": "",
+      "yomi": "おおしま　くすお",
+      "group": "れ新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007017.htm",
+      "groupFull": "れいわ新選組",
+      "electionCount": 3,
+      "electionYears": [
+        2007,
+        2013,
+        2023
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "財政金融委員会",
+        "行政監視委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7007022",
+      "name": "川合　孝典",
+      "nameKey": "川合孝典",
+      "realName": "",
+      "yomi": "かわい　たかのり",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007022.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 3,
+      "electionYears": [
+        2007,
+        2016,
+        2022
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "法務委員会（理）",
+        "北朝鮮による拉致問題等に関する特別委員会（理）",
+        "憲法審査会（幹）",
+        "情報監視審査会"
+      ]
+    },
+    {
+      "id": "san-7007041",
+      "name": "長浜　博行",
+      "nameKey": "長浜博行",
+      "realName": "",
+      "yomi": "ながはま　ひろゆき",
+      "group": "立憲",
+      "house": "参",
+      "district": "千葉",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007041.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "環境委員会",
+        "憲法審査会（長）"
+      ]
+    },
+    {
+      "id": "san-7007044",
+      "name": "西田　昌司",
+      "nameKey": "西田昌司",
+      "realName": "",
+      "yomi": "にしだ　しょうじ",
+      "group": "自民",
+      "house": "参",
+      "district": "京都",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007044.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "財政金融委員会",
+        "決算委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7007052",
+      "name": "舟山　康江",
+      "nameKey": "舟山康江",
+      "realName": "",
+      "yomi": "ふなやま　やすえ",
+      "group": "民主",
+      "house": "参",
+      "district": "山形",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007052.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 3,
+      "electionYears": [
+        2007,
+        2016,
+        2022
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "農林水産委員会",
+        "こども・子育て・若者活躍に関する特別委員会（長）",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7007053",
+      "name": "古川　俊治",
+      "nameKey": "古川俊治",
+      "realName": "",
+      "yomi": "ふるかわ　としはる",
+      "group": "自民",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007053.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "厚生労働委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7007054",
+      "name": "牧野　たかお",
+      "nameKey": "牧野たかお",
+      "realName": "牧野　京夫",
+      "yomi": "まきの　たかお",
+      "group": "自民",
+      "house": "参",
+      "district": "静岡",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007054.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "経済産業委員会"
+      ]
+    },
+    {
+      "id": "san-7007055",
+      "name": "牧山　ひろえ",
+      "nameKey": "牧山ひろえ",
+      "realName": "牧山　弘惠",
+      "yomi": "まきやま　ひろえ",
+      "group": "立憲",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007055.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "法務委員会",
+        "懲罰委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7007061",
+      "name": "森　まさこ",
+      "nameKey": "森まさこ",
+      "realName": "三好　雅子",
+      "yomi": "もり　まさこ",
+      "group": "自民",
+      "house": "参",
+      "district": "福島",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007061.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "環境委員会（理）",
+        "決算委員会",
+        "災害対策及び東日本大震災復興特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7007071",
+      "name": "吉川　沙織",
+      "nameKey": "吉川沙織",
+      "realName": "",
+      "yomi": "よしかわ　さおり",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007071.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 4,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
+      "committees": [
+        "総務委員会（長）",
+        "政治改革に関する特別委員会",
+        "政治倫理審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7010001",
+      "name": "青木　一彦",
+      "nameKey": "青木一彦",
+      "realName": "",
+      "yomi": "あおき　かずひこ",
+      "group": "自民",
+      "house": "参",
+      "district": "鳥取・島根",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010001.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "内閣委員会",
+        "議院運営委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7010003",
+      "name": "秋野　公造",
+      "nameKey": "秋野公造",
+      "realName": "",
+      "yomi": "あきの　こうぞう",
+      "group": "公明",
+      "house": "参",
+      "district": "福岡",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010003.htm",
+      "groupFull": "公明党",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "厚生労働委員会（理）",
+        "懲罰委員会",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "情報監視審査会"
+      ]
+    },
+    {
+      "id": "san-7010005",
+      "name": "石井　浩郎",
+      "nameKey": "石井浩郎",
+      "realName": "",
+      "yomi": "いしい　ひろお",
+      "group": "自民",
+      "house": "参",
+      "district": "秋田",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010005.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "文教科学委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会（理）",
+        "こども・子育て・若者活躍に関する特別委員会（理）",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7010006",
+      "name": "石川　博崇",
+      "nameKey": "石川博崇",
+      "realName": "",
+      "yomi": "いしかわ　ひろたか",
+      "group": "公明",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010006.htm",
+      "groupFull": "公明党",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "経済産業委員会",
+        "政治改革に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7010007",
+      "name": "石橋　通宏",
+      "nameKey": "石橋通宏",
+      "realName": "",
+      "yomi": "いしばし　みちひろ",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010007.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "厚生労働委員会",
+        "議院運営委員会（理）",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7010008",
+      "name": "磯崎　仁彦",
+      "nameKey": "磯崎仁彦",
+      "realName": "",
+      "yomi": "いそざき　よしひこ",
+      "group": "自民",
+      "house": "参",
+      "district": "香川",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010008.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "環境委員会",
+        "国家基本政策委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7010009",
+      "name": "猪口　邦子",
+      "nameKey": "猪口邦子",
+      "realName": "",
+      "yomi": "いのぐち　くにこ",
+      "group": "自民",
+      "house": "参",
+      "district": "千葉",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010009.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "環境委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7010013",
+      "name": "上野　通子",
+      "nameKey": "上野通子",
+      "realName": "",
+      "yomi": "うえの　みちこ",
+      "group": "自民",
+      "house": "参",
+      "district": "栃木",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010013.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "文教科学委員会",
+        "行政監視委員会",
+        "消費者問題に関する特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7010018",
+      "name": "大家　敏志",
+      "nameKey": "大家敏志",
+      "realName": "",
+      "yomi": "おおいえ　さとし",
+      "group": "自民",
+      "house": "参",
+      "district": "福岡",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010018.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "経済産業委員会（理）",
+        "議院運営委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会（理）",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7010020",
+      "name": "片山　さつき",
+      "nameKey": "片山さつき",
+      "realName": "",
+      "yomi": "かたやま　さつき",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010020.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "文教科学委員会"
+      ]
+    },
+    {
+      "id": "san-7010024",
+      "name": "小西　洋之",
+      "nameKey": "小西洋之",
+      "realName": "",
+      "yomi": "こにし　ひろゆき",
+      "group": "立憲",
+      "house": "参",
+      "district": "千葉",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010024.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "厚生労働委員会（理）",
+        "政治改革に関する特別委員会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7010027",
+      "name": "斎藤　嘉隆",
+      "nameKey": "斎藤嘉隆",
+      "realName": "",
+      "yomi": "さいとう　よしたか",
+      "group": "立憲",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010027.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "文教科学委員会（理）",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7010029",
+      "name": "柴田　巧",
+      "nameKey": "柴田巧",
+      "realName": "",
+      "yomi": "しばた　たくみ",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010029.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2019,
+        2025
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "内閣委員会",
+        "国家基本政策委員会",
+        "政治改革に関する特別委員会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7010033",
+      "name": "竹谷　とし子",
+      "nameKey": "竹谷とし子",
+      "realName": "菊地　とし子",
+      "yomi": "たけや　としこ",
+      "group": "公明",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010033.htm",
+      "groupFull": "公明党",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "農林水産委員会",
+        "国家基本政策委員会",
+        "消費者問題に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7010036",
+      "name": "徳永　エリ",
+      "nameKey": "徳永エリ",
+      "realName": "鈴木　エリ",
+      "yomi": "とくなが　えり",
+      "group": "立憲",
+      "house": "参",
+      "district": "北海道",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010036.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "農林水産委員会",
+        "国家基本政策委員会",
+        "沖縄・北方問題及び地方に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7010038",
+      "name": "中西　祐介",
+      "nameKey": "中西祐介",
+      "realName": "",
+      "yomi": "なかにし　ゆうすけ",
+      "group": "自民",
+      "house": "参",
+      "district": "徳島・高知",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010038.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "総務委員会",
+        "決算委員会（理）",
+        "政治改革に関する特別委員会（理）",
+        "憲法審査会（幹）",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7010043",
+      "name": "長谷川　岳",
+      "nameKey": "長谷川岳",
+      "realName": "",
+      "yomi": "はせがわ　がく",
+      "group": "自民",
+      "house": "参",
+      "district": "北海道",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010043.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "国土交通委員会",
+        "予算委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7010045",
+      "name": "福岡　資麿",
+      "nameKey": "福岡資麿",
+      "realName": "",
+      "yomi": "ふくおか　たかまろ",
+      "group": "自民",
+      "house": "参",
+      "district": "佐賀",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010045.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "厚生労働委員会",
+        "北朝鮮による拉致問題等に関する特別委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7010046",
+      "name": "藤川　政人",
+      "nameKey": "藤川政人",
+      "realName": "",
+      "yomi": "ふじかわ　まさひと",
+      "group": "自民",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010046.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "総務委員会",
+        "予算委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7010048",
+      "name": "三原　じゅん子",
+      "nameKey": "三原じゅん子",
+      "realName": "中根　順子",
+      "yomi": "みはら　じゅんこ",
+      "group": "自民",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010048.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "内閣委員会",
+        "国家基本政策委員会（理）",
+        "こども・子育て・若者活躍に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7010050",
+      "name": "宮沢　洋一",
+      "nameKey": "宮沢洋一",
+      "realName": "",
+      "yomi": "みやざわ　よういち",
+      "group": "自民",
+      "house": "参",
+      "district": "広島",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010050.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "財政金融委員会",
+        "情報監視審査会（長）"
+      ]
+    },
+    {
+      "id": "san-7010052",
+      "name": "横山　信一",
+      "nameKey": "横山信一",
+      "realName": "",
+      "yomi": "よこやま　しんいち",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010052.htm",
+      "groupFull": "公明党",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "法務委員会（理）",
+        "政治改革に関する特別委員会",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7010053",
+      "name": "吉田　忠智",
+      "nameKey": "吉田忠智",
+      "realName": "",
+      "yomi": "よしだ　ただとも",
+      "group": "立憲",
+      "house": "参",
+      "district": "大分",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010053.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2019,
+        2025
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "国土交通委員会",
+        "決算委員会",
+        "憲法審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7010055",
+      "name": "渡辺　猛之",
+      "nameKey": "渡辺猛之",
+      "realName": "",
+      "yomi": "わたなべ　たけゆき",
+      "group": "自民",
+      "house": "参",
+      "district": "岐阜",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010055.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
+      "committees": [
+        "内閣委員会（理）",
+        "政治改革に関する特別委員会",
+        "政治倫理審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7012005",
+      "name": "山田　太郎",
+      "nameKey": "山田太郎",
+      "realName": "",
+      "yomi": "やまだ　たろう",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7012005.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2012,
+        2019,
+        2025
+      ],
+      "firstElected": 2012,
+      "committees": [
+        "外交防衛委員会（理）",
+        "決算委員会",
+        "北朝鮮による拉致問題等に関する特別委員会（理）",
+        "消費者問題に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013001",
+      "name": "江島　潔",
+      "nameKey": "江島潔",
+      "realName": "",
+      "yomi": "えじま　きよし",
+      "group": "自民",
+      "house": "参",
+      "district": "山口",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013001.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2016,
+        2022
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "農林水産委員会",
+        "行政監視委員会（理）",
+        "沖縄・北方問題及び地方に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013006",
+      "name": "井上　義行",
+      "nameKey": "井上義行",
+      "realName": "",
+      "yomi": "いのうえ　よしゆき",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013006.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2013,
+        2022
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "農林水産委員会",
+        "決算委員会（理）",
+        "沖縄・北方問題及び地方に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013010",
+      "name": "石田　昌宏",
+      "nameKey": "石田昌宏",
+      "realName": "",
+      "yomi": "いしだ　まさひろ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013010.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "厚生労働委員会（理）",
+        "予算委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会（理）",
+        "情報監視審査会"
+      ]
+    },
+    {
+      "id": "san-7013011",
+      "name": "礒崎　哲史",
+      "nameKey": "礒崎哲史",
+      "realName": "",
+      "yomi": "いそざき　てつじ",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013011.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "国土交通委員会",
+        "議院運営委員会（理）",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7013016",
+      "name": "木村　義雄",
+      "nameKey": "木村義雄",
+      "realName": "",
+      "yomi": "きむら　よしお",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013016.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2013,
+        2026
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "厚生労働委員会"
+      ]
+    },
+    {
+      "id": "san-7013017",
+      "name": "吉良　よし子",
+      "nameKey": "吉良よし子",
+      "realName": "吉良　佳子",
+      "yomi": "きら　よしこ",
+      "group": "共産",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013017.htm",
+      "groupFull": "日本共産党",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "文教科学委員会",
+        "決算委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013019",
+      "name": "北村　経夫",
+      "nameKey": "北村経夫",
+      "realName": "",
+      "yomi": "きたむら　つねお",
+      "group": "自民",
+      "house": "参",
+      "district": "山口",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013019.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2013,
+        2019,
+        2021,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "内閣委員会（長）",
+        "行政監視委員会"
+      ]
+    },
+    {
+      "id": "san-7013021",
+      "name": "古賀　友一郎",
+      "nameKey": "古賀友一郎",
+      "realName": "",
+      "yomi": "こが　ゆういちろう",
+      "group": "自民",
+      "house": "参",
+      "district": "長崎",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013021.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "経済産業委員会（理）",
+        "予算委員会",
+        "消費者問題に関する特別委員会",
+        "憲法審査会（幹）",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7013022",
+      "name": "上月　良祐",
+      "nameKey": "上月良祐",
+      "realName": "",
+      "yomi": "こうづき　りょうすけ",
+      "group": "自民",
+      "house": "参",
+      "district": "茨城",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013022.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "農林水産委員会（理）",
+        "行政監視委員会",
+        "政治改革に関する特別委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013024",
+      "name": "酒井　庸行",
+      "nameKey": "酒井庸行",
+      "realName": "",
+      "yomi": "さかい　やすゆき",
+      "group": "自民",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013024.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "国土交通委員会"
+      ]
+    },
+    {
+      "id": "san-7013028",
+      "name": "杉　久武",
+      "nameKey": "杉久武",
+      "realName": "",
+      "yomi": "すぎ　ひさたけ",
+      "group": "公明",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013028.htm",
+      "groupFull": "公明党",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "財政金融委員会",
+        "予算委員会（理）",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013030",
+      "name": "高橋　克法",
+      "nameKey": "高橋克法",
+      "realName": "",
+      "yomi": "たかはし　かつのり",
+      "group": "自民",
+      "house": "参",
+      "district": "栃木",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013030.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "総務委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7013032",
+      "name": "滝波　宏文",
+      "nameKey": "滝波宏文",
+      "realName": "",
+      "yomi": "たきなみ　ひろふみ",
+      "group": "自民",
+      "house": "参",
+      "district": "福井",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013032.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "国土交通委員会（理）",
+        "決算委員会",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013044",
+      "name": "馬場　成志",
+      "nameKey": "馬場成志",
+      "realName": "",
+      "yomi": "ばば　せいし",
+      "group": "自民",
+      "house": "参",
+      "district": "熊本",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013044.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "総務委員会",
+        "議院運営委員会（理）",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013045",
+      "name": "浜野　喜史",
+      "nameKey": "浜野喜史",
+      "realName": "",
+      "yomi": "はまの　よしふみ",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013045.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "環境委員会",
+        "予算委員会（理）",
+        "消費者問題に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7013046",
+      "name": "平木　大作",
+      "nameKey": "平木大作",
+      "realName": "",
+      "yomi": "ひらき　だいさく",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013046.htm",
+      "groupFull": "公明党",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "外交防衛委員会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7013048",
+      "name": "堀井　巌",
+      "nameKey": "堀井巌",
+      "realName": "",
+      "yomi": "ほりい　いわお",
+      "group": "自民",
+      "house": "参",
+      "district": "奈良",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013048.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "外交防衛委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7013049",
+      "name": "舞立　昇治",
+      "nameKey": "舞立昇治",
+      "realName": "",
+      "yomi": "まいたち　しょうじ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013049.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "財政金融委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7013050",
+      "name": "松沢　成文",
+      "nameKey": "松沢成文",
+      "realName": "",
+      "yomi": "まつざわ　しげふみ",
+      "group": "維新",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013050.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2022
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "外交防衛委員会",
+        "懲罰委員会",
+        "消費者問題に関する特別委員会（長）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7013053",
+      "name": "宮本　周司",
+      "nameKey": "宮本周司",
+      "realName": "",
+      "yomi": "みやもと　しゅうじ",
+      "group": "自民",
+      "house": "参",
+      "district": "石川",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013053.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 4,
+      "electionYears": [
+        2013,
+        2019,
+        2022,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "財政金融委員会（長）",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013054",
+      "name": "森本　真治",
+      "nameKey": "森本真治",
+      "realName": "",
+      "yomi": "もりもと　しんじ",
+      "group": "立憲",
+      "house": "参",
+      "district": "広島",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013054.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "経済産業委員会",
+        "予算委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7013060",
+      "name": "山下　雄平",
+      "nameKey": "山下雄平",
+      "realName": "",
+      "yomi": "やました　ゆうへい",
+      "group": "自民",
+      "house": "参",
+      "district": "佐賀",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013060.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
+      "committees": [
+        "農林水産委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7014002",
+      "name": "阿達　雅志",
+      "nameKey": "阿達雅志",
+      "realName": "",
+      "yomi": "あだち　まさし",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7014002.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 3,
+      "electionYears": [
+        2014,
+        2016,
+        2022
+      ],
+      "firstElected": 2014,
+      "committees": [
+        "国土交通委員会",
+        "予算委員会（理）",
+        "政治改革に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7016003",
+      "name": "浅田　均",
+      "nameKey": "浅田均",
+      "realName": "",
+      "yomi": "あさだ　ひとし",
+      "group": "維新",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016003.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "財政金融委員会",
+        "国家基本政策委員会（長）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7016004",
+      "name": "朝日　健太郎",
+      "nameKey": "朝日健太郎",
+      "realName": "",
+      "yomi": "あさひ　けんたろう",
+      "group": "自民",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016004.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "農林水産委員会（理）",
+        "予算委員会",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016005",
+      "name": "伊藤　孝江",
+      "nameKey": "伊藤孝江",
+      "realName": "",
+      "yomi": "いとう　たかえ",
+      "group": "公明",
+      "house": "参",
+      "district": "兵庫",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016005.htm",
+      "groupFull": "公明党",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "法務委員会（長）",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7016006",
+      "name": "伊藤　孝恵",
+      "nameKey": "伊藤孝恵",
+      "realName": "",
+      "yomi": "いとう　たかえ",
+      "group": "民主",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016006.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "文教科学委員会（理）",
+        "予算委員会"
+      ]
+    },
+    {
+      "id": "san-7016007",
+      "name": "伊波　洋一",
+      "nameKey": "伊波洋一",
+      "realName": "",
+      "yomi": "いは　よういち",
+      "group": "沖縄",
+      "house": "参",
+      "district": "沖縄",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016007.htm",
+      "groupFull": "沖縄の風",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "総務委員会",
+        "行政監視委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016009",
+      "name": "石井　苗子",
+      "nameKey": "石井苗子",
+      "realName": "",
+      "yomi": "いしい　みつこ",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016009.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "総務委員会（理）",
+        "国際問題に関する調査会（理）",
+        "情報監視審査会"
+      ]
+    },
+    {
+      "id": "san-7016010",
+      "name": "今井　絵理子",
+      "nameKey": "今井絵理子",
+      "realName": "",
+      "yomi": "いまい　えりこ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016010.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "内閣委員会（理）",
+        "予算委員会",
+        "沖縄・北方問題及び地方に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7016011",
+      "name": "岩渕　友",
+      "nameKey": "岩渕友",
+      "realName": "",
+      "yomi": "いわぶち　とも",
+      "group": "共産",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016011.htm",
+      "groupFull": "日本共産党",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "農林水産委員会",
+        "行政監視委員会",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7016012",
+      "name": "小川　克巳",
+      "nameKey": "小川克巳",
+      "realName": "",
+      "yomi": "おがわ　かつみ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016012.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2025
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "厚生労働委員会（長）",
+        "行政監視委員会"
+      ]
+    },
+    {
+      "id": "san-7016013",
+      "name": "小野田　紀美",
+      "nameKey": "小野田紀美",
+      "realName": "",
+      "yomi": "おのだ　きみ",
+      "group": "自民",
+      "house": "参",
+      "district": "岡山",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016013.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "外交防衛委員会"
+      ]
+    },
+    {
+      "id": "san-7016014",
+      "name": "片山　大介",
+      "nameKey": "片山大介",
+      "realName": "",
+      "yomi": "かたやま　だいすけ",
+      "group": "維新",
+      "house": "参",
+      "district": "兵庫",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016014.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "財政金融委員会",
+        "議院運営委員会（理）",
+        "憲法審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7016015",
+      "name": "木戸口　英司",
+      "nameKey": "木戸口英司",
+      "realName": "",
+      "yomi": "きどぐち　えいじ",
+      "group": "立憲",
+      "house": "参",
+      "district": "岩手",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016015.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2024
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "総務委員会",
+        "政治改革に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会（長）"
+      ]
+    },
+    {
+      "id": "san-7016017",
+      "name": "こやり　隆史",
+      "nameKey": "こやり隆史",
+      "realName": "小鑓　隆史",
+      "yomi": "こやり　たかし",
+      "group": "自民",
+      "house": "参",
+      "district": "滋賀",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016017.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "法務委員会（理）",
+        "予算委員会",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016018",
+      "name": "古賀　之士",
+      "nameKey": "古賀之士",
+      "realName": "",
+      "yomi": "こが　ゆきひと",
+      "group": "立憲",
+      "house": "参",
+      "district": "福岡",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016018.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "経済産業委員会（理）",
+        "行政監視委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016019",
+      "name": "佐藤　啓",
+      "nameKey": "佐藤啓",
+      "realName": "",
+      "yomi": "さとう　けい",
+      "group": "自民",
+      "house": "参",
+      "district": "奈良",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016019.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "内閣委員会"
+      ]
+    },
+    {
+      "id": "san-7016020",
+      "name": "里見　隆治",
+      "nameKey": "里見隆治",
+      "realName": "",
+      "yomi": "さとみ　りゅうじ",
+      "group": "公明",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016020.htm",
+      "groupFull": "公明党",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "外交防衛委員会（長）",
+        "行政監視委員会"
+      ]
+    },
+    {
+      "id": "san-7016021",
+      "name": "自見　はなこ",
+      "nameKey": "自見はなこ",
+      "realName": "橋本　英子",
+      "yomi": "じみ　はなこ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016021.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "厚生労働委員会（理）",
+        "予算委員会",
+        "沖縄・北方問題及び地方に関する特別委員会（理）",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016022",
+      "name": "進藤　金日子",
+      "nameKey": "進藤金日子",
+      "realName": "",
+      "yomi": "しんどう　かねひこ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016022.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "農林水産委員会",
+        "議院運営委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7016023",
+      "name": "杉尾　秀哉",
+      "nameKey": "杉尾秀哉",
+      "realName": "",
+      "yomi": "すぎお　ひでや",
+      "group": "立憲",
+      "house": "参",
+      "district": "長野",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016023.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "内閣委員会（理）",
+        "予算委員会",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7016025",
+      "name": "田名部　匡代",
+      "nameKey": "田名部匡代",
+      "realName": "",
+      "yomi": "たなぶ　まさよ",
+      "group": "立憲",
+      "house": "参",
+      "district": "青森",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016025.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "農林水産委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7016026",
+      "name": "高木　かおり",
+      "nameKey": "高木かおり",
+      "realName": "高木　佳保里",
+      "yomi": "たかぎ　かおり",
+      "group": "維新",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016026.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "内閣委員会",
+        "決算委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016032",
+      "name": "浜口　誠",
+      "nameKey": "浜口誠",
+      "realName": "",
+      "yomi": "はまぐち　まこと",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016032.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "経済産業委員会（長）",
+        "沖縄・北方問題及び地方に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016033",
+      "name": "平山　佐知子",
+      "nameKey": "平山佐知子",
+      "realName": "",
+      "yomi": "ひらやま　さちこ",
+      "group": "無所属",
+      "house": "参",
+      "district": "静岡",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016033.htm",
+      "groupFull": "各派に属しない議員",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "国土交通委員会"
+      ]
+    },
+    {
+      "id": "san-7016034",
+      "name": "藤木　眞也",
+      "nameKey": "藤木眞也",
+      "realName": "",
+      "yomi": "ふじき　しんや",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016034.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "農林水産委員会（長）",
+        "決算委員会"
+      ]
+    },
+    {
+      "id": "san-7016035",
+      "name": "松川　るい",
+      "nameKey": "松川るい",
+      "realName": "新居　るい",
+      "yomi": "まつかわ　るい",
+      "group": "自民",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016035.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "内閣委員会（理）",
+        "予算委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7016036",
+      "name": "三浦　信祐",
+      "nameKey": "三浦信祐",
+      "realName": "",
+      "yomi": "みうら　のぶひろ",
+      "group": "公明",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016036.htm",
+      "groupFull": "公明党",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "国土交通委員会（理）",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7016037",
+      "name": "宮崎　勝",
+      "nameKey": "宮崎勝",
+      "realName": "",
+      "yomi": "みやざき　まさる",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016037.htm",
+      "groupFull": "公明党",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "総務委員会",
+        "決算委員会（理）",
+        "こども・子育て・若者活躍に関する特別委員会",
+        "国民生活・経済に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7016042",
+      "name": "山添　拓",
+      "nameKey": "山添拓",
+      "realName": "",
+      "yomi": "やまぞえ　たく",
+      "group": "共産",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016042.htm",
+      "groupFull": "日本共産党",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "外交防衛委員会",
+        "政治改革に関する特別委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7016043",
+      "name": "山田　宏",
+      "nameKey": "山田宏",
+      "realName": "",
+      "yomi": "やまだ　ひろし",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016043.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
+      "committees": [
+        "厚生労働委員会",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7017001",
+      "name": "竹内　真二",
+      "nameKey": "竹内真二",
+      "realName": "",
+      "yomi": "たけうち　しんじ",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7017001.htm",
+      "groupFull": "公明党",
+      "electionCount": 2,
+      "electionYears": [
+        2017,
+        2022
+      ],
+      "firstElected": 2017,
+      "committees": [
+        "経済産業委員会",
+        "行政監視委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7019003",
+      "name": "石垣　のりこ",
+      "nameKey": "石垣のりこ",
+      "realName": "小川　のり子",
+      "yomi": "いしがき　のりこ",
+      "group": "立憲",
+      "house": "参",
+      "district": "宮城",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019003.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "農林水産委員会（理）",
+        "予算委員会",
+        "消費者問題に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019005",
+      "name": "岩本　剛人",
+      "nameKey": "岩本剛人",
+      "realName": "",
+      "yomi": "いわもと　つよひと",
+      "group": "自民",
+      "house": "参",
+      "district": "北海道",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019005.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "外交防衛委員会（理）",
+        "行政監視委員会",
+        "消費者問題に関する特別委員会",
+        "憲法審査会（幹）",
+        "情報監視審査会"
+      ]
+    },
+    {
+      "id": "san-7019006",
+      "name": "打越　さく良",
+      "nameKey": "打越さく良",
+      "realName": "村木　さく良",
+      "yomi": "うちこし　さくら",
+      "group": "立憲",
+      "house": "参",
+      "district": "新潟",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019006.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "法務委員会（理）",
+        "北朝鮮による拉致問題等に関する特別委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7019007",
+      "name": "梅村　みずほ",
+      "nameKey": "梅村みずほ",
+      "realName": "",
+      "yomi": "うめむら　みずほ",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019007.htm",
+      "groupFull": "参政党",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "環境委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019008",
+      "name": "小沢　雅仁",
+      "nameKey": "小沢雅仁",
+      "realName": "",
+      "yomi": "おざわ　まさひと",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019008.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "総務委員会",
+        "災害対策及び東日本大震災復興特別委員会（理）",
+        "憲法審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7019011",
+      "name": "加田　裕之",
+      "nameKey": "加田裕之",
+      "realName": "",
+      "yomi": "かだ　ひろゆき",
+      "group": "自民",
+      "house": "参",
+      "district": "兵庫",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019011.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "経済産業委員会",
+        "行政監視委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7019012",
+      "name": "嘉田　由紀子",
+      "nameKey": "嘉田由紀子",
+      "realName": "",
+      "yomi": "かだ　ゆきこ",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019012.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "法務委員会",
+        "決算委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019013",
+      "name": "勝部　賢志",
+      "nameKey": "勝部賢志",
+      "realName": "",
+      "yomi": "かつべ　けんじ",
+      "group": "立憲",
+      "house": "参",
+      "district": "北海道",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019013.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "文教科学委員会",
+        "議院運営委員会（理）",
+        "沖縄・北方問題及び地方に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019015",
+      "name": "木村　英子",
+      "nameKey": "木村英子",
+      "realName": "",
+      "yomi": "きむら　えいこ",
+      "group": "れ新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019015.htm",
+      "groupFull": "れいわ新選組",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "国土交通委員会",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019016",
+      "name": "岸　真紀子",
+      "nameKey": "岸真紀子",
+      "realName": "",
+      "yomi": "きし　まきこ",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019016.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "総務委員会（理）",
+        "決算委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7019017",
+      "name": "熊谷　裕人",
+      "nameKey": "熊谷裕人",
+      "realName": "",
+      "yomi": "くまがい　ひろと",
+      "group": "立憲",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019017.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "文教科学委員会（長）",
+        "災害対策及び東日本大震災復興特別委員会",
+        "政治改革に関する特別委員会",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7019018",
+      "name": "清水　真人",
+      "nameKey": "清水真人",
+      "realName": "",
+      "yomi": "しみず　まさと",
+      "group": "自民",
+      "house": "参",
+      "district": "群馬",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019018.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "文教科学委員会",
+        "国家基本政策委員会",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019020",
+      "name": "塩村　あやか",
+      "nameKey": "塩村あやか",
+      "realName": "塩村　文夏",
+      "yomi": "しおむら　あやか",
+      "group": "立憲",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019020.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "内閣委員会",
+        "政治改革に関する特別委員会",
+        "国際問題に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7019021",
+      "name": "下野　六太",
+      "nameKey": "下野六太",
+      "realName": "",
+      "yomi": "しもの　ろくた",
+      "group": "公明",
+      "house": "参",
+      "district": "福岡",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019021.htm",
+      "groupFull": "公明党",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "文教科学委員会",
+        "災害対策及び東日本大震災復興特別委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7019023",
+      "name": "鈴木　宗男",
+      "nameKey": "鈴木宗男",
+      "realName": "",
+      "yomi": "すずき　むねお",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019023.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "法務委員会",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "国際問題に関する調査会（長）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7019024",
+      "name": "田島　麻衣子",
+      "nameKey": "田島麻衣子",
+      "realName": "",
+      "yomi": "たじま　まいこ",
+      "group": "立憲",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019024.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "外交防衛委員会",
+        "行政監視委員会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7019025",
+      "name": "田村　まみ",
+      "nameKey": "田村まみ",
+      "realName": "田村　麻美",
+      "yomi": "たむら　まみ",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019025.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "厚生労働委員会（理）",
+        "予算委員会"
+      ]
+    },
+    {
+      "id": "san-7019026",
+      "name": "高橋　はるみ",
+      "nameKey": "高橋はるみ",
+      "realName": "",
+      "yomi": "たかはし　はるみ",
+      "group": "自民",
+      "house": "参",
+      "district": "北海道",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019026.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "財政金融委員会",
+        "沖縄・北方問題及び地方に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019027",
+      "name": "高橋　光男",
+      "nameKey": "高橋光男",
+      "realName": "",
+      "yomi": "たかはし　みつお",
+      "group": "公明",
+      "house": "参",
+      "district": "兵庫",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019027.htm",
+      "groupFull": "公明党",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "農林水産委員会",
+        "議院運営委員会（理）",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019030",
+      "name": "寺田　静",
+      "nameKey": "寺田静",
+      "realName": "",
+      "yomi": "てらた　しずか",
+      "group": "自民",
+      "house": "参",
+      "district": "秋田",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019030.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "内閣委員会",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019031",
+      "name": "ながえ　孝子",
+      "nameKey": "ながえ孝子",
+      "realName": "永江　孝子",
+      "yomi": "ながえ　たかこ",
+      "group": "無所属",
+      "house": "参",
+      "district": "愛媛",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019031.htm",
+      "groupFull": "各派に属しない議員",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "国土交通委員会"
+      ]
+    },
+    {
+      "id": "san-7019032",
+      "name": "芳賀　道也",
+      "nameKey": "芳賀道也",
+      "realName": "",
+      "yomi": "はが　みちや",
+      "group": "民主",
+      "house": "参",
+      "district": "山形",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019032.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "厚生労働委員会",
+        "行政監視委員会（長）",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7019034",
+      "name": "本田　顕子",
+      "nameKey": "本田顕子",
+      "realName": "",
+      "yomi": "ほんだ　あきこ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019034.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "厚生労働委員会",
+        "予算委員会（理）",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7019040",
+      "name": "横沢　高徳",
+      "nameKey": "横沢高徳",
+      "realName": "",
+      "yomi": "よこさわ　たかのり",
+      "group": "立憲",
+      "house": "参",
+      "district": "岩手",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019040.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "農林水産委員会",
+        "議院運営委員会",
+        "沖縄・北方問題及び地方に関する特別委員会（長）"
+      ]
+    },
+    {
+      "id": "san-7019042",
+      "name": "上田　清司",
+      "nameKey": "上田清司",
+      "realName": "",
+      "yomi": "うえだ　きよし",
+      "group": "民主",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019042.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 2,
+      "electionYears": [
+        2019,
+        2022
+      ],
+      "firstElected": 2019,
+      "committees": [
+        "財政金融委員会（理）",
+        "懲罰委員会",
+        "憲法審査会",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7021002",
+      "name": "羽田　次郎",
+      "nameKey": "羽田次郎",
+      "realName": "",
+      "yomi": "はた　じろう",
+      "group": "立憲",
+      "house": "参",
+      "district": "長野",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7021002.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 2,
+      "electionYears": [
+        2021,
+        2025
+      ],
+      "firstElected": 2021,
+      "committees": [
+        "国土交通委員会",
+        "決算委員会（理）",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022002",
+      "name": "青島　健太",
+      "nameKey": "青島健太",
+      "realName": "",
+      "yomi": "あおしま　けんた",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022002.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "国土交通委員会",
+        "予算委員会（理）",
+        "沖縄・北方問題及び地方に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022003",
+      "name": "赤松　健",
+      "nameKey": "赤松健",
+      "realName": "",
+      "yomi": "あかまつ　けん",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022003.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "文教科学委員会（理）",
+        "行政監視委員会",
+        "消費者問題に関する特別委員会",
+        "こども・子育て・若者活躍に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7022004",
+      "name": "生稲　晃子",
+      "nameKey": "生稲晃子",
+      "realName": "佐山　晃子",
+      "yomi": "いくいな　あきこ",
+      "group": "自民",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022004.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "外交防衛委員会",
+        "行政監視委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+        "消費者問題に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022005",
+      "name": "猪瀬　直樹",
+      "nameKey": "猪瀬直樹",
+      "realName": "",
+      "yomi": "いのせ　なおき",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022005.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "厚生労働委員会",
+        "行政監視委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022006",
+      "name": "上田　勇",
+      "nameKey": "上田勇",
+      "realName": "",
+      "yomi": "うえだ　いさむ",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022006.htm",
+      "groupFull": "公明党",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "財政金融委員会（理）",
+        "決算委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022007",
+      "name": "臼井　正一",
+      "nameKey": "臼井正一",
+      "realName": "",
+      "yomi": "うすい　しょういち",
+      "group": "自民",
+      "house": "参",
+      "district": "千葉",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022007.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "外交防衛委員会",
+        "議院運営委員会（理）",
+        "政治改革に関する特別委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022008",
+      "name": "越智　俊之",
+      "nameKey": "越智俊之",
+      "realName": "",
+      "yomi": "おち　としゆき",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022008.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "経済産業委員会"
+      ]
+    },
+    {
+      "id": "san-7022009",
+      "name": "鬼木　誠",
+      "nameKey": "鬼木誠",
+      "realName": "",
+      "yomi": "おにき　まこと",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022009.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "内閣委員会",
+        "議院運営委員会",
+        "資源エネルギー・持続可能社会に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7022010",
+      "name": "加藤　明良",
+      "nameKey": "加藤明良",
+      "realName": "",
+      "yomi": "かとう　あきよし",
+      "group": "自民",
+      "house": "参",
+      "district": "茨城",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022010.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "経済産業委員会",
+        "予算委員会（理）",
+        "政治改革に関する特別委員会",
+        "消費者問題に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7022012",
+      "name": "梶原　大介",
+      "nameKey": "梶原大介",
+      "realName": "",
+      "yomi": "かじはら　だいすけ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022012.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "総務委員会"
+      ]
+    },
+    {
+      "id": "san-7022013",
+      "name": "金子　道仁",
+      "nameKey": "金子道仁",
+      "realName": "",
+      "yomi": "かねこ　みちひと",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022013.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "文教科学委員会（理）",
+        "行政監視委員会",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7022014",
+      "name": "神谷　宗幣",
+      "nameKey": "神谷宗幣",
+      "realName": "",
+      "yomi": "かみや　そうへい",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022014.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "総務委員会"
+      ]
+    },
+    {
+      "id": "san-7022015",
+      "name": "神谷　政幸",
+      "nameKey": "神谷政幸",
+      "realName": "",
+      "yomi": "かみや　まさゆき",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022015.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "厚生労働委員会",
+        "国家基本政策委員会"
+      ]
+    },
+    {
+      "id": "san-7022016",
+      "name": "串田　誠一",
+      "nameKey": "串田誠一",
+      "realName": "",
+      "yomi": "くしだ　せいいち",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022016.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "環境委員会（理）",
+        "予算委員会",
+        "消費者問題に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022017",
+      "name": "窪田　哲也",
+      "nameKey": "窪田哲也",
+      "realName": "",
+      "yomi": "くぼた　てつや",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022017.htm",
+      "groupFull": "公明党",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "内閣委員会",
+        "予算委員会",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "国際問題に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7022018",
+      "name": "小林　一大",
+      "nameKey": "小林一大",
+      "realName": "",
+      "yomi": "こばやし　かずひろ",
+      "group": "自民",
+      "house": "参",
+      "district": "新潟",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022018.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "外交防衛委員会",
+        "決算委員会（理）",
+        "北朝鮮による拉致問題等に関する特別委員会（理）",
+        "国民生活・経済に関する調査会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7022019",
+      "name": "古賀　千景",
+      "nameKey": "古賀千景",
+      "realName": "",
+      "yomi": "こが　ちかげ",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022019.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "文教科学委員会",
+        "決算委員会",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022020",
+      "name": "古庄　玄知",
+      "nameKey": "古庄玄知",
+      "realName": "",
+      "yomi": "こしょう　はるとも",
+      "group": "自民",
+      "house": "参",
+      "district": "大分",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022020.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "法務委員会（理）",
+        "予算委員会",
+        "政治改革に関する特別委員会",
+        "こども・子育て・若者活躍に関する特別委員会",
+        "憲法審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7022021",
+      "name": "柴　愼一",
+      "nameKey": "柴愼一",
+      "realName": "",
+      "yomi": "しば　しんいち",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022021.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "財政金融委員会",
+        "消費者問題に関する特別委員会",
+        "国民生活・経済に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7022023",
+      "name": "高木　真理",
+      "nameKey": "高木真理",
+      "realName": "",
+      "yomi": "たかぎ　まり",
+      "group": "立憲",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022023.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "財政金融委員会",
+        "予算委員会",
+        "こども・子育て・若者活躍に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7022024",
+      "name": "竹詰　仁",
+      "nameKey": "竹詰仁",
+      "realName": "",
+      "yomi": "たけづめ　ひとし",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022024.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "経済産業委員会（理）",
+        "議院運営委員会",
+        "政治改革に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7022025",
+      "name": "辻元　清美",
+      "nameKey": "辻元清美",
+      "realName": "",
+      "yomi": "つじもと　きよみ",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022025.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "国土交通委員会（長）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7022026",
+      "name": "天畠　大輔",
+      "nameKey": "天畠大輔",
+      "realName": "",
+      "yomi": "てんばた　だいすけ",
+      "group": "れ新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022026.htm",
+      "groupFull": "れいわ新選組",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "厚生労働委員会",
+        "災害対策及び東日本大震災復興特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022027",
+      "name": "堂込　麻紀子",
+      "nameKey": "堂込麻紀子",
+      "realName": "",
+      "yomi": "どうごみ　まきこ",
+      "group": "民主",
+      "house": "参",
+      "district": "茨城",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022027.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "内閣委員会（理）",
+        "決算委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7022028",
+      "name": "友納　理緒",
+      "nameKey": "友納理緒",
+      "realName": "土肥　理緒",
+      "yomi": "とものう　りお",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022028.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "環境委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022029",
+      "name": "中条　きよし",
+      "nameKey": "中条きよし",
+      "realName": "下村　清",
+      "yomi": "なかじょう　きよし",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022029.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "文教科学委員会",
+        "北朝鮮による拉致問題等に関する特別委員会",
+        "国民生活・経済に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7022030",
+      "name": "永井　学",
+      "nameKey": "永井学",
+      "realName": "",
+      "yomi": "ながい　まなぶ",
+      "group": "自民",
+      "house": "参",
+      "district": "山梨",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022030.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "国土交通委員会"
+      ]
+    },
+    {
+      "id": "san-7022031",
+      "name": "長谷川　英晴",
+      "nameKey": "長谷川英晴",
+      "realName": "",
+      "yomi": "はせがわ　ひではる",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022031.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "総務委員会（理）",
+        "予算委員会",
+        "消費者問題に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7022033",
+      "name": "藤井　一博",
+      "nameKey": "藤井一博",
+      "realName": "",
+      "yomi": "ふじい　かずひろ",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022033.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "総務委員会（理）",
+        "決算委員会",
+        "政治改革に関する特別委員会（理）",
+        "国際問題に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7022034",
+      "name": "船橋　利実",
+      "nameKey": "船橋利実",
+      "realName": "",
+      "yomi": "ふなはし　としみつ",
+      "group": "自民",
+      "house": "参",
+      "district": "北海道",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022034.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "財政金融委員会（理）",
+        "予算委員会",
+        "政治改革に関する特別委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7022035",
+      "name": "星　北斗",
+      "nameKey": "星北斗",
+      "realName": "",
+      "yomi": "ほし　ほくと",
+      "group": "自民",
+      "house": "参",
+      "district": "福島",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022035.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "財政金融委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会（理）",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会（理）",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7022036",
+      "name": "松野　明美",
+      "nameKey": "松野明美",
+      "realName": "前田　明美",
+      "yomi": "まつの　あけみ",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022036.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "経済産業委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7022037",
+      "name": "三上　えり",
+      "nameKey": "三上えり",
+      "realName": "川堀　絵里",
+      "yomi": "みかみ　えり",
+      "group": "立憲",
+      "house": "参",
+      "district": "広島",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022037.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "環境委員会",
+        "議院運営委員会",
+        "北朝鮮による拉致問題等に関する特別委員会（理）",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7022039",
+      "name": "村田　享子",
+      "nameKey": "村田享子",
+      "realName": "",
+      "yomi": "むらた　きょうこ",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022039.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "経済産業委員会",
+        "予算委員会",
+        "消費者問題に関する特別委員会（理）",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7022040",
+      "name": "山本　啓介",
+      "nameKey": "山本啓介",
+      "realName": "",
+      "yomi": "やまもと　けいすけ",
+      "group": "自民",
+      "house": "参",
+      "district": "長崎",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022040.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "農林水産委員会",
+        "国家基本政策委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7022041",
+      "name": "山本　佐知子",
+      "nameKey": "山本佐知子",
+      "realName": "",
+      "yomi": "やまもと　さちこ",
+      "group": "自民",
+      "house": "参",
+      "district": "三重",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022041.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "国土交通委員会（理）",
+        "予算委員会",
+        "政治改革に関する特別委員会",
+        "国民生活・経済に関する調査会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7022042",
+      "name": "吉井　章",
+      "nameKey": "吉井章",
+      "realName": "",
+      "yomi": "よしい　あきら",
+      "group": "自民",
+      "house": "参",
+      "district": "京都",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022042.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "環境委員会（理）",
+        "予算委員会",
+        "北朝鮮による拉致問題等に関する特別委員会",
+        "国際問題に関する調査会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7022043",
+      "name": "若林　洋平",
+      "nameKey": "若林洋平",
+      "realName": "",
+      "yomi": "わかばやし　ようへい",
+      "group": "自民",
+      "house": "参",
+      "district": "静岡",
+      "districtType": "選挙区",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022043.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
+      "committees": [
+        "外交防衛委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7023002",
+      "name": "齊藤　健一郎",
+      "nameKey": "齊藤健一郎",
+      "realName": "",
+      "yomi": "さいとう　けんいちろう",
+      "group": "無所属",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7023002.htm",
+      "groupFull": "各派に属しない議員",
+      "electionCount": 1,
+      "electionYears": [
+        2023
+      ],
+      "firstElected": 2023,
+      "committees": [
+        "総務委員会"
+      ]
+    },
+    {
+      "id": "san-7025002",
+      "name": "足立　康史",
+      "nameKey": "足立康史",
+      "realName": "",
+      "yomi": "あだち　やすし",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025002.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "議院運営委員会",
+        "政治改革に関する特別委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025003",
+      "name": "安達　悠司",
+      "nameKey": "安達悠司",
+      "realName": "",
+      "yomi": "あだち　ゆうじ",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025003.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "法務委員会",
+        "予算委員会",
+        "憲法審査会（幹）"
+      ]
+    },
+    {
+      "id": "san-7025004",
+      "name": "安藤　裕",
+      "nameKey": "安藤裕",
+      "realName": "",
+      "yomi": "あんどう　ひろし",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025004.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "国土交通委員会"
+      ]
+    },
+    {
+      "id": "san-7025005",
+      "name": "安野　貴博",
+      "nameKey": "安野貴博",
+      "realName": "",
+      "yomi": "あんの　たかひろ",
+      "group": "みら",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025005.htm",
+      "groupFull": "チームみらい・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "行政監視委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025006",
+      "name": "ラサール石井",
+      "nameKey": "ラサール石井",
+      "realName": "石井　朗夫",
+      "yomi": "らさーるいしい",
+      "group": "社民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025006.htm",
+      "groupFull": "社会民主党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "財政金融委員会",
+        "消費者問題に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025007",
+      "name": "泉　房穂",
+      "nameKey": "泉房穂",
+      "realName": "",
+      "yomi": "いずみ　ふさほ",
+      "group": "立憲",
+      "house": "参",
+      "district": "兵庫",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025007.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "法務委員会",
+        "行政監視委員会",
+        "こども・子育て・若者活躍に関する特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025008",
+      "name": "伊勢崎　賢治",
+      "nameKey": "伊勢崎賢治",
+      "realName": "",
+      "yomi": "いせざき　けんじ",
+      "group": "れ新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025008.htm",
+      "groupFull": "れいわ新選組",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "内閣委員会",
+        "決算委員会",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025009",
+      "name": "伊藤　辰夫",
+      "nameKey": "伊藤辰夫",
+      "realName": "",
+      "yomi": "いとう　たつお",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025009.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "環境委員会",
+        "災害対策及び東日本大震災復興特別委員会（理）",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025010",
+      "name": "いんどう　周作",
+      "nameKey": "いんどう周作",
+      "realName": "犬童　周作",
+      "yomi": "いんどう　しゅうさく",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025010.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "議院運営委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "国民生活・経済に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025011",
+      "name": "江原　くみ子",
+      "nameKey": "江原くみ子",
+      "realName": "江原　久美子",
+      "yomi": "えはら　くみこ",
+      "group": "民主",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025011.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "財政金融委員会",
+        "決算委員会",
+        "消費者問題に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025012",
+      "name": "奥田　ふみよ",
+      "nameKey": "奥田ふみよ",
+      "realName": "遠藤　芙美代",
+      "yomi": "おくだ　ふみよ",
+      "group": "れ新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025012.htm",
+      "groupFull": "れいわ新選組",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "環境委員会",
+        "予算委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025013",
+      "name": "大津　力",
+      "nameKey": "大津力",
+      "realName": "",
+      "yomi": "おおつ　つとむ",
+      "group": "参政",
+      "house": "参",
+      "district": "埼玉",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025013.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "内閣委員会",
+        "議院運営委員会（理）",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+        "国際問題に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7025014",
+      "name": "岡崎　太",
+      "nameKey": "岡崎太",
+      "realName": "",
+      "yomi": "おかざき　ふとし",
+      "group": "維新",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025014.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "議院運営委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025015",
+      "name": "奥村　祥大",
+      "nameKey": "奥村祥大",
+      "realName": "",
+      "yomi": "おくむら　よしひろ",
+      "group": "民主",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025015.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "決算委員会",
+        "資源エネルギー・持続可能社会に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7025016",
+      "name": "かごしま　彰宏",
+      "nameKey": "かごしま彰宏",
+      "realName": "籠島　彰宏",
+      "yomi": "かごしま　あきひろ",
+      "group": "民主",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025016.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "農林水産委員会（理）",
+        "政治改革に関する特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025017",
+      "name": "かまやち　敏",
+      "nameKey": "かまやち敏",
+      "realName": "釜萢　敏",
+      "yomi": "かまやち　さとし",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025017.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "決算委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "国民生活・経済に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025018",
+      "name": "川村　雄大",
+      "nameKey": "川村雄大",
+      "realName": "",
+      "yomi": "かわむら　ゆうだい",
+      "group": "公明",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025018.htm",
+      "groupFull": "公明党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "議院運営委員会",
+        "消費者問題に関する特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025019",
+      "name": "石　平",
+      "nameKey": "石平",
+      "realName": "",
+      "yomi": "せき　へい",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025019.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "外交防衛委員会（理）",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025020",
+      "name": "北村　晴男",
+      "nameKey": "北村晴男",
+      "realName": "",
+      "yomi": "きたむら　はるお",
+      "group": "保守",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025020.htm",
+      "groupFull": "日本保守党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "法務委員会",
+        "行政監視委員会",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025021",
+      "name": "見坂　茂範",
+      "nameKey": "見坂茂範",
+      "realName": "",
+      "yomi": "けんざか　しげのり",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025021.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "国土交通委員会",
+        "行政監視委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025022",
+      "name": "郡山　りょう",
+      "nameKey": "郡山りょう",
+      "realName": "郡山　玲",
+      "yomi": "こおりやま　りょう",
+      "group": "立憲",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025022.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "決算委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025023",
+      "name": "小島　とも子",
+      "nameKey": "小島とも子",
+      "realName": "小島　智子",
+      "yomi": "こじま　ともこ",
+      "group": "立憲",
+      "house": "参",
+      "district": "三重",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025023.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "内閣委員会",
+        "予算委員会",
+        "こども・子育て・若者活躍に関する特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025024",
+      "name": "後藤　翔太",
+      "nameKey": "後藤翔太",
+      "realName": "",
+      "yomi": "ごとう　しょうた",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025024.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "文教科学委員会",
+        "国家基本政策委員会",
+        "消費者問題に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7025025",
+      "name": "後藤　斎",
+      "nameKey": "後藤斎",
+      "realName": "",
+      "yomi": "ごとう　ひとし",
+      "group": "民主",
+      "house": "参",
+      "district": "山梨",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025025.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "国土交通委員会（理）",
+        "行政監視委員会",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025026",
+      "name": "小林　孝一郎",
+      "nameKey": "小林孝一郎",
+      "realName": "",
+      "yomi": "こばやし　こういちろう",
+      "group": "自民",
+      "house": "参",
+      "district": "岡山",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025026.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "財政金融委員会",
+        "決算委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025027",
+      "name": "高良　沙哉",
+      "nameKey": "高良沙哉",
+      "realName": "坂本　沙哉",
+      "yomi": "たから　さちか",
+      "group": "沖縄",
+      "house": "参",
+      "district": "沖縄",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025027.htm",
+      "groupFull": "沖縄の風",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "環境委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025028",
+      "name": "櫻井　祥子",
+      "nameKey": "櫻井祥子",
+      "realName": "",
+      "yomi": "さくらい　しょうこ",
+      "group": "参政",
+      "house": "参",
+      "district": "茨城",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025028.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "経済産業委員会",
+        "決算委員会",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025029",
+      "name": "佐々木　雅文",
+      "nameKey": "佐々木雅文",
+      "realName": "",
+      "yomi": "ささき　まさふみ",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025029.htm",
+      "groupFull": "公明党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "予算委員会",
+        "災害対策及び東日本大震災復興特別委員会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025030",
+      "name": "塩入　清香",
+      "nameKey": "塩入清香",
+      "realName": "",
+      "yomi": "しおいり　さやか",
+      "group": "参政",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025030.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "財政金融委員会",
+        "予算委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025031",
+      "name": "白川　容子",
+      "nameKey": "白川容子",
+      "realName": "",
+      "yomi": "しらかわ　ようこ",
+      "group": "共産",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025031.htm",
+      "groupFull": "日本共産党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025032",
+      "name": "尾辻　朋実",
+      "nameKey": "尾辻朋実",
+      "realName": "末原　朋実",
+      "yomi": "おつじ　ともみ",
+      "group": "みら",
+      "house": "参",
+      "district": "鹿児島",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025032.htm",
+      "groupFull": "チームみらい・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "環境委員会",
+        "消費者問題に関する特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025033",
+      "name": "杉本　純子",
+      "nameKey": "杉本純子",
+      "realName": "",
+      "yomi": "すぎもと　じゅんこ",
+      "group": "参政",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025033.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "農林水産委員会",
+        "行政監視委員会（理）",
+        "災害対策及び東日本大震災復興特別委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025034",
+      "name": "鈴木　大地",
+      "nameKey": "鈴木大地",
+      "realName": "",
+      "yomi": "すずき　だいち",
+      "group": "自民",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025034.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "文教科学委員会",
+        "議院運営委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025035",
+      "name": "牛田　茉友",
+      "nameKey": "牛田茉友",
+      "realName": "高橋　茉友",
+      "yomi": "うしだ　まゆ",
+      "group": "民主",
+      "house": "参",
+      "district": "東京",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025035.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "内閣委員会",
+        "予算委員会",
+        "北朝鮮による拉致問題等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025036",
+      "name": "司　隆史",
+      "nameKey": "司隆史",
+      "realName": "",
+      "yomi": "つかさ　たかし",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025036.htm",
+      "groupFull": "公明党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "内閣委員会",
+        "決算委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025037",
+      "name": "出川　桃子",
+      "nameKey": "出川桃子",
+      "realName": "",
+      "yomi": "でがわ　ももこ",
+      "group": "自民",
+      "house": "参",
+      "district": "鳥取・島根",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025037.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "議院運営委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025038",
+      "name": "岩本　麻奈",
+      "nameKey": "岩本麻奈",
+      "realName": "富田　麻奈",
+      "yomi": "いわもと　まな",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025038.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "行政監視委員会（理）",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "情報監視審査会"
+      ]
+    },
+    {
+      "id": "san-7025039",
+      "name": "中田　優子",
+      "nameKey": "中田優子",
+      "realName": "",
+      "yomi": "なかだ　ゆうこ",
+      "group": "参政",
+      "house": "参",
+      "district": "福岡",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025039.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会（理）",
+        "予算委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025040",
+      "name": "佐々木　りえ",
+      "nameKey": "佐々木りえ",
+      "realName": "中野　理江",
+      "yomi": "ささき　りえ",
+      "group": "維新",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025040.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "農林水産委員会",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025041",
+      "name": "小林　さやか",
+      "nameKey": "小林さやか",
+      "realName": "中山　さやか",
+      "yomi": "こばやし　さやか",
+      "group": "民主",
+      "house": "参",
+      "district": "千葉",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025041.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "法務委員会",
+        "行政監視委員会",
+        "こども・子育て・若者活躍に関する特別委員会（理）"
+      ]
+    },
+    {
+      "id": "san-7025042",
+      "name": "新実　彰平",
+      "nameKey": "新実彰平",
+      "realName": "",
+      "yomi": "にいみ　しょうへい",
+      "group": "維新",
+      "house": "参",
+      "district": "京都",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025042.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "予算委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025043",
+      "name": "西田　英範",
+      "nameKey": "西田英範",
+      "realName": "",
+      "yomi": "にした　ひでのり",
+      "group": "自民",
+      "house": "参",
+      "district": "広島",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025043.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "財政金融委員会",
+        "議院運営委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025044",
+      "name": "庭田　幸恵",
+      "nameKey": "庭田幸恵",
+      "realName": "",
+      "yomi": "にわた　ゆきえ",
+      "group": "民主",
+      "house": "参",
+      "district": "富山",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025044.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025045",
+      "name": "石井　めぐみ",
+      "nameKey": "石井めぐみ",
+      "realName": "根本　めぐみ",
+      "yomi": "いしい　めぐみ",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025045.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "国土交通委員会",
+        "予算委員会",
+        "こども・子育て・若者活躍に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025046",
+      "name": "初鹿野　裕樹",
+      "nameKey": "初鹿野裕樹",
+      "realName": "",
+      "yomi": "はじかの　ひろき",
+      "group": "参政",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025046.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "国土交通委員会",
+        "議院運営委員会"
+      ]
+    },
+    {
+      "id": "san-7025047",
+      "name": "原田　大二郎",
+      "nameKey": "原田大二郎",
+      "realName": "",
+      "yomi": "はらだ　だいじろう",
+      "group": "公明",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025047.htm",
+      "groupFull": "公明党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "環境委員会",
+        "予算委員会",
+        "こども・子育て・若者活躍に関する特別委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025048",
+      "name": "原田　秀一",
+      "nameKey": "原田秀一",
+      "realName": "",
+      "yomi": "はらだ　ひでかず",
+      "group": "民主",
+      "house": "参",
+      "district": "香川",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025048.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "財政金融委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "国際問題に関する調査会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025049",
+      "name": "東野　秀樹",
+      "nameKey": "東野秀樹",
+      "realName": "",
+      "yomi": "ひがしの　ひでき",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025049.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "農林水産委員会（理）",
+        "議院運営委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025050",
+      "name": "百田　尚樹",
+      "nameKey": "百田尚樹",
+      "realName": "",
+      "yomi": "ひゃくた　なおき",
+      "group": "保守",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025050.htm",
+      "groupFull": "日本保守党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "経済産業委員会",
+        "北朝鮮による拉致問題等に関する特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025051",
+      "name": "平戸　航太",
+      "nameKey": "平戸航太",
+      "realName": "",
+      "yomi": "ひらど　こうた",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025051.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "国土交通委員会",
+        "予算委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025052",
+      "name": "福士　珠美",
+      "nameKey": "福士珠美",
+      "realName": "",
+      "yomi": "ふくし　ますみ",
+      "group": "立憲",
+      "house": "参",
+      "district": "青森",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025052.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "経済産業委員会",
+        "行政監視委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "国際問題に関する調査会"
+      ]
+    },
+    {
+      "id": "san-7025053",
+      "name": "福山　守",
+      "nameKey": "福山守",
+      "realName": "",
+      "yomi": "ふくやま　まもる",
+      "group": "自民",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025053.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "法務委員会",
+        "資源エネルギー・持続可能社会に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025054",
+      "name": "松田　学",
+      "nameKey": "松田学",
+      "realName": "",
+      "yomi": "まつだ　まなぶ",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025054.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "財政金融委員会",
+        "懲罰委員会（長）",
+        "北朝鮮による拉致問題等に関する特別委員会",
+        "政治倫理審査会"
+      ]
+    },
+    {
+      "id": "san-7025055",
+      "name": "水野　孝一",
+      "nameKey": "水野孝一",
+      "realName": "",
+      "yomi": "みずの　こういち",
+      "group": "民主",
+      "house": "参",
+      "district": "愛知",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025055.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "文教科学委員会",
+        "行政監視委員会",
+        "国民生活・経済に関する調査会（理）"
+      ]
+    },
+    {
+      "id": "san-7025056",
+      "name": "宮出　千慧",
+      "nameKey": "宮出千慧",
+      "realName": "高森　千慧",
+      "yomi": "みやで　ちさと",
+      "group": "参政",
+      "house": "参",
+      "district": "大阪",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025056.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "沖縄・北方問題及び地方に関する特別委員会",
+        "政治改革に関する特別委員会",
+        "国民生活・経済に関する調査会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025057",
+      "name": "宮本　和宏",
+      "nameKey": "宮本和宏",
+      "realName": "",
+      "yomi": "みやもと　かずひろ",
+      "group": "自民",
+      "house": "参",
+      "district": "滋賀",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025057.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "文教科学委員会",
+        "予算委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "資源エネルギー・持続可能社会に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025058",
+      "name": "望月　良男",
+      "nameKey": "望月良男",
+      "realName": "",
+      "yomi": "もちづき　よしお",
+      "group": "無所属",
+      "house": "参",
+      "district": "和歌山",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025058.htm",
+      "groupFull": "各派に属しない議員",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "環境委員会"
+      ]
+    },
+    {
+      "id": "san-7025059",
+      "name": "山内　佳菜子",
+      "nameKey": "山内佳菜子",
+      "realName": "",
+      "yomi": "やまうち　かなこ",
+      "group": "立憲",
+      "house": "参",
+      "district": "宮崎",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025059.htm",
+      "groupFull": "立憲民主・無所属",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "厚生労働委員会",
+        "予算委員会",
+        "こども・子育て・若者活躍に関する特別委員会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025060",
+      "name": "山田　吉彦",
+      "nameKey": "山田吉彦",
+      "realName": "",
+      "yomi": "やまだ　よしひこ",
+      "group": "民主",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025060.htm",
+      "groupFull": "国民民主党・新緑風会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "外交防衛委員会",
+        "国家基本政策委員会",
+        "沖縄・北方問題及び地方に関する特別委員会（理）",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025061",
+      "name": "山中　泉",
+      "nameKey": "山中泉",
+      "realName": "",
+      "yomi": "やまなか　せん",
+      "group": "参政",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025061.htm",
+      "groupFull": "参政党",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "外交防衛委員会",
+        "決算委員会",
+        "政治改革に関する特別委員会"
+      ]
+    },
+    {
+      "id": "san-7025062",
+      "name": "若井　敦子",
+      "nameKey": "若井敦子",
+      "realName": "",
+      "yomi": "わかい　あつこ",
+      "group": "自民",
+      "house": "参",
+      "district": "岐阜",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025062.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "国土交通委員会",
+        "議院運営委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "国際問題に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025063",
+      "name": "脇　雅昭",
+      "nameKey": "脇雅昭",
+      "realName": "",
+      "yomi": "わき　まさあき",
+      "group": "自民",
+      "house": "参",
+      "district": "神奈川",
+      "districtType": "選挙区",
+      "termEnd": "2031-07-28",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025063.htm",
+      "groupFull": "自由民主党・無所属の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "総務委員会",
+        "予算委員会",
+        "災害対策及び東日本大震災復興特別委員会",
+        "国際問題に関する調査会",
+        "憲法審査会"
+      ]
+    },
+    {
+      "id": "san-7025064",
+      "name": "上野　ほたる",
+      "nameKey": "上野ほたる",
+      "realName": "上野　蛍",
+      "yomi": "うえの　ほたる",
+      "group": "維新",
+      "house": "参",
+      "district": "比例",
+      "districtType": "比例",
+      "termEnd": "2028-07-25",
+      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025064.htm",
+      "groupFull": "日本維新の会",
+      "electionCount": 1,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
+      "committees": [
+        "経済産業委員会",
+        "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+        "国民生活・経済に関する調査会"
+      ]
+    }
+  ]
+}
