@@ -1,0 +1,78 @@
+name: merge-roster
+
+# 衆参の名簿を統合して議員マスタ（members_master.json）を作る。
+# 前提: roster-shugiin / roster-sangiin を実行し、両名簿がコミット済みであること。
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Merge roster
+        run: python pipeline/stage2_merge_roster.py
+
+      - name: Quick validation
+        run: |
+          python - <<'EOF'
+          import json, sys
+          d = json.load(open("src/data/members_master.json", encoding="utf-8"))
+          ms = d["members"]; n = len(ms)
+          shu = [m for m in ms if m["house"] == "衆"]
+          san = [m for m in ms if m["house"] == "参"]
+          nocnt = [m["name"] for m in ms if m["electionCount"] is None]
+          nokey = [m["name"] for m in ms if not m["nameKey"]]
+          badrole = [c for m in ms for c in m["committees"] if len(c["name"]) > 45]
+          print(f"総数: {n}名（衆 {len(shu)} / 参 {len(san)}）")
+          print(f"当選回数なし: {len(nocnt)}件 {nocnt[:5]}")
+          print(f"nameKey空: {len(nokey)}件")
+          print(f"委員会名に長文: {len(badrole)}件")
+          # 当選回数の分布（同期コホートが成立するか＝5人以上か）
+          from collections import Counter
+          for h, arr in (("衆", shu), ("参", san)):
+              c = Counter(m["electionCount"] for m in arr)
+              small = [k for k, v in c.items() if v < 5]
+              print(f"当選回数の分布({h}): {dict(sorted(c.items()))}")
+              print(f"  → 5人未満で同期比較できない回数: {sorted(x for x in small if x is not None)}")
+          if nokey: sys.exit("NG: nameKey が空の議員がいます")
+          if badrole: sys.exit("NG: 委員会名に長文が混入しています")
+          if n < 650: sys.exit("NG: 件数が少なすぎます")
+          EOF
+
+      - name: Upload artifact (review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: members-master-json
+          path: src/data/members_master.json
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/members_master.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: build members_master.json"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
