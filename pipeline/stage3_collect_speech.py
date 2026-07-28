@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+stage3_collect_speech.py
+
+国会会議録APIから期間内の全発言を取得し、議員マスタに紐づけて集計する。
+
+【方式】議員別に検索するのではなく、期間内の全発言を取得して発言者で束ねる。
+  712名×検索だと発言0件の議員にもリクエストが要るため、全件取得の方が効率的。
+
+【名寄せ】氏名のみで突合（プローブでマッチ率100%を実証済み）
+  - nameOfHouse は「会議の開催院」であり所属院ではないため結合キーに使えない
+    （例: 衆院議員の茂木敏充が外務大臣として参議院の会議に出ると 参議院 になる。
+      両院協議会では「両院」になる）
+  - 唯一の同姓同名（鬼木誠）のみ会派で判別する
+  - speakerGroup が空 ＝ 議員以外（政府参考人・官僚）／「会議録情報」等のメタ行 → 除外
+
+【発言の分類】
+  発言本文は「○{役割ラベル}　{本文}」の形式で始まる。このラベルで役割が分かる。
+    ○國場委員長　…            → 議事進行（委員長）
+    ○古屋会長　…              → 議事進行（審査会長）
+    ○委員長（古川俊治君）　…  → 議事進行（参院形式）
+    ○東田淳平君　…            → 質疑（一般議員）
+  さらに speakerPosition（肩書き）が入っていれば答弁側。
+    - 議事進行 : ラベルが 委員長/会長/議長/主査 等で終わる
+    - 答弁     : speakerPosition あり（大臣・副大臣・政務官）
+    - 質疑     : 上記以外（平場の議員）
+  ※議事進行を質疑に含めると、委員長を務める議員の質疑数だけ不当に膨らむため必ず分離する。
+
+【副産物】議事進行ラベルから「誰がどの会議の委員長か」を抽出する。
+  衆院名簿には委員会情報が無いため、この情報で補完できる（役職バイアス補正にも使う）。
+
+出力 src/data/speech_stats.json:
+  meta       : 集計期間・収集日時・総件数・診断値
+  members    : 議員ごとの集計
+      id, name, house, group, electionCount
+      speechCount    : 発言総数（議事進行を除く）
+      questionCount  : 質疑数 ★中核指標
+      answerCount    : 答弁数（政府側）
+      procedureCount : 議事進行の発言数（参考値・質疑には含めない）
+      questionChars  : 質疑の総文字数
+      meetings       : 会議別の質疑数 上位
+      chairOf        : 議事進行役を務めた会議名のリスト
+
+使い方:
+    DATE_FROM=2026-01-01 DATE_UNTIL=2026-06-30 python stage3_collect_speech.py
+
+依存: requests
+"""
+
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+from calendar import monthrange
+from collections import Counter, defaultdict
+from datetime import date, datetime
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+MASTER = ROOT / "src" / "data" / "members_master.json"
+OUT = ROOT / "src" / "data" / "speech_stats.json"
+
+ENDPOINT = "https://kokkai.ndl.go.jp/api/speech"
+SLEEP = float(os.environ.get("SLEEP", "3.0"))
+TIMEOUT = 30
+SOURCE = "国会会議録検索システム（国立国会図書館）"
+
+def _d(s, default):
+    return datetime.strptime(s, "%Y-%m-%d").date() if s else default
+
+DATE_FROM = _d(os.environ.get("DATE_FROM"), date(2026, 1, 1))
+DATE_UNTIL = _d(os.environ.get("DATE_UNTIL"), date(2026, 6, 30))
+
+NON_PERSON = {"会議録情報", "会議録情報等"}
+
+# 発言本文の接頭ラベル： ○{ラベル}　{本文}
+PREFIX_RE = re.compile(r"^○\s*([^\s　]+)[\s　]")
+# 議事進行役を示す語尾（括弧内を除いた上で判定する）
+PROC_SUFFIX = ("委員長", "会長", "議長", "主査", "小委員長",
+               "委員長代理", "会長代理", "分科会長", "座長")
+
+
+def norm_name(s):
+    s = unicodedata.normalize("NFKC", s or "")
+    return re.sub(r"\s+", "", s).strip()
+
+
+def speech_label(body):
+    """発言本文の接頭ラベルを返す。無ければ ""。"""
+    m = PREFIX_RE.match(body or "")
+    return m.group(1) if m else ""
+
+
+def is_procedure(label):
+    """ラベルが議事進行役か。'委員長（古川俊治君）'→括弧を除いて'委員長'で判定。"""
+    if not label:
+        return False
+    core = re.sub(r"[（(][^）)]*[）)]", "", label).strip()
+    return core.endswith(PROC_SUFFIX)
+
+
+def fetch_page(dfrom, duntil, start):
+    params = {"from": dfrom.isoformat(), "until": duntil.isoformat(),
+              "maximumRecords": 100, "startRecord": start, "recordPacking": "json"}
+    r = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
+    r.raise_for_status()
+    return r.json()
+
+
+def fetch_range(dfrom, duntil):
+    """期間内の全発言。会議1000件超エラーなら月分割で取り直す。"""
+    recs, start = [], 1
+    while True:
+        data = fetch_page(dfrom, duntil, start)
+        if "speechRecord" not in data:
+            msg = str(data.get("message", data))
+            if "1000" in msg:
+                return fetch_by_month(dfrom, duntil)
+            raise RuntimeError(f"API error [{dfrom}〜{duntil}]: {msg}")
+        recs.extend(data["speechRecord"])
+        nxt = data.get("nextRecordPosition")
+        time.sleep(SLEEP)
+        if not nxt:
+            break
+        start = nxt
+    return recs
+
+
+def fetch_by_month(dfrom, duntil):
+    out = []
+    y, mo = dfrom.year, dfrom.month
+    while (y, mo) <= (duntil.year, duntil.month):
+        lo = max(date(y, mo, 1), dfrom)
+        hi = min(date(y, mo, monthrange(y, mo)[1]), duntil)
+        got = fetch_range(lo, hi)
+        out.extend(got)
+        print(f"    {lo}〜{hi}: {len(got)}件（累計 {len(out)}）")
+        mo += 1
+        if mo > 12:
+            y, mo = y + 1, 1
+    return out
+
+
+def main():
+    if not MASTER.exists():
+        sys.exit(f"議員マスタがありません: {MASTER}")
+    master = json.loads(MASTER.read_text(encoding="utf-8"))["members"]
+    by_name = defaultdict(list)
+    for m in master:
+        by_name[m["nameKey"]].append(m)
+
+    print(f"議員マスタ: {len(master)}名")
+    print(f"収集期間: {DATE_FROM} 〜 {DATE_UNTIL}")
+    recs = fetch_by_month(DATE_FROM, DATE_UNTIL)
+    print(f"取得完了: {len(recs)}件\n")
+
+    stats = {m["id"]: {
+        "id": m["id"], "name": m["name"], "house": m["house"], "group": m["group"],
+        "electionCount": m["electionCount"],
+        "speechCount": 0, "questionCount": 0, "answerCount": 0, "procedureCount": 0,
+        "questionChars": 0, "_meetings": Counter(), "_chair": Counter(),
+    } for m in master}
+
+    diag = Counter()
+    unmatched = Counter()
+
+    for r in recs:
+        raw = r.get("speaker", "")
+        group_api = (r.get("speakerGroup") or "").strip()
+        if not group_api or raw in NON_PERSON:
+            diag["議員以外（除外）"] += 1
+            continue
+
+        key = norm_name(raw)
+        cands = by_name.get(key, [])
+        if not cands:
+            diag["未一致"] += 1
+            unmatched[key] += 1
+            continue
+        if len(cands) == 1:
+            m = cands[0]
+        else:
+            m = next((c for c in cands
+                      if c["group"] and (c["group"] in group_api or group_api.startswith(c["group"]))),
+                     cands[0])
+            diag["同姓同名を会派で判別"] += 1
+
+        body = (r.get("speech") or "")
+        label = speech_label(body)
+        position = (r.get("speakerPosition") or "").strip()
+        meeting = r.get("nameOfMeeting", "")
+        s = stats[m["id"]]
+
+        if is_procedure(label):
+            s["procedureCount"] += 1
+            s["_chair"][meeting] += 1
+            diag["議事進行"] += 1
+        elif position:
+            s["answerCount"] += 1
+            s["speechCount"] += 1
+            diag["答弁"] += 1
+        else:
+            s["questionCount"] += 1
+            s["speechCount"] += 1
+            s["questionChars"] += len(body)
+            s["_meetings"][meeting] += 1
+            diag["質疑"] += 1
+
+    members_out = []
+    for s in stats.values():
+        s["meetings"] = [{"name": k, "count": v} for k, v in s.pop("_meetings").most_common(5)]
+        s["chairOf"] = [k for k, _ in s.pop("_chair").most_common()]
+        members_out.append(s)
+    members_out.sort(key=lambda x: -x["questionCount"])
+
+    active = [m for m in members_out if m["speechCount"] > 0 or m["procedureCount"] > 0]
+    chairs = [m for m in members_out if m["chairOf"]]
+
+    OUT.write_text(json.dumps({
+        "meta": {
+            "dateFrom": DATE_FROM.isoformat(), "dateUntil": DATE_UNTIL.isoformat(),
+            "collectedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+            "totalRecords": len(recs), "source": SOURCE,
+            "diagnostics": dict(diag),
+        },
+        "members": members_out,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print("=" * 60)
+    print(f"■ 内訳: {dict(diag)}")
+    print(f"■ 発言が記録された議員: {len(active)} / {len(master)}名")
+    print(f"■ 議事進行役を務めた議員: {len(chairs)}名")
+    for m in chairs[:8]:
+        print(f"    {m['name']}（{m['house']}・{m['group']}）議事進行{m['procedureCount']}回 "
+              f"／質疑{m['questionCount']}回 ／{'・'.join(m['chairOf'][:2])}")
+    print(f"■ 質疑数 上位10:")
+    for m in members_out[:10]:
+        print(f"    {m['name']}（{m['house']}・{m['group']}・{m['electionCount']}回）"
+              f"質疑{m['questionCount']} 答弁{m['answerCount']} 議事進行{m['procedureCount']}")
+    if unmatched:
+        print(f"■ 未一致の発言者: {len(unmatched)}名 {list(unmatched)[:10]}")
+    print(f"\n書き出し完了: {OUT}")
+
+
+if __name__ == "__main__":
+    main()
