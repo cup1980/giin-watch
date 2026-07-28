@@ -1,0 +1,94 @@
+name: collect-speech
+
+# 国会会議録から期間内の全発言を取得し、議員マスタに紐づけて集計する。
+# 前提: merge-roster で members_master.json がコミット済みであること。
+# 期間が長いと時間がかかるため、まず1〜2か月で試してから通年に広げるのが安全。
+on:
+  workflow_dispatch:
+    inputs:
+      date_from:
+        description: "収集開始日 (YYYY-MM-DD)"
+        required: false
+        default: "2026-01-01"
+      date_until:
+        description: "収集終了日 (YYYY-MM-DD)"
+        required: false
+        default: "2026-06-30"
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Collect speeches
+        env:
+          DATE_FROM: ${{ github.event.inputs.date_from }}
+          DATE_UNTIL: ${{ github.event.inputs.date_until }}
+        run: python pipeline/stage3_collect_speech.py
+
+      - name: Quick validation
+        run: |
+          python - <<'EOF'
+          import json, sys
+          from collections import Counter
+          d = json.load(open("src/data/speech_stats.json", encoding="utf-8"))
+          ms, meta = d["members"], d["meta"]
+          active = [m for m in ms if m["speechCount"] > 0 or m["procedureCount"] > 0]
+          chairs = [m for m in ms if m["chairOf"]]
+          print(f"期間: {meta['dateFrom']} 〜 {meta['dateUntil']} / 総発言 {meta['totalRecords']}件")
+          print(f"内訳: {meta['diagnostics']}")
+          print(f"発言のあった議員: {len(active)} / {len(ms)}名")
+          print(f"議事進行役: {len(chairs)}名")
+          # 議事進行が質疑に混ざっていないかの確認：議事進行役の質疑数が極端でないか
+          worst = sorted(chairs, key=lambda m: -m["procedureCount"])[:5]
+          for m in worst:
+              print(f"  {m['name']}: 議事進行{m['procedureCount']} / 質疑{m['questionCount']} / {m['chairOf'][:2]}")
+          # 質疑ゼロの現職が多すぎないか（名寄せ漏れの兆候）
+          zero = [m for m in ms if m["speechCount"] == 0 and m["procedureCount"] == 0]
+          print(f"発言記録ゼロ: {len(zero)}名（閉会中や新人が多い期間では自然に増える）")
+          diag = meta["diagnostics"]
+          if diag.get("未一致", 0) > meta["totalRecords"] * 0.02:
+              sys.exit("NG: 未一致が多すぎます（名寄せ要確認）")
+          if not active:
+              sys.exit("NG: 発言が1件も紐づいていません")
+          EOF
+
+      - name: Upload artifact (review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: speech-stats-json
+          path: src/data/speech_stats.json
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/speech_stats.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: collect speech stats (${{ github.event.inputs.date_from }}〜${{ github.event.inputs.date_until }})"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
