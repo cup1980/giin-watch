@@ -63,7 +63,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 MASTER = ROOT / "src" / "data" / "members_master.json"
-OUT = ROOT / "src" / "data" / "speech_stats.json"
+OUT_DIR = ROOT / "src" / "data" / "speech"      # 期間別に蓄積する
+INDEX = ROOT / "src" / "data" / "speech_index.json"  # 収集済み期間の目次
 
 ENDPOINT = "https://kokkai.ndl.go.jp/api/speech"
 SLEEP = float(os.environ.get("SLEEP", "3.0"))
@@ -168,6 +169,8 @@ def main():
 
     diag = Counter()
     unmatched = Counter()
+    former = {}              # 名簿にない発言者＝元議員等。過去を遡る際に使うので捨てない
+    sessions = Counter()     # 国会回次の内訳
 
     for r in recs:
         raw = r.get("speaker", "")
@@ -176,11 +179,21 @@ def main():
             diag["議員以外（除外）"] += 1
             continue
 
+        sessions[r.get("session")] += 1
         key = norm_name(raw)
         cands = by_name.get(key, [])
         if not cands:
-            diag["未一致"] += 1
+            # 名簿に無い＝元議員（改選で退任した人など）。名前と会派だけ記録して残す。
+            diag["名簿外（元議員等）"] += 1
             unmatched[key] += 1
+            f = former.setdefault(key, {"name": raw, "group": group_api, "count": 0,
+                                        "questionCount": 0, "procedureCount": 0})
+            f["count"] += 1
+            body_ = r.get("speech") or ""
+            if is_procedure(speech_label(body_)):
+                f["procedureCount"] += 1
+            elif not (r.get("speakerPosition") or "").strip():
+                f["questionCount"] += 1
             continue
         if len(cands) == 1:
             m = cands[0]
@@ -221,15 +234,42 @@ def main():
     active = [m for m in members_out if m["speechCount"] > 0 or m["procedureCount"] > 0]
     chairs = [m for m in members_out if m["chairOf"]]
 
-    OUT.write_text(json.dumps({
-        "meta": {
-            "dateFrom": DATE_FROM.isoformat(), "dateUntil": DATE_UNTIL.isoformat(),
-            "collectedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
-            "totalRecords": len(recs), "source": SOURCE,
-            "diagnostics": dict(diag),
-        },
+    # ── 期間別ファイルに保存（上書きせず蓄積する） ──
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    sess_list = sorted(k for k in sessions if k is not None)
+    label = (f"session{sess_list[0]}" if len(sess_list) == 1
+             else f"{DATE_FROM.isoformat()}_{DATE_UNTIL.isoformat()}")
+    out_path = OUT_DIR / f"speech_{label}.json"
+
+    meta = {
+        "label": label,
+        "dateFrom": DATE_FROM.isoformat(), "dateUntil": DATE_UNTIL.isoformat(),
+        "sessions": {str(k): v for k, v in sorted(sessions.items(), key=lambda x: str(x[0]))},
+        "collectedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "totalRecords": len(recs), "source": SOURCE,
+        "diagnostics": dict(diag),
+    }
+    out_path.write_text(json.dumps({
+        "meta": meta,
         "members": members_out,
+        # 名簿に無い発言者。過去期間ではここに元議員が入る
+        "formerMembers": sorted(former.values(), key=lambda x: -x["count"]),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # ── 目次を更新（同じlabelは置き換え） ──
+    idx = {"periods": []}
+    if INDEX.exists():
+        try:
+            idx = json.loads(INDEX.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    entry = {"label": label, "file": f"speech/{out_path.name}",
+             "dateFrom": meta["dateFrom"], "dateUntil": meta["dateUntil"],
+             "sessions": list(meta["sessions"].keys()),
+             "totalRecords": meta["totalRecords"], "collectedAt": meta["collectedAt"]}
+    idx["periods"] = [p for p in idx.get("periods", []) if p.get("label") != label] + [entry]
+    idx["periods"].sort(key=lambda p: p["dateFrom"])
+    INDEX.write_text(json.dumps(idx, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("=" * 60)
     print(f"■ 内訳: {dict(diag)}")
@@ -242,9 +282,14 @@ def main():
     for m in members_out[:10]:
         print(f"    {m['name']}（{m['house']}・{m['group']}・{m['electionCount']}回）"
               f"質疑{m['questionCount']} 答弁{m['answerCount']} 議事進行{m['procedureCount']}")
-    if unmatched:
-        print(f"■ 未一致の発言者: {len(unmatched)}名 {list(unmatched)[:10]}")
-    print(f"\n書き出し完了: {OUT}")
+    print(f"■ 国会回次の内訳: {dict(meta['sessions'])}")
+    if former:
+        top = sorted(former.values(), key=lambda x: -x["count"])[:5]
+        print(f"■ 名簿外（元議員等）: {len(former)}名  ※過去期間では退任議員が入る")
+        for f in top:
+            print(f"    {f['name']}（{f['group']}）{f['count']}件")
+    print(f"\n書き出し完了: {out_path}")
+    print(f"目次更新: {INDEX}")
 
 
 if __name__ == "__main__":
