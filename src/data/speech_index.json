@@ -1,0 +1,15 @@
+{
+  "periods": [
+    {
+      "label": "2026-01-01_2026-07-28",
+      "file": "speech/speech_2026-01-01_2026-07-28.json",
+      "dateFrom": "2026-01-01",
+      "dateUntil": "2026-07-28",
+      "sessions": [
+        "(v1収集のため未記録)"
+      ],
+      "totalRecords": 57045,
+      "collectedAt": "2026-07-28T23:51:14+00:00"
+    }
+  ]
+}
