@@ -47,13 +47,17 @@ jobs:
       - name: Quick validation
         run: |
           python - <<'EOF'
-          import json, sys
-          from collections import Counter
-          d = json.load(open("src/data/speech_stats.json", encoding="utf-8"))
+          import json, sys, glob, os
+          # 直近に書かれた期間ファイルを検証する
+          files = sorted(glob.glob("src/data/speech/speech_*.json"), key=os.path.getmtime)
+          if not files: sys.exit("NG: 出力ファイルがありません")
+          path = files[-1]
+          d = json.load(open(path, encoding="utf-8"))
           ms, meta = d["members"], d["meta"]
+          print(f"検証対象: {path}")
           active = [m for m in ms if m["speechCount"] > 0 or m["procedureCount"] > 0]
           chairs = [m for m in ms if m["chairOf"]]
-          print(f"期間: {meta['dateFrom']} 〜 {meta['dateUntil']} / 総発言 {meta['totalRecords']}件")
+          print(f"期間: {meta['dateFrom']} 〜 {meta['dateUntil']} / 回次 {meta['sessions']} / 総発言 {meta['totalRecords']}件")
           print(f"内訳: {meta['diagnostics']}")
           print(f"発言のあった議員: {len(active)} / {len(ms)}名")
           print(f"議事進行役: {len(chairs)}名")
@@ -64,9 +68,11 @@ jobs:
           # 質疑ゼロの現職が多すぎないか（名寄せ漏れの兆候）
           zero = [m for m in ms if m["speechCount"] == 0 and m["procedureCount"] == 0]
           print(f"発言記録ゼロ: {len(zero)}名（閉会中や新人が多い期間では自然に増える）")
+          print(f"名簿外（元議員等）: {len(d.get('formerMembers', []))}名")
           diag = meta["diagnostics"]
-          if diag.get("未一致", 0) > meta["totalRecords"] * 0.02:
-              sys.exit("NG: 未一致が多すぎます（名寄せ要確認）")
+          # 現行期間では名簿外はほぼ0のはず。過去期間では退任議員が入るため多くて正常。
+          if diag.get("名簿外（元議員等）", 0) > meta["totalRecords"] * 0.02:
+              print("※ 名簿外が多め：過去期間を収集した場合は正常（退任議員）")
           if not active:
               sys.exit("NG: 発言が1件も紐づいていません")
           EOF
@@ -75,14 +81,16 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: speech-stats-json
-          path: src/data/speech_stats.json
+          path: |
+            src/data/speech/
+            src/data/speech_index.json
 
       - name: Commit (if requested)
         if: ${{ github.event.inputs.commit == 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/speech_stats.json
+          git add src/data/speech src/data/speech_index.json
           if git diff --cached --quiet; then
             echo "差分なし。コミットをスキップ。"
             exit 0
