@@ -1,0 +1,52 @@
+name: migrate-speech
+
+# v1形式の speech_stats.json を期間別構造へ移す一度きりの作業。
+# 実行後、このワークフローと migrate_speech_stats.py は削除してよい。
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "true でコミット"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Migrate
+        run: python pipeline/migrate_speech_stats.py
+
+      - name: Show result
+        run: |
+          ls -la src/data/speech/ || true
+          cat src/data/speech_index.json || true
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm -q --cached src/data/speech_stats.json || true
+          rm -f src/data/speech_stats.json
+          git add -A src/data/speech src/data/speech_index.json
+          if git diff --cached --quiet; then
+            echo "差分なし。"
+            exit 0
+          fi
+          git commit -m "data: migrate speech_stats.json to per-period structure"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
