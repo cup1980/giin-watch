@@ -105,12 +105,22 @@ def is_procedure(label):
     return core.endswith(PROC_SUFFIX)
 
 
-def fetch_page(dfrom, duntil, start):
+def fetch_page(dfrom, duntil, start, retries=3):
+    """1ページ取得。通信エラーは指数バックオフで再試行する（長時間実行の保険）。"""
     params = {"from": dfrom.isoformat(), "until": duntil.isoformat(),
               "maximumRecords": 100, "startRecord": start, "recordPacking": "json"}
-    r = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
-    r.raise_for_status()
-    return r.json()
+    last = None
+    for i in range(retries):
+        try:
+            r = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:
+            last = e
+            wait = SLEEP * (2 ** i)
+            print(f"    通信エラー（{i+1}/{retries}）: {e} → {wait:.0f}秒待って再試行", file=sys.stderr)
+            time.sleep(wait)
+    raise RuntimeError(f"取得失敗 [{dfrom}〜{duntil}]: {last}")
 
 
 def fetch_range(dfrom, duntil):
@@ -119,6 +129,9 @@ def fetch_range(dfrom, duntil):
     while True:
         data = fetch_page(dfrom, duntil, start)
         if "speechRecord" not in data:
+            # 該当0件（閉会中の月など）は正常。エラーではない。
+            if data.get("numberOfRecords", -1) == 0:
+                return recs
             msg = str(data.get("message", data))
             if "1000" in msg:
                 return fetch_by_month(dfrom, duntil)
@@ -140,7 +153,7 @@ def fetch_by_month(dfrom, duntil):
         hi = min(date(y, mo, monthrange(y, mo)[1]), duntil)
         got = fetch_range(lo, hi)
         out.extend(got)
-        print(f"    {lo}〜{hi}: {len(got)}件（累計 {len(out)}）")
+        print(f"    {lo}〜{hi}: {len(got)}件（累計 {len(out)}）" + ("  ※閉会中等" if not got else ""))
         mo += 1
         if mo > 12:
             y, mo = y + 1, 1
