@@ -1,0 +1,69 @@
+name: build-site-data
+
+# 議員マスタと期間別の発言集計を突合し、画面用の site_data.json を作る。
+# 前提: merge-roster と collect-speech が済んでいること。
+# 収集をやり直したときは、このワークフローも再実行して画面用データを更新する。
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build site data
+        run: python pipeline/stage4_build_site_data.py
+
+      - name: Quick validation
+        run: |
+          python - <<'EOF'
+          import json, sys
+          d = json.load(open("src/data/site_data.json", encoding="utf-8"))
+          ps = d["periods"]
+          print(f"期間: {len(ps)}件 / 既定表示: {d['meta']['defaultPeriod']}")
+          for p in ps:
+              withdev = sum(1 for m in p["members"] if m["cohortDev"] is not None)
+              chairs  = sum(1 for m in p["members"] if m["chairOf"])
+              print(f"  {p['label']}: 活動{p['activeCount']}名 / 乖離率{withdev}名 / 議事進行役{chairs}名 / 元議員{p['formerMemberCount']}名")
+              # 期間内で質疑数がすべて0なら突合失敗を疑う
+              if all(m["questionCount"] == 0 for m in p["members"]):
+                  sys.exit(f"NG: {p['label']} の質疑数が全員0です（突合失敗の疑い）")
+          if not ps: sys.exit("NG: 期間データがありません")
+          EOF
+
+      - name: Upload artifact (review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-data-json
+          path: src/data/site_data.json
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/site_data.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: build site_data.json"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
