@@ -37,9 +37,14 @@ jobs:
           ps = d["periods"]
           print(f"期間: {len(ps)}件 / 既定表示: {d['meta']['defaultPeriod']}")
           for p in ps:
-              withdev = sum(1 for m in p["members"] if m["cohortDev"] is not None)
+              withsc  = sum(1 for m in p["members"] if m["cohortScore"] is not None)
               chairs  = sum(1 for m in p["members"] if m["chairOf"])
-              print(f"  {p['label']}: 活動{p['activeCount']}名 / 乖離率{withdev}名 / 議事進行役{chairs}名 / 元議員{p['formerMemberCount']}名")
+              scores  = [m["cohortScore"] for m in p["members"] if m["cohortScore"] is not None]
+              print(f"  {p['label']}: 活動{p['activeCount']}名 / スコア{withsc}名 / 議事進行役{chairs}名 / 元議員{p['formerMemberCount']}名")
+              if scores:
+                  print(f"    スコア範囲: {min(scores)} 〜 {max(scores)}（-100〜+100に収まること）")
+                  if min(scores) < -100 or max(scores) > 100:
+                      sys.exit("NG: スコアが範囲外です")
               # 期間内で質疑数がすべて0なら突合失敗を疑う
               if all(m["questionCount"] == 0 for m in p["members"]):
                   sys.exit(f"NG: {p['label']} の質疑数が全員0です（突合失敗の疑い）")
