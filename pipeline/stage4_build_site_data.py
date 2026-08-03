@@ -17,15 +17,27 @@ stage4_build_site_data.py
   2026年2月の衆院選で顔ぶれが変わったため、2025年に在職していない議員がいる。
   期間を混ぜると新人が一方的に不利になるので、集計・乖離率は必ず期間内で完結させる。
 
-【同期乖離率】
-  (その議員の質疑数 − 同じ当選回数の平均) ÷ 平均 × 100
-  - 同期＝同じ当選回数かつ同じ院（衆参で会期・委員会構造が違うため）
-  - 母集団が5人未満の場合は null（サンプル不足として画面では「—」表示）
-  - 在職外とみられる議員（その期間に活動記録が全く無い）は母集団から除外する。
-    含めると平均が押し下げられ、活動している議員の乖離率が実態より高く出るため。
+【同期内スコア（cohortScore）】
+  同じ当選回数・同じ院の中での質疑数の順位を -100〜+100 に正規化した値。
+      パーセンタイル(0〜100) × 2 − 100
+  中央値の議員が 0、最も多い議員が +100、最も少ない議員が -100。
+
+  ※当初は乖離率（(質疑数−平均)÷平均×100）で設計したが、実データで破綻した。
+    質疑数は「大量に質疑する少数」と「ほとんどしない多数」に分かれる歪んだ分布で、
+    衆・当選10回では平均59.6に対し最大478 → +702% となった。
+    基準を中央値にすると更に悪化する（中央値が平均より小さいため）。
+    割り算による指標では上限を制御できないため、順位ベースに変更した。
+    上下対称で外れ値に強く、バーの長さが釣り合う。
+
+  - 突出した活動量は +100 で頭打ちになるため、実数（questionCount）と
+    同期の中央値（cohortMedian）を併記して画面で補う。
+  - 母集団が5人未満なら null（画面では「—」表示）
+  - その期間に活動記録が全く無い議員は母集団から除外する。
+    含めると分布が押し下げられ、活動している議員の順位が実態より高く出るため。
 """
 
 import json
+import statistics
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -74,10 +86,11 @@ def build_period(master, period):
             # 未収集の指標（後のステージで埋める）
             "shitsumonCount": None, "lawProposalCount": None,
             "topics": None, "publicDistance": None,
-            "cohortDev": None, "cohortMean": None, "cohortSize": None,
+            "cohortScore": None, "cohortPercentile": None,
+            "cohortMedian": None, "cohortSize": None,
         })
 
-    # ── 同期（同じ当選回数×同じ院）ごとに乖離率を計算 ──
+    # ── 同期（同じ当選回数×同じ院）ごとに順位スコアを計算 ──
     cohorts = defaultdict(list)
     for r in rows:
         if r["active"] and r["electionCount"] is not None:
@@ -86,14 +99,22 @@ def build_period(master, period):
     cohort_meta = []
     for (house, ec), members in sorted(cohorts.items()):
         n = len(members)
-        mean = sum(x["questionCount"] for x in members) / n
-        cohort_meta.append({"house": house, "electionCount": ec, "size": n,
-                            "mean": round(mean, 1), "comparable": n >= MIN_COHORT})
-        if n < MIN_COHORT or mean <= 0:
+        vals = [x["questionCount"] for x in members]
+        med = statistics.median(vals)
+        cohort_meta.append({
+            "house": house, "electionCount": ec, "size": n,
+            "median": round(med, 1), "mean": round(sum(vals) / n, 1),
+            "max": max(vals), "min": min(vals),
+            "comparable": n >= MIN_COHORT,
+        })
+        if n < MIN_COHORT:
             continue
         for x in members:
-            x["cohortDev"] = round((x["questionCount"] - mean) / mean * 100)
-            x["cohortMean"] = round(mean, 1)
+            below = sum(1 for v in vals if v < x["questionCount"])
+            pctl = round(below / (n - 1) * 100) if n > 1 else 50
+            x["cohortPercentile"] = pctl
+            x["cohortScore"] = pctl * 2 - 100   # -100〜+100
+            x["cohortMedian"] = round(med, 1)
             x["cohortSize"] = n
 
     return {
@@ -137,14 +158,19 @@ def main():
     print(f"議員マスタ: {len(master)}名 / 期間: {len(built)}件")
     for b in built:
         comparable = sum(1 for c in b["cohorts"] if c["comparable"])
-        withdev = sum(1 for m in b["members"] if m["cohortDev"] is not None)
+        withsc = sum(1 for m in b["members"] if m["cohortScore"] is not None)
         print(f"\n■ {b['label']}（{b['dateFrom']}〜{b['dateUntil']}）")
         print(f"    活動記録あり: {b['activeCount']}名 / 元議員: {b['formerMemberCount']}名")
-        print(f"    同期グループ: {len(b['cohorts'])}件（比較可能 {comparable}件）／乖離率算出: {withdev}名")
+        print(f"    同期グループ: {len(b['cohorts'])}件（比較可能 {comparable}件）／スコア算出: {withsc}名")
         top = sorted(b["members"], key=lambda m: -m["questionCount"])[:3]
         for t in top:
-            dev = f"{t['cohortDev']:+d}%" if t["cohortDev"] is not None else "—"
-            print(f"    質疑{t['questionCount']:>4}  {t['name']}（{t['house']}・{t['group']}・{t['electionCount']}回）同期乖離 {dev}")
+            sc = f"{t['cohortScore']:+d}" if t["cohortScore"] is not None else "—"
+            print(f"    質疑{t['questionCount']:>4}  {t['name']}（{t['house']}・{t['group']}・{t['electionCount']}回）"
+                  f"同期中央値{t['cohortMedian']} スコア{sc}")
+        big = [c for c in b["cohorts"] if c["comparable"]][:4]
+        for c in big:
+            print(f"    ［{c['house']}・当選{c['electionCount']}回 n={c['size']}］"
+                  f"中央値{c['median']} 平均{c['mean']} 最大{c['max']}")
     print(f"\n書き出し完了: {OUT}")
 
 
