@@ -27,6 +27,10 @@ stage3_collect_speech.py
     - 質疑     : 上記以外（平場の議員）
   ※議事進行を質疑に含めると、委員長を務める議員の質疑数だけ不当に膨らむため必ず分離する。
 
+【発言明細】議員ごとに直近10件の質疑を「400字抜粋＋公式リンク」で保持する。
+  全文は保存しない（容量と権利面の配慮。全文は公式リンク先で読む）。
+  抜粋は発言者ラベル（○○○君）と冒頭の挨拶・名乗り定型をスキップしてから切り出す。
+
 【副産物】議事進行ラベルから「誰がどの会議の委員長か」を抽出する。
   衆院名簿には委員会情報が無いため、この情報で補完できる（役職バイアス補正にも使う）。
 
@@ -41,6 +45,7 @@ stage3_collect_speech.py
       questionChars  : 質疑の総文字数
       meetings       : 会議別の質疑数 上位
       chairOf        : 議事進行役を務めた会議名のリスト
+      recentQuestions: 直近の質疑 最大10件 [{date, meeting, excerpt, url}]
 
 使い方:
     DATE_FROM=2026-01-01 DATE_UNTIL=2026-06-30 python stage3_collect_speech.py
@@ -84,6 +89,57 @@ PREFIX_RE = re.compile(r"^○\s*([^\s　]+)[\s　]")
 # 議事進行役を示す語尾（括弧内を除いた上で判定する）
 PROC_SUFFIX = ("委員長", "会長", "議長", "主査", "小委員長",
                "委員長代理", "会長代理", "分科会長", "座長")
+
+
+EXCERPT_LEN = 400
+GREET_WORDS = ("おはよう", "こんにちは", "お疲れさま", "御苦労さま")
+
+def _is_boilerplate(sent):
+    """冒頭の挨拶・名乗り定型か（本題を優先して抜粋するためスキップ対象）。"""
+    if any(w in sent for w in GREET_WORDS):
+        return True
+    if "よろしくお願い" in sent:
+        return True
+    # 「自由民主党の○○でございます」等の名乗り：会派語を含み です/ます 止まり
+    if re.search(r"(です|でございます|と申します|であります)$", sent) and        re.search(r"(党|会派|クラブ|新緑風会|議員団|の会|無所属)", sent):
+        return True
+    if "質問の機会" in sent and len(sent) <= 45:
+        return True
+    return False
+
+
+def make_excerpt(body, limit=EXCERPT_LEN):
+    """発言本文 → 抜粋。○ラベル除去 → 空白圧縮 → 冒頭定型を最大3文スキップ → limit字。"""
+    t = (body or "").strip()
+    m = PREFIX_RE.match(t)
+    if m:
+        t = t[m.end():]
+    t = re.sub(r"\s+", "", t)
+    parts = t.split("。")
+    i, skipped = 0, 0
+    while i < len(parts) - 1 and i < 3:
+        sent = parts[i]
+        if _is_boilerplate(sent) and skipped + len(sent) <= 120:
+            skipped += len(sent) + 1
+            i += 1
+        else:
+            break
+    rest = "。".join(parts[i:]).lstrip("。")
+    if not rest:
+        rest = t
+    return rest[:limit]
+
+
+def speech_url(r):
+    """発言への公式リンク。APIのspeechURLを優先し、無ければIDから組み立てる。"""
+    u = (r.get("speechURL") or "").strip()
+    if u:
+        return u
+    iid = r.get("issueID") or ""
+    order = r.get("speechOrder")
+    if iid and order is not None:
+        return f"https://kokkai.ndl.go.jp/#/detail?minId={iid}&spkNum={order}"
+    return ""
 
 
 def norm_name(s):
@@ -178,6 +234,7 @@ def main():
         "electionCount": m["electionCount"],
         "speechCount": 0, "questionCount": 0, "answerCount": 0, "procedureCount": 0,
         "questionChars": 0, "_meetings": Counter(), "_chair": Counter(),
+        "_recent": [],
     } for m in master}
 
     diag = Counter()
@@ -235,12 +292,19 @@ def main():
             s["speechCount"] += 1
             s["questionChars"] += len(body)
             s["_meetings"][meeting] += 1
+            s["_recent"].append({
+                "date": r.get("date", ""),
+                "meeting": meeting,
+                "excerpt": make_excerpt(body),
+                "url": speech_url(r),
+            })
             diag["質疑"] += 1
 
     members_out = []
     for s in stats.values():
         s["meetings"] = [{"name": k, "count": v} for k, v in s.pop("_meetings").most_common(5)]
         s["chairOf"] = [k for k, _ in s.pop("_chair").most_common()]
+        s["recentQuestions"] = sorted(s.pop("_recent"), key=lambda x: x["date"], reverse=True)[:10]
         members_out.append(s)
     members_out.sort(key=lambda x: -x["questionCount"])
 
