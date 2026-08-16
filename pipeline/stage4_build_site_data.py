@@ -81,6 +81,7 @@ def build_period(master, period):
             "questionChars": s.get("questionChars", 0),
             "meetings": s.get("meetings", []),
             "chairOf": s.get("chairOf", []),
+            "recentQuestions": s.get("recentQuestions", []),
             # その期間に一切の記録が無い＝在職していなかった可能性が高い
             "active": (q + a + p_) > 0,
             # 未収集の指標（後のステージで埋める）
