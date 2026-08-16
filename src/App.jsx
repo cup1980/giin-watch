@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import data from "./data/site_data.json";
 import "./App.css";
 
-const VERSION = "v0.1.0";
+const VERSION = "v0.2.0";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -23,13 +23,25 @@ const COLS = [
   { key: "house", label: "院", num: false },
   { key: "electionCount", label: "当選", num: true },
   { key: "questionCount", label: "質疑", num: true },
-  { key: "cohortScore", label: "同期比", num: true },
+  { key: "cohortPercentile", label: "同期の中で", num: true },
   { key: "answerCount", label: "答弁", num: true },
   { key: "procedureCount", label: "議事進行", num: true },
 ];
 
 function fmtDate(s) {
   return s ? s.replaceAll("-", "/") : "";
+}
+
+// 同期内の位置を5段階の帯にする。順位ベースなので突出値に影響されない。
+// 数値1つ（±100等）に押し込めると突出組の差が消えるため、一覧は帯で丸め、
+// 乖離の大きさそのものは詳細の分布プロットで見せる二段構成にしている。
+function bandOf(p) {
+  if (p == null) return null;
+  if (p >= 80) return { k: 4, label: "同期の上位", tone: "#0f766e" };
+  if (p >= 60) return { k: 3, label: "やや多い", tone: "#3d9488" };
+  if (p >= 40) return { k: 2, label: "同期なみ", tone: "#78716c" };
+  if (p >= 20) return { k: 1, label: "やや少ない", tone: "#c99552" };
+  return { k: 0, label: "同期の下位", tone: "#b45309" };
 }
 
 // 同期内の位置を日本語にする。パーセンタイルは「自分より下が何%か」なので、
@@ -137,19 +149,18 @@ export default function App() {
     </div>
   );
 
-  function ScoreBar({ score }) {
-    if (score == null) return <span className="dim">—</span>;
-    const w = Math.abs(score) / 2; // 0〜50%
+  function BandCell({ p }) {
+    const b = bandOf(p);
+    if (!b) return <span className="dim">—</span>;
     return (
-      <span className="sbar">
-        <span className="strack">
-          <span className="sbase" />
-          <span
-            className={`sfill ${score < 0 ? "neg" : "pos"}`}
-            style={{ width: `${w}%`, [score < 0 ? "right" : "left"]: "50%" }}
-          />
+      <span className="band">
+        <span className="bseg">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} className="bcell"
+              style={{ background: i <= b.k ? b.tone : "var(--hair)", opacity: i < b.k ? 0.55 : 1 }} />
+          ))}
         </span>
-        <span className="sval">{score > 0 ? `+${score}` : score}</span>
+        <span className="btext" style={{ color: b.tone }}>{b.label}</span>
       </span>
     );
   }
@@ -190,8 +201,11 @@ export default function App() {
       .map((m) => ({ m, v: m.questionCount }));
     const [mode, setMode] = useState("多い");
     const byScore = [...scored]
-      .sort((a, b) => (mode === "多い" ? b.cohortScore - a.cohortScore : a.cohortScore - b.cohortScore))
-      .slice(0, 5).map((m) => ({ m, v: Math.abs(m.cohortScore) || 1 }));
+      .sort((a, b) =>
+        mode === "多い"
+          ? (b.cohortPercentile - a.cohortPercentile) || (b.questionCount - a.questionCount)
+          : (a.cohortPercentile - b.cohortPercentile) || (a.questionCount - b.questionCount))
+      .slice(0, 5).map((m) => ({ m, v: 1 }));
     const topChair = [...active].filter((m) => m.procedureCount > 0)
       .sort((a, b) => b.procedureCount - a.procedureCount).slice(0, 5)
       .map((m) => ({ m, v: m.procedureCount }));
@@ -237,26 +251,27 @@ export default function App() {
                   ))}
                 </span>
               </div>
-              <p className="csub">当選回数と院が同じ議員の中での質疑数の順位。中央値が0、最多が+100</p>
+              <p className="csub">当選回数と院が同じ議員の中での質疑数の位置。バーは同期内での偏りの大きさ</p>
               <div className="blist">
-                {byScore.map((r, i) => (
-                  <div key={r.m.id} className="brow" onClick={() => setSel(r.m)}>
-                    <span className="brank" style={{ color: i < 3 ? MEDAL[i] : "#a8a29e" }}>{i + 1}</span>
-                    <div className="btrack">
-                      <div className="bfill" style={{ width: `${Math.abs(r.m.cohortScore)}%`, background: rgba(r.m.group, i < 3 ? 0.5 : 0.34) }} />
-                      <div className="blabel">
-                        <span className="bname">{r.m.name}</span>
-                        <span className="bmeta">{r.m.group}・{r.m.house}・{r.m.electionCount}回</span>
-                      </div>
-                      <div className="bval">
-                        <span className={r.m.cohortScore < 0 ? "neg" : "pos"}>
-                          {r.m.cohortScore > 0 ? `+${r.m.cohortScore}` : r.m.cohortScore}
-                        </span>
-                        <span className="sub">質疑{r.m.questionCount}</span>
+                {byScore.map((r, i) => {
+                  const pct = r.m.cohortPercentile;
+                  const extremity = mode === "多い" ? pct : 100 - pct;
+                  return (
+                    <div key={r.m.id} className="brow" onClick={() => setSel(r.m)}>
+                      <span className="brank" style={{ color: i < 3 ? MEDAL[i] : "#a8a29e" }}>{i + 1}</span>
+                      <div className="btrack">
+                        <div className="bfill" style={{ width: `${extremity}%`, background: rgba(r.m.group, i < 3 ? 0.5 : 0.34) }} />
+                        <div className="blabel">
+                          <span className="bname">{r.m.name}</span>
+                          <span className="bmeta">{r.m.house}・{r.m.electionCount}回</span>
+                        </div>
+                        <div className="bval">
+                          <span className="sub">質疑{r.m.questionCount}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
             {topChair.length > 0 && (
@@ -312,7 +327,7 @@ export default function App() {
                       <td className="dim">{m.house}</td>
                       <td className="n">{m.electionCount}</td>
                       <td className="n strong">{num(m.questionCount)}</td>
-                      <td className="n"><ScoreBar score={m.cohortScore} /></td>
+                      <td className="n"><BandCell p={m.cohortPercentile} /></td>
                       <td className="n">{num(m.answerCount)}</td>
                       <td className="n">{num(m.procedureCount)}</td>
                       <td className="pad">›</td>
@@ -327,12 +342,50 @@ export default function App() {
             <div className={`fade ${more ? "on" : ""}`} />
           </div>
           <p className="note">
-            「同期比」は当選回数と院が同じ議員の中での質疑数の順位を、中央値0・最多+100・最少−100として表したものです。
+            「同期の中で」は、当選回数と院が同じ議員の中での質疑数の位置を5段階の帯で表したものです
+            （上位20%＝「同期の上位」など、順位ベースのため一部の突出した議員に影響されません）。
             同じ当選回数の議員が5人に満たない場合は「—」になります。
-            発言の機会は役職や所属委員会によって構造的に変わるため、数値がそのまま評価を意味するものではありません。
+            発言の機会は役職や所属委員会によって構造的に変わるため、帯がそのまま評価を意味するものではありません。
           </p>
         </section>
       </>
+    );
+  }
+
+  // 同期全員の質疑数を点で並べ、本人を強調する分布プロット。
+  // 質疑数は少数が桁違いに突出する分布のため、横軸は対数目盛（目盛に実数を明記）。
+  function Dotplot({ me, peers, median }) {
+    const vals = peers.map((x) => x.questionCount);
+    const max = Math.max(...vals, 1);
+    const L = 26, R = 314;
+    const x = (v) => L + (Math.log1p(v) / Math.log1p(max)) * (R - L);
+    const ticks = [...new Set([0, 10, 50, 100, 500].filter((t) => t < max).concat([max]))];
+    return (
+      <div className="dotwrap">
+        <svg viewBox="0 0 340 100" width="100%" role="img"
+          aria-label={`同期${peers.length}名の質疑数の分布。中央値${median}、この議員は${me.questionCount}。`}>
+          <line x1={L} y1="64" x2={R} y2="64" stroke="var(--line)" strokeWidth="1" />
+          {ticks.map((t) => (
+            <g key={t}>
+              <line x1={x(t)} y1="64" x2={x(t)} y2="68" stroke="var(--line)" />
+              <text x={x(t)} y="80" fontSize="9" fill="var(--dim)" textAnchor="middle">{t}</text>
+            </g>
+          ))}
+          <line x1={x(median)} y1="32" x2={x(median)} y2="64" stroke="var(--dim)" strokeWidth="1" strokeDasharray="3 3" />
+          <text x={x(median)} y="25" fontSize="9.5" fill="var(--muted)" textAnchor="middle">中央値 {median}</text>
+          {peers.map((p2, i) =>
+            p2.id !== me.id ? (
+              <circle key={p2.id} cx={x(p2.questionCount)} cy={i % 2 ? 64 : 54} r="4.5" fill="var(--dim)" opacity="0.5" />
+            ) : null
+          )}
+          <circle cx={x(me.questionCount)} cy="64" r="6" fill="var(--accent)" />
+          <text x={Math.max(L + 34, Math.min(x(me.questionCount), R - 34))} y="96"
+            fontSize="10.5" fill="var(--accent)" fontWeight="600" textAnchor="middle">
+            この議員 {me.questionCount}
+          </text>
+          <text x={R} y="40" fontSize="9" fill="var(--dim)" textAnchor="end">※横軸は対数目盛</text>
+        </svg>
+      </div>
     );
   }
 
@@ -369,7 +422,7 @@ export default function App() {
 
         <section className="sec">
           <h2>同じ当選回数の議員との比較</h2>
-          {m.cohortScore == null ? (
+          {m.cohortPercentile == null ? (
             <p className="note">
               {m.house}議院・当選{m.electionCount}回の議員は{cohort ? cohort.size : 0}名で、
               5名に満たないため比較を表示していません。
@@ -380,6 +433,7 @@ export default function App() {
                 質疑<b>{num(m.questionCount)}回</b>は、同じ当選回数の議員{m.cohortSize}名の中で
                 <b> {rankPhrase(m)}</b>です（同期の中央値は{m.cohortMedian}回）。
               </p>
+              <Dotplot me={m} peers={peers} median={m.cohortMedian} />
               <div className="peers">
                 {peers.map((p) => (
                   <div key={p.id} className={`peer ${p.id === m.id ? "self" : ""}`}
@@ -396,6 +450,27 @@ export default function App() {
             </>
           )}
         </section>
+
+        {(m.recentQuestions || []).length > 0 && (
+          <section className="sec">
+            <h2>最近の質疑</h2>
+            <div className="rqs">
+              {m.recentQuestions.map((q, i) => (
+                <div key={i} className="rq">
+                  <div className="rqhead">
+                    <span className="mono">{(q.date || "").replaceAll("-", "/")}</span>
+                    <span className="rqmeet">{q.meeting}</span>
+                  </div>
+                  <p className="rqbody">{q.excerpt}</p>
+                  {q.url && (
+                    <a className="rqlink" href={q.url} target="_blank" rel="noreferrer">会議録で全文を読む ↗</a>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="note">抜粋は発言の冒頭部分（挨拶等を除く約400字まで）。全文は国会会議録検索システムでご覧いただけます。</p>
+          </section>
+        )}
 
         {m.meetings.length > 0 && (
           <section className="sec">
