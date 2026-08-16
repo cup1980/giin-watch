@@ -124,15 +124,24 @@ th.pad { width: 18px; }
   background: linear-gradient(to left, #fff, rgba(255,255,255,.75), transparent); }
 .fade.on { opacity: 1; width: 56px; }
 
-/* ── score bar（同期比） ──
-   バーと数値を1つの箱に収める。数値をはみ出させると列幅の計算から漏れて見切れるため。 */
-.sbar { display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; }
-.strack { position: relative; width: 92px; height: 14px; flex: 0 0 auto; }
-.sbase { position: absolute; left: 50%; top: 3px; bottom: 3px; width: 1px; background: var(--line); }
-.sfill { position: absolute; top: 4px; height: 6px; border-radius: 2px; }
-.sfill.pos { background: rgba(15,118,110,.55); }
-.sfill.neg { background: rgba(180,83,9,.5); }
-.sval { font-family: var(--mono); font-size: 11.5px; color: var(--muted); width: 3.2em; text-align: right; }
+/* ── band（同期の中で・5段階の帯） ── */
+.band { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.bseg { display: inline-flex; gap: 2px; }
+.bcell { width: 7px; height: 13px; border-radius: 2px; }
+.btext { font-size: 11.5px; white-space: nowrap; }
+
+/* ── dotplot（詳細・同期分布） ── */
+.dotwrap { border: 1px solid var(--line); background: #fff; border-radius: 9px;
+  padding: 10px 12px 4px; margin-bottom: 12px; }
+
+/* ── 最近の質疑（抜粋＋公式リンク） ── */
+.rqs { display: flex; flex-direction: column; gap: 10px; }
+.rq { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 11px 14px; }
+.rqhead { display: flex; gap: 10px; align-items: baseline; font-size: 11.5px; color: var(--muted); }
+.rqmeet { font-weight: 600; color: var(--ink); }
+.rqbody { font-size: 13px; line-height: 1.75; margin: 6px 0 7px; color: #34343c;
+  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.rqlink { font-size: 12px; }
 
 /* ── detail ── */
 .back { background: none; border: none; color: var(--accent); font-size: 13.5px; cursor: pointer;
@@ -173,6 +182,6 @@ th.pad { width: 18px; }
 @media (max-width: 560px) {
   .head h1 { font-size: 27px; }
   .metabar { gap: 16px; }
-  .strack { width: 54px; }
+  .btext { display: none; }
   .bmeta { display: none; }
 }
