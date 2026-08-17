@@ -132,7 +132,8 @@ th.pad { width: 18px; }
 
 /* ── dotplot（詳細・同期分布） ── */
 .dotwrap { border: 1px solid var(--line); background: #fff; border-radius: 9px;
-  padding: 10px 12px 4px; margin-bottom: 12px; }
+  padding: 10px 12px 4px; margin-bottom: 12px; max-width: 560px; }
+.dotwrap .dot { cursor: pointer; transition: r .1s, opacity .1s; }
 
 /* ── 最近の質疑（抜粋＋公式リンク） ── */
 .rqs { display: flex; flex-direction: column; gap: 10px; }
