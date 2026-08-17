@@ -354,36 +354,56 @@ export default function App() {
 
   // 同期全員の質疑数を点で並べ、本人を強調する分布プロット。
   // 質疑数は少数が桁違いに突出する分布のため、横軸は対数目盛（目盛に実数を明記）。
+  // 幅は最大560pxに制限（全幅にすると他要素より過大に見えるため）。
+  // 各点はホバーで人名＋質疑数を表示し、クリックでその議員の詳細へ遷移する。
   function Dotplot({ me, peers, median }) {
+    const [hov, setHov] = useState(null); // ホバー中の議員
     const vals = peers.map((x) => x.questionCount);
     const max = Math.max(...vals, 1);
     const L = 26, R = 314;
     const x = (v) => L + (Math.log1p(v) / Math.log1p(max)) * (R - L);
     const ticks = [...new Set([0, 10, 50, 100, 500].filter((t) => t < max).concat([max]))];
+    const clampX = (v) => Math.max(L + 40, Math.min(v, R - 40));
     return (
       <div className="dotwrap">
-        <svg viewBox="0 0 340 100" width="100%" role="img"
+        <svg viewBox="0 0 340 104" width="100%" role="img"
           aria-label={`同期${peers.length}名の質疑数の分布。中央値${median}、この議員は${me.questionCount}。`}>
-          <line x1={L} y1="64" x2={R} y2="64" stroke="var(--line)" strokeWidth="1" />
+          <line x1={L} y1="66" x2={R} y2="66" stroke="var(--line)" strokeWidth="1" />
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={x(t)} y1="64" x2={x(t)} y2="68" stroke="var(--line)" />
-              <text x={x(t)} y="80" fontSize="9" fill="var(--dim)" textAnchor="middle">{t}</text>
+              <line x1={x(t)} y1="66" x2={x(t)} y2="70" stroke="var(--line)" />
+              <text x={x(t)} y="82" fontSize="9" fill="var(--dim)" textAnchor="middle">{t}</text>
             </g>
           ))}
-          <line x1={x(median)} y1="32" x2={x(median)} y2="64" stroke="var(--dim)" strokeWidth="1" strokeDasharray="3 3" />
-          <text x={x(median)} y="25" fontSize="9.5" fill="var(--muted)" textAnchor="middle">中央値 {median}</text>
+          <line x1={x(median)} y1="34" x2={x(median)} y2="66" stroke="var(--dim)" strokeWidth="1" strokeDasharray="3 3" />
+          <text x={x(median)} y="27" fontSize="9.5" fill="var(--muted)" textAnchor="middle">中央値 {median}</text>
           {peers.map((p2, i) =>
             p2.id !== me.id ? (
-              <circle key={p2.id} cx={x(p2.questionCount)} cy={i % 2 ? 64 : 54} r="4.5" fill="var(--dim)" opacity="0.5" />
+              <circle key={p2.id} className="dot"
+                cx={x(p2.questionCount)} cy={i % 2 ? 66 : 56} r={hov?.id === p2.id ? 6 : 4.5}
+                fill={hov?.id === p2.id ? "var(--muted)" : "var(--dim)"}
+                opacity={hov?.id === p2.id ? 0.9 : 0.5}
+                onMouseEnter={() => setHov(p2)} onMouseLeave={() => setHov(null)}
+                onClick={() => setSel(p2)}>
+                <title>{p2.name}（質疑{p2.questionCount}回）タップで詳細へ</title>
+              </circle>
             ) : null
           )}
-          <circle cx={x(me.questionCount)} cy="64" r="6" fill="var(--accent)" />
-          <text x={Math.max(L + 34, Math.min(x(me.questionCount), R - 34))} y="96"
+          <circle cx={x(me.questionCount)} cy="66" r="6" fill="var(--accent)" />
+          {hov ? (
+            <text x={clampX(x(hov.questionCount))} y="14" fontSize="10.5" fill="var(--ink)"
+              fontWeight="600" textAnchor="middle" pointerEvents="none">
+              {hov.name}（{hov.questionCount}回）
+            </text>
+          ) : (
+            <text x={R} y="14" fontSize="9" fill="var(--dim)" textAnchor="end">
+              ※横軸は対数目盛／点にカーソルで議員名・タップで詳細
+            </text>
+          )}
+          <text x={clampX(x(me.questionCount))} y="100"
             fontSize="10.5" fill="var(--accent)" fontWeight="600" textAnchor="middle">
             この議員 {me.questionCount}
           </text>
-          <text x={R} y="40" fontSize="9" fill="var(--dim)" textAnchor="end">※横軸は対数目盛</text>
         </svg>
       </div>
     );
