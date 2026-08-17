@@ -24,6 +24,19 @@
       ],
       "totalRecords": 57045,
       "collectedAt": "2026-07-28T23:51:14+00:00"
+    },
+    {
+      "label": "2026-01-01_2026-07-31",
+      "file": "speech/speech_2026-01-01_2026-07-31.json",
+      "dateFrom": "2026-01-01",
+      "dateUntil": "2026-07-31",
+      "sessions": [
+        "219",
+        "220",
+        "221"
+      ],
+      "totalRecords": 65444,
+      "collectedAt": "2026-08-17T08:13:36+00:00"
     }
   ]
 }
