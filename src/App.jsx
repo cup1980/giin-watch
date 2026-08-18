@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import data from "./data/site_data.json";
 import "./App.css";
 
-const VERSION = "v0.2.0";
+const VERSION = "v0.3.0";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -27,6 +27,15 @@ const COLS = [
   { key: "answerCount", label: "答弁", num: true },
   { key: "procedureCount", label: "議事進行", num: true },
 ];
+
+// URL（/giin/{id}/）から議員を解決する。SEO用の静的ページと同じURL体系を
+// SPA側でも実URLとして扱い、直リンク・共有・クローラの認識を一致させる。
+function pathMemberOf(period) {
+  if (typeof window === "undefined") return null;
+  const mt = window.location.pathname.match(/^\/giin\/([^/]+)\/?$/);
+  if (!mt) return null;
+  return period.members.find((x) => x.id === decodeURIComponent(mt[1])) || null;
+}
 
 function fmtDate(s) {
   return s ? s.replaceAll("-", "/") : "";
@@ -65,14 +74,34 @@ export default function App() {
   const [house, setHouse] = useState("all");
   const [onlyActive, setOnlyActive] = useState(true);
   const [sort, setSort] = useState({ key: "questionCount", dir: "desc" });
-  const [sel, setSel] = useState(null);
+  const [sel, setSel] = useState(() => pathMemberOf(periods[0]));
 
   // 遷移時は先頭から表示
   useEffect(() => {
     if (sel) window.scrollTo({ top: 0 });
   }, [sel]);
-  // 期間を変えたら選択を解除（期間ごとに数値が変わるため）
-  useEffect(() => setSel(null), [pIdx]);
+
+  // 選択とURLを同期（pushで履歴に積む。戻る/進むはpopstateで復元）
+  const openMember = (m, push = true) => {
+    setSel(m);
+    const url = m ? `/giin/${m.id}/` : "/";
+    if (push) window.history.pushState(null, "", url);
+    else window.history.replaceState(null, "", url);
+  };
+  useEffect(() => {
+    const onPop = () => setSel(pathMemberOf(period));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [period]);
+
+  // 期間を変えたら選択を解除（期間ごとに数値が変わるため）。初回マウント時は
+  // 実行しない（直リンクで開いた議員を消さないため）。
+  const firstPeriodRun = useRef(true);
+  useEffect(() => {
+    if (firstPeriodRun.current) { firstPeriodRun.current = false; return; }
+    setSel(null);
+    window.history.replaceState(null, "", "/");
+  }, [pIdx]);
 
   const groups = useMemo(
     () => ["all", ...Array.from(new Set(period.members.map((m) => m.group))).sort()],
@@ -176,7 +205,7 @@ export default function App() {
         {subtitle && <p className="csub">{subtitle}</p>}
         <div className="blist">
           {rs.map((r, i) => (
-            <div key={r.m.id} className="brow" onClick={() => setSel(r.m)}>
+            <div key={r.m.id} className="brow" onClick={() => openMember(r.m)}>
               <span className="brank" style={{ color: i < 3 ? MEDAL[i] : "#a8a29e" }}>{i + 1}</span>
               <div className="btrack">
                 <div className="bfill" style={{ width: `${(Math.abs(r.v) / max) * 100}%`, background: rgba(r.m.group, i < 3 ? 0.5 : 0.34) }} />
@@ -257,7 +286,7 @@ export default function App() {
                   const pct = r.m.cohortPercentile;
                   const extremity = mode === "多い" ? pct : 100 - pct;
                   return (
-                    <div key={r.m.id} className="brow" onClick={() => setSel(r.m)}>
+                    <div key={r.m.id} className="brow" onClick={() => openMember(r.m)}>
                       <span className="brank" style={{ color: i < 3 ? MEDAL[i] : "#a8a29e" }}>{i + 1}</span>
                       <div className="btrack">
                         <div className="bfill" style={{ width: `${extremity}%`, background: rgba(r.m.group, i < 3 ? 0.5 : 0.34) }} />
@@ -321,7 +350,7 @@ export default function App() {
                 </thead>
                 <tbody>
                   {rows.map((m) => (
-                    <tr key={m.id} onClick={() => setSel(m)}>
+                    <tr key={m.id} onClick={() => openMember(m)}>
                       <td className="fix nm">{m.name}</td>
                       <td className="dim">{m.group}</td>
                       <td className="dim">{m.house}</td>
@@ -360,13 +389,13 @@ export default function App() {
     const [hov, setHov] = useState(null); // ホバー中の議員
     const vals = peers.map((x) => x.questionCount);
     const max = Math.max(...vals, 1);
-    const L = 26, R = 314;
+    const L = 34, R = 646;
     const x = (v) => L + (Math.log1p(v) / Math.log1p(max)) * (R - L);
     const ticks = [...new Set([0, 10, 50, 100, 500].filter((t) => t < max).concat([max]))];
     const clampX = (v) => Math.max(L + 40, Math.min(v, R - 40));
     return (
       <div className="dotwrap">
-        <svg viewBox="0 0 340 104" width="100%" role="img"
+        <svg viewBox="0 0 680 108" width="100%" role="img"
           aria-label={`同期${peers.length}名の質疑数の分布。中央値${median}、この議員は${me.questionCount}。`}>
           <line x1={L} y1="66" x2={R} y2="66" stroke="var(--line)" strokeWidth="1" />
           {ticks.map((t) => (
@@ -384,7 +413,7 @@ export default function App() {
                 fill={hov?.id === p2.id ? "var(--muted)" : "var(--dim)"}
                 opacity={hov?.id === p2.id ? 0.9 : 0.5}
                 onMouseEnter={() => setHov(p2)} onMouseLeave={() => setHov(null)}
-                onClick={() => setSel(p2)}>
+                onClick={() => openMember(p2)}>
                 <title>{p2.name}（質疑{p2.questionCount}回）タップで詳細へ</title>
               </circle>
             ) : null
@@ -416,9 +445,15 @@ export default function App() {
       .filter((x) => x.active && x.house === m.house && x.electionCount === m.electionCount)
       .sort((a, b) => b.questionCount - a.questionCount);
 
+    const navItems = [
+      { id: "sec-cohort", label: "同期との比較", show: true },
+      { id: "sec-speeches", label: "質疑の記録", show: (m.recentQuestions || []).length > 0 },
+      { id: "sec-meetings", label: "よく発言した会議", show: m.meetings.length > 0 },
+      { id: "sec-committees", label: "所属委員会", show: m.committees.length > 0 },
+    ].filter((x) => x.show);
     return (
-      <>
-        <button className="back" onClick={() => setSel(null)}>← 一覧へ戻る</button>
+      <div className="detail">
+        <button className="back" onClick={() => openMember(null)}>← 一覧へ戻る</button>
         <div className="dhead">
           <h1>{m.name}</h1>
           <span className="dim">{m.groupFull || m.group}・{m.house}議院</span>
@@ -440,7 +475,15 @@ export default function App() {
           </p>
         )}
 
-        <section className="sec">
+        {navItems.length > 1 && (
+          <nav className="pagenav">
+            {navItems.map((x) => (
+              <a key={x.id} href={`#${x.id}`}>{x.label}</a>
+            ))}
+          </nav>
+        )}
+
+        <section className="sec" id="sec-cohort">
           <h2>同じ当選回数の議員との比較</h2>
           {m.cohortPercentile == null ? (
             <p className="note">
@@ -457,7 +500,7 @@ export default function App() {
               <div className="peers">
                 {peers.map((p) => (
                   <div key={p.id} className={`peer ${p.id === m.id ? "self" : ""}`}
-                    onClick={() => p.id !== m.id && setSel(p)}>
+                    onClick={() => p.id !== m.id && openMember(p)}>
                     <span className="pname">{p.name}{p.id === m.id ? "（表示中）" : ""}</span>
                     <span className="pgrp">{p.group}</span>
                     <span className="ptrack">
@@ -472,8 +515,8 @@ export default function App() {
         </section>
 
         {(m.recentQuestions || []).length > 0 && (
-          <section className="sec">
-            <h2>最近の質疑</h2>
+          <section className="sec" id="sec-speeches">
+            <h2>質疑の記録</h2>
             <div className="rqs">
               {m.recentQuestions.map((q, i) => (
                 <div key={i} className="rq">
@@ -488,12 +531,12 @@ export default function App() {
                 </div>
               ))}
             </div>
-            <p className="note">抜粋は発言の冒頭部分（挨拶等を除く約400字まで）。全文は国会会議録検索システムでご覧いただけます。</p>
+            <p className="note">選択中の期間内で新しい順に最大10件。抜粋は発言の冒頭部分（挨拶等を除く約400字まで）で、全文は国会会議録検索システムでご覧いただけます。</p>
           </section>
         )}
 
         {m.meetings.length > 0 && (
-          <section className="sec">
+          <section className="sec" id="sec-meetings">
             <h2>よく発言した会議</h2>
             <div className="meets">
               {m.meetings.map((x) => (
@@ -506,7 +549,7 @@ export default function App() {
         )}
 
         {m.committees.length > 0 && (
-          <section className="sec">
+          <section className="sec" id="sec-committees">
             <h2>所属委員会</h2>
             <div className="chips">
               {m.committees.map((c, i) => (
@@ -525,7 +568,7 @@ export default function App() {
             </a>
           </p>
         )}
-      </>
+      </div>
     );
   }
 }
