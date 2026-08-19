@@ -84,8 +84,17 @@ a { color: var(--accent); }
 
 /* ── controls ── */
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px; }
-.search { flex: 1 1 190px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 6px;
-  background: #fff; font-size: 14px; }
+.searchbox { flex: 1 1 240px; display: flex; gap: 6px; }
+.search { flex: 1; padding: 8px 11px; border: 1px solid var(--line); border-radius: 6px;
+  background: #fff; font-size: 14px; min-width: 0; }
+.searchbtn { padding: 8px 16px; border: 1px solid var(--accent); border-radius: 6px;
+  background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; }
+.searchbtn:hover { filter: brightness(1.08); }
+.filtered { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.filtered button { border: 1px solid var(--line); background: #fff; color: var(--muted);
+  border-radius: 5px; padding: 2px 8px; font-size: 11.5px; cursor: pointer; }
+.filtered button:hover { border-color: var(--accent); color: var(--accent); }
 .search:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .controls label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
 .controls select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
@@ -145,14 +154,31 @@ th.pad { width: 18px; }
 .rqlink { font-size: 12px; }
 
 /* ── detail ──
-   詳細ページは全ブロックを同じ幅（760px）に揃える。分布プロットだけ560pxだと
-   下のリストと幅が合わず不揃いに見えるため、列全体で統一する。 */
+   詳細ページの各ブロックは760pxに揃える。トップページ（1040px幅）と左端が
+   そろうよう、中央寄せではなく左そろえにして、余白の付き方を一覧と一致させる。 */
 .detail > * { max-width: 760px; }
-.pagenav { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px;
-  padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.pagenav a { font-size: 12.5px; color: var(--accent); background: #fff;
-  border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; text-decoration: none; }
-.pagenav a:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ページ内ナビ：スクロールすると上部に貼り付く。
+   詳細は縦に長く「質疑の記録」まで遠いため、常に移動手段を出しておく。 */
+.pagenav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; gap: 7px;
+  margin: 18px 0 0; padding: 10px 0;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  max-width: none;
+}
+.pagenav a {
+  font-size: 13px; font-weight: 600; color: var(--muted); background: #fff;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  text-decoration: none; white-space: nowrap; transition: all .15s;
+}
+.pagenav a:hover { border-color: var(--accent); color: var(--accent); }
+.pagenav a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* 固定ナビに隠れないよう、アンカー先に余白を確保する */
+.detail section[id] { scroll-margin-top: 72px; }
 /* ── detail ── */
 .back { background: none; border: none; color: var(--accent); font-size: 13.5px; cursor: pointer;
   padding: 0; margin-bottom: 14px; }
