@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import data from "./data/site_data.json";
 import "./App.css";
 
-const VERSION = "v0.5.0";
+const VERSION = "v0.6.0";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -255,6 +255,24 @@ function PageNav({ items }) {
           onClick={(e) => go(e, x.id)}>{x.label}</a>
       ))}
     </nav>
+  );
+}
+
+// ある程度スクロールしたら現れる「上へ戻る」ボタン。
+// 一覧・詳細とも縦に長いため、どこからでも先頭に戻れるようにする。
+function ToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <button className={`totop ${show ? "on" : ""}`} aria-label="ページ上部へ戻る"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+      ↑<span>上へ</span>
+    </button>
   );
 }
 
@@ -585,7 +603,12 @@ export default function App() {
     <div className="wrap">
       <header className="head">
         <p className="eyebrow">国会での発言の記録 ／ 非公式</p>
-        <h1>国会ウォッチ</h1>
+        <h1>
+          <a href="/" className="sitetitle"
+            onClick={(e) => { e.preventDefault(); openMember(null); window.scrollTo({ top: 0 }); }}>
+            国会ウォッチ
+          </a>
+        </h1>
         <p className="lede">
           各議員が国会でどれだけ質疑をしているかを、当選回数の近い議員どうしで比べられるようにしたデータベースです。
         </p>
@@ -620,6 +643,8 @@ export default function App() {
         <p>出典：{data.meta.sources.join("／")}。本サイトは公開情報を整理した非公式のものです。</p>
         <p className="ver">{VERSION}</p>
       </footer>
+
+      <ToTop />
     </div>
   );
 }
