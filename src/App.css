@@ -31,9 +31,13 @@ a { color: var(--accent); }
 
 .wrap { max-width: var(--w-data); margin: 0 auto; padding: 36px 18px 72px; }
 
-/* 読ませるテキストは共通の幅に揃える。文字数(ch)基準だと日本語で
-   「数値」のように語が分断されるため、px基準＋禁則で折り返す。 */
-.lede, .note, .lead, .csub, .hint { max-width: var(--w-read); line-break: strict; overflow-wrap: anywhere; }
+/* 幅の考え方
+   枠だけ全幅で中の文字だけ狭い、という状態を作らない。
+   「読むもの」は枠ごと --w-read に収め、全体幅の中で中央に置く。
+   「見るもの」（表・カード・図）は --w-data いっぱいに広げる。
+   文字数(ch)基準は日本語で語が分断されるため、px基準＋禁則で折り返す。 */
+.readblock { max-width: var(--w-read); margin-left: auto; margin-right: auto; }
+.lede, .note, .lead { line-break: strict; overflow-wrap: anywhere; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .dim { color: var(--muted); }
 .neg { color: var(--neg); }
@@ -53,7 +57,7 @@ a { color: var(--accent); }
 .pbtn.on { border-color: var(--accent); background: var(--accent); color: #fff; }
 
 .sitetitle { color: inherit; text-decoration: none; }
-.sitetitle:hover { color: var(--accent); }
+.sitetitle:hover { opacity: .72; }
 
 /* ページ上部へ戻る（一定量スクロールで出現） */
 .totop {
@@ -78,6 +82,8 @@ a { color: var(--accent); }
 
 /* ── section ── */
 .sec { margin-top: 34px; }
+/* セクション内の要素は全体幅の中で中央に置く */
+.sec > h2, .metabar, .cards, .controls, .hint, .tablewrap { margin-left: auto; margin-right: auto; }
 .sec h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
 
 /* ── cards ── */
@@ -86,7 +92,7 @@ a { color: var(--accent); }
 .chead { display: flex; align-items: center; gap: 7px; }
 .cbar { width: 5px; height: 15px; border-radius: 2px; background: var(--accent); }
 .ctitle { font-size: 14px; font-weight: 700; }
-.csub { font-size: 11px; color: var(--muted); margin: 5px 0 10px 12px; line-height: 1.5; }
+.csub { font-size: 11px; color: var(--muted); margin: 5px 0 10px 12px; line-height: 1.6; }
 .toggle { margin-left: auto; display: flex; gap: 4px; }
 .toggle button {
   font-size: 11px; padding: 3px 8px; border-radius: 5px; cursor: pointer;
@@ -170,19 +176,18 @@ th.pad { width: 18px; }
 .dotwrap .dot { cursor: pointer; transition: r .1s, opacity .1s; }
 
 /* ── 最近の質疑（抜粋＋公式リンク） ── */
-.rqs { display: flex; flex-direction: column; gap: 10px; }
+.rqs { display: flex; flex-direction: column; gap: 10px;
+  max-width: var(--w-read); margin-left: auto; margin-right: auto; }
 .rq { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 11px 14px; }
 .rqhead { display: flex; gap: 10px; align-items: baseline; font-size: 11.5px; color: var(--muted); }
 .rqmeet { font-weight: 600; color: var(--ink); }
-.rqbody { font-size: 13px; line-height: 1.8; margin: 6px 0 7px; color: #34343c; max-width: var(--w-read);
+.rqbody { font-size: 13px; line-height: 1.85; margin: 6px 0 7px; color: #34343c;
   display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .rqlink { font-size: 12px; }
 
 /* ── detail ──
-   トップと同じ幅ルールを適用する。図・リストはデータ幅、説明文は読み幅。
-   詳細だけ別の基準（760px）を持たせると、ページ間で右端がずれるため揃える。 */
+   トップと同じ規則。図・表・リストは全幅、読ませる文章は枠ごと読み幅で中央。 */
 .detail { max-width: var(--w-data); }
-.dotwrap, .peers, .rqs, .meets, .stats { max-width: var(--w-data); }
 
 /* ページ内ナビ：スクロールすると上部に貼り付く。
    詳細は縦に長く「質疑の記録」まで遠いため、常に移動手段を出しておく。 */
@@ -249,3 +254,15 @@ th.pad { width: 18px; }
   .totop { right: 14px; bottom: 16px; padding: 10px 12px; }
   .bmeta { display: none; }
 }
+
+/* ── 幅の最終ルール（後勝ちで効かせる）──
+   ヘッダー・フッターはページの枠なのでフル幅。テキストも幅を絞らない。
+   幅を絞って中央に置くのは「質疑の記録」のような読ませるブロックだけにする。
+   ここを絞りすぎると、上部だけ痩せて下のデータ部と釣り合わなくなる。 */
+.head .lede,
+.head .note,
+.foot p { max-width: none; }
+
+/* 読み物ブロック（枠と本文を同じ幅にして中央へ） */
+.readblock { max-width: var(--w-read); margin-inline: auto; }
+.head .readblock, .foot .readblock { max-width: none; margin-inline: 0; }
