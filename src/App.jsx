@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import data from "./data/site_data.json";
 import "./App.css";
 
-const VERSION = "v0.6.0";
+const VERSION = "v0.7.0";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -392,7 +392,7 @@ function ListView({ period, rows, sort, toggle, groups, filters, setFilters, dq,
           </div>
           <div className={`fade ${more ? "on" : ""}`} />
         </div>
-        <p className="note">
+        <p className="note readblock">
           「同期の中で」は、当選回数と院が同じ議員の中での質疑数の位置を5段階の帯で表したものです
           （上位20%＝「同期の上位」など、順位ベースのため一部の突出した議員に影響されません）。
           同じ当選回数の議員が5人に満たない場合は「—」になります。
@@ -436,7 +436,7 @@ function DetailView({ m, period, onPick, onBack }) {
       </div>
 
       {m.chairOf.length > 0 && (
-        <p className="note">
+        <p className="note readblock">
           この期間、{m.chairOf.slice(0, 3).join("・")}で議事進行役（委員長等）を務めています。
           議事進行の発言は質疑に含めていません。
         </p>
@@ -447,13 +447,13 @@ function DetailView({ m, period, onPick, onBack }) {
       <section className="sec" id="sec-cohort">
         <h2>同じ当選回数の議員との比較</h2>
         {m.cohortPercentile == null ? (
-          <p className="note">
+          <p className="note readblock">
             {m.house}議院・当選{m.electionCount}回の議員は{cohort ? cohort.size : 0}名で、
             5名に満たないため比較を表示していません。
           </p>
         ) : (
           <>
-            <p className="lead">
+            <p className="lead readblock">
               質疑<b>{num(m.questionCount)}回</b>は、同じ当選回数の議員{m.cohortSize}名の中で
               <b> {rankPhrase(m)}</b>です（同期の中央値は{m.cohortMedian}回）。
             </p>
@@ -491,7 +491,7 @@ function DetailView({ m, period, onPick, onBack }) {
               </div>
             ))}
           </div>
-          <p className="note">
+          <p className="note readblock">
             選択中の期間内で新しい順に最大10件。抜粋は発言の冒頭部分（挨拶等を除く約400字まで）で、
             全文は国会会議録検索システムでご覧いただけます。
           </p>
@@ -609,7 +609,7 @@ export default function App() {
             国会ウォッチ
           </a>
         </h1>
-        <p className="lede">
+        <p className="lede readblock">
           各議員が国会でどれだけ質疑をしているかを、当選回数の近い議員どうしで比べられるようにしたデータベースです。
         </p>
         <div className="periodbar">
@@ -621,7 +621,7 @@ export default function App() {
           ))}
         </div>
         {periods.length > 1 && (
-          <p className="note">
+          <p className="note readblock">
             2026年2月の衆議院選挙で顔ぶれが変わったため、期間をまたいだ比較はしていません。
             数値・順位はいずれも選択中の期間の中だけで計算しています。
           </p>
