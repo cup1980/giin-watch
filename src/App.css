@@ -15,8 +15,8 @@
   /* 幅のルール（サイト全体で共通）
      --w-data : 表・カード・図など「見るもの」の幅
      --w-read : 説明文・注記など「読むもの」の幅。1行を長くしすぎない */
-  --w-data: 1040px;
-  --w-read: 620px;
+  --w-data: 880px;   /* コンテンツ領域の幅。ページ全体がこの幅で中央に置かれる */
+  --w-read: 620px;   /* （予備。現在は未使用） */
 }
 
 * { box-sizing: border-box; }
@@ -87,7 +87,8 @@ a { color: var(--accent); }
 .sec h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
 
 /* ── cards ── */
-.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+/* 880px幅で3枚横並びに収まる最小幅にする（280pxだと2+1に折り返す） */
+.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 8px; }
 .chead { display: flex; align-items: center; gap: 7px; }
 .cbar { width: 5px; height: 15px; border-radius: 2px; background: var(--accent); }
