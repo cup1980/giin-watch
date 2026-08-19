@@ -81,7 +81,7 @@ function BandCell({ p }) {
   );
 }
 
-function BarList({ rows, onPick, render, ecTag }) {
+function BarList({ rows, onPick, render, ecTag, hideMeta }) {
   const max = Math.max(...rows.map((r) => Math.abs(r.v)), 1);
   return (
     <div className="blist">
@@ -93,9 +93,11 @@ function BarList({ rows, onPick, render, ecTag }) {
               style={{ width: `${(Math.abs(r.v) / max) * 100}%`, background: rgba(r.m.group, i < 3 ? 0.5 : 0.34) }} />
             <div className="blabel">
               <span className="bname">{r.m.name}</span>
-              <span className="bmeta">
-                {ecTag ? `${r.m.house}・${r.m.electionCount}回` : `${r.m.group}・${r.m.house}・${r.m.electionCount}回`}
-              </span>
+              {!hideMeta && (
+                <span className="bmeta">
+                  {ecTag ? `${r.m.house}・${r.m.electionCount}回` : `${r.m.group}・${r.m.house}・${r.m.electionCount}回`}
+                </span>
+              )}
             </div>
             <div className="bval">{render(r)}</div>
           </div>
@@ -140,7 +142,7 @@ function CohortCard({ scored, onPick }) {
         </span>
       </div>
       <p className="csub">当選回数と院が同じ議員の中での質疑数の位置</p>
-      <BarList rows={rows} onPick={onPick} ecTag
+      <BarList rows={rows} onPick={onPick} ecTag hideMeta
         render={(r) => (
           <>
             <span style={{ color: bandOf(r.m.cohortPercentile)?.tone }}>{bandOf(r.m.cohortPercentile)?.label}</span>
