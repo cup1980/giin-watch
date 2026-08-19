@@ -256,13 +256,16 @@ th.pad { width: 18px; }
 }
 
 /* ── 幅の最終ルール（後勝ちで効かせる）──
-   ヘッダー・フッターはページの枠なのでフル幅。テキストも幅を絞らない。
-   幅を絞って中央に置くのは「質疑の記録」のような読ませるブロックだけにする。
-   ここを絞りすぎると、上部だけ痩せて下のデータ部と釣り合わなくなる。 */
-.head .lede,
-.head .note,
-.foot p { max-width: none; }
+   1本のコンテンツの中で幅を変えない。
+   議員詳細は「議員名〜公式プロフィールのリンク」までがひとつのコンテンツなので、
+   その中の見出し・図・リスト・質疑カード・注記はすべて同じ幅・同じ左端で揃える。
+   ブロックごとに幅を変えると、見出しだけ左に残って分断されて見える。
+   ヘッダー・フッターも同様にフル幅。 */
+.readblock { max-width: none; margin-inline: 0; }
+.lede, .note, .lead, .hint { max-width: none; }
+.rqs { max-width: none; margin-inline: 0; }
+#sec-speeches > h2 { max-width: none; margin-inline: 0; }
 
-/* 読み物ブロック（枠と本文を同じ幅にして中央へ） */
-.readblock { max-width: var(--w-read); margin-inline: auto; }
-.head .readblock, .foot .readblock { max-width: none; margin-inline: 0; }
+/* 質疑の抜粋だけは1行が長くなりすぎないよう、カード内で行長を抑える
+   （カードの枠は他ブロックと同じ幅のまま。枠と文字の幅がずれない範囲で調整） */
+.rqbody { max-width: 68em; }
