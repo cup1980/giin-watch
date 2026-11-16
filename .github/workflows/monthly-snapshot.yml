@@ -1,0 +1,61 @@
+name: monthly-snapshot
+
+# 毎月1日（JST 10:00）に衆参の名簿を再取得し、時点アーカイブを保存する。
+# 手動実行（workflow_dispatch）も可。
+#   名簿再取得 → 統合 → 件数チェック → src/data/snapshots/YYYY-MM-DD/ に保存 → コミット
+on:
+  schedule:
+    - cron: "0 1 1 * *"   # UTC 01:00 = JST 10:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Collect rosters
+        run: |
+          python pipeline/stage2_shugiin_roster.py
+          python pipeline/stage2_sangiin_roster.py
+          python pipeline/stage2_merge_roster.py
+
+      - name: Validate (件数が極端に少なければ中止)
+        run: |
+          python - <<'EOF'
+          import json, sys
+          ms = json.load(open("src/data/members_master.json", encoding="utf-8"))["members"]
+          print(f"総数: {len(ms)}名")
+          if len(ms) < 650 or any(not m["nameKey"] for m in ms):
+              sys.exit("NG: 名簿が不完全です。スナップショットを作りません")
+          EOF
+
+      - name: Save snapshot
+        run: python pipeline/snapshot_roster.py
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/members_shugiin.json src/data/members_sangiin.json src/data/members_master.json src/data/snapshots
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: monthly roster snapshot"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
