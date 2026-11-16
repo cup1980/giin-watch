@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import data from "./data/site_data.json";
+// 数値だけの軽量データ（scripts/split_data.mjs がビルド前に site_data.json から生成）。
+// 質疑の抜粋は同梱せず、議員詳細を開いたときに /excerpts/ から読み込む。
+import data from "./data/gen/core.json";
 import archiveIndex from "./data/archive/index.json";
 import "./App.css";
 
@@ -8,7 +10,7 @@ const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
 // 最新データと同じ時点のアーカイブは、切替に出しても同じ画面になるので除く
 const ARCHIVES = (archiveIndex.archives || []).filter((a) => a.asOf !== data.meta.rosterAsOf);
 
-const VERSION = "v0.8.0";
+const VERSION = "v0.8.1";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -60,6 +62,7 @@ function monthsOf(period) {
 // 無ければ発言単位の抜粋（最大10件）を日付×会議でまとめて代用する。
 // 代用時は会議全体の発言数が分からないので count は null にする。
 function sittingsOf(m) {
+  if (!m) return [];
   if (m.recentSittings && m.recentSittings.length) return m.recentSittings;
   const map = new Map();
   for (const q of m.recentQuestions || []) {
@@ -265,6 +268,22 @@ function Dotplot({ me, peers, median, onPick }) {
       </svg>
     </div>
   );
+}
+
+// 質疑の抜粋を必要になった時点で読み込む。戻り値: null=読み込み中 / {}=無し / {recentSittings, recentQuestions}
+function useExcerpts(m, period, archived) {
+  const [ex, setEx] = useState(null);
+  useEffect(() => {
+    if (archived || !m.hasExcerpts) { setEx({}); return; }
+    setEx(null);
+    let alive = true;
+    fetch(`/excerpts/${period.label}/${encodeURIComponent(m.id)}.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => { if (alive) setEx(d || {}); })
+      .catch(() => { if (alive) setEx({}); });
+    return () => { alive = false; };
+  }, [m.id, m.hasExcerpts, period.label, archived]);
+  return ex;
 }
 
 // 月別の発言数。棒の高さは本人の最大月に合わせる（他の議員との比較用ではない）。
@@ -542,13 +561,16 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
   const peers = period.members
     .filter((x) => x.active && !x.govSide && x.house === m.house && x.electionCount === m.electionCount)
     .sort((a, b) => b.questionCount - a.questionCount);
-  const sittings = sittingsOf(m);
+  const ex = useExcerpts(m, period, archived);
+  const exLoading = ex === null;
+  const sittings = sittingsOf(ex);
+  const showSpeeches = !archived && !!m.hasExcerpts && (exLoading || sittings.length > 0);
   const series = m.govSide ? m.answerMonthly : m.monthly;
   const hasMonthly = series && Object.keys(series).length > 0;
   const navItems = [
     { id: "sec-cohort", label: "同期との比較", show: true },
     { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
-    { id: "sec-speeches", label: "質疑の記録", show: sittings.length > 0 },
+    { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
     { id: "sec-meetings", label: "よく質疑に立った会議", show: m.meetings.length > 0 },
     { id: "sec-committees", label: "所属委員会", show: m.committees.length > 0 },
   ].filter((x) => x.show);
@@ -643,14 +665,15 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
         </section>
       )}
 
-      {sittings.length > 0 && (
+      {showSpeeches && (
         <section className="sec" id="sec-speeches">
           <h2>質疑の記録</h2>
+          {exLoading && <p className="note">読み込み中…</p>}
           <div className="rqs">
             {sittings.map((s, i) => <SittingCard key={i} s={s} />)}
           </div>
           <p className="note readblock">
-            {m.recentSittings && m.recentSittings.length
+            {ex && ex.recentSittings && ex.recentSittings.length
               ? "選択中の期間内で新しい順に最大8回の会議。1回の会議につき、長い発言から最大2件を抜粋しています。"
               : "選択中の期間内で新しい順に最大10件の発言を、会議ごとにまとめています。"}
             抜粋は発言の冒頭部分（挨拶等を除く約400字まで）で、全文は国会会議録検索システムでご覧いただけます。
