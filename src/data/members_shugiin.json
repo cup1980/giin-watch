@@ -2,7 +2,7 @@
   "meta": {
     "source": "衆議院 議員一覧",
     "house": "衆",
-    "count": 465
+    "count": 464
   },
   "members": [
     {
@@ -478,7 +478,7 @@
       "name": "泉　健太",
       "nameKey": "泉健太",
       "yomi": "いずみ　けんた",
-      "group": "中道",
+      "group": "志士",
       "house": "衆",
       "district": "京都3",
       "districtType": "小選挙区",
@@ -1180,7 +1180,7 @@
       "name": "緒方　林太郎",
       "nameKey": "緒方林太郎",
       "yomi": "おがた　りんたろう",
-      "group": "無",
+      "group": "志士",
       "house": "衆",
       "district": "福岡9",
       "districtType": "小選挙区",
@@ -5997,19 +5997,6 @@
       "electionCount": 1,
       "electionNote": "",
       "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/461.html"
-    },
-    {
-      "id": "shu-462",
-      "name": "渡辺　孝一",
-      "nameKey": "渡辺孝一",
-      "yomi": "わたなべ　こういち",
-      "group": "自民",
-      "house": "衆",
-      "district": "北海道",
-      "districtType": "比例",
-      "electionCount": 5,
-      "electionNote": "",
-      "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/462.html"
     },
     {
       "id": "shu-463",

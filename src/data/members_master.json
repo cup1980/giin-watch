@@ -1,9 +1,9 @@
 {
   "meta": {
-    "count": 712,
+    "count": 710,
     "countByHouse": {
-      "衆": 465,
-      "参": 247
+      "衆": 464,
+      "参": 246
     },
     "duplicateNameKeys": [
       "鬼木誠"
@@ -27,16 +27,8 @@
       "districtType": "選挙区",
       "electionCount": 7,
       "electionNote": "",
-      "electionYears": [
-        1986,
-        1992,
-        1998,
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 1986,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -45,37 +37,6 @@
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5986024.htm"
-    },
-    {
-      "id": "san-5992051",
-      "house": "参",
-      "name": "山崎　正昭",
-      "nameKey": "山崎正昭",
-      "yomi": "やまざき　まさあき",
-      "realName": "",
-      "group": "自民",
-      "groupFull": "自由民主党・無所属の会",
-      "district": "福井",
-      "districtType": "選挙区",
-      "electionCount": 6,
-      "electionNote": "",
-      "electionYears": [
-        1992,
-        1998,
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 1992,
-      "termEnd": "2028-07-25",
-      "committees": [
-        {
-          "name": "法務委員会",
-          "role": ""
-        }
-      ],
-      "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5992051.htm"
     },
     {
       "id": "san-5995054",
@@ -90,15 +51,8 @@
       "districtType": "比例",
       "electionCount": 6,
       "electionNote": "",
-      "electionYears": [
-        1995,
-        2001,
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 1995,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -107,10 +61,6 @@
         },
         {
           "name": "行政監視委員会",
-          "role": ""
-        },
-        {
-          "name": "災害対策及び東日本大震災復興特別委員会",
           "role": ""
         }
       ],
@@ -129,12 +79,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        1998,
-        2004,
-        2022
-      ],
-      "firstElected": 1998,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -146,7 +92,7 @@
           "role": "理"
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "情報監視審査会",
           "role": ""
         }
       ],
@@ -165,14 +111,8 @@
       "districtType": "比例",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        1998,
-        2004,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 1998,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -181,6 +121,10 @@
         },
         {
           "name": "国家基本政策委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -199,14 +143,8 @@
       "districtType": "選挙区",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        1998,
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 1998,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -214,11 +152,7 @@
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
-          "role": ""
-        },
-        {
-          "name": "政治改革に関する特別委員会",
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": "長"
         }
       ],
@@ -237,14 +171,8 @@
       "districtType": "選挙区",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        1998,
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 1998,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -252,8 +180,8 @@
           "role": ""
         },
         {
-          "name": "行政監視委員会",
-          "role": "理"
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998036.htm"
@@ -271,14 +199,8 @@
       "districtType": "比例",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        1998,
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 1998,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -309,14 +231,8 @@
       "districtType": "選挙区",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        1998,
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 1998,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -339,14 +255,8 @@
       "districtType": "比例",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        2001,
-        2004,
-        2010,
-        2016,
-        2024
-      ],
-      "firstElected": 2001,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -358,7 +268,7 @@
           "role": ""
         },
         {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "name": "消費者問題に関する特別委員会",
           "role": ""
         }
       ],
@@ -377,14 +287,8 @@
       "districtType": "比例",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        2001,
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2001,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -392,8 +296,8 @@
           "role": ""
         },
         {
-          "name": "懲罰委員会",
-          "role": ""
+          "name": "予算委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001006.htm"
@@ -411,14 +315,8 @@
       "districtType": "選挙区",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        2001,
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2001,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -427,6 +325,10 @@
         },
         {
           "name": "国家基本政策委員会",
+          "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
           "role": ""
         }
       ],
@@ -445,13 +347,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2001,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2001,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -482,19 +379,17 @@
       "districtType": "選挙区",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        2001,
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2001,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "環境委員会",
+          "name": "国土交通委員会",
           "role": ""
+        },
+        {
+          "name": "国家基本政策委員会",
+          "role": "理"
         },
         {
           "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
@@ -516,13 +411,8 @@
       "districtType": "比例",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2001,
-        2007,
-        2016,
-        2025
-      ],
-      "firstElected": 2001,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -553,14 +443,8 @@
       "districtType": "選挙区",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        2003,
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2003,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -583,22 +467,21 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "法務委員会",
+          "name": "農林水産委員会",
           "role": ""
         },
         {
           "name": "懲罰委員会",
           "role": ""
+        },
+        {
+          "name": "憲法審査会",
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004012.htm"
@@ -616,13 +499,8 @@
       "districtType": "比例",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -653,13 +531,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -686,17 +559,16 @@
       "districtType": "比例",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "文教科学委員会",
+          "name": "農林水産委員会",
+          "role": ""
+        },
+        {
+          "name": "北朝鮮による拉致問題等に関する特別委員会",
           "role": ""
         },
         {
@@ -719,13 +591,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -752,12 +619,8 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2013,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -784,13 +647,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -817,13 +675,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2023,
-        2025
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -831,11 +684,11 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
-          "role": "理"
+          "name": "行政監視委員会",
+          "role": ""
         },
         {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "name": "政治改革に関する特別委員会",
           "role": ""
         }
       ],
@@ -854,13 +707,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -868,7 +716,11 @@
           "role": ""
         },
         {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "name": "消費者問題に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
           "role": "長"
         }
       ],
@@ -887,13 +739,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -901,12 +748,20 @@
           "role": ""
         },
         {
+          "name": "議院運営委員会",
+          "role": ""
+        },
+        {
           "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": ""
         },
         {
-          "name": "政治倫理審査会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": "長"
+        },
+        {
+          "name": "政治倫理審査会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004057.htm"
@@ -924,17 +779,16 @@
       "districtType": "比例",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2019,
-        2025
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "環境委員会",
+          "role": ""
+        },
+        {
+          "name": "国家基本政策委員会",
           "role": ""
         }
       ],
@@ -953,14 +807,8 @@
       "districtType": "比例",
       "electionCount": 5,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022,
-        2025
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -968,7 +816,11 @@
           "role": "理"
         },
         {
-          "name": "懲罰委員会",
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
           "role": ""
         }
       ],
@@ -987,13 +839,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2004,
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2004,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -1020,25 +867,21 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2016,
-        2022
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "外交防衛委員会",
-          "role": "理"
+          "name": "国土交通委員会",
+          "role": ""
         },
         {
-          "name": "国家基本政策委員会",
+          "name": "決算委員会",
           "role": ""
         },
         {
           "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-          "role": ""
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007006.htm"
@@ -1056,25 +899,12 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "環境委員会",
-          "role": ""
-        },
-        {
-          "name": "懲罰委員会",
-          "role": ""
-        },
-        {
-          "name": "政治倫理審査会",
           "role": ""
         }
       ],
@@ -1087,18 +917,14 @@
       "nameKey": "大島九州男",
       "yomi": "おおしま　くすお",
       "realName": "",
-      "group": "れ新",
-      "groupFull": "れいわ新選組",
+      "group": "い党",
+      "groupFull": "いのちの党",
       "district": "比例",
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2023
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -1111,6 +937,10 @@
         },
         {
           "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -1129,28 +959,20 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2016,
-        2022
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "法務委員会",
-          "role": "理"
+          "name": "経済産業委員会",
+          "role": "長"
         },
         {
           "name": "北朝鮮による拉致問題等に関する特別委員会",
-          "role": "理"
+          "role": ""
         },
         {
           "name": "憲法審査会",
-          "role": "幹"
-        },
-        {
-          "name": "情報監視審査会",
           "role": ""
         }
       ],
@@ -1169,13 +991,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -1202,13 +1019,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -1216,8 +1028,8 @@
           "role": ""
         },
         {
-          "name": "決算委員会",
-          "role": "長"
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007044.htm"
@@ -1235,12 +1047,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2016,
-        2022
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -1248,8 +1056,12 @@
           "role": ""
         },
         {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
-          "role": "長"
+          "name": "懲罰委員会",
+          "role": ""
+        },
+        {
+          "name": "消費者問題に関する特別委員会",
+          "role": "理"
         },
         {
           "name": "政治倫理審査会",
@@ -1271,22 +1083,13 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "厚生労働委員会",
+          "name": "環境委員会",
           "role": ""
-        },
-        {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007053.htm"
@@ -1304,18 +1107,17 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "経済産業委員会",
+          "name": "国土交通委員会",
           "role": ""
+        },
+        {
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007054.htm"
@@ -1333,26 +1135,21 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "法務委員会",
-          "role": ""
-        },
-        {
-          "name": "懲罰委員会",
-          "role": ""
-        },
-        {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": "理"
+        },
+        {
+          "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007055.htm"
@@ -1370,13 +1167,8 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -1407,26 +1199,21 @@
       "districtType": "比例",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2007,
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2007,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "総務委員会",
-          "role": "長"
+          "role": "理"
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "懲罰委員会",
           "role": ""
         },
         {
-          "name": "政治倫理審査会",
-          "role": "幹"
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007071.htm"
@@ -1444,21 +1231,21 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "内閣委員会",
+          "name": "総務委員会",
           "role": ""
         },
         {
-          "name": "議院運営委員会",
-          "role": "長"
+          "name": "懲罰委員会",
+          "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010001.htm"
@@ -1476,24 +1263,16 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "厚生労働委員会",
+          "name": "財政金融委員会",
           "role": "理"
         },
         {
-          "name": "懲罰委員会",
-          "role": ""
-        },
-        {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": ""
         },
         {
@@ -1516,29 +1295,17 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "文教科学委員会",
-          "role": "理"
-        },
-        {
-          "name": "災害対策及び東日本大震災復興特別委員会",
-          "role": "理"
-        },
-        {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
-          "role": "理"
-        },
-        {
-          "name": "政治倫理審査会",
           "role": ""
+        },
+        {
+          "name": "決算委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010005.htm"
@@ -1556,16 +1323,16 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "経済産業委員会",
+          "role": ""
+        },
+        {
+          "name": "懲罰委員会",
           "role": ""
         },
         {
@@ -1588,25 +1355,25 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": ""
-        },
-        {
-          "name": "議院運営委員会",
           "role": "理"
         },
         {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "name": "予算委員会",
           "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010007.htm"
@@ -1624,12 +1391,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -1637,8 +1400,8 @@
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
-          "role": "理"
+          "name": "懲罰委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010008.htm"
@@ -1656,12 +1419,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -1684,24 +1443,16 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "文教科学委員会",
-          "role": ""
+          "role": "理"
         },
         {
           "name": "行政監視委員会",
-          "role": ""
-        },
-        {
-          "name": "消費者問題に関する特別委員会",
           "role": ""
         },
         {
@@ -1724,29 +1475,17 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "経済産業委員会",
-          "role": "理"
-        },
-        {
-          "name": "議院運営委員会",
           "role": ""
         },
         {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-          "role": "理"
-        },
-        {
-          "name": "政治倫理審査会",
-          "role": ""
+          "name": "政治改革に関する特別委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010018.htm"
@@ -1764,12 +1503,8 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -1792,25 +1527,21 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "厚生労働委員会",
-          "role": "理"
+          "name": "内閣委員会",
+          "role": ""
         },
         {
           "name": "政治改革に関する特別委員会",
-          "role": "理"
+          "role": ""
         },
         {
           "name": "憲法審査会",
-          "role": ""
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010024.htm"
@@ -1828,17 +1559,13 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "文教科学委員会",
-          "role": "理"
+          "role": ""
         },
         {
           "name": "国家基本政策委員会",
@@ -1860,12 +1587,8 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2019,
-        2025
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -1873,15 +1596,11 @@
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
+          "name": "懲罰委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
-          "role": "理"
-        },
-        {
-          "name": "憲法審査会",
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
         }
       ],
@@ -1900,16 +1619,12 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "農林水産委員会",
+          "name": "文教科学委員会",
           "role": ""
         },
         {
@@ -1936,12 +1651,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -1950,11 +1661,15 @@
         },
         {
           "name": "国家基本政策委員会",
-          "role": ""
+          "role": "理"
         },
         {
           "name": "沖縄・北方問題及び地方に関する特別委員会",
-          "role": "理"
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010036.htm"
@@ -1972,32 +1687,12 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "総務委員会",
-          "role": ""
-        },
-        {
-          "name": "決算委員会",
-          "role": "理"
-        },
-        {
-          "name": "政治改革に関する特別委員会",
-          "role": "理"
-        },
-        {
-          "name": "憲法審査会",
-          "role": "幹"
-        },
-        {
-          "name": "政治倫理審査会",
+          "name": "内閣委員会",
           "role": ""
         }
       ],
@@ -2016,21 +1711,21 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "国土交通委員会",
-          "role": ""
+          "name": "財政金融委員会",
+          "role": "理"
         },
         {
-          "name": "予算委員会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": "理"
+        },
+        {
+          "name": "政治倫理審査会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010043.htm"
@@ -2048,16 +1743,12 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "厚生労働委員会",
+          "name": "総務委員会",
           "role": ""
         },
         {
@@ -2080,12 +1771,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -2093,7 +1780,7 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "議院運営委員会",
           "role": "長"
         }
       ],
@@ -2112,12 +1799,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -2148,16 +1831,16 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "財政金融委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -2180,24 +1863,20 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "法務委員会",
-          "role": "理"
-        },
-        {
-          "name": "政治改革に関する特別委員会",
+          "name": "環境委員会",
           "role": ""
         },
         {
-          "name": "政治倫理審査会",
+          "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "国際問題に関する調査会",
           "role": ""
         }
       ],
@@ -2216,16 +1895,12 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2019,
-        2025
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "国土交通委員会",
+          "name": "農林水産委員会",
           "role": ""
         },
         {
@@ -2233,8 +1908,8 @@
           "role": ""
         },
         {
-          "name": "憲法審査会",
-          "role": "幹"
+          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010053.htm"
@@ -2252,25 +1927,13 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2010,
-        2016,
-        2022
-      ],
-      "firstElected": 2010,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "内閣委員会",
-          "role": "理"
-        },
-        {
-          "name": "政治改革に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "政治倫理審査会",
-          "role": "幹"
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010055.htm"
@@ -2288,16 +1951,12 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2012,
-        2019,
-        2025
-      ],
-      "firstElected": 2012,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "外交防衛委員会",
+          "name": "総務委員会",
           "role": "理"
         },
         {
@@ -2310,6 +1969,10 @@
         },
         {
           "name": "消費者問題に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -2328,12 +1991,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2016,
-        2022
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -2345,7 +2004,11 @@
           "role": "理"
         },
         {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "資源エネルギー・持続可能社会に関する調査会",
           "role": ""
         }
       ],
@@ -2364,11 +2027,8 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2022
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -2381,6 +2041,14 @@
         },
         {
           "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "資源エネルギー・持続可能社会に関する調査会",
           "role": ""
         }
       ],
@@ -2399,28 +2067,20 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "name": "予算委員会",
           "role": "理"
         },
         {
-          "name": "情報監視審査会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -2439,24 +2099,12 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "国土交通委員会",
-          "role": ""
-        },
-        {
-          "name": "議院運営委員会",
-          "role": "理"
-        },
-        {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": "理"
         }
       ],
@@ -2475,11 +2123,8 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2026
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -2502,12 +2147,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2538,22 +2179,25 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2021,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "内閣委員会",
-          "role": "長"
+          "name": "厚生労働委員会",
+          "role": "理"
         },
         {
-          "name": "行政監視委員会",
+          "name": "予算委員会",
           "role": ""
+        },
+        {
+          "name": "北朝鮮による拉致問題等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "憲法審査会",
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013019.htm"
@@ -2571,12 +2215,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2592,12 +2232,12 @@
           "role": ""
         },
         {
-          "name": "憲法審査会",
-          "role": "幹"
+          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "role": ""
         },
         {
-          "name": "政治倫理審査会",
-          "role": ""
+          "name": "憲法審査会",
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013021.htm"
@@ -2615,12 +2255,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2633,7 +2269,7 @@
         },
         {
           "name": "政治改革に関する特別委員会",
-          "role": ""
+          "role": "理"
         },
         {
           "name": "こども・子育て・若者活躍に関する特別委員会",
@@ -2655,16 +2291,20 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "国土交通委員会",
+          "role": "理"
+        },
+        {
+          "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "災害対策及び東日本大震災復興特別委員会",
           "role": ""
         }
       ],
@@ -2683,12 +2323,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2696,11 +2332,11 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
-          "role": "理"
+          "name": "決算委員会",
+          "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "災害対策及び東日本大震災復興特別委員会",
           "role": ""
         }
       ],
@@ -2719,12 +2355,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2732,8 +2364,8 @@
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
-          "role": ""
+          "name": "議院運営委員会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013030.htm"
@@ -2751,16 +2383,12 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "国土交通委員会",
+          "name": "法務委員会",
           "role": "理"
         },
         {
@@ -2769,6 +2397,10 @@
         },
         {
           "name": "政治改革に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "政治倫理審査会",
           "role": ""
         }
       ],
@@ -2787,12 +2419,8 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2800,12 +2428,16 @@
           "role": ""
         },
         {
-          "name": "議院運営委員会",
+          "name": "政治改革に関する特別委員会",
           "role": "理"
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "憲法審査会",
           "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013044.htm"
@@ -2823,12 +2455,8 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2837,11 +2465,11 @@
         },
         {
           "name": "予算委員会",
-          "role": "理"
+          "role": ""
         },
         {
-          "name": "消費者問題に関する特別委員会",
-          "role": "理"
+          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013045.htm"
@@ -2859,12 +2487,8 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -2872,7 +2496,11 @@
           "role": "理"
         },
         {
-          "name": "憲法審査会",
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "政治倫理審査会",
           "role": ""
         }
       ],
@@ -2891,20 +2519,12 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "外交防衛委員会",
-          "role": ""
-        },
-        {
-          "name": "国際問題に関する調査会",
           "role": ""
         }
       ],
@@ -2923,21 +2543,25 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "財政金融委員会",
+          "name": "内閣委員会",
+          "role": "理"
+        },
+        {
+          "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
+          "name": "憲法審査会",
           "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013049.htm"
@@ -2955,20 +2579,12 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2022
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "外交防衛委員会",
-          "role": ""
-        },
-        {
-          "name": "懲罰委員会",
           "role": ""
         },
         {
@@ -2995,18 +2611,17 @@
       "districtType": "選挙区",
       "electionCount": 4,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2022,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "財政金融委員会",
-          "role": "長"
+          "name": "経済産業委員会",
+          "role": ""
+        },
+        {
+          "name": "国家基本政策委員会",
+          "role": ""
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
@@ -3028,24 +2643,20 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "経済産業委員会",
-          "role": ""
-        },
-        {
-          "name": "予算委員会",
           "role": "理"
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
+          "name": "北朝鮮による拉致問題等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
           "role": ""
         }
       ],
@@ -3064,21 +2675,21 @@
       "districtType": "選挙区",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2013,
-        2019,
-        2025
-      ],
-      "firstElected": 2013,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "農林水産委員会",
+          "name": "内閣委員会",
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
+          "name": "決算委員会",
           "role": ""
+        },
+        {
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013060.htm"
@@ -3096,25 +2707,13 @@
       "districtType": "比例",
       "electionCount": 3,
       "electionNote": "",
-      "electionYears": [
-        2014,
-        2016,
-        2022
-      ],
-      "firstElected": 2014,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "国土交通委員会",
-          "role": ""
-        },
-        {
-          "name": "予算委員会",
-          "role": "理"
-        },
-        {
-          "name": "政治改革に関する特別委員会",
-          "role": "理"
+          "name": "財政金融委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7014002.htm"
@@ -3132,11 +2731,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -3146,6 +2742,10 @@
         {
           "name": "国家基本政策委員会",
           "role": "長"
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
         },
         {
           "name": "憲法審査会",
@@ -3167,23 +2767,16 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "農林水産委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
+          "name": "国土交通委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "国家基本政策委員会",
           "role": ""
         }
       ],
@@ -3202,19 +2795,20 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "法務委員会",
-          "role": "長"
+          "role": "理"
         },
         {
-          "name": "国際問題に関する調査会",
+          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -3233,11 +2827,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -3245,7 +2836,15 @@
           "role": "理"
         },
         {
-          "name": "予算委員会",
+          "name": "国家基本政策委員会",
+          "role": ""
+        },
+        {
+          "name": "情報監視審査会",
+          "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
           "role": ""
         }
       ],
@@ -3264,23 +2863,12 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "総務委員会",
-          "role": ""
-        },
-        {
-          "name": "行政監視委員会",
-          "role": ""
-        },
-        {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": ""
         }
       ],
@@ -3299,23 +2887,16 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "総務委員会",
-          "role": "理"
+          "name": "経済産業委員会",
+          "role": ""
         },
         {
           "name": "国際問題に関する調査会",
-          "role": "理"
-        },
-        {
-          "name": "情報監視審査会",
           "role": ""
         }
       ],
@@ -3334,24 +2915,17 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "内閣委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
-          "role": "理"
+          "name": "国家基本政策委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016010.htm"
@@ -3369,19 +2943,12 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "農林水産委員会",
-          "role": ""
-        },
-        {
-          "name": "行政監視委員会",
           "role": ""
         },
         {
@@ -3408,20 +2975,25 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2025
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": "長"
+          "role": ""
         },
         {
           "name": "行政監視委員会",
           "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016012.htm"
@@ -3439,15 +3011,12 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "外交防衛委員会",
+          "name": "財政金融委員会",
           "role": ""
         }
       ],
@@ -3466,11 +3035,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -3479,6 +3045,10 @@
         },
         {
           "name": "議院運営委員会",
+          "role": "理"
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": "理"
         },
         {
@@ -3501,24 +3071,21 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2024
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "総務委員会",
+          "name": "内閣委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
-          "role": ""
+          "name": "議院運営委員会",
+          "role": "理"
         },
         {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
-          "role": "長"
+          "name": "憲法審査会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016015.htm"
@@ -3536,23 +3103,16 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "法務委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
+          "name": "外交防衛委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "国家基本政策委員会",
           "role": ""
         }
       ],
@@ -3571,16 +3131,13 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "経済産業委員会",
-          "role": "理"
+          "name": "国土交通委員会",
+          "role": "長"
         },
         {
           "name": "行政監視委員会",
@@ -3606,16 +3163,25 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "内閣委員会",
+          "name": "総務委員会",
+          "role": "理"
+        },
+        {
+          "name": "議院運営委員会",
           "role": ""
+        },
+        {
+          "name": "北朝鮮による拉致問題等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016019.htm"
@@ -3633,19 +3199,24 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "外交防衛委員会",
-          "role": "長"
+          "name": "厚生労働委員会",
+          "role": "理"
         },
         {
-          "name": "行政監視委員会",
+          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "国民生活・経済に関する調査会",
           "role": ""
         }
       ],
@@ -3664,28 +3235,13 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
-          "role": ""
-        },
-        {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
-          "role": "理"
-        },
-        {
-          "name": "北朝鮮による拉致問題等に関する特別委員会",
-          "role": ""
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016021.htm"
@@ -3703,20 +3259,17 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "農林水産委員会",
+          "name": "財政金融委員会",
           "role": ""
         },
         {
-          "name": "議院運営委員会",
-          "role": "理"
+          "name": "国家基本政策委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016022.htm"
@@ -3734,23 +3287,20 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "内閣委員会",
-          "role": "理"
+          "name": "総務委員会",
+          "role": "長"
         },
         {
-          "name": "予算委員会",
+          "name": "こども・子育て・若者活躍に関する特別委員会",
           "role": ""
         },
         {
-          "name": "政治倫理審査会",
+          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -3769,11 +3319,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -3800,11 +3347,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -3816,7 +3360,7 @@
           "role": ""
         },
         {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": ""
         }
       ],
@@ -3835,19 +3379,16 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "経済産業委員会",
-          "role": "長"
+          "name": "厚生労働委員会",
+          "role": ""
         },
         {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "name": "予算委員会",
           "role": ""
         }
       ],
@@ -3866,11 +3407,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -3893,19 +3431,16 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "農林水産委員会",
-          "role": "長"
+          "role": ""
         },
         {
-          "name": "決算委員会",
+          "name": "国家基本政策委員会",
           "role": ""
         }
       ],
@@ -3924,11 +3459,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -3937,6 +3469,10 @@
         },
         {
           "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
         },
         {
@@ -3959,19 +3495,16 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "国土交通委員会",
-          "role": "理"
+          "name": "外交防衛委員会",
+          "role": "長"
         },
         {
-          "name": "北朝鮮による拉致問題等に関する特別委員会",
+          "name": "国民生活・経済に関する調査会",
           "role": ""
         }
       ],
@@ -3990,11 +3523,8 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -4002,16 +3532,12 @@
           "role": ""
         },
         {
-          "name": "決算委員会",
-          "role": "理"
-        },
-        {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "name": "行政監視委員会",
           "role": ""
         },
         {
-          "name": "国民生活・経済に関する調査会",
-          "role": "理"
+          "name": "政治改革に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016037.htm"
@@ -4029,11 +3555,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -4064,15 +3587,16 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2016,
-        2022
-      ],
-      "firstElected": 2016,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "厚生労働委員会",
+          "role": ""
+        },
+        {
+          "name": "行政監視委員会",
           "role": ""
         },
         {
@@ -4095,28 +3619,17 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2017,
-        2022
-      ],
-      "firstElected": 2017,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "経済産業委員会",
+          "name": "法務委員会",
+          "role": "長"
+        },
+        {
+          "name": "国際問題に関する調査会",
           "role": ""
-        },
-        {
-          "name": "行政監視委員会",
-          "role": "理"
-        },
-        {
-          "name": "災害対策及び東日本大震災復興特別委員会",
-          "role": ""
-        },
-        {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
-          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7017001.htm"
@@ -4134,23 +3647,24 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "農林水産委員会",
-          "role": "理"
+          "name": "内閣委員会",
+          "role": ""
         },
         {
           "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "消費者問題に関する特別委員会",
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -4169,11 +3683,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4185,12 +3696,8 @@
           "role": ""
         },
         {
-          "name": "消費者問題に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "憲法審査会",
-          "role": "幹"
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "role": "理"
         },
         {
           "name": "情報監視審査会",
@@ -4212,20 +3719,17 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "法務委員会",
-          "role": "理"
+          "role": ""
         },
         {
-          "name": "北朝鮮による拉致問題等に関する特別委員会",
-          "role": ""
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "role": "長"
         },
         {
           "name": "憲法審査会",
@@ -4247,11 +3751,8 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4260,6 +3761,10 @@
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": ""
+        },
+        {
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
         }
       ],
@@ -4278,11 +3783,8 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4290,12 +3792,12 @@
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
-          "role": "理"
+          "name": "懲罰委員会",
+          "role": ""
         },
         {
-          "name": "憲法審査会",
-          "role": "幹"
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019008.htm"
@@ -4313,11 +3815,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4325,8 +3824,8 @@
           "role": ""
         },
         {
-          "name": "行政監視委員会",
-          "role": ""
+          "name": "議院運営委員会",
+          "role": "理"
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
@@ -4352,11 +3851,8 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4365,7 +3861,7 @@
         },
         {
           "name": "決算委員会",
-          "role": "理"
+          "role": ""
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
@@ -4387,15 +3883,12 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "文教科学委員会",
+          "name": "財政金融委員会",
           "role": ""
         },
         {
@@ -4403,7 +3896,11 @@
           "role": "理"
         },
         {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "name": "こども・子育て・若者活躍に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -4416,17 +3913,14 @@
       "nameKey": "木村英子",
       "yomi": "きむら　えいこ",
       "realName": "",
-      "group": "れ新",
-      "groupFull": "れいわ新選組",
+      "group": "い党",
+      "groupFull": "いのちの党",
       "district": "比例",
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4453,24 +3947,21 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "総務委員会",
+          "name": "内閣委員会",
           "role": "理"
-        },
-        {
-          "name": "決算委員会",
-          "role": ""
         },
         {
           "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-          "role": "理"
+          "role": ""
+        },
+        {
+          "name": "憲法審査会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019016.htm"
@@ -4488,27 +3979,24 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "文教科学委員会",
-          "role": "長"
-        },
-        {
-          "name": "災害対策及び東日本大震災復興特別委員会",
+          "name": "法務委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "予算委員会",
+          "role": "理"
+        },
+        {
+          "name": "消費者問題に関する特別委員会",
           "role": ""
         },
         {
-          "name": "政治倫理審査会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -4527,11 +4015,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4539,11 +4024,11 @@
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
-          "role": ""
+          "name": "予算委員会",
+          "role": "理"
         },
         {
-          "name": "北朝鮮による拉致問題等に関する特別委員会",
+          "name": "消費者問題に関する特別委員会",
           "role": ""
         }
       ],
@@ -4562,16 +4047,13 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "内閣委員会",
-          "role": ""
+          "name": "文教科学委員会",
+          "role": "長"
         },
         {
           "name": "政治改革に関する特別委員会",
@@ -4597,11 +4079,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4609,8 +4088,16 @@
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
-          "role": "長"
+          "name": "議院運営委員会",
+          "role": "理"
+        },
+        {
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019021.htm"
@@ -4628,11 +4115,8 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4646,10 +4130,6 @@
         {
           "name": "国際問題に関する調査会",
           "role": "長"
-        },
-        {
-          "name": "憲法審査会",
-          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019023.htm"
@@ -4667,23 +4147,20 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "外交防衛委員会",
-          "role": ""
-        },
-        {
-          "name": "行政監視委員会",
           "role": "理"
         },
         {
-          "name": "憲法審査会",
+          "name": "議院運営委員会",
+          "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
           "role": ""
         }
       ],
@@ -4702,19 +4179,20 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": "理"
+          "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "行政監視委員会",
+          "role": "長"
+        },
+        {
+          "name": "消費者問題に関する特別委員会",
           "role": ""
         }
       ],
@@ -4733,15 +4211,16 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "財政金融委員会",
+          "name": "内閣委員会",
+          "role": "理"
+        },
+        {
+          "name": "決算委員会",
           "role": ""
         },
         {
@@ -4764,11 +4243,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4776,7 +4252,7 @@
           "role": ""
         },
         {
-          "name": "議院運営委員会",
+          "name": "予算委員会",
           "role": "理"
         },
         {
@@ -4799,20 +4275,21 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "内閣委員会",
+          "name": "法務委員会",
+          "role": ""
+        },
+        {
+          "name": "予算委員会",
           "role": ""
         },
         {
           "name": "沖縄・北方問題及び地方に関する特別委員会",
-          "role": ""
+          "role": "理"
         },
         {
           "name": "こども・子育て・若者活躍に関する特別委員会",
@@ -4834,11 +4311,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -4861,20 +4335,17 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": ""
+          "role": "理"
         },
         {
-          "name": "行政監視委員会",
-          "role": "長"
+          "name": "議院運営委員会",
+          "role": ""
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
@@ -4896,24 +4367,25 @@
       "districtType": "比例",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": ""
+          "role": "理"
         },
         {
-          "name": "予算委員会",
-          "role": "理"
+          "name": "議院運営委員会",
+          "role": ""
         },
         {
           "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": "理"
         },
         {
           "name": "資源エネルギー・持続可能社会に関する調査会",
@@ -4935,24 +4407,21 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2025
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "農林水産委員会",
+          "role": "理"
+        },
+        {
+          "name": "災害対策及び東日本大震災復興特別委員会",
           "role": ""
         },
         {
-          "name": "議院運営委員会",
+          "name": "資源エネルギー・持続可能社会に関する調査会",
           "role": ""
-        },
-        {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
-          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019040.htm"
@@ -4970,28 +4439,25 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2019,
-        2022
-      ],
-      "firstElected": 2019,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "財政金融委員会",
-          "role": "理"
+          "role": ""
         },
         {
-          "name": "懲罰委員会",
+          "name": "決算委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
           "name": "憲法審査会",
-          "role": ""
-        },
-        {
-          "name": "政治倫理審査会",
-          "role": ""
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019042.htm"
@@ -5009,11 +4475,8 @@
       "districtType": "選挙区",
       "electionCount": 2,
       "electionNote": "",
-      "electionYears": [
-        2021,
-        2025
-      ],
-      "firstElected": 2021,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -5025,7 +4488,7 @@
           "role": "理"
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": ""
         }
       ],
@@ -5044,10 +4507,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5055,11 +4516,7 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
-          "role": "理"
-        },
-        {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "name": "国民生活・経済に関する調査会",
           "role": ""
         }
       ],
@@ -5078,31 +4535,17 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "文教科学委員会",
-          "role": "理"
-        },
-        {
-          "name": "行政監視委員会",
           "role": ""
         },
         {
-          "name": "消費者問題に関する特別委員会",
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": ""
-        },
-        {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
-          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022003.htm"
@@ -5120,10 +4563,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5131,15 +4572,7 @@
           "role": ""
         },
         {
-          "name": "行政監視委員会",
-          "role": ""
-        },
-        {
           "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "消費者問題に関する特別委員会",
           "role": ""
         }
       ],
@@ -5158,10 +4591,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5173,7 +4604,7 @@
           "role": ""
         },
         {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "name": "政治改革に関する特別委員会",
           "role": ""
         }
       ],
@@ -5192,22 +4623,24 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "財政金融委員会",
-          "role": "理"
-        },
-        {
-          "name": "決算委員会",
+          "name": "内閣委員会",
           "role": ""
         },
         {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -5226,19 +4659,17 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "外交防衛委員会",
+          "name": "国土交通委員会",
           "role": ""
         },
         {
-          "name": "議院運営委員会",
-          "role": "理"
+          "name": "行政監視委員会",
+          "role": ""
         },
         {
           "name": "政治改革に関する特別委員会",
@@ -5246,6 +4677,10 @@
         },
         {
           "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -5264,14 +4699,28 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "経済産業委員会",
+          "role": "理"
+        },
+        {
+          "name": "決算委員会",
+          "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -5290,14 +4739,12 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "内閣委員会",
+          "name": "総務委員会",
           "role": ""
         },
         {
@@ -5305,8 +4752,12 @@
           "role": ""
         },
         {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
-          "role": "理"
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "政治倫理審査会",
+          "role": "幹"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022009.htm"
@@ -5324,10 +4775,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5335,16 +4784,12 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "議院運営委員会",
           "role": "理"
         },
         {
           "name": "政治改革に関する特別委員会",
           "role": ""
-        },
-        {
-          "name": "消費者問題に関する特別委員会",
-          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022010.htm"
@@ -5362,14 +4807,24 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "総務委員会",
+          "name": "外交防衛委員会",
+          "role": "理"
+        },
+        {
+          "name": "決算委員会",
+          "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "国際問題に関する調査会",
           "role": ""
         }
       ],
@@ -5388,22 +4843,16 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "文教科学委員会",
-          "role": "理"
-        },
-        {
-          "name": "行政監視委員会",
+          "name": "総務委員会",
           "role": ""
         },
         {
-          "name": "政治倫理審査会",
+          "name": "災害対策及び東日本大震災復興特別委員会",
           "role": ""
         }
       ],
@@ -5422,10 +4871,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5448,10 +4895,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5459,7 +4904,15 @@
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
+          "name": "予算委員会",
+          "role": "理"
+        },
+        {
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費者問題に関する特別委員会",
           "role": ""
         }
       ],
@@ -5478,10 +4931,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5494,6 +4945,14 @@
         },
         {
           "name": "消費者問題に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -5512,10 +4971,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5523,16 +4980,12 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "決算委員会",
           "role": ""
         },
         {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "国際問題に関する調査会",
-          "role": "理"
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022017.htm"
@@ -5550,10 +5003,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5565,16 +5016,20 @@
           "role": "理"
         },
         {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
           "name": "北朝鮮による拉致問題等に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": "理"
         },
         {
           "name": "国民生活・経済に関する調査会",
           "role": "理"
-        },
-        {
-          "name": "憲法審査会",
-          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022018.htm"
@@ -5592,10 +5047,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5603,11 +5056,11 @@
           "role": ""
         },
         {
-          "name": "決算委員会",
+          "name": "消費者問題に関する特別委員会",
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
+          "name": "国民生活・経済に関する調査会",
           "role": ""
         }
       ],
@@ -5626,10 +5079,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5668,10 +5119,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5679,12 +5128,16 @@
           "role": ""
         },
         {
-          "name": "消費者問題に関する特別委員会",
+          "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "国民生活・経済に関する調査会",
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": "理"
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022021.htm"
@@ -5702,14 +5155,12 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "財政金融委員会",
+          "name": "厚生労働委員会",
           "role": ""
         },
         {
@@ -5717,8 +5168,8 @@
           "role": ""
         },
         {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
-          "role": "理"
+          "name": "国際問題に関する調査会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022023.htm"
@@ -5736,22 +5187,20 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "経済産業委員会",
+          "name": "財政金融委員会",
           "role": "理"
         },
         {
-          "name": "議院運営委員会",
+          "name": "政治改革に関する特別委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": "理"
         }
       ],
@@ -5770,15 +5219,17 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "国土交通委員会",
-          "role": "長"
+          "name": "外交防衛委員会",
+          "role": ""
+        },
+        {
+          "name": "予算委員会",
+          "role": "理"
         },
         {
           "name": "憲法審査会",
@@ -5794,16 +5245,14 @@
       "nameKey": "天畠大輔",
       "yomi": "てんばた　だいすけ",
       "realName": "",
-      "group": "れ新",
-      "groupFull": "れいわ新選組",
+      "group": "い党",
+      "groupFull": "いのちの党",
       "district": "比例",
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5830,23 +5279,21 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "内閣委員会",
-          "role": "理"
-        },
-        {
-          "name": "決算委員会",
+          "name": "国土交通委員会",
           "role": ""
         },
         {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "name": "予算委員会",
           "role": "理"
+        },
+        {
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022027.htm"
@@ -5864,10 +5311,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5875,8 +5320,16 @@
           "role": ""
         },
         {
+          "name": "予算委員会",
+          "role": "理"
+        },
+        {
           "name": "こども・子育て・若者活躍に関する特別委員会",
           "role": ""
+        },
+        {
+          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022028.htm"
@@ -5894,10 +5347,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -5928,14 +5379,24 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "国土交通委員会",
+          "name": "環境委員会",
+          "role": "理"
+        },
+        {
+          "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "国民生活・経済に関する調査会",
           "role": ""
         }
       ],
@@ -5954,23 +5415,17 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "総務委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
+          "name": "厚生労働委員会",
           "role": ""
         },
         {
           "name": "消費者問題に関する特別委員会",
-          "role": "理"
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022031.htm"
@@ -5988,27 +5443,17 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "総務委員会",
-          "role": "理"
-        },
-        {
-          "name": "決算委員会",
+          "name": "外交防衛委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
-          "role": "理"
-        },
-        {
           "name": "国際問題に関する調査会",
-          "role": "理"
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022033.htm"
@@ -6026,27 +5471,13 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "財政金融委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
-          "role": ""
-        },
-        {
-          "name": "政治改革に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-          "role": "理"
+          "name": "農林水産委員会",
+          "role": "長"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022034.htm"
@@ -6064,26 +5495,24 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "財政金融委員会",
-          "role": "理"
+          "role": ""
+        },
+        {
+          "name": "行政監視委員会",
+          "role": ""
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
           "role": "理"
         },
         {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-          "role": "理"
-        },
-        {
-          "name": "国民生活・経済に関する調査会",
+          "name": "国際問題に関する調査会",
           "role": ""
         }
       ],
@@ -6102,18 +5531,16 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "経済産業委員会",
+          "name": "文教科学委員会",
           "role": "理"
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
+          "name": "政治改革に関する特別委員会",
           "role": ""
         },
         {
@@ -6136,18 +5563,12 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "環境委員会",
-          "role": ""
-        },
-        {
-          "name": "議院運営委員会",
           "role": ""
         },
         {
@@ -6174,10 +5595,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -6191,10 +5610,6 @@
         {
           "name": "消費者問題に関する特別委員会",
           "role": "理"
-        },
-        {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
-          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022039.htm"
@@ -6212,19 +5627,25 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "農林水産委員会",
+          "name": "文教科学委員会",
+          "role": "理"
+        },
+        {
+          "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
+          "name": "災害対策及び東日本大震災復興特別委員会",
           "role": ""
+        },
+        {
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "role": "理"
         },
         {
           "name": "こども・子育て・若者活躍に関する特別委員会",
@@ -6246,10 +5667,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -6288,30 +5707,16 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "環境委員会",
-          "role": "理"
-        },
-        {
-          "name": "予算委員会",
+          "name": "外交防衛委員会",
           "role": ""
         },
         {
           "name": "北朝鮮による拉致問題等に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "国際問題に関する調査会",
-          "role": "理"
-        },
-        {
-          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -6330,19 +5735,25 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2022
-      ],
-      "firstElected": 2022,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
-          "name": "外交防衛委員会",
+          "name": "農林水産委員会",
+          "role": ""
+        },
+        {
+          "name": "予算委員会",
           "role": ""
         },
         {
           "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": ""
+        },
+        {
+          "name": "消費者問題に関する特別委員会",
+          "role": "理"
         },
         {
           "name": "憲法審査会",
@@ -6364,10 +5775,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2023
-      ],
-      "firstElected": 2023,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
@@ -6390,10 +5799,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6401,11 +5808,11 @@
           "role": ""
         },
         {
-          "name": "議院運営委員会",
+          "name": "決算委員会",
           "role": ""
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "災害対策及び東日本大震災復興特別委員会",
           "role": ""
         },
         {
@@ -6428,10 +5835,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6462,14 +5867,16 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "国土交通委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -6488,10 +5895,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6522,10 +5927,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6533,7 +5936,7 @@
           "role": ""
         },
         {
-          "name": "消費者問題に関する特別委員会",
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": ""
         },
         {
@@ -6550,32 +5953,18 @@
       "nameKey": "泉房穂",
       "yomi": "いずみ　ふさほ",
       "realName": "",
-      "group": "立憲",
-      "groupFull": "立憲民主・無所属",
+      "group": "無所属",
+      "groupFull": "各派に属しない議員",
       "district": "兵庫",
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "法務委員会",
-          "role": ""
-        },
-        {
-          "name": "行政監視委員会",
-          "role": ""
-        },
-        {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "国民生活・経済に関する調査会",
+          "name": "経済産業委員会",
           "role": ""
         }
       ],
@@ -6588,16 +5977,14 @@
       "nameKey": "伊勢崎賢治",
       "yomi": "いせざき　けんじ",
       "realName": "",
-      "group": "れ新",
-      "groupFull": "れいわ新選組",
+      "group": "い党",
+      "groupFull": "いのちの党",
       "district": "比例",
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6632,22 +6019,20 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "環境委員会",
+          "name": "文教科学委員会",
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
-          "role": "理"
+          "name": "決算委員会",
+          "role": ""
         },
         {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": ""
         }
       ],
@@ -6666,10 +6051,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6682,6 +6065,10 @@
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -6708,22 +6095,20 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "財政金融委員会",
+          "name": "内閣委員会",
+          "role": "理"
+        },
+        {
+          "name": "行政監視委員会",
           "role": ""
         },
         {
-          "name": "決算委員会",
-          "role": ""
-        },
-        {
-          "name": "消費者問題に関する特別委員会",
+          "name": "国民生活・経済に関する調査会",
           "role": ""
         }
       ],
@@ -6736,16 +6121,14 @@
       "nameKey": "奥田ふみよ",
       "yomi": "おくだ　ふみよ",
       "realName": "遠藤　芙美代",
-      "group": "れ新",
-      "groupFull": "れいわ新選組",
+      "group": "い党",
+      "groupFull": "いのちの党",
       "district": "比例",
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6776,10 +6159,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6814,22 +6195,24 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "総務委員会",
+          "role": "理"
+        },
+        {
+          "name": "国家基本政策委員会",
           "role": ""
         },
         {
-          "name": "議院運営委員会",
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
         },
         {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "name": "政治倫理審査会",
           "role": ""
         }
       ],
@@ -6848,10 +6231,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6859,12 +6240,12 @@
           "role": ""
         },
         {
-          "name": "決算委員会",
-          "role": ""
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+          "role": "理"
         },
         {
           "name": "資源エネルギー・持続可能社会に関する調査会",
-          "role": "理"
+          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025015.htm"
@@ -6882,10 +6263,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6893,11 +6272,15 @@
           "role": "理"
         },
         {
-          "name": "政治改革に関する特別委員会",
+          "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "国民生活・経済に関する調査会",
+          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -6916,10 +6299,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -6927,7 +6308,7 @@
           "role": ""
         },
         {
-          "name": "決算委員会",
+          "name": "行政監視委員会",
           "role": ""
         },
         {
@@ -6958,18 +6339,16 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "厚生労働委員会",
+          "name": "経済産業委員会",
           "role": ""
         },
         {
-          "name": "議院運営委員会",
+          "name": "決算委員会",
           "role": ""
         },
         {
@@ -6977,7 +6356,7 @@
           "role": ""
         },
         {
-          "name": "国民生活・経済に関する調査会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         }
       ],
@@ -6996,10 +6375,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7007,7 +6384,11 @@
           "role": "理"
         },
         {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "name": "議院運営委員会",
+          "role": ""
+        },
+        {
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": ""
         },
         {
@@ -7030,10 +6411,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7064,10 +6443,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7102,10 +6479,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7118,7 +6493,7 @@
         },
         {
           "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-          "role": ""
+          "role": "理"
         },
         {
           "name": "資源エネルギー・持続可能社会に関する調査会",
@@ -7140,18 +6515,16 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "内閣委員会",
-          "role": ""
+          "name": "文教科学委員会",
+          "role": "理"
         },
         {
-          "name": "予算委員会",
+          "name": "決算委員会",
           "role": ""
         },
         {
@@ -7178,10 +6551,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7190,7 +6561,7 @@
         },
         {
           "name": "国家基本政策委員会",
-          "role": ""
+          "role": "理"
         },
         {
           "name": "消費者問題に関する特別委員会",
@@ -7216,22 +6587,24 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "国土交通委員会",
-          "role": "理"
-        },
-        {
-          "name": "行政監視委員会",
           "role": ""
         },
         {
+          "name": "議院運営委員会",
+          "role": "理"
+        },
+        {
           "name": "政治改革に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -7250,10 +6623,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7266,6 +6637,10 @@
         },
         {
           "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -7288,14 +6663,20 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "環境委員会",
+          "role": ""
+        },
+        {
+          "name": "行政監視委員会",
+          "role": ""
+        },
+        {
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": ""
         },
         {
@@ -7318,10 +6699,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7352,10 +6731,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7363,12 +6740,12 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "議院運営委員会",
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
-          "role": "理"
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
+          "role": ""
         },
         {
           "name": "憲法審査会",
@@ -7390,10 +6767,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7402,6 +6777,10 @@
         },
         {
           "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -7424,14 +6803,16 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "厚生労働委員会",
+          "role": ""
+        },
+        {
+          "name": "行政監視委員会",
           "role": ""
         },
         {
@@ -7454,18 +6835,12 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "環境委員会",
-          "role": ""
-        },
-        {
-          "name": "消費者問題に関する特別委員会",
           "role": ""
         },
         {
@@ -7488,10 +6863,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7526,10 +6899,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7541,7 +6912,7 @@
           "role": ""
         },
         {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
         },
         {
@@ -7564,10 +6935,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7575,12 +6944,12 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "行政監視委員会",
           "role": ""
         },
         {
           "name": "北朝鮮による拉致問題等に関する特別委員会",
-          "role": ""
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025035.htm"
@@ -7598,22 +6967,24 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "内閣委員会",
-          "role": ""
+          "name": "国土交通委員会",
+          "role": "理"
         },
         {
-          "name": "決算委員会",
+          "name": "予算委員会",
           "role": ""
         },
         {
           "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -7632,10 +7003,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7648,6 +7017,10 @@
         },
         {
           "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -7674,10 +7047,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7712,10 +7083,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7746,10 +7115,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7757,7 +7124,15 @@
           "role": ""
         },
         {
+          "name": "予算委員会",
+          "role": ""
+        },
+        {
           "name": "政治改革に関する特別委員会",
+          "role": "理"
+        },
+        {
+          "name": "情報監視審査会",
           "role": ""
         }
       ],
@@ -7776,18 +7151,16 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "法務委員会",
-          "role": ""
+          "role": "理"
         },
         {
-          "name": "行政監視委員会",
+          "name": "議院運営委員会",
           "role": ""
         },
         {
@@ -7810,10 +7183,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7822,7 +7193,7 @@
         },
         {
           "name": "予算委員会",
-          "role": ""
+          "role": "理"
         },
         {
           "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
@@ -7844,10 +7215,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7859,11 +7228,15 @@
           "role": ""
         },
         {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
           "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
           "role": ""
         },
         {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -7886,22 +7259,12 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "厚生労働委員会",
-          "role": ""
-        },
-        {
-          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "国際問題に関する調査会",
+          "name": "環境委員会",
           "role": ""
         }
       ],
@@ -7920,10 +7283,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7931,7 +7292,7 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "行政監視委員会",
           "role": ""
         },
         {
@@ -7954,10 +7315,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -7966,6 +7325,10 @@
         },
         {
           "name": "議院運営委員会",
+          "role": ""
+        },
+        {
+          "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
           "role": ""
         }
       ],
@@ -7984,27 +7347,21 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "環境委員会",
+          "name": "厚生労働委員会",
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "行政監視委員会",
           "role": ""
         },
         {
-          "name": "こども・子育て・若者活躍に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "憲法審査会",
-          "role": ""
+          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025047.htm"
@@ -8022,10 +7379,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8033,16 +7388,20 @@
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
+          "name": "予算委員会",
+          "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
           "name": "国際問題に関する調査会",
           "role": "理"
-        },
-        {
-          "name": "憲法審査会",
-          "role": ""
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025048.htm"
@@ -8060,22 +7419,28 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "農林水産委員会",
-          "role": "理"
+          "role": ""
         },
         {
           "name": "議院運営委員会",
           "role": ""
         },
         {
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": ""
+        },
+        {
           "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費者問題に関する特別委員会",
           "role": ""
         },
         {
@@ -8098,10 +7463,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8114,6 +7477,10 @@
         },
         {
           "name": "資源エネルギー・持続可能社会に関する調査会",
+          "role": ""
+        },
+        {
+          "name": "憲法審査会",
           "role": ""
         }
       ],
@@ -8132,23 +7499,21 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "国土交通委員会",
+          "name": "経済産業委員会",
+          "role": "理"
+        },
+        {
+          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
         },
         {
-          "name": "予算委員会",
-          "role": ""
-        },
-        {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-          "role": ""
+          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025051.htm"
@@ -8166,10 +7531,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8185,8 +7548,8 @@
           "role": ""
         },
         {
-          "name": "国際問題に関する調査会",
-          "role": ""
+          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "role": "理"
         }
       ],
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025052.htm"
@@ -8204,10 +7567,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8215,8 +7576,16 @@
           "role": ""
         },
         {
-          "name": "資源エネルギー・持続可能社会に関する調査会",
+          "name": "予算委員会",
           "role": ""
+        },
+        {
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費者問題に関する特別委員会",
+          "role": "理"
         },
         {
           "name": "憲法審査会",
@@ -8238,10 +7607,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8254,6 +7621,10 @@
         },
         {
           "name": "北朝鮮による拉致問題等に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -8276,19 +7647,21 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "文教科学委員会",
+          "name": "法務委員会",
           "role": ""
         },
         {
           "name": "行政監視委員会",
           "role": ""
+        },
+        {
+          "name": "災害対策及び東日本大震災復興特別委員会",
+          "role": "理"
         },
         {
           "name": "国民生活・経済に関する調査会",
@@ -8310,18 +7683,12 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
           "name": "厚生労働委員会",
-          "role": ""
-        },
-        {
-          "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": ""
         },
         {
@@ -8352,14 +7719,12 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "文教科学委員会",
+          "name": "農林水産委員会",
           "role": ""
         },
         {
@@ -8367,7 +7732,7 @@
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -8394,10 +7759,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8420,10 +7783,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8431,15 +7792,15 @@
           "role": ""
         },
         {
-          "name": "予算委員会",
+          "name": "行政監視委員会",
           "role": ""
         },
         {
           "name": "こども・子育て・若者活躍に関する特別委員会",
-          "role": ""
+          "role": "理"
         },
         {
-          "name": "憲法審査会",
+          "name": "国民生活・経済に関する調査会",
           "role": ""
         }
       ],
@@ -8458,10 +7819,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8469,12 +7828,12 @@
           "role": ""
         },
         {
-          "name": "国家基本政策委員会",
-          "role": ""
-        },
-        {
           "name": "沖縄・北方問題及び地方に関する特別委員会",
           "role": "理"
+        },
+        {
+          "name": "国際問題に関する調査会",
+          "role": ""
         },
         {
           "name": "憲法審査会",
@@ -8496,10 +7855,8 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8530,18 +7887,16 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
-          "name": "国土交通委員会",
+          "name": "法務委員会",
           "role": ""
         },
         {
-          "name": "議院運営委員会",
+          "name": "行政監視委員会",
           "role": ""
         },
         {
@@ -8572,10 +7927,8 @@
       "districtType": "選挙区",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2031-07-28",
       "committees": [
         {
@@ -8587,7 +7940,11 @@
           "role": ""
         },
         {
-          "name": "災害対策及び東日本大震災復興特別委員会",
+          "name": "政治改革に関する特別委員会",
+          "role": ""
+        },
+        {
+          "name": "消費税・支援金法案に関する特別委員会",
           "role": ""
         },
         {
@@ -8614,22 +7971,20 @@
       "districtType": "比例",
       "electionCount": 1,
       "electionNote": "",
-      "electionYears": [
-        2025
-      ],
-      "firstElected": 2025,
+      "electionYears": [],
+      "firstElected": null,
       "termEnd": "2028-07-25",
       "committees": [
         {
           "name": "経済産業委員会",
+          "role": "理"
+        },
+        {
+          "name": "予算委員会",
           "role": ""
         },
         {
-          "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-          "role": ""
-        },
-        {
-          "name": "国民生活・経済に関する調査会",
+          "name": "こども・子育て・若者活躍に関する特別委員会",
           "role": ""
         }
       ],
@@ -9326,7 +8681,7 @@
       "nameKey": "泉健太",
       "yomi": "いずみ　けんた",
       "realName": "",
-      "group": "中道",
+      "group": "志士",
       "groupFull": "",
       "district": "京都3",
       "districtType": "小選挙区",
@@ -10352,7 +9707,7 @@
       "nameKey": "緒方林太郎",
       "yomi": "おがた　りんたろう",
       "realName": "",
-      "group": "無",
+      "group": "志士",
       "groupFull": "",
       "district": "福岡9",
       "districtType": "小選挙区",
@@ -17393,25 +16748,6 @@
       "termEnd": "",
       "committees": [],
       "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/461.html"
-    },
-    {
-      "id": "shu-462",
-      "house": "衆",
-      "name": "渡辺　孝一",
-      "nameKey": "渡辺孝一",
-      "yomi": "わたなべ　こういち",
-      "realName": "",
-      "group": "自民",
-      "groupFull": "",
-      "district": "北海道",
-      "districtType": "比例",
-      "electionCount": 5,
-      "electionNote": "",
-      "electionYears": [],
-      "firstElected": null,
-      "termEnd": "",
-      "committees": [],
-      "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/462.html"
     },
     {
       "id": "shu-463",
