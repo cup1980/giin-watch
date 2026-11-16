@@ -34,6 +34,22 @@ stage4_build_site_data.py
   - 母集団が5人未満なら null（画面では「—」表示）
   - その期間に活動記録が全く無い議員は母集団から除外する。
     含めると分布が押し下げられ、活動している議員の順位が実態より高く出るため。
+
+【政府側（govSide）は比較の母集団から外す】
+  大臣・副大臣・政務官は答弁する側で、質疑に立つ機会がそもそも無い。
+  同期比較に含めると「質疑0回＝下位」と読めてしまい、中央値も不当に下がる。
+  答弁が GOV_MIN_ANSWERS 回以上あり、かつ質疑より多い議員を政府側とみなして
+  cohort / party の順位計算から除き、画面では「答弁側」と明示する。
+  （役職名簿ではなく発言記録からの判定。期間の途中で就任・退任した議員は
+    発言の多い側に寄る。）
+
+【会派内での位置（partyPercentile）】
+  質疑時間は会派の議席数に応じて配分され、野党に厚い。そのため当選回数だけで
+  比べると「野党＝上位、与党＝下位」に固まる。同じ院・同じ会派の中での順位を
+  併記して、配分の違いに左右されない見方を補う。
+
+【会派の表示名（party）】
+  衆参で略称が異なる同一政党を、表示・絞り込み用に揃える（group は原表記のまま残す）。
 """
 
 import json
@@ -49,7 +65,21 @@ MASTER = DATA / "members_master.json"
 INDEX = DATA / "speech_index.json"
 OUT = DATA / "site_data.json"
 
-MIN_COHORT = 5   # 同期比較に必要な最小人数
+SNAP_INDEX = DATA / "snapshots" / "index.json"
+
+MIN_COHORT = 5        # 同期比較・会派内比較に必要な最小人数
+GOV_MIN_ANSWERS = 5   # これ以上の答弁があり質疑より多ければ政府側とみなす
+
+# 衆参で略称が異なる同一政党の表示名を揃える（左: 名簿の略称 → 右: 表示名）
+PARTY_ALIAS = {"民主": "国民", "みら": "みらい", "無": "無所属"}
+
+
+def percentile_of(val, vals):
+    """vals の中で val より小さい値の割合（0〜100）。"""
+    n = len(vals)
+    if n <= 1:
+        return 50
+    return round(sum(1 for v in vals if v < val) / (n - 1) * 100)
 
 
 def load(p):
@@ -58,7 +88,7 @@ def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def build_period(master, period):
+def build_period(master, period, with_party=True):
     """1期間ぶんの議員データを組み立てる。"""
     sp = load(DATA / period["file"])
     stats = {m["id"]: m for m in sp["members"]}
@@ -69,9 +99,13 @@ def build_period(master, period):
         q = s.get("questionCount", 0)
         a = s.get("answerCount", 0)
         p_ = s.get("procedureCount", 0)
+        gov = a >= GOV_MIN_ANSWERS and a > q
+        sittings = s.get("recentSittings")
         rows.append({
             "id": m["id"], "name": m["name"], "house": m["house"],
             "group": m["group"], "groupFull": m.get("groupFull", ""),
+            "party": PARTY_ALIAS.get(m["group"], m["group"]),
+            "govSide": gov,
             "district": m["district"], "districtType": m["districtType"],
             "electionCount": m["electionCount"],
             "firstElected": m.get("firstElected"),
@@ -81,7 +115,14 @@ def build_period(master, period):
             "questionChars": s.get("questionChars", 0),
             "meetings": s.get("meetings", []),
             "chairOf": s.get("chairOf", []),
-            "recentQuestions": s.get("recentQuestions", []),
+            # 会議単位の明細があればそちらを使い、発言単位の明細は重複するので持たない
+            "recentSittings": sittings,
+            "recentQuestions": [] if sittings else s.get("recentQuestions", []),
+            # 再収集後に入る指標（古い収集データでは None）
+            "questionDays": s.get("questionDays"),
+            "questionSittings": s.get("questionSittings"),
+            "monthly": s.get("monthly"),
+            "answerMonthly": s.get("answerMonthly"),
             # その期間に一切の記録が無い＝在職していなかった可能性が高い
             "active": (q + a + p_) > 0,
             # 未収集の指標（後のステージで埋める）
@@ -89,12 +130,14 @@ def build_period(master, period):
             "topics": None, "publicDistance": None,
             "cohortScore": None, "cohortPercentile": None,
             "cohortMedian": None, "cohortSize": None,
+            "partyPercentile": None, "partyRank": None,
+            "partyMedian": None, "partySize": None,
         })
 
     # ── 同期（同じ当選回数×同じ院）ごとに順位スコアを計算 ──
     cohorts = defaultdict(list)
     for r in rows:
-        if r["active"] and r["electionCount"] is not None:
+        if r["active"] and not r["govSide"] and r["electionCount"] is not None:
             cohorts[(r["house"], r["electionCount"])].append(r)
 
     cohort_meta = []
@@ -111,12 +154,29 @@ def build_period(master, period):
         if n < MIN_COHORT:
             continue
         for x in members:
-            below = sum(1 for v in vals if v < x["questionCount"])
-            pctl = round(below / (n - 1) * 100) if n > 1 else 50
+            pctl = percentile_of(x["questionCount"], vals)
             x["cohortPercentile"] = pctl
             x["cohortScore"] = pctl * 2 - 100   # -100〜+100
             x["cohortMedian"] = round(med, 1)
             x["cohortSize"] = n
+
+    # ── 同じ院・同じ会派の中での順位（質疑時間の配分差に左右されない見方） ──
+    parties = defaultdict(list)
+    for r in rows:
+        # 無所属は会派ではないので、まとめて順位を付けない
+        if r["active"] and not r["govSide"] and r["party"] != "無所属":
+            parties[(r["house"], r["party"])].append(r)
+    for members in parties.values():
+        n = len(members)
+        if not with_party or n < MIN_COHORT:
+            continue
+        vals = [x["questionCount"] for x in members]
+        med = round(statistics.median(vals), 1)
+        for x in members:
+            x["partyPercentile"] = percentile_of(x["questionCount"], vals)
+            x["partyRank"] = 1 + sum(1 for v in vals if v > x["questionCount"])
+            x["partyMedian"] = med
+            x["partySize"] = n
 
     return {
         "label": period["label"],
@@ -125,6 +185,9 @@ def build_period(master, period):
         "totalRecords": period.get("totalRecords", 0),
         "collectedAt": period.get("collectedAt", ""),
         "activeCount": sum(1 for r in rows if r["active"]),
+        "govSideCount": sum(1 for r in rows if r["govSide"]),
+        "hasSittings": any(r["recentSittings"] for r in rows),
+        "hasPartyRank": with_party,
         "formerMemberCount": len(sp.get("formerMembers", [])),
         "cohorts": cohort_meta,
         "members": rows,
@@ -138,12 +201,25 @@ def main():
     if not periods:
         sys.exit("収集済み期間がありません。先に collect-speech を実行してください。")
 
-    built = [build_period(master, p) for p in periods]
+    # 会派内比較は最新の期間だけ。名簿は「現在の所属」なので、過去の期間に当てはめると
+    # 当時は存在しなかった会派で順位を付けることになるため。
+    newest = max(p["dateFrom"] for p in periods)
+    built = [build_period(master, p, with_party=(p["dateFrom"] == newest)) for p in periods]
     # 新しい期間を既定表示にする
     built.sort(key=lambda x: x["dateFrom"], reverse=True)
 
+    # 議員名簿の時点（月次スナップショットの最新日付。無ければ空）
+    roster_as_of = ""
+    if SNAP_INDEX.exists():
+        try:
+            snaps = json.loads(SNAP_INDEX.read_text(encoding="utf-8")).get("snapshots", [])
+            roster_as_of = max((x.get("asOf", "") for x in snaps), default="")
+        except Exception:
+            pass
+
     OUT.write_text(json.dumps({
         "meta": {
+            "rosterAsOf": roster_as_of,
             "builtAt": datetime.now().astimezone().isoformat(timespec="seconds"),
             "memberCount": len(master),
             "defaultPeriod": built[0]["label"],

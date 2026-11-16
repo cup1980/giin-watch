@@ -2,6 +2,8 @@
 //
 // ビルド後に実行し、議員ごとの静的ページを物理ファイルとして生成する。
 //   dist/giin/{id}/index.html … 議員別ページ（title/description/OGP/canonical＋本文入り）
+//   dist/archive/{YYYY-MM-DD}/index.html           … 時点アーカイブの一覧
+//   dist/archive/{YYYY-MM-DD}/giin/{id}/index.html … 時点アーカイブの議員別ページ
 //   dist/sitemap.xml          … 全ページのサイトマップ
 //   dist/robots.txt
 //
@@ -13,20 +15,34 @@
 //
 // 実行: node scripts/prerender.mjs  （package.json の build に組み込み済みの想定）
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
-// 公開URL。独自ドメイン取得後はここを変更する（sitemap・canonicalに使われる）
-const ORIGIN = "https://giin-watch.vercel.app";
+// 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
+// 独自ドメイン取得後は、Vercelの環境変数 SITE_ORIGIN を設定するか、ここを変更する。
+const ORIGIN = (process.env.SITE_ORIGIN || "https://giin-watch-indol.vercel.app").replace(/\/$/, "");
 
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
 const tpl = readFileSync("dist/index.html", "utf8");
-const period = data.periods[0]; // 既定表示の期間（最新）で生成する
+let period = data.periods[0]; // 既定表示の期間（最新）で生成する。アーカイブ生成時に差し替える
+let base = "";                 // URLの接頭辞。アーカイブでは /archive/{日付}
+let asOfNote = "";             // タイトル等に付ける「（YYYY/MM/DD時点）」
 
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const fmt = (v) => (v == null ? "—" : Number(v).toLocaleString("ja-JP"));
+const partyOf = (m) => m.party || m.group;
+
+// 抜粋（静的ページ用に3件）。会議単位のデータがあれば各会議の先頭抜粋を使う。
+function excerptsOf(m) {
+  if (m.recentSittings && m.recentSittings.length) {
+    return m.recentSittings.slice(0, 3).filter((s) => (s.excerpts || []).length).map((s) => ({
+      date: s.date, meeting: s.meeting, excerpt: s.excerpts[0].excerpt, url: s.excerpts[0].url || s.url,
+    }));
+  }
+  return (m.recentQuestions || []).slice(0, 3);
+}
 
 function metaBlock({ title, desc, path }) {
   return [
@@ -47,7 +63,7 @@ function memberHtml(m) {
     m.cohortPercentile >= 60 ? "同期の中でやや多い" :
     m.cohortPercentile >= 40 ? "同期なみ" :
     m.cohortPercentile >= 20 ? "同期の中でやや少ない" : "同期の下位";
-  const qs = (m.recentQuestions || []).slice(0, 3).map((q) => `
+  const qs = excerptsOf(m).map((q) => `
     <section>
       <h3>${esc(q.date)}　${esc(q.meeting)}</h3>
       <p>${esc(q.excerpt)}</p>
@@ -55,48 +71,104 @@ function memberHtml(m) {
     </section>`).join("");
   return `
   <article>
-    <h1>${esc(m.name)}（${esc(m.group)}・${esc(m.house)}議院）の国会での発言記録</h1>
+    <h1>${esc(m.name)}（${esc(partyOf(m))}・${esc(m.house)}議院）の国会での発言記録${esc(asOfNote)}</h1>
     <p>選挙区：${esc(m.district)}（${esc(m.districtType)}）／当選${esc(m.electionCount)}回${m.firstElected ? `・初当選${esc(m.firstElected)}年` : ""}</p>
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}：
-       質疑${fmt(m.questionCount)}回、答弁${fmt(m.answerCount)}回、議事進行${fmt(m.procedureCount)}回。
-       ${band ? `質疑数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}回）。` : ""}</p>
+       質疑の発言${fmt(m.questionCount)}件${m.questionSittings != null ? `（${fmt(m.questionSittings)}回の会議）` : ""}、答弁${fmt(m.answerCount)}件、議事進行${fmt(m.procedureCount)}件。
+       ${m.govSide ? "この期間は政府の役職として答弁に立っているため、質疑数の比較の対象外。" : ""}
+       ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
+       ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
     <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本ページは公開情報を整理した非公式のものです。</p>
-    <p><a href="/">議員一覧へ</a></p>
+    ${base ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。会派・順位は当時のものです。<a href="/giin/${esc(m.id)}/">最新の情報を見る</a></p>` : ""}
+    <p><a href="${base}/">議員一覧へ</a></p>
   </article>`;
 }
 
 // ── トップページ：description と canonical を注入 ──
 const topDesc =
-  "国会議員712名の質疑・答弁を国会会議録から自動集計し、当選回数の近い議員どうしで比較できる非公式データベース。";
-let top = tpl.replace(
-  "</head>",
-  `${metaBlock({ title: "国会ウォッチ", desc: topDesc, path: "/" })}\n</head>`
-);
-writeFileSync("dist/index.html", top);
+  `国会議員${period.members.length}名の質疑・答弁を国会会議録から自動集計し、当選回数の近い議員どうし・同じ会派の議員どうしで比較できる非公式データベース。`;
 
-// ── 議員別ページ ──
-const urls = [`${ORIGIN}/`];
-let count = 0;
-for (const m of period.members) {
-  const title = `${m.name}（${m.group}・${m.house}議院）の国会質疑・発言記録 | 国会ウォッチ`;
-  const firstQ = (m.recentQuestions || [])[0];
-  const desc = (
-    `${m.name}の国会活動：質疑${fmt(m.questionCount)}回・答弁${fmt(m.answerCount)}回` +
-    `（${period.dateFrom}〜${period.dateUntil}）。` +
-    (firstQ ? `${firstQ.meeting}での質疑ほか。` : "")
-  ).slice(0, 120);
-  const path = `/giin/${m.id}/`;
+// 保存済みの時点アーカイブ（無ければ空）
+const ARCH_INDEX = "src/data/archive/index.json";
+const archives = existsSync(ARCH_INDEX)
+  ? (JSON.parse(readFileSync(ARCH_INDEX, "utf8")).archives || [])
+      .filter((a) => existsSync(`src/data/archive/${a.asOf}/site_data.json`))
+  : [];
+const slash = (s) => String(s).replaceAll("-", "/");
+function archiveLinks() {
+  if (!archives.length) return "";
+  return `<p>過去の時点：${archives.map((a) => `<a href="/archive/${esc(a.asOf)}/">${esc(slash(a.asOf))}時点</a>`).join("／")}</p>`;
+}
 
-  let html = tpl
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-    .replace("</head>", `${metaBlock({ title, desc, path })}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${memberHtml(m)}</div>`);
+// トップにも本文を入れる（Reactが起動するまでの表示と、クローラ向けの全議員リンク）
+function topHtml() {
+  const rows = [...period.members]
+    .sort((a, b) => b.questionCount - a.questionCount)
+    .map((m) => `<li><a href="${base}/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}・${esc(m.house)}・当選${esc(m.electionCount)}回）質疑の発言${fmt(m.questionCount)}件</li>`)
+    .join("\n");
+  return `
+  <article>
+    <h1>国会ウォッチ${esc(asOfNote)}</h1>
+    <p>${esc(base ? `国会議員${period.members.length}名の質疑・答弁の記録。` : topDesc)}</p>
+    ${base ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/">最新の一覧を見る</a></p>` : archiveLinks()}
+    <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}／データ収集日 ${esc((period.collectedAt || "").slice(0, 10))}</p>
+    <h2>議員一覧（質疑の発言が多い順）</h2>
+    <ul>
+${rows}
+    </ul>
+    <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本サイトは公開情報を整理した非公式のものです。</p>
+  </article>`;
+}
 
-  mkdirSync(`dist/giin/${m.id}`, { recursive: true });
-  writeFileSync(`dist/giin/${m.id}/index.html`, html);
-  urls.push(`${ORIGIN}${path}`);
-  count++;
+// 一覧ページ1枚と議員別ページ一式を書き出す（最新・アーカイブ共通）
+const urls = [];
+function emit(outDir) {
+  const desc = base
+    ? `${asOfNote.slice(1, -1)}の国会議員${period.members.length}名の質疑・答弁の記録（アーカイブ）。`
+    : topDesc;
+  const topTitle = `国会ウォッチ${asOfNote}`;
+  let top = tpl
+    .replace("</head>", `${metaBlock({ title: topTitle, desc, path: `${base}/` }).replace('content="article"', 'content="website"')}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${topHtml()}</div>`);
+  if (base) top = top.replace(/<title>[^<]*<\/title>/, `<title>${esc(topTitle)}</title>`);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(`${outDir}/index.html`, top);
+  urls.push(`${ORIGIN}${base}/`);
+
+  let n = 0;
+  for (const m of period.members) {
+    const title = `${m.name}（${partyOf(m)}・${m.house}議院）の国会質疑・発言記録${asOfNote} | 国会ウォッチ`;
+    const firstQ = excerptsOf(m)[0];
+    const d = (
+      `${m.name}の国会活動：質疑の発言${fmt(m.questionCount)}件・答弁${fmt(m.answerCount)}件` +
+      `（${period.dateFrom}〜${period.dateUntil}）。` +
+      (firstQ ? `${firstQ.meeting}での質疑ほか。` : "")
+    ).slice(0, 120);
+    const path = `${base}/giin/${m.id}/`;
+    const html = tpl
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+      .replace("</head>", `${metaBlock({ title, desc: d, path })}\n</head>`)
+      .replace('<div id="root"></div>', `<div id="root">${memberHtml(m)}</div>`);
+    mkdirSync(`${outDir}/giin/${m.id}`, { recursive: true });
+    writeFileSync(`${outDir}/giin/${m.id}/index.html`, html);
+    urls.push(`${ORIGIN}${path}`);
+    n++;
+  }
+  return n;
+}
+
+// ── 最新 ──
+let count = emit("dist");
+
+// ── 時点アーカイブ ──
+let archCount = 0;
+for (const a of archives) {
+  const ad = JSON.parse(readFileSync(`src/data/archive/${a.asOf}/site_data.json`, "utf8"));
+  period = ad.periods[0];
+  base = `/archive/${a.asOf}`;
+  asOfNote = `（${slash(a.asOf)}時点）`;
+  archCount += emit(`dist${base}`);
 }
 
 // ── sitemap / robots ──
@@ -110,4 +182,4 @@ writeFileSync(
 );
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
-console.log(`prerender: 議員ページ ${count}件 + sitemap(${urls.length}URL) + robots.txt を生成`);
+console.log(`prerender: 議員ページ ${count}件 + アーカイブ ${archives.length}時点（${archCount}件） + sitemap(${urls.length}URL) + robots.txt を生成`);

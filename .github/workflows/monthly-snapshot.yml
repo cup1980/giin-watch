@@ -2,7 +2,8 @@ name: monthly-snapshot
 
 # 毎月1日（JST 10:00）に衆参の名簿を再取得し、時点アーカイブを保存する。
 # 手動実行（workflow_dispatch）も可。
-#   名簿再取得 → 統合 → 件数チェック → src/data/snapshots/YYYY-MM-DD/ に保存 → コミット
+#   名簿再取得 → 統合 → 件数チェック → src/data/snapshots/YYYY-MM-DD/ に保存
+#   → 画面用データ再構築 → src/data/archive/YYYY-MM-DD/ に保存 → コミット
 on:
   schedule:
     - cron: "0 1 1 * *"   # UTC 01:00 = JST 10:00
@@ -45,11 +46,19 @@ jobs:
       - name: Save snapshot
         run: python pipeline/snapshot_roster.py
 
+      # 新しい名簿で画面用データを作り直し、その状態を時点アーカイブとして残す
+      # （順位・発言数まで含めて「その時点の画面」を後から見られるようにする）
+      - name: Rebuild site data
+        run: python pipeline/stage4_build_site_data.py
+
+      - name: Archive site data
+        run: python pipeline/archive_site_data.py
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/members_shugiin.json src/data/members_sangiin.json src/data/members_master.json src/data/snapshots
+          git add src/data/members_shugiin.json src/data/members_sangiin.json src/data/members_master.json src/data/snapshots src/data/site_data.json src/data/archive
           if git diff --cached --quiet; then
             echo "差分なし。コミットをスキップ。"
             exit 0

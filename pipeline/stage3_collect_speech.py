@@ -46,6 +46,16 @@ stage3_collect_speech.py
       meetings       : 会議別の質疑数 上位
       chairOf        : 議事進行役を務めた会議名のリスト
       recentQuestions: 直近の質疑 最大10件 [{date, meeting, excerpt, url}]
+      questionDays    : 質疑に立った日数（質疑の発言があった日付の数）
+      questionSittings: 質疑に立った会議数（会議録1号＝1回。同日に2つの委員会なら2）
+      monthly         : 月別の質疑発言数 {"2026-03": 41, ...}
+      answerMonthly   : 月別の答弁発言数（政府側）
+      recentSittings  : 直近の会議 最大8件
+                        [{date, meeting, count, chars, url, excerpts:[{excerpt, url}]}]
+
+【質疑数の読み方】questionCount は「発言の数」であり「質問に立った回数」ではない。
+  1回の質疑では質問→答弁→再質問…と往復するため、1日で10〜30発言になる。
+  立った回数に近いのは questionSittings / questionDays。画面では両方を出す。
 
 使い方:
     DATE_FROM=2026-01-01 DATE_UNTIL=2026-06-30 python stage3_collect_speech.py
@@ -92,6 +102,8 @@ PROC_SUFFIX = ("委員長", "会長", "議長", "主査", "小委員長",
 
 
 EXCERPT_LEN = 400
+SITTINGS_MAX = 8           # 議員ごとに保持する直近の会議数
+EXCERPTS_PER_SITTING = 2   # 会議1件あたりの抜粋数
 GREET_WORDS = ("おはよう", "こんにちは", "お疲れさま", "御苦労さま")
 
 def _is_boilerplate(sent):
@@ -234,7 +246,7 @@ def main():
         "electionCount": m["electionCount"],
         "speechCount": 0, "questionCount": 0, "answerCount": 0, "procedureCount": 0,
         "questionChars": 0, "_meetings": Counter(), "_chair": Counter(),
-        "_recent": [],
+        "_recent": [], "_days": set(), "_monthly": Counter(), "_amonthly": Counter(),
     } for m in master}
 
     diag = Counter()
@@ -286,17 +298,29 @@ def main():
         elif position:
             s["answerCount"] += 1
             s["speechCount"] += 1
+            s["_amonthly"][(r.get("date") or "")[:7]] += 1
             diag["答弁"] += 1
         else:
             s["questionCount"] += 1
             s["speechCount"] += 1
             s["questionChars"] += len(body)
             s["_meetings"][meeting] += 1
+            day = r.get("date") or ""
+            s["_days"].add(day)
+            s["_monthly"][day[:7]] += 1
+            try:
+                order = int(r.get("speechOrder") or 0)
+            except (TypeError, ValueError):
+                order = 0
             s["_recent"].append({
-                "date": r.get("date", ""),
+                "date": day,
                 "meeting": meeting,
                 "excerpt": make_excerpt(body),
                 "url": speech_url(r),
+                # 以下は会議単位にまとめるための作業用（出力前に落とす）
+                "_sitting": r.get("issueID") or f"{day}|{meeting}",
+                "_order": order,
+                "_chars": len(body),
             })
             diag["質疑"] += 1
 
@@ -304,7 +328,34 @@ def main():
     for s in stats.values():
         s["meetings"] = [{"name": k, "count": v} for k, v in s.pop("_meetings").most_common(5)]
         s["chairOf"] = [k for k, _ in s.pop("_chair").most_common()]
-        s["recentQuestions"] = sorted(s.pop("_recent"), key=lambda x: x["date"], reverse=True)[:10]
+        recent = s.pop("_recent")
+
+        # ── 会議単位にまとめる（1回の質疑＝多数の発言、を1件として見せるため） ──
+        sit = {}
+        for q in recent:
+            g = sit.setdefault(q["_sitting"], {"date": q["date"], "meeting": q["meeting"],
+                                               "count": 0, "chars": 0, "_qs": []})
+            g["count"] += 1
+            g["chars"] += q["_chars"]
+            g["_qs"].append(q)
+        s["questionSittings"] = len(sit)
+        s["questionDays"] = len(s.pop("_days") - {""})
+        latest = sorted(sit.values(), key=lambda g: g["date"], reverse=True)[:SITTINGS_MAX]
+        for g in latest:
+            qs = sorted(g.pop("_qs"), key=lambda q: q["_order"])
+            g["url"] = qs[0]["url"]
+            # 抜粋は長い発言を優先する（短い再質問より論点が分かる）。並びは発言順に戻す。
+            pick = sorted(sorted(qs, key=lambda q: -q["_chars"])[:EXCERPTS_PER_SITTING],
+                          key=lambda q: q["_order"])
+            g["excerpts"] = [{"excerpt": q["excerpt"], "url": q["url"]} for q in pick]
+        s["recentSittings"] = latest
+        s["monthly"] = {k: v for k, v in sorted(s.pop("_monthly").items()) if k}
+        s["answerMonthly"] = {k: v for k, v in sorted(s.pop("_amonthly").items()) if k}
+
+        s["recentQuestions"] = [
+            {k: v for k, v in q.items() if not k.startswith("_")}
+            for q in sorted(recent, key=lambda x: (x["date"], -x["_order"]), reverse=True)[:10]
+        ]
         members_out.append(s)
     members_out.sort(key=lambda x: -x["questionCount"])
 
