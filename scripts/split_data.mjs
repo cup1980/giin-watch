@@ -5,13 +5,15 @@
 //   public/excerpts/{期間ラベル}/{議員ID}.json … 質疑の抜粋。議員詳細を開いたときだけ読み込む
 //   public/profiles/{議員ID}.json             … 経歴・選挙歴（src/data/profiles.json がある場合）。同上
 //   public/kaigi-data/{期間ラベル}/{会議ID}.json    … 会議（委員会等）ごとの詳細。会議ページを開いたときだけ読み込む
+//   public/live/{議員ID}.json                 … 審議中継（速報）での、その議員の質疑・答弁の一覧。議員詳細で読み込む
+//   core.json の live                         … 直近31日分の審議中継（速報）。トップと /shingi/ で使う
 //
 // 目的: 抜粋（1件400字×全議員）がJSの9割を占め、初回表示が約10MBになっていたため。
 // どちらも生成物なのでコミットしない（.gitignore 済み）。元データは site_data.json のまま。
 //
 // 実行: node scripts/split_data.mjs  （package.json の build に組み込み済み）
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
 
 const EXCERPT_KEYS = ["recentQuestions", "recentSittings"];
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
@@ -64,7 +66,53 @@ if (existsSync("src/data/profiles.json")) {
   data.meta.profilesFetchedAt = (prof.meta || {}).fetchedAt || null;
 }
 
+// ── 審議中継（速報。pipeline/stage6_webtv.py の出力 src/data/webtv/*.json） ──
+// 発言者を会議ごと・議員ごとにまとめる。参議院は同じ議員が複数回並ぶので1枠にまとめる。
+// 答弁者（大臣・法案提出者）にも名前がある議員が質疑者側にも出る場合は、法案の説明とみなす。
+rmSync("public/live", { recursive: true, force: true });
+let liveFiles = 0;
+const WEBTV = "src/data/webtv";
+if (existsSync(WEBTV)) {
+  const meetings = readdirSync(WEBTV).filter((f) => /^\d{4}-\d{2}\.json$/.test(f))
+    .flatMap((f) => JSON.parse(readFileSync(`${WEBTV}/${f}`, "utf8")).meetings || [])
+    .filter((m) => m.date)
+    .sort((a, b) => (b.date + b.key).localeCompare(a.date + a.key));
+  const compact = (m) => {
+    const ans = new Set((m.answerers || []).map((a) => a.id).filter(Boolean));
+    const qs = new Map();
+    for (const s of m.speakers || []) {
+      if (!s.id || (s.kind !== "question" && s.kind !== "answer")) continue;
+      const kind = s.kind === "question" && ans.has(s.id) ? "explain" : s.kind;
+      const k = `${s.id}|${kind}`;
+      const cur = qs.get(k) || { id: s.id, name: s.name, label: s.label, kind, min: null, start: s.start || null, url: s.url || null };
+      if (s.minutes != null) cur.min = (cur.min || 0) + s.minutes;
+      qs.set(k, cur);
+    }
+    const answerers = (m.answerers || []).filter((a) => a.id && ![...qs.values()].some((q) => q.id === a.id))
+      .map((a) => ({ id: a.id, name: a.name, label: a.label, kind: "answer" }));
+    return { key: m.key, house: m.house, date: m.date, name: m.name, minutes: m.minutes, url: m.url,
+      agenda: (m.agenda || []).filter((x) => !/(出席要求|出頭要求|補欠選任|理事の)/.test(x)).slice(0, 3),
+      people: [...qs.values(), ...answerers] };
+  };
+  const all = meetings.map(compact);
+  const latest = all.length ? all[0].date : null;
+  if (latest) {
+    const from = new Date(new Date(latest).getTime() - 30 * 864e5).toISOString().slice(0, 10);
+    const st = existsSync(`${WEBTV}/state.json`) ? JSON.parse(readFileSync(`${WEBTV}/state.json`, "utf8")) : {};
+    data.live = { latest, from, updatedAt: st.updatedAt || null, meetings: all.filter((m) => m.date >= from) };
+    // 議員ごとの一覧（全期間）
+    const by = new Map();
+    for (const m of all) for (const q of m.people) {
+      if (!by.has(q.id)) by.set(q.id, []);
+      by.get(q.id).push({ date: m.date, house: m.house, meeting: m.name, key: m.key, kind: q.kind, min: q.min, start: q.start, url: q.url || m.url });
+    }
+    mkdirSync("public/live", { recursive: true });
+    for (const [id, rows] of by) { writeFileSync(`public/live/${id}.json`, JSON.stringify(rows)); liveFiles++; }
+    for (const p of data.periods) for (const m of p.members) if (by.has(m.id)) m.hasLive = true;
+  }
+}
+
 mkdirSync("src/data/gen", { recursive: true });
 const core = JSON.stringify(data);
 writeFileSync("src/data/gen/core.json", core);
-console.log(`split_data: core.json ${(core.length / 1024).toFixed(0)}KB（文字数換算）＋ 抜粋 ${files}ファイル ＋ 経歴 ${profFiles}ファイル ＋ 会議 ${comFiles}ファイル`);
+console.log(`split_data: core.json ${(core.length / 1024).toFixed(0)}KB（文字数換算）＋ 抜粋 ${files}ファイル ＋ 経歴 ${profFiles}ファイル ＋ 会議 ${comFiles}ファイル ＋ 審議中継 ${liveFiles}ファイル`);

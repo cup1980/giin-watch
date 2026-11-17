@@ -2,7 +2,7 @@ name: webtv
 
 # 審議中継（衆・参）の発言者一覧から、その日に質疑に立った議員を集める（速報。正式な記録は会議録）。
 # 出力: src/data/webtv/{YYYY-MM}.json と state.json
-# まずは手動実行で確認する。毎日の自動実行は、結果を確認してから schedule を有効にする。
+# 平日・土曜の夜に自動実行し、コミットする（Vercelが自動で再デプロイ）。手動実行も可。
 on:
   workflow_dispatch:
     inputs:
@@ -22,8 +22,8 @@ on:
         description: "true でリポジトリにコミット（false は確認のみ）"
         required: false
         default: "false"
-  # schedule:
-  #   - cron: "37 13 * * 1-6"   # 平日・土曜の22:37（JST）
+  schedule:
+    - cron: "37 13 * * 1-6"   # 平日・土曜の22:37（JST）。直近7日分を取り直す
 
 permissions:
   contents: write

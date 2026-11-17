@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.11.0";
+const VERSION = "v0.12.0";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -99,20 +99,22 @@ function sittingsOf(m) {
 //   /archive/{YYYY-MM-DD}/            時点アーカイブ（最新の期間の、その時点の状態）
 //   /archive/{YYYY-MM-DD}/giin/{id}/
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
+//   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/kaigi)(?:/([^/]+))?)?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/kaigi)(?:/([^/]+))?|(/shingi))?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
     cmt: mt[4] ? (mt[5] ? decodeURIComponent(mt[5]) : "") : null,   // ""＝会議の一覧
+    live: !!mt[6],
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)
@@ -406,6 +408,135 @@ function CareerSection({ pr }) {
         {links.length > 0 && "公式サイト・SNSはWikidata（CC0）などによります。"}
         記事は随時書き換わるため、誤りや古い情報を含むことがあります。来歴・人物についてはWikipediaの記事をご覧ください。
       </p>
+    </section>
+  );
+}
+
+// ───────── 審議中継（速報） ─────────
+// 当日〜翌日に載る審議中継の発言者一覧から作る。正式な記録は会議録（公開まで数週間〜数か月かかる）。
+const LIVE = data.live || null;
+const LIVE_NOTE = "衆議院・参議院のインターネット審議中継の発言者一覧による速報です。正式な記録は会議録です。";
+const KIND_LABEL = { question: "質疑", answer: "答弁", explain: "法案の説明" };
+const dowOf = (d) => "日月火水木金土"[new Date(`${d}T00:00:00Z`).getUTCDay()];
+const fmtMD = (d) => { const [, m, dd] = d.split("-").map(Number); return `${m}月${dd}日（${dowOf(d)}）`; };
+
+// 日付ごと・会議ごとの一覧。days を指定すると新しい日付から その日数分だけ出す
+function LiveList({ meetings, days, byId, base, onPick }) {
+  const dates = [...new Set(meetings.map((m) => m.date))].slice(0, days || undefined);
+  const who = (q) => {
+    const m = byId.get(q.id);
+    return m
+      ? <a href={`${base}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a>
+      : <span>{q.name}</span>;
+  };
+  return (
+    <div className="live">
+      {dates.map((d) => (
+        <div key={d} className="liveday">
+          <h3 className="livedate">{fmtMD(d)}</h3>
+          {meetings.filter((m) => m.date === d).map((m) => {
+            const qs = m.people.filter((q) => q.kind === "question");
+            const others = m.people.filter((q) => q.kind !== "question");
+            return (
+              <div key={m.key} className="livemeet">
+                <div className="livehead">
+                  <span className="chip">{m.house}</span>
+                  <b>{m.name}</b>
+                  {m.minutes != null && <span className="dim mono">{Math.floor(m.minutes / 60) ? `${Math.floor(m.minutes / 60)}時間` : ""}{m.minutes % 60}分</span>}
+                  <a className="sitlink" href={m.url} target="_blank" rel="noreferrer">中継映像 ↗</a>
+                </div>
+                {m.agenda && m.agenda.length > 0 && <div className="liveagenda dim">{m.agenda.join("／")}</div>}
+                {qs.length > 0 ? (
+                  <div className="sitq">質疑：{qs.map((q) => {
+                    const mm = byId.get(q.id);
+                    return (
+                      <span key={q.id} className="sitwho">{who(q)}
+                        <span className="dim">（{mm ? partyOf(mm) : q.label}{q.min != null ? `・${q.min}分` : ""}）</span>
+                      </span>
+                    );
+                  })}</div>
+                ) : <div className="sitq dim">議員の質疑はありません</div>}
+                {others.length > 0 && (
+                  <div className="sita dim">{["explain", "answer"].map((k) => {
+                    const xs = others.filter((q) => q.kind === k);
+                    return xs.length ? <span key={k} className="livegrp">{KIND_LABEL[k]}：{xs.map((q) => <span key={q.id} className="sitwho">{who(q)}</span>)}</span> : null;
+                  })}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// トップに出す直近分（新しい2日分）
+function LiveTeaser({ byId, onPick, onAll }) {
+  if (!LIVE || !LIVE.meetings.length) return null;
+  return (
+    <section className="sec livesec">
+      <h2>最近の国会の質疑 <span className="dim livebadge">速報</span></h2>
+      <LiveList meetings={LIVE.meetings} days={2} byId={byId} base="" onPick={onPick} />
+      <p className="note readblock">
+        {LIVE_NOTE}持ち時間は衆議院のみ（答弁の時間を含みます）。
+        <a href="/shingi/" onClick={(e) => { e.preventDefault(); onAll(); }}>直近1か月分を見る →</a>
+      </p>
+    </section>
+  );
+}
+
+// /shingi/：直近1か月分
+function LiveView({ byId, onPick }) {
+  if (!LIVE) return <div className="detail"><p className="note">審議中継のデータはまだありません。</p></div>;
+  return (
+    <div className="detail">
+      <h1 className="ptitle">最近の国会の質疑 <span className="dim livebadge">速報</span></h1>
+      <p className="note readblock">
+        {fmtDate(LIVE.from)}〜{fmtDate(LIVE.latest)}に開かれた会議と、質疑・答弁に立った議員です。{LIVE_NOTE}
+        持ち時間は衆議院のみで、答弁の時間を含みます。参議院は映像の区切りが休憩をまたぐため時間を出していません。
+      </p>
+      <LiveList meetings={LIVE.meetings} byId={byId} base="" onPick={onPick} />
+    </div>
+  );
+}
+
+// 議員ごとの一覧を必要になった時点で読み込む
+function useLive(m) {
+  const [rows, setRows] = useState(null);
+  useEffect(() => {
+    if (!m.hasLive) { setRows([]); return; }
+    setRows(null);
+    let alive = true;
+    fetch(`/live/${encodeURIComponent(m.id)}.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => { if (alive) setRows(Array.isArray(d) ? d : []); })
+      .catch(() => { if (alive) setRows([]); });
+    return () => { alive = false; };
+  }, [m.id, m.hasLive]);
+  return rows;
+}
+
+function MemberLive({ rows }) {
+  const [all, setAll] = useState(false);
+  const xs = all ? rows : rows.slice(0, 10);
+  return (
+    <section className="sec" id="sec-live">
+      <h2>最近の質疑・答弁 <span className="dim livebadge">速報</span></h2>
+      <div className="meets">
+        {xs.map((r, i) => (
+          <div key={i} className="meet">
+            <span>
+              <span className="mono dim">{fmtDate(r.date)}</span>　
+              <span className="chip">{r.house}</span> {r.meeting}
+              <span className="dim">（{KIND_LABEL[r.kind] || r.kind}{r.min != null ? `・${r.min}分` : ""}）</span>
+            </span>
+            {r.url && <a className="mono" href={r.url} target="_blank" rel="noreferrer">映像 ↗</a>}
+          </div>
+        ))}
+      </div>
+      {rows.length > 10 && !all && <button className="more" onClick={() => setAll(true)}>すべて表示（{rows.length}件）</button>}
+      <p className="note readblock">{LIVE_NOTE}会議録が公開されると「質疑の記録」に反映されます。</p>
     </section>
   );
 }
@@ -898,11 +1029,14 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest, cbase, onCo
   const exLoading = ex === null;
   const pr = useProfile(m);
   const hasCareer = !!(pr && pr.wiki);
+  const live = useLive(m);
+  const hasLive = !!(live && live.length);
   const sittings = sittingsOf(ex);
   const showSpeeches = !archived && !!m.hasExcerpts && (exLoading || sittings.length > 0);
   const series = m.govSide ? m.answerMonthly : m.monthly;
   const hasMonthly = series && Object.keys(series).length > 0;
   const navItems = [
+    { id: "sec-live", label: "最近の質疑・答弁", show: hasLive },
     { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
     { id: "sec-meetings", label: "よく質疑に立った会議", show: m.meetings.length > 0 },
     { id: "sec-cohort", label: "同期との比較", show: true },
@@ -954,6 +1088,8 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest, cbase, onCo
       )}
 
       {navItems.length > 1 && <PageNav items={navItems} />}
+
+      {hasLive && <MemberLive rows={live} />}
 
       {showSpeeches && (
         <section className="sec" id="sec-speeches">
@@ -1116,6 +1252,9 @@ export default function App() {
   const asOfList = route.per || route.cmt != null ? [] : ARCHIVES.filter((a) => archiveFits(a, latest));
   // 会議ページはアーカイブには無いので、時点を外して開き直す
   useEffect(() => { if (route.asOf && route.cmt != null) go({ ...route, asOf: null }, false); }, [route.asOf, route.cmt]);
+  // 速報のページは最新の期間だけ
+  useEffect(() => { if (route.live && (route.asOf || route.per)) go({ ...EMPTY_ROUTE, live: true }, false); }, [route.live, route.asOf, route.per]);
+  const latestById = useMemo(() => new Map(data.periods[0].members.map((m) => [m.id, m])), []);
   const cbase = baseOf({ per: route.per });
   const comInfo = route.cmt ? (period.committeeIndex || []).find((x) => x.id === route.cmt) : null;
 
@@ -1130,7 +1269,7 @@ export default function App() {
     if (!loading && route.id && !sel) go({ ...route, id: null }, false);
   }, [loading, route.id, sel]);
 
-  useEffect(() => { if (route.id || route.cmt != null) window.scrollTo({ top: 0 }); }, [route.id, route.cmt]);
+  useEffect(() => { if (route.id || route.cmt != null || route.live) window.scrollTo({ top: 0 }); }, [route.id, route.cmt, route.live]);
 
   // タブ名・共有時のタイトルを議員ごとに変える（静的ページ側の title と揃える）
   useEffect(() => {
@@ -1139,8 +1278,9 @@ export default function App() {
       ? `${sel.name}（${partyOf(sel)}・${sel.house}議院）の国会質疑・発言記録${tail} | 国会ウォッチ`
       : comInfo ? `${comTitle(comInfo)}で質疑した議員${tail} | 国会ウォッチ`
       : route.cmt === "" ? `委員会・会議から探す${tail} | 国会ウォッチ`
+      : route.live ? "最近の国会の質疑（審議中継の速報） | 国会ウォッチ"
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, route.asOf, route.per, route.cmt]);
+  }, [sel, comInfo, route.asOf, route.per, route.cmt, route.live]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -1149,7 +1289,9 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const openMember = (m) => go({ ...route, cmt: null, id: m ? m.id : null });
+  const openMember = (m) => go({ ...route, cmt: null, live: false, id: m ? m.id : null });
+  const openLatestMember = (m) => go({ ...EMPTY_ROUTE, id: m.id });   // 速報から開く議員は最新の期間で
+  const openLive = () => go({ ...EMPTY_ROUTE, live: true });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
   const setAsOf = (asOf) => { setFilters((f) => ({ ...f, group: "all" })); go({ asOf, per: null, id: route.id }); };
   // 期間の切替は別URLへの移動。議員を開いていればその議員のまま移る
@@ -1191,7 +1333,7 @@ export default function App() {
       ? { key, dir: s.dir === "asc" ? "desc" : "asc" }
       : { key, dir: isNum ? "desc" : "asc" }));
 
-  const sub = !!sel || route.cmt != null;   // 議員・会議のページ（ヘッダーを畳む）
+  const sub = !!sel || route.cmt != null || route.live;   // 議員・会議・速報のページ（ヘッダーを畳む）
   const SiteTitle = sub ? "p" : "h1";       // 詳細では議員名・会議名が h1 になる
 
   return (
@@ -1267,15 +1409,20 @@ export default function App() {
 
       {loading ? (
         <p className="note">読み込み中…</p>
+      ) : route.live ? (
+        <LiveView byId={latestById} onPick={openLatestMember} />
       ) : route.cmt === "" ? (
         <CommitteeIndex period={period} base={cbase} onOpen={openCommittee} />
       ) : route.cmt ? (
         <CommitteeView period={period} cid={route.cmt} base={cbase} onPick={openMember}
           onIndex={() => openCommittee("")} />
       ) : !sel ? (
+        <>
+        {!route.per && !route.asOf && <LiveTeaser byId={latestById} onPick={openLatestMember} onAll={openLive} />}
         <ListView period={period} meta={shown.meta} base={baseOf(route)}
           rows={rows} sort={sort} toggle={toggle} groups={groups}
           filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onPick={openMember} />
+        </>
       ) : (
         <DetailView m={sel} period={period} archived={!!route.asOf} onPick={openMember}
           onBack={() => openMember(null)} onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}

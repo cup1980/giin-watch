@@ -38,6 +38,10 @@ const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) :
 const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)
   ? `${p.dateFrom.slice(0, 4)}年` : `${p.dateFrom.replaceAll("-", "/")}〜${p.dateUntil.replaceAll("-", "/")}`);
 const LATEST = data.periods[0];
+// 審議中継（速報）。split_data.mjs が core.json と public/live/ に書き出したものを使う
+const LIVE = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).live || null) : null;
+const KIND = { question: "質疑", answer: "答弁", explain: "法案の説明" };
+const memberLive = (id) => (existsSync(`public/live/${id}.json`) ? JSON.parse(readFileSync(`public/live/${id}.json`, "utf8")) : []);
 let comCount = 0;              // 会議ページの数（全期間）
 const PAST = data.periods.slice(1);
 const urlIn = (p, rest) => `${p === LATEST ? "" : `/${periodSlug(p)}`}${rest}`;
@@ -149,6 +153,46 @@ function relatedHtml(m) {
   ].join("\n");
 }
 
+// ── 審議中継（速報） ──
+function liveListHtml(meetings, days) {
+  const byId = new Map(LATEST.members.map((m) => [m.id, m]));
+  const dates = [...new Set(meetings.map((m) => m.date))].slice(0, days || undefined);
+  const who = (q) => { const m = byId.get(q.id); return m ? `<a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>` : esc(q.name); };
+  return dates.map((d) => `<h3>${esc(d)}</h3><ul>${meetings.filter((m) => m.date === d).map((m) => {
+    const qs = m.people.filter((q) => q.kind === "question").map((q) => `${who(q)}${q.min != null ? `（${q.min}分）` : ""}`).join("、");
+    return `<li>${esc(m.house)}議院 ${esc(m.name)}：${qs ? `質疑 ${qs}` : "議員の質疑なし"}（<a href="${esc(m.url)}">中継映像</a>）</li>`;
+  }).join("")}</ul>`).join("\n");
+}
+const LIVE_NOTE = "衆議院・参議院のインターネット審議中継の発言者一覧による速報です。正式な記録は会議録です。";
+
+function memberLiveHtml(m) {
+  if (mode !== "latest") return "";
+  const rows = memberLive(m.id).slice(0, 10);
+  if (!rows.length) return "";
+  return `<h2>最近の質疑・答弁（速報）</h2><ul>${rows.map((r) =>
+    `<li>${esc(r.date)} ${esc(r.house)}議院 ${esc(r.meeting)}（${esc(KIND[r.kind] || r.kind)}${r.min != null ? `・${r.min}分` : ""}）${r.url ? `<a href="${esc(r.url)}">映像</a>` : ""}</li>`).join("")}</ul><p>${LIVE_NOTE}</p>`;
+}
+
+function emitLive() {
+  if (!LIVE || !LIVE.meetings.length) return 0;
+  const title = "最近の国会の質疑（審議中継の速報） | 国会ウォッチ";
+  const desc = `${LIVE.from}〜${LIVE.latest}に開かれた国会の会議と、質疑・答弁に立った議員の一覧（審議中継による速報）。`;
+  const body = `
+  <article>
+    <h1>最近の国会の質疑（速報）</h1>
+    <p>${esc(desc)}${LIVE_NOTE}</p>
+    ${liveListHtml(LIVE.meetings)}
+    <p><a href="/">議員一覧へ</a></p>
+  </article>`;
+  mkdirSync("dist/shingi", { recursive: true });
+  writeFileSync("dist/shingi/index.html", tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc, path: "/shingi/", type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`));
+  urls.push(`${ORIGIN}/shingi/`);
+  return 1;
+}
+
 // ── 会議（委員会等）のページ ──
 const HOUSE_NAME = { 衆: "衆議院", 参: "参議院", 両院: "両院" };
 const comTitle = (c) => `${HOUSE_NAME[c.house] || c.house} ${c.name}`;
@@ -254,6 +298,7 @@ function memberHtml(m) {
        ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
+    ${memberLiveHtml(m)}
     ${meetingsHtml(m)}
     ${careerHtml(m)}
     ${relatedHtml(m)}
@@ -294,6 +339,7 @@ function topHtml() {
     ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
     ${mode === "latest" ? archiveLinks() : ""}
     ${(period.committees || []).length && mode !== "archive" ? `<p><a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}
+    ${mode === "latest" && LIVE && LIVE.meetings.length ? `<h2>最近の国会の質疑（速報）</h2>${liveListHtml(LIVE.meetings, 2)}<p>${LIVE_NOTE}<a href="/shingi/">直近1か月分を見る</a></p>` : ""}
     ${PAST.length ? `<p>期間：${data.periods.map((p) => `<a href="${urlIn(p, "/")}">${esc(periodName(p))}${p === LATEST ? "（最新）" : ""}</a>`).join("／")}</p>` : ""}
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}／データ収集日 ${esc((period.collectedAt || "").slice(0, 10))}</p>
     <h2>議員一覧（質疑の発言が多い順）</h2>
@@ -348,6 +394,7 @@ function emit(outDir) {
 
 // ── 最新 ──
 let count = emit("dist");
+const liveCount = emitLive();
 
 // ── 過去の期間（/{期間}/ の別URL） ──
 let perCount = 0;
@@ -381,4 +428,4 @@ writeFileSync(
 );
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
-console.log(`prerender: 議員ページ ${count}件 + 会議ページ ${comCount}件 + 過去の期間 ${PAST.length}期間（${perCount}件） + アーカイブ ${archives.length}時点（${archCount}件） + sitemap(${urls.length}URL) + robots.txt を生成`);
+console.log(`prerender: 議員ページ ${count}件 + 速報 ${liveCount}件 + 会議ページ ${comCount}件 + 過去の期間 ${PAST.length}期間（${perCount}件） + アーカイブ ${archives.length}時点（${archCount}件） + sitemap(${urls.length}URL) + robots.txt を生成`);

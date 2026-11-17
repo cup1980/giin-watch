@@ -367,3 +367,12 @@ td.nm a:hover, td.nm a:focus-visible { color: var(--accent); text-decoration: un
   .crow.qrow > :nth-child(4) { display: block; }
 }
 
+/* 審議中継（速報） */
+.livebadge { font-size: 11px; font-weight: 600; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; vertical-align: 3px; }
+.live { display: flex; flex-direction: column; gap: 14px; }
+.livedate { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
+.livemeet { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 9px 12px; font-size: 13.5px; line-height: 1.75; margin-bottom: 8px; }
+.livehead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.liveagenda { font-size: 12px; line-height: 1.6; margin: 2px 0 4px; }
+.livegrp { margin-right: 14px; }
+
