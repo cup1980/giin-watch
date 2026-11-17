@@ -76,9 +76,27 @@ PARTY_ALIAS = {"民主": "国民", "みら": "みらい", "無": "無所属"}
 
 
 
-def disp_name(s):
-    """表示用の氏名。姓と名の間は半角スペース1つ（名簿の原表記は全角スペース）"""
-    return re.sub(r"[\s\u3000]+", " ", s or "").strip()
+def _hira(s):
+    return "".join(chr(ord(c) - 0x60) if "\u30a1" <= c <= "\u30f6" else c for c in s)
+
+
+def disp_name(s, yomi=""):
+    """表示用の氏名。姓と名の間は半角スペース1つ（名簿の原表記は全角スペース）。
+    名簿で区切りが無い氏名（「こうらい啓一郎」など）は、よみの区切りから位置を推定する。
+    推定できないもの（「蓮舫」「ラサール石井」など）はそのまま"""
+    s = re.sub(r"[\s\u3000]+", " ", s or "").strip()
+    if " " in s:
+        return s
+    parts = re.split(r"[\s\u3000]+", (yomi or "").strip())
+    if len(parts) != 2:
+        return s
+    fam, giv = parts
+    h = _hira(s)
+    if h == fam + giv or h.startswith(fam):       # 全部かな、または姓がかな
+        return f"{s[:len(fam)]} {s[len(fam):]}"
+    if h.endswith(giv):                              # 名がかな・カナ
+        return f"{s[:len(s) - len(giv)]} {s[len(s) - len(giv):]}"
+    return s
 
 def percentile_of(val, vals):
     """vals の中で val より小さい値の割合（0〜100）。"""
@@ -108,7 +126,7 @@ def build_period(master, period, with_party=True):
         gov = a >= GOV_MIN_ANSWERS and a > q
         sittings = s.get("recentSittings")
         rows.append({
-            "id": m["id"], "name": disp_name(m["name"]), "house": m["house"],
+            "id": m["id"], "name": disp_name(m["name"], m.get("yomi", "")), "house": m["house"],
             "group": m["group"], "groupFull": m.get("groupFull", ""),
             "party": PARTY_ALIAS.get(m["group"], m["group"]),
             "govSide": gov,
@@ -117,6 +135,8 @@ def build_period(master, period, with_party=True):
             "firstElected": m.get("firstElected"),
             "committees": m.get("committees", []),
             "profileUrl": m.get("profileUrl", ""),
+            # 院が公開している本名（通称と異なる場合のみ。現状は参議院の名簿だけが持つ）
+            **({"realName": disp_name(m["realName"])} if m.get("realName") else {}),
             "questionCount": q, "answerCount": a, "procedureCount": p_,
             "questionChars": s.get("questionChars", 0),
             "meetings": s.get("meetings", []),

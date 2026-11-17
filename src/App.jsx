@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.9.2";
+const VERSION = "v0.9.4";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -682,10 +682,10 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
   const series = m.govSide ? m.answerMonthly : m.monthly;
   const hasMonthly = series && Object.keys(series).length > 0;
   const navItems = [
-    { id: "sec-cohort", label: "同期との比較", show: true },
-    { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
     { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
     { id: "sec-meetings", label: "よく質疑に立った会議", show: m.meetings.length > 0 },
+    { id: "sec-cohort", label: "同期との比較", show: true },
+    { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
     { id: "sec-committees", label: "所属委員会", show: m.committees.length > 0 },
     { id: "sec-career", label: "経歴・選挙歴", show: hasCareer },
   ].filter((x) => x.show);
@@ -696,6 +696,7 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
       <button className="back" onClick={onBack}>← 一覧へ戻る</button>
       <div className="dhead">
         <h1>{m.name}</h1>
+        {m.realName && <span className="dim">（本名：{m.realName}）</span>}
         <span className="dim">{m.groupFull || partyOf(m)}・{m.house}議院</span>
         {m.govSide && <span className="govtag">答弁側</span>}
         <span className="chip">選挙区：{m.district}（{m.districtType}）</span>
@@ -732,6 +733,40 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
       )}
 
       {navItems.length > 1 && <PageNav items={navItems} />}
+
+      {showSpeeches && (
+        <section className="sec" id="sec-speeches">
+          <h2>質疑の記録</h2>
+          {exLoading && <p className="note">読み込み中…</p>}
+          <div className="rqs">
+            {sittings.map((s, i) => <SittingCard key={i} s={s} />)}
+          </div>
+          <p className="note readblock">
+            {ex && ex.recentSittings && ex.recentSittings.length
+              ? "選択中の期間内で新しい順に最大8回の会議。1回の会議につき、長い発言から最大2件を抜粋しています。"
+              : "選択中の期間内で新しい順に最大10件の発言を、会議ごとにまとめています。"}
+            抜粋は発言の冒頭部分（挨拶等を除く約400字まで）で、全文は国会会議録検索システムでご覧いただけます。
+          </p>
+        </section>
+      )}
+
+      {archived && (
+        <p className="note readblock">
+          時点アーカイブには質疑の抜粋を保存していません。
+          <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onLatest(); }}>最新版で質疑の記録を見る</a>
+        </p>
+      )}
+
+      {m.meetings.length > 0 && (
+        <section className="sec" id="sec-meetings">
+          <h2>よく質疑に立った会議</h2>
+          <div className="meets">
+            {m.meetings.map((x) => (
+              <div key={x.name} className="meet"><span>{x.name}</span><span className="mono">発言{x.count}件</span></div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="sec" id="sec-cohort">
         <h2>同じ当選回数の議員との比較</h2>
@@ -778,40 +813,6 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
         <section className="sec" id="sec-monthly">
           <h2>月別の推移（{m.govSide ? "答弁" : "質疑の発言"}）</h2>
           <Monthly months={monthsOf(period)} series={series} label={m.govSide ? "答弁数" : "質疑の発言数"} />
-        </section>
-      )}
-
-      {showSpeeches && (
-        <section className="sec" id="sec-speeches">
-          <h2>質疑の記録</h2>
-          {exLoading && <p className="note">読み込み中…</p>}
-          <div className="rqs">
-            {sittings.map((s, i) => <SittingCard key={i} s={s} />)}
-          </div>
-          <p className="note readblock">
-            {ex && ex.recentSittings && ex.recentSittings.length
-              ? "選択中の期間内で新しい順に最大8回の会議。1回の会議につき、長い発言から最大2件を抜粋しています。"
-              : "選択中の期間内で新しい順に最大10件の発言を、会議ごとにまとめています。"}
-            抜粋は発言の冒頭部分（挨拶等を除く約400字まで）で、全文は国会会議録検索システムでご覧いただけます。
-          </p>
-        </section>
-      )}
-
-      {archived && (
-        <p className="note readblock">
-          時点アーカイブには質疑の抜粋を保存していません。
-          <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onLatest(); }}>最新版で質疑の記録を見る</a>
-        </p>
-      )}
-
-      {m.meetings.length > 0 && (
-        <section className="sec" id="sec-meetings">
-          <h2>よく質疑に立った会議</h2>
-          <div className="meets">
-            {m.meetings.map((x) => (
-              <div key={x.name} className="meet"><span>{x.name}</span><span className="mono">発言{x.count}件</span></div>
-            ))}
-          </div>
         </section>
       )}
 

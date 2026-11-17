@@ -313,7 +313,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "石崎 聖子"
         },
         {
           "id": "san-5998003",
@@ -826,7 +827,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "福島 瑞穂"
         },
         {
           "id": "san-5998050",
@@ -1431,7 +1433,8 @@
           "partyPercentile": 45,
           "partyRank": 22,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "森 裕子"
         },
         {
           "id": "san-7003005",
@@ -1671,7 +1674,8 @@
           "partyPercentile": 96,
           "partyRank": 4,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "小川 惠里子"
         },
         {
           "id": "san-7004033",
@@ -2705,7 +2709,8 @@
           "partyPercentile": 74,
           "partyRank": 11,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "齊藤 蓮舫"
         },
         {
           "id": "san-7004062",
@@ -3619,7 +3624,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "牧野 京夫"
         },
         {
           "id": "san-7007055",
@@ -3746,7 +3752,8 @@
           "partyPercentile": 82,
           "partyRank": 8,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "牧山 弘惠"
         },
         {
           "id": "san-7007061",
@@ -3877,7 +3884,8 @@
           "partyPercentile": 90,
           "partyRank": 8,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "三好 雅子"
         },
         {
           "id": "san-7007071",
@@ -5302,7 +5310,8 @@
           "partyPercentile": 0,
           "partyRank": 21,
           "partyMedian": 87,
-          "partySize": 21
+          "partySize": 21,
+          "realName": "菊地 とし子"
         },
         {
           "id": "san-7010036",
@@ -5433,7 +5442,8 @@
           "partyPercentile": 63,
           "partyRank": 15,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "鈴木 エリ"
         },
         {
           "id": "san-7010038",
@@ -5875,7 +5885,8 @@
           "partyPercentile": 29,
           "partyRank": 48,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "中根 順子"
         },
         {
           "id": "san-7010050",
@@ -7134,7 +7145,8 @@
           "partyPercentile": 17,
           "partyRank": 6,
           "partyMedian": 185,
-          "partySize": 7
+          "partySize": 7,
+          "realName": "吉良 佳子"
         },
         {
           "id": "san-7013019",
@@ -10178,7 +10190,8 @@
           "partyPercentile": 51,
           "partyRank": 36,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "小鑓 隆史"
         },
         {
           "id": "san-7016018",
@@ -10618,7 +10631,8 @@
           "partyPercentile": 68,
           "partyRank": 23,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "橋本 英子"
         },
         {
           "id": "san-7016022",
@@ -11118,7 +11132,8 @@
           "partyPercentile": 83,
           "partyRank": 4,
           "partyMedian": 62,
-          "partySize": 19
+          "partySize": 19,
+          "realName": "高木 佳保里"
         },
         {
           "id": "san-7016032",
@@ -11558,7 +11573,8 @@
           "partyPercentile": 97,
           "partyRank": 3,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "新居 るい"
         },
         {
           "id": "san-7016036",
@@ -12324,7 +12340,8 @@
           "partyPercentile": 95,
           "partyRank": 3,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "小川 のり子"
         },
         {
           "id": "san-7019005",
@@ -12582,7 +12599,8 @@
           "partyPercentile": 66,
           "partyRank": 14,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "村木 さく良"
         },
         {
           "id": "san-7019007",
@@ -13796,7 +13814,8 @@
           "partyPercentile": 53,
           "partyRank": 19,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "塩村 文夏"
         },
         {
           "id": "san-7019021",
@@ -14308,7 +14327,8 @@
           "partyPercentile": 71,
           "partyRank": 8,
           "partyMedian": 89,
-          "partySize": 25
+          "partySize": 25,
+          "realName": "田村 麻美"
         },
         {
           "id": "san-7019026",
@@ -14734,7 +14754,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "永江 孝子"
         },
         {
           "id": "san-7019032",
@@ -15758,7 +15779,8 @@
           "partyPercentile": 81,
           "partyRank": 14,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "佐山 晃子"
         },
         {
           "id": "san-7022005",
@@ -18290,7 +18312,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "土肥 理緒"
         },
         {
           "id": "san-7022029",
@@ -18417,7 +18440,8 @@
           "partyPercentile": 0,
           "partyRank": 19,
           "partyMedian": 62,
-          "partySize": 19
+          "partySize": 19,
+          "realName": "下村 清"
         },
         {
           "id": "san-7022030",
@@ -19031,7 +19055,8 @@
           "partyPercentile": 33,
           "partyRank": 13,
           "partyMedian": 62,
-          "partySize": 19
+          "partySize": 19,
+          "realName": "前田 明美"
         },
         {
           "id": "san-7022037",
@@ -19158,7 +19183,8 @@
           "partyPercentile": 39,
           "partyRank": 24,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "川堀 絵里"
         },
         {
           "id": "san-7022039",
@@ -20423,7 +20449,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "石井 朗夫"
         },
         {
           "id": "san-7025007",
@@ -20955,7 +20982,8 @@
           "partyPercentile": 73,
           "partyRank": 20,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "犬童 周作"
         },
         {
           "id": "san-7025011",
@@ -21086,7 +21114,8 @@
           "partyPercentile": 42,
           "partyRank": 15,
           "partyMedian": 89,
-          "partySize": 25
+          "partySize": 25,
+          "realName": "江原 久美子"
         },
         {
           "id": "san-7025012",
@@ -21217,7 +21246,8 @@
           "partyPercentile": 25,
           "partyRank": 4,
           "partyMedian": 137,
-          "partySize": 5
+          "partySize": 5,
+          "realName": "遠藤 芙美代"
         },
         {
           "id": "san-7025013",
@@ -21749,7 +21779,8 @@
           "partyPercentile": 50,
           "partyRank": 13,
           "partyMedian": 89,
-          "partySize": 25
+          "partySize": 25,
+          "realName": "籠島 彰宏"
         },
         {
           "id": "san-7025017",
@@ -21884,7 +21915,8 @@
           "partyPercentile": 73,
           "partyRank": 20,
           "partyMedian": 14.0,
-          "partySize": 74
+          "partySize": 74,
+          "realName": "釜萢 敏"
         },
         {
           "id": "san-7025018",
@@ -22559,7 +22591,8 @@
           "partyPercentile": 61,
           "partyRank": 16,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "郡山 玲"
         },
         {
           "id": "san-7025023",
@@ -22698,7 +22731,8 @@
           "partyPercentile": 92,
           "partyRank": 4,
           "partyMedian": 91,
-          "partySize": 39
+          "partySize": 39,
+          "realName": "小島 智子"
         },
         {
           "id": "san-7025024",
@@ -23230,7 +23264,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "坂本 沙哉"
         },
         {
           "id": "san-7025028",
@@ -23889,7 +23924,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "末原 朋実"
         },
         {
           "id": "san-7025033",
@@ -24294,7 +24330,8 @@
           "partyPercentile": 79,
           "partyRank": 5,
           "partyMedian": 89,
-          "partySize": 25
+          "partySize": 25,
+          "realName": "高橋 茉友"
         },
         {
           "id": "san-7025036",
@@ -24699,7 +24736,8 @@
           "partyPercentile": 79,
           "partyRank": 4,
           "partyMedian": 75,
-          "partySize": 15
+          "partySize": 15,
+          "realName": "富田 麻奈"
         },
         {
           "id": "san-7025039",
@@ -24957,7 +24995,8 @@
           "partyPercentile": 61,
           "partyRank": 7,
           "partyMedian": 62,
-          "partySize": 19
+          "partySize": 19,
+          "realName": "中野 理江"
         },
         {
           "id": "san-7025041",
@@ -25092,7 +25131,8 @@
           "partyPercentile": 100,
           "partyRank": 1,
           "partyMedian": 89,
-          "partySize": 25
+          "partySize": 25,
+          "realName": "中山 さやか"
         },
         {
           "id": "san-7025042",
@@ -25612,7 +25652,8 @@
           "partyPercentile": 22,
           "partyRank": 14,
           "partyMedian": 62,
-          "partySize": 19
+          "partySize": 19,
+          "realName": "根本 めぐみ"
         },
         {
           "id": "san-7025046",
@@ -27011,7 +27052,8 @@
           "partyPercentile": 71,
           "partyRank": 5,
           "partyMedian": 75,
-          "partySize": 15
+          "partySize": 15,
+          "realName": "高森 千慧"
         },
         {
           "id": "san-7025057",
@@ -28067,7 +28109,8 @@
           "partyPercentile": 72,
           "partyRank": 6,
           "partyMedian": 62,
-          "partySize": 19
+          "partySize": 19,
+          "realName": "上野 蛍"
         },
         {
           "id": "shu-001",
@@ -34637,7 +34680,7 @@
         },
         {
           "id": "shu-080",
-          "name": "英利アルフィヤ",
+          "name": "英利 アルフィヤ",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -41286,7 +41329,7 @@
         },
         {
           "id": "shu-165",
-          "name": "こうらい啓一郎",
+          "name": "こうらい 啓一郎",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -42945,7 +42988,7 @@
         },
         {
           "id": "shu-183",
-          "name": "斎藤アレックス",
+          "name": "斎藤 アレックス",
           "house": "衆",
           "group": "維新",
           "groupFull": "",
@@ -50081,7 +50124,7 @@
         },
         {
           "id": "shu-275",
-          "name": "とかしきなおみ",
+          "name": "とかしき なおみ",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -50471,7 +50514,7 @@
         },
         {
           "id": "shu-279",
-          "name": "中川こういち",
+          "name": "中川 こういち",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -60610,7 +60653,7 @@
         },
         {
           "id": "shu-395",
-          "name": "水野よしひこ",
+          "name": "水野 よしひこ",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -64137,7 +64180,7 @@
         },
         {
           "id": "shu-440",
-          "name": "山本ジョージ",
+          "name": "山本 ジョージ",
           "house": "衆",
           "group": "無",
           "groupFull": "",
@@ -66607,7 +66650,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "石崎 聖子"
         },
         {
           "id": "san-5998003",
@@ -67113,7 +67157,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "福島 瑞穂"
         },
         {
           "id": "san-5998050",
@@ -67818,7 +67863,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "森 裕子"
         },
         {
           "id": "san-7003005",
@@ -68047,7 +68093,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "小川 惠里子"
         },
         {
           "id": "san-7004033",
@@ -69080,7 +69127,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "齊藤 蓮舫"
         },
         {
           "id": "san-7004062",
@@ -70154,7 +70202,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "牧野 京夫"
         },
         {
           "id": "san-7007055",
@@ -70284,7 +70333,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "牧山 弘惠"
         },
         {
           "id": "san-7007061",
@@ -70415,7 +70465,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "三好 雅子"
         },
         {
           "id": "san-7007071",
@@ -72025,7 +72076,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "菊地 とし子"
         },
         {
           "id": "san-7010036",
@@ -72160,7 +72212,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "鈴木 エリ"
         },
         {
           "id": "san-7010038",
@@ -72489,7 +72542,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "中根 順子"
         },
         {
           "id": "san-7010050",
@@ -73738,7 +73792,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "吉良 佳子"
         },
         {
           "id": "san-7013019",
@@ -77345,7 +77400,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "小鑓 隆史"
         },
         {
           "id": "san-7016018",
@@ -77859,7 +77915,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "橋本 英子"
         },
         {
           "id": "san-7016022",
@@ -78379,7 +78436,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "高木 佳保里"
         },
         {
           "id": "san-7016032",
@@ -78891,7 +78949,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "新居 るい"
         },
         {
           "id": "san-7016036",
@@ -79676,7 +79735,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "小川 のり子"
         },
         {
           "id": "san-7019005",
@@ -79948,7 +80008,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "村木 さく良"
         },
         {
           "id": "san-7019007",
@@ -81285,7 +81346,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "塩村 文夏"
         },
         {
           "id": "san-7019021",
@@ -81825,7 +81887,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "田村 麻美"
         },
         {
           "id": "san-7019026",
@@ -82333,7 +82396,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "永江 孝子"
         },
         {
           "id": "san-7019032",
@@ -83387,7 +83451,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "佐山 晃子"
         },
         {
           "id": "san-7022005",
@@ -86193,7 +86258,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "土肥 理緒"
         },
         {
           "id": "san-7022029",
@@ -86324,7 +86390,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "下村 清"
         },
         {
           "id": "san-7022030",
@@ -87094,7 +87161,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "前田 明美"
         },
         {
           "id": "san-7022037",
@@ -87229,7 +87297,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "川堀 絵里"
         },
         {
           "id": "san-7022039",
@@ -88540,7 +88609,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "石井 朗夫"
         },
         {
           "id": "san-7025007",
@@ -89044,7 +89114,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "犬童 周作"
         },
         {
           "id": "san-7025011",
@@ -89167,7 +89238,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "江原 久美子"
         },
         {
           "id": "san-7025012",
@@ -89294,7 +89366,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "遠藤 芙美代"
         },
         {
           "id": "san-7025013",
@@ -89752,7 +89825,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "籠島 彰宏"
         },
         {
           "id": "san-7025017",
@@ -89867,7 +89941,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "釜萢 敏"
         },
         {
           "id": "san-7025018",
@@ -90420,7 +90495,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "郡山 玲"
         },
         {
           "id": "san-7025023",
@@ -90547,7 +90623,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "小島 智子"
         },
         {
           "id": "san-7025024",
@@ -91021,7 +91098,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "坂本 沙哉"
         },
         {
           "id": "san-7025028",
@@ -91584,7 +91662,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "末原 朋実"
         },
         {
           "id": "san-7025033",
@@ -91891,7 +91970,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "高橋 茉友"
         },
         {
           "id": "san-7025036",
@@ -92284,7 +92364,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "富田 麻奈"
         },
         {
           "id": "san-7025039",
@@ -92530,7 +92611,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "中野 理江"
         },
         {
           "id": "san-7025041",
@@ -92653,7 +92735,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "中山 さやか"
         },
         {
           "id": "san-7025042",
@@ -93093,7 +93176,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "根本 めぐみ"
         },
         {
           "id": "san-7025046",
@@ -94424,7 +94508,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "高森 千慧"
         },
         {
           "id": "san-7025057",
@@ -95224,7 +95309,8 @@
           "partyPercentile": null,
           "partyRank": null,
           "partyMedian": null,
-          "partySize": null
+          "partySize": null,
+          "realName": "上野 蛍"
         },
         {
           "id": "shu-001",
@@ -101155,7 +101241,7 @@
         },
         {
           "id": "shu-080",
-          "name": "英利アルフィヤ",
+          "name": "英利 アルフィヤ",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -107701,7 +107787,7 @@
         },
         {
           "id": "shu-165",
-          "name": "こうらい啓一郎",
+          "name": "こうらい 啓一郎",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -109276,7 +109362,7 @@
         },
         {
           "id": "shu-183",
-          "name": "斎藤アレックス",
+          "name": "斎藤 アレックス",
           "house": "衆",
           "group": "維新",
           "groupFull": "",
@@ -116259,7 +116345,7 @@
         },
         {
           "id": "shu-275",
-          "name": "とかしきなおみ",
+          "name": "とかしき なおみ",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -116449,7 +116535,7 @@
         },
         {
           "id": "shu-279",
-          "name": "中川こういち",
+          "name": "中川 こういち",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -125336,7 +125422,7 @@
         },
         {
           "id": "shu-395",
-          "name": "水野よしひこ",
+          "name": "水野 よしひこ",
           "house": "衆",
           "group": "自民",
           "groupFull": "",
@@ -128543,7 +128629,7 @@
         },
         {
           "id": "shu-440",
-          "name": "山本ジョージ",
+          "name": "山本 ジョージ",
           "house": "衆",
           "group": "無",
           "groupFull": "",

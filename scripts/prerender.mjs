@@ -105,6 +105,7 @@ function memberLd(m, path) {
   const person = {
     "@type": "Person",
     name: m.name,
+    ...(m.realName ? { alternateName: m.realName } : {}),
     jobTitle: `${m.house}議院議員`,
     ...(m.groupFull || partyOf(m) ? { affiliation: { "@type": "Organization", name: m.groupFull || partyOf(m) } } : {}),
     ...(pr.birthDate ? { birthDate: pr.birthDate } : {}),
@@ -154,6 +155,7 @@ function memberHtml(m) {
   return `
   <article>
     <h1>${esc(m.name)}（${esc(partyOf(m))}・${esc(m.house)}議院）の国会での発言記録${esc(asOfNote)}</h1>
+    ${m.realName ? `<p>本名：${esc(m.realName)}（${esc(m.house)}議院の公表による）</p>` : ""}
     <p>選挙区：${esc(m.district)}（${esc(m.districtType)}）／当選${esc(m.electionCount)}回${m.firstElected ? `・初当選${esc(m.firstElected)}年` : ""}</p>
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}：
        質疑の発言${fmt(m.questionCount)}件${m.questionSittings != null ? `（${fmt(m.questionSittings)}回の会議）` : ""}、答弁${fmt(m.answerCount)}件、議事進行${fmt(m.procedureCount)}件。
