@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "giin-watch-indol.vercel.app" }],
+      "destination": "https://pl.giin-watch.com/:path*",
+      "permanent": true
+    }
+  ]
+}

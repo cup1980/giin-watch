@@ -12,7 +12,7 @@
 | リポジトリ | `cup1980/giin-watch`（main） |
 | ローカル | `C:\Users\N\Claude\giin-watch`（WSLでは `/mnt/c/Users/N/Claude/giin-watch`） |
 | 同期 | WSLで `bash scripts/sync.sh "説明"`（pull → commit → push）。gitの操作は利用者側で行う |
-| 公開URL | https://giin-watch-indol.vercel.app/ （Vercelがmainを自動デプロイ） |
+| 公開URL | https://pl.giin-watch.com/ （Vercelがmainを自動デプロイ） |
 | 構成 | Vite＋React（`src/App.jsx` 1ファイル）／Pythonパイプライン（`pipeline/`）／GitHub Actions |
 | ビルド | `npm run build`（`split_data.mjs` でデータ分割 → `vite build` → `prerender.mjs` で静的HTML生成） |
 
@@ -174,3 +174,4 @@
 - v0.9.3：本名は院が公表している議員だけ表示（現状は参議院の43名。名簿の `realName` → `site_data` の `realName`）。詳細の見出し横に「（本名：…）」、静的ページの本文と構造化データ（`alternateName`）にも出す。衆院の通称議員はWikipedia由来のため本名を出さない
 - 「非公式」の小見出し・説明文・下部の注記は残す（利用者の判断）
 - v0.9.4：詳細ページの並びを「質疑の記録 → よく質疑に立った会議 → 同期との比較 → 月別の推移 → 所属委員会 → 経歴」に変更（ページ内ナビも同順）
+- 2026-11-17：公開ドメインを https://pl.giin-watch.com に変更（地方議員への展開を見越し、国会はサブドメイン `pl`）。`prerender.mjs` の既定 `ORIGIN` を変更。`vercel.json` で旧URL（giin-watch-indol.vercel.app）から301転送

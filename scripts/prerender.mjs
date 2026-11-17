@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
 // 独自ドメイン取得後は、Vercelの環境変数 SITE_ORIGIN を設定するか、ここを変更する。
-const ORIGIN = (process.env.SITE_ORIGIN || "https://giin-watch-indol.vercel.app").replace(/\/$/, "");
+const ORIGIN = (process.env.SITE_ORIGIN || "https://pl.giin-watch.com").replace(/\/$/, "");
 
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
 // 器のHTML。説明文はページごとに差し込むので、器にある既定の説明文は外す（重複させない）
