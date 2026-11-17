@@ -1,0 +1,65 @@
+name: wiki-profile
+
+# 議員プロフィール（生年月日・出身地・学歴・前職・政党の並び・選挙歴・公式サイト/SNS）を
+# Wikipedia日本語版とWikidataから取得し、src/data/profiles.json を作る。
+# 名前の対応表 src/data/wiki_map.json も更新する（by=manual の行は上書きしない）。
+# 前提: merge-roster が済んでいること。
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+      remap:
+        description: "true で自動の対応を全部探し直す（手で直した行は維持）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch profiles
+        run: |
+          if [ "${{ github.event.inputs.remap }}" = "true" ]; then
+            python pipeline/stage5_wiki_profile.py --remap
+          else
+            python pipeline/stage5_wiki_profile.py
+          fi
+
+      - name: Upload artifact (review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiki-profile
+          path: |
+            src/data/profiles.json
+            src/data/wiki_map.json
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/profiles.json src/data/wiki_map.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: refresh profiles.json (Wikipedia/Wikidata)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
