@@ -74,6 +74,7 @@ import json
 import os
 import re
 import sys
+sys.stdout.reconfigure(line_buffering=True)  # Actionsのログに進捗を逐次出す
 import time
 import unicodedata
 from calendar import monthrange
