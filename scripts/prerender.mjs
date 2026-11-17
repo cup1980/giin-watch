@@ -23,6 +23,10 @@ const ORIGIN = (process.env.SITE_ORIGIN || "https://giin-watch-indol.vercel.app"
 
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
 const tpl = readFileSync("dist/index.html", "utf8");
+// 経歴・選挙歴（pipeline/stage5_wiki_profile.py の出力。無ければ空）
+const profiles = existsSync("src/data/profiles.json")
+  ? (JSON.parse(readFileSync("src/data/profiles.json", "utf8")).members || {})
+  : {};
 let period = data.periods[0]; // 既定表示の期間（最新）で生成する。アーカイブ生成時に差し替える
 let base = "";                 // URLの接頭辞。アーカイブでは /archive/{日付}
 let asOfNote = "";             // タイトル等に付ける「（YYYY/MM/DD時点）」
@@ -56,6 +60,31 @@ function metaBlock({ title, desc, path }) {
   ].join("\n");
 }
 
+const jdate = (s) => {
+  const [y, mo, d] = String(s || "").split("-").map(Number);
+  return !y ? "" : d ? `${y}年${mo}月${d}日` : mo ? `${y}年${mo}月` : `${y}年`;
+};
+const RESULT = { 当: "当選", 比当: "比例で当選", 繰当: "繰上当選", 落: "落選" };
+
+// 経歴（事実の項目だけ）。出典はWikipedia日本語版の記事と版
+function careerHtml(m) {
+  const pr = profiles[m.id];
+  if (!pr || !pr.wiki) return "";
+  const rows = [];
+  if (pr.birthDate) rows.push(`<li>生年月日：${esc(jdate(pr.birthDate))}</li>`);
+  if (pr.birthPlace) rows.push(`<li>出生地：${esc(pr.birthPlace)}</li>`);
+  if ((pr.schools || []).length) rows.push(`<li>学歴：${pr.schools.map(esc).join("／")}</li>`);
+  if ((pr.prevJobs || []).length) rows.push(`<li>前職：${pr.prevJobs.map(esc).join("／")}</li>`);
+  if ((pr.parties || []).length) rows.push(`<li>所属政党の移り変わり：${pr.parties.map((x) => esc(x.party)).join(" → ")}</li>`);
+  const els = [...(pr.elections || [])].reverse().map((e) =>
+    `<li>${esc(jdate(e.date))} ${esc(e.name)}（${esc([e.district, e.party].filter(Boolean).join("・"))}）${esc(RESULT[e.result] || e.result)}${e.votes != null ? ` ${fmt(e.votes)}票` : ""}</li>`).join("");
+  return `
+    <h2>経歴</h2>
+    <ul>${rows.join("")}</ul>
+    ${els ? `<h2>選挙歴</h2><ul>${els}</ul>` : ""}
+    <p>経歴・選挙歴の出典：Wikipedia日本語版「<a href="${esc(pr.wiki.url)}">${esc(pr.wiki.title)}</a>」の記載から事実のみを抽出（CC BY-SA 4.0）。</p>`;
+}
+
 function memberHtml(m) {
   const band =
     m.cohortPercentile == null ? "" :
@@ -79,6 +108,7 @@ function memberHtml(m) {
        ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
+    ${careerHtml(m)}
     <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本ページは公開情報を整理した非公式のものです。</p>
     ${base ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。会派・順位は当時のものです。<a href="/giin/${esc(m.id)}/">最新の情報を見る</a></p>` : ""}
     <p><a href="${base}/">議員一覧へ</a></p>

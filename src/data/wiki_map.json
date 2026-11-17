@@ -1,0 +1,95 @@
+{
+ "_note": "議員ID→Wikipedia記事名の対応表。by=manual の行は手で直したもので、自動処理は上書きしない。記事が無いと確認できた議員は title を null・by を manual に。check=true は要目視確認",
+ "members": {
+  "san-7013016": {
+   "name": "木村義雄",
+   "title": "木村義雄 (香川県の政治家)",
+   "by": "manual"
+  },
+  "san-7022009": {
+   "name": "鬼木誠",
+   "title": "鬼木誠 (1963年生の政治家)",
+   "by": "manual"
+  },
+  "san-7025010": {
+   "name": "いんどう周作",
+   "title": "犬童周作",
+   "by": "manual"
+  },
+  "san-7025019": {
+   "name": "石平",
+   "title": "石平 (評論家)",
+   "by": "manual"
+  },
+  "san-7025022": {
+   "name": "郡山りょう",
+   "title": "郡山玲",
+   "by": "manual"
+  },
+  "san-7025023": {
+   "name": "小島とも子",
+   "title": "小島智子 (政治家)",
+   "by": "manual"
+  },
+  "san-7025045": {
+   "name": "石井めぐみ",
+   "title": "石井めぐみ (茨城県の政治家)",
+   "by": "manual"
+  },
+  "san-7025047": {
+   "name": "原田大二郎",
+   "title": "原田大二郎 (政治家)",
+   "by": "manual"
+  },
+  "san-7025064": {
+   "name": "上野ほたる",
+   "title": "上野蛍",
+   "by": "manual"
+  },
+  "shu-023": {
+   "name": "五十嵐清",
+   "title": "五十嵐清 (政治家)",
+   "by": "manual"
+  },
+  "shu-073": {
+   "name": "内山こう",
+   "title": "内山航",
+   "by": "manual"
+  },
+  "shu-103": {
+   "name": "鬼木誠",
+   "title": "鬼木誠 (1972年生の政治家)",
+   "by": "manual"
+  },
+  "shu-122": {
+   "name": "金子恵美",
+   "title": "金子恵美 (1965年生の政治家)",
+   "by": "manual"
+  },
+  "shu-133": {
+   "name": "河野義博",
+   "title": "河野義博 (政治家)",
+   "by": "manual"
+  },
+  "shu-279": {
+   "name": "中川こういち",
+   "title": "中川紘一",
+   "by": "manual"
+  },
+  "shu-299": {
+   "name": "中村はやと",
+   "title": "中村勇太 (政治家)",
+   "by": "manual"
+  },
+  "shu-395": {
+   "name": "水野よしひこ",
+   "title": "水野良彦",
+   "by": "manual"
+  },
+  "shu-419": {
+   "name": "森ようすけ",
+   "title": "森洋介 (政治家)",
+   "by": "manual"
+  }
+ }
+}

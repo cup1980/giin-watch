@@ -317,3 +317,21 @@ td.nm a:hover, td.nm a:focus-visible { color: var(--accent); text-decoration: un
 .archbanner button { margin-left: auto; border: 1px solid var(--line); background: #fff; color: var(--accent);
   border-radius: 6px; padding: 4px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .archbanner button:hover { border-color: var(--accent); }
+
+/* 経歴・選挙歴（Wikipedia／Wikidata由来） */
+.sec h3 { font-size: 14.5px; font-weight: 700; margin: 22px 0 8px; }
+.prof { display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.prof dt { color: var(--muted); font-size: 12.5px; padding-top: 2px; }
+.prof dd { margin: 0; line-height: 1.6; }
+.plinks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.ptl { margin: 0; padding-left: 1.6em; font-size: 14px; line-height: 1.8; }
+.ptl li.cur .pp { font-weight: 700; }
+.ptl .chip { margin-left: 8px; }
+.etablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.etable { border-collapse: collapse; width: 100%; font-size: 13px; white-space: nowrap; }
+.etable th, .etable td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.etable th { font-size: 12px; color: var(--muted); font-weight: 600; background: #faf9f6; }
+.etable td.n, .etable th.n { text-align: right; }
+.etable tr:last-child td { border-bottom: none; }
+.etable tr.lose td { color: var(--muted); }
+@media (max-width: 560px) { .prof { grid-template-columns: 5em 1fr; } }

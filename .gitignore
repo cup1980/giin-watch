@@ -5,3 +5,4 @@ __pycache__/
 src/data/gen/
 public/excerpts/
 Claude outputs/
+public/profiles/

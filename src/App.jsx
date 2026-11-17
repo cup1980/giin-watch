@@ -17,9 +17,8 @@ const fromOfLabel = (l) => (String(l).match(/^(\d{4}-\d{2}-\d{2})_/) || [])[1] |
 const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
-const ASOF_OFF_TITLE = "この期間には時点の切替がありません（切替は各時点で最も新しい期間だけが対象です）";
 
-const VERSION = "v0.8.2";
+const VERSION = "v0.9.0";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -38,6 +37,17 @@ const partyOf = (m) => m.party || PARTY_ALIAS[m.group] || m.group;
 const MEDAL = ["#d4a017", "#9ca3af", "#b07a52"];
 const num = (v) => (v == null ? "—" : v.toLocaleString("ja-JP"));
 const fmtDate = (s) => (s ? s.replaceAll("-", "/") : "");
+// "1974-07-29" / "2000-04" / "2000" → 和文の日付
+const fmtJDate = (s) => {
+  const [y, m, d] = (s || "").split("-").map(Number);
+  return !y ? "" : d ? `${y}年${m}月${d}日` : m ? `${y}年${m}月` : `${y}年`;
+};
+const ageOf = (s) => {
+  const [y, m, d] = (s || "").split("-").map(Number);
+  if (!y || !m || !d) return null;
+  const t = new Date();
+  return t.getFullYear() - y - (t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d) ? 1 : 0);
+};
 
 // need: その列を出すのに必要な期間データ（無い期間では列ごと隠す）
 const ALL_COLS = [
@@ -293,6 +303,99 @@ function useExcerpts(m, period, archived) {
     return () => { alive = false; };
   }, [m.id, m.hasExcerpts, period.label, archived]);
   return ex;
+}
+
+// 経歴・選挙歴（Wikipedia／Wikidata由来）を必要になった時点で読み込む。戻り値: null=読み込み中 / {}=無し
+// 時点アーカイブの議員には有無の印が無いので、取りに行って無ければ {} とする。
+function useProfile(m) {
+  const [pr, setPr] = useState(null);
+  useEffect(() => {
+    if (m.hasProfile === false) { setPr({}); return; }
+    setPr(null);
+    let alive = true;
+    fetch(`/profiles/${encodeURIComponent(m.id)}.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => { if (alive) setPr(d || {}); })
+      .catch(() => { if (alive) setPr({}); });
+    return () => { alive = false; };
+  }, [m.id, m.hasProfile]);
+  return pr;
+}
+
+const RESULT_LABEL = { 当: "当選", 比当: "比例で当選", 繰当: "繰上当選", 落: "落選", 比復: "比例で当選" };
+const SNS = [["site", "公式サイト"], ["x", "X"], ["instagram", "Instagram"], ["youtube", "YouTube"], ["facebook", "Facebook"]];
+
+function CareerSection({ pr }) {
+  const links = SNS.filter(([k]) => pr.links && pr.links[k]);
+  const parties = pr.parties || [];
+  const els = [...(pr.elections || [])].reverse();   // 新しい順
+  const w = pr.wiki || {};
+  return (
+    <section className="sec" id="sec-career">
+      <h2>経歴</h2>
+      <dl className="prof readblock">
+        {pr.birthDate && (<><dt>生年月日</dt>
+          <dd>{fmtJDate(pr.birthDate)}{ageOf(pr.birthDate) != null && `（${ageOf(pr.birthDate)}歳）`}</dd></>)}
+        {pr.birthPlace && (<><dt>出生地</dt><dd>{pr.birthPlace}</dd></>)}
+        {pr.schools && pr.schools.length > 0 && (<><dt>学歴</dt><dd>{pr.schools.map((x, i) => <div key={i}>{x}</div>)}</dd></>)}
+        {pr.prevJobs && pr.prevJobs.length > 0 && (<><dt>前職</dt><dd>{pr.prevJobs.map((x, i) => <div key={i}>{x}</div>)}</dd></>)}
+        {links.length > 0 && (<><dt>リンク</dt>
+          <dd className="plinks">{links.map(([k, l]) => (
+            <a key={k} href={pr.links[k]} target="_blank" rel="noreferrer">{l} ↗</a>
+          ))}</dd></>)}
+      </dl>
+
+      {parties.length > 0 && (
+        <>
+          <h3>所属政党の移り変わり</h3>
+          <ol className="ptl readblock">
+            {parties.map((p, i) => (
+              <li key={i} className={p.current ? "cur" : ""}>
+                <span className="pp">{p.party}</span>
+                {p.faction && <span className="dim">（{p.faction}）</span>}
+                {p.current && <span className="chip">現在</span>}
+              </li>
+            ))}
+          </ol>
+          {parties.length > 1 && (
+            <p className="note readblock">古い順です。記事に移った時期の記載が無いため、時期は選挙歴の「政党」でご確認ください。</p>
+          )}
+        </>
+      )}
+
+      {els.length > 0 && (
+        <>
+          <h3>選挙歴</h3>
+          <div className="etablewrap">
+            <table className="etable">
+              <thead><tr><th>執行日</th><th>選挙</th><th>選挙区</th><th>政党</th><th>結果</th><th className="n">得票数</th><th className="n">得票率</th></tr></thead>
+              <tbody>
+                {els.map((e, i) => (
+                  <tr key={i} className={e.result === "落" ? "lose" : ""}>
+                    <td className="mono">{fmtDate(e.date) || "—"}</td>
+                    <td>{e.name}</td>
+                    <td>{e.district || "—"}</td>
+                    <td>{e.party || "—"}</td>
+                    <td>{RESULT_LABEL[e.result] || e.result}</td>
+                    <td className="n mono">{e.uncontested ? "無投票" : num(e.votes)}</td>
+                    <td className="n mono">{e.rate != null ? `${e.rate}%` : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      <p className="note readblock">
+        出典：Wikipedia日本語版「<a href={w.url} target="_blank" rel="noreferrer">{w.title}</a>」
+        {w.revid && <>（<a href={`https://ja.wikipedia.org/w/index.php?oldid=${w.revid}`} target="_blank" rel="noreferrer">取得時の版</a>）</>}
+        の記載から、生年月日・出生地・学歴・前職・所属政党・選挙歴の事実だけを取り出したものです（CC BY-SA 4.0）。
+        {links.length > 0 && "公式サイト・SNSはWikidata（CC0）などによります。"}
+        記事は随時書き換わるため、誤りや古い情報を含むことがあります。来歴・人物についてはWikipediaの記事をご覧ください。
+      </p>
+    </section>
+  );
 }
 
 // 月別の発言数。棒の高さは本人の最大月に合わせる（他の議員との比較用ではない）。
@@ -572,6 +675,8 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
     .sort((a, b) => b.questionCount - a.questionCount);
   const ex = useExcerpts(m, period, archived);
   const exLoading = ex === null;
+  const pr = useProfile(m);
+  const hasCareer = !!(pr && pr.wiki);
   const sittings = sittingsOf(ex);
   const showSpeeches = !archived && !!m.hasExcerpts && (exLoading || sittings.length > 0);
   const series = m.govSide ? m.answerMonthly : m.monthly;
@@ -582,6 +687,7 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
     { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
     { id: "sec-meetings", label: "よく質疑に立った会議", show: m.meetings.length > 0 },
     { id: "sec-committees", label: "所属委員会", show: m.committees.length > 0 },
+    { id: "sec-career", label: "経歴・選挙歴", show: hasCareer },
   ].filter((x) => x.show);
   const peerMax = Math.max(...peers.map((x) => x.questionCount), 1);
 
@@ -594,6 +700,7 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
         {m.govSide && <span className="govtag">答弁側</span>}
         <span className="chip">選挙区：{m.district}（{m.districtType}）</span>
         <span className="chip">当選{m.electionCount}回{m.firstElected ? `・初当選${m.firstElected}年` : ""}</span>
+        {hasCareer && ageOf(pr.birthDate) != null && <span className="chip">{ageOf(pr.birthDate)}歳</span>}
       </div>
 
       <div className="stats">
@@ -719,6 +826,8 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
         </section>
       )}
 
+      {hasCareer && <CareerSection pr={pr} />}
+
       {m.profileUrl && (
         <p className="note">
           <a href={m.profileUrl} target="_blank" rel="noreferrer">
@@ -765,6 +874,7 @@ export default function App() {
   useEffect(() => {
     if (archive && !archiveFits(archive, period)) setPFrom(currentFromOf(archive));
   }, [archive, period]);
+  const asOfList = ARCHIVES.filter((a) => archiveFits(a, period));
 
   const [dq, setDq] = useState("");   // 検索実行後の絞り込み語
   const [filters, setFilters] = useState({ group: "all", house: "all", onlyActive: true });
@@ -861,21 +971,19 @@ export default function App() {
             );
           })}
         </div>
-        {ARCHIVES.length > 0 && !sel && (
+        {/* 時点の切替は、その期間に当てはまるアーカイブがあるときだけ出す（過去期間では行ごと出さない） */}
+        {asOfList.length > 0 && !sel && (
           <div className="periodbar asofbar">
             <span className="plabel">時点</span>
             <button className={`pbtn ${!route.asOf ? "on" : ""}`} onClick={() => setAsOf(null)}>
               最新{data.meta.rosterAsOf ? `（${fmtDate(data.meta.rosterAsOf)}）` : ""}
             </button>
-            {ARCHIVES.map((a) => {
-              const off = !archiveFits(a, period);
-              return (
-                <button key={a.asOf} className={`pbtn ${route.asOf === a.asOf ? "on" : ""}`} disabled={off}
-                  title={off ? ASOF_OFF_TITLE : a.note || ""} onClick={() => setAsOf(a.asOf)}>
-                  {fmtDate(a.asOf)}時点
-                </button>
-              );
-            })}
+            {asOfList.map((a) => (
+              <button key={a.asOf} className={`pbtn ${route.asOf === a.asOf ? "on" : ""}`}
+                title={a.note || ""} onClick={() => setAsOf(a.asOf)}>
+                {fmtDate(a.asOf)}時点
+              </button>
+            ))}
           </div>
         )}
         {periods.length > 1 && !sel && (
