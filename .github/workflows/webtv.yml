@@ -1,0 +1,74 @@
+name: webtv
+
+# 審議中継（衆・参）の発言者一覧から、その日に質疑に立った議員を集める（速報。正式な記録は会議録）。
+# 出力: src/data/webtv/{YYYY-MM}.json と state.json
+# まずは手動実行で確認する。毎日の自動実行は、結果を確認してから schedule を有効にする。
+on:
+  workflow_dispatch:
+    inputs:
+      date_from:
+        description: "開始日 (YYYY-MM-DD)。空なら7日前"
+        required: false
+        default: ""
+      date_until:
+        description: "終了日 (YYYY-MM-DD)。空なら今日"
+        required: false
+        default: ""
+      house:
+        description: "衆 / 参 / 両"
+        required: false
+        default: "両"
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+  # schedule:
+  #   - cron: "37 13 * * 1-6"   # 平日・土曜の22:37（JST）
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Collect
+        run: |
+          ARGS="--house ${{ github.event.inputs.house || '両' }}"
+          if [ -n "${{ github.event.inputs.date_from }}" ]; then ARGS="$ARGS --from ${{ github.event.inputs.date_from }}"; fi
+          if [ -n "${{ github.event.inputs.date_until }}" ]; then ARGS="$ARGS --until ${{ github.event.inputs.date_until }}"; fi
+          python pipeline/stage6_webtv.py $ARGS
+
+      - name: Upload artifact (review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: webtv
+          path: src/data/webtv/
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'schedule' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/webtv/
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: webtv speakers"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done

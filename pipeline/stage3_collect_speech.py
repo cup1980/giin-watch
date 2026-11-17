@@ -92,6 +92,10 @@ ENDPOINT = "https://kokkai.ndl.go.jp/api/speech"
 SLEEP = float(os.environ.get("SLEEP", "3.0"))
 TIMEOUT = 30
 SOURCE = "国会会議録検索システム（国立国会図書館）"
+# 名乗りのUser-Agent。既定の「python-requests/…」は機械的アクセスとして拒否されることがあるため
+UA = "giin-watch/1.0 (+https://pl.giin-watch.com; public statistics of Diet questioning)"
+HTTP = requests.Session()
+HTTP.headers.update({"User-Agent": UA, "Accept": "application/json"})
 
 def _d(s, default):
     return datetime.strptime(s, "%Y-%m-%d").date() if s else default
@@ -198,7 +202,10 @@ def fetch_page(dfrom, duntil, start, retries=3):
     last = None
     for i in range(retries):
         try:
-            r = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
+            r = HTTP.get(ENDPOINT, params=params, timeout=TIMEOUT)
+            if r.status_code == 403:
+                # 拒否の理由が本文に出ることがあるので残す（WAFの拒否画面など）
+                print(f"    403の応答本文: {r.text[:300]!r}", file=sys.stderr)
             r.raise_for_status()
             return r.json()
         except Exception as e:
