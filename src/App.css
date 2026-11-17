@@ -532,3 +532,9 @@ td.nm a:hover, td.nm a:focus-visible { color: var(--accent); text-decoration: un
 thead th { padding: 10px 8px; }
 tbody td { padding: 9px 8px; }
 thead th.fix, td.fix { padding-left: 12px; }
+
+/* ── v0.13.2 ── 帯（同期中・会派中）：文字を上、帯を下に縦に並べ、左端をそろえる */
+thead th.b, td.b { text-align: left; }
+td.b .band { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; vertical-align: middle; }
+td.b .btext { display: block; font-size: 11px; line-height: 1.2; }
+td.b .bcell { width: 9px; height: 6px; border-radius: 1.5px; }

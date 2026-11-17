@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.13.1";
+const VERSION = "v0.13.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -59,8 +59,8 @@ const ALL_COLS = [
   { key: "electionCount", label: "当選", num: true },
   { key: "questionCount", label: "発言", num: true },
   { key: "questionSittings", label: "会議数", num: true, need: "hasSittings" },
-  { key: "cohortPercentile", label: "同期中", num: true },
-  { key: "partyPercentile", label: "会派中", num: true, need: "hasPartyRank" },
+  { key: "cohortPercentile", label: "同期中", num: true, band: true },
+  { key: "partyPercentile", label: "会派中", num: true, band: true, need: "hasPartyRank" },
   { key: "answerCount", label: "答弁", num: true },
   { key: "procedureCount", label: "議事進行", num: true },
 ];
@@ -1095,7 +1095,7 @@ function ListView({ period, meta, base, rows, sort, toggle, groups, filters, set
                 <tr>
                   {COLS.map((c) => (
                     <th key={c.key} onClick={() => toggle(c.key, c.num)}
-                      className={`${c.num ? "n" : ""} ${sort.key === c.key ? "sorted" : ""} ${c.key === "name" ? "fix" : ""}`}>
+                      className={`${c.band ? "b" : c.num ? "n" : ""} ${sort.key === c.key ? "sorted" : ""} ${c.key === "name" ? "fix" : ""}`}>
                       {c.label}<span className="arrow">{sort.key === c.key ? (sort.dir === "asc" ? "▲" : "▼") : ""}</span>
                     </th>
                   ))}
@@ -1118,8 +1118,8 @@ function ListView({ period, meta, base, rows, sort, toggle, groups, filters, set
                     <td className="n">{m.electionCount}</td>
                     <td className="n strong">{num(m.questionCount)}</td>
                     {period.hasSittings && <td className="n">{num(m.questionSittings)}</td>}
-                    <td className="n"><BandCell p={m.cohortPercentile} gov={m.govSide} /></td>
-                    {period.hasPartyRank && <td className="n"><BandCell p={m.partyPercentile} word="会派" gov={m.govSide} /></td>}
+                    <td className="b"><BandCell p={m.cohortPercentile} gov={m.govSide} /></td>
+                    {period.hasPartyRank && <td className="b"><BandCell p={m.partyPercentile} word="会派" gov={m.govSide} /></td>}
                     <td className="n">{num(m.answerCount)}</td>
                     <td className="n">{num(m.procedureCount)}</td>
                     <td className="pad">›</td>
