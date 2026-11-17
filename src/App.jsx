@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.13.0";
+const VERSION = "v0.13.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -57,10 +57,10 @@ const ALL_COLS = [
   { key: "party", label: "会派", num: false },
   { key: "house", label: "院", num: false },
   { key: "electionCount", label: "当選", num: true },
-  { key: "questionCount", label: "質疑の発言", num: true },
+  { key: "questionCount", label: "発言", num: true },
   { key: "questionSittings", label: "会議数", num: true, need: "hasSittings" },
-  { key: "cohortPercentile", label: "同期の中で", num: true },
-  { key: "partyPercentile", label: "会派の中で", num: true, need: "hasPartyRank" },
+  { key: "cohortPercentile", label: "同期中", num: true },
+  { key: "partyPercentile", label: "会派中", num: true, need: "hasPartyRank" },
   { key: "answerCount", label: "答弁", num: true },
   { key: "procedureCount", label: "議事進行", num: true },
 ];
@@ -135,11 +135,11 @@ const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUn
 // 乖離の大きさそのものは詳細の分布プロットで見せる二段構成にしている。
 function bandOf(p, word = "同期") {
   if (p == null) return null;
-  if (p >= 80) return { k: 4, label: `${word}の上位`, tone: "#0f766e" };
+  if (p >= 80) return { k: 4, label: "上位", tone: "#0f766e" };
   if (p >= 60) return { k: 3, label: "やや多い", tone: "#3d9488" };
-  if (p >= 40) return { k: 2, label: `${word}なみ`, tone: "#78716c" };
+  if (p >= 40) return { k: 2, label: "なみ", tone: "#78716c" };
   if (p >= 20) return { k: 1, label: "やや少ない", tone: "#c99552" };
-  return { k: 0, label: `${word}の下位`, tone: "#b45309" };
+  return { k: 0, label: "下位", tone: "#b45309" };
 }
 
 // パーセンタイルは「自分より下が何%か」なので、上位◯%に直すときは100から引く。
@@ -815,6 +815,11 @@ function SittingCard({ s }) {
 
 // 詳細ページのセクションナビ。スクロールすると上部に貼り付き、
 // いま見ているセクションを強調する（縦に長いページで現在地を見失わないため）。
+// 固定ヘッダーの高さ（スマホでは固定しないので0）
+const headOffset = () => {
+  const h = document.querySelector(".gh");
+  return h && getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0;
+};
 function PageNav({ items }) {
   const [active, setActive] = useState(items[0]?.id);
   useEffect(() => {
@@ -822,7 +827,7 @@ function PageNav({ items }) {
       let cur = items[0]?.id;
       for (const it of items) {
         const el = document.getElementById(it.id);
-        if (el && el.getBoundingClientRect().top <= 96) cur = it.id;
+        if (el && el.getBoundingClientRect().top <= headOffset() + 96) cur = it.id;
       }
       setActive(cur);
     };
@@ -834,7 +839,7 @@ function PageNav({ items }) {
     e.preventDefault();
     const el = document.getElementById(id);
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 68, behavior: "smooth" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headOffset() - 68, behavior: "smooth" });
   };
   return (
     <nav className="pagenav">
@@ -883,7 +888,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
     <header className="gh">
       <div className="ghin">
         <a href="/" className="logo" onClick={nav(onHome)}>
-          <span className="logoname">国会ウォッチ</span><span className="logosub">非公式</span>
+          <span className="logoname">国会ウォッチ</span>
         </a>
         <nav className="gnav" aria-label="サイト内">
           <a href={listHref} className={on === "list" ? "on" : ""} onClick={nav(onList)}>議員</a>

@@ -517,3 +517,18 @@ td.nm a:hover, td.nm a:focus-visible { color: var(--accent); text-decoration: un
 .detail .sec .dotwrap svg { display: block; max-width: 860px; margin: 0 auto; }
 /* 同期一覧の会派チップは幅をそろえ、棒の始まりを合わせる */
 .peer .pchip { width: 3.6em; text-align: center; flex: none; }
+
+/* ── v0.13.1 ── */
+/* ヘッダーは上に固定（スマホは高さを取りすぎるので固定しない） */
+.gh { position: sticky; top: 0; z-index: 90; }
+.pagenav { top: 64px; }
+.detail section[id] { scroll-margin-top: 136px; }
+@media (max-width: 560px) {
+  .gh { position: static; }
+  .pagenav { top: 0; }
+  .detail section[id] { scroll-margin-top: 72px; }
+}
+/* 一覧の表：右端まで収まるよう余白を詰める */
+thead th { padding: 10px 8px; }
+tbody td { padding: 9px 8px; }
+thead th.fix, td.fix { padding-left: 12px; }
