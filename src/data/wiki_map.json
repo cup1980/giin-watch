@@ -1,125 +1,4951 @@
 {
  "_note": "議員ID→Wikipedia記事名の対応表。by=manual の行は手で直したもので、自動処理は上書きしない。記事が無いと確認できた議員は title を null・by を manual に。check=true は要目視確認",
  "members": {
+  "san-5986024": {
+   "name": "中曽根弘文",
+   "title": "中曽根弘文",
+   "qid": "Q937682",
+   "by": "auto",
+   "check": false
+  },
+  "san-5995054": {
+   "name": "橋本聖子",
+   "title": "橋本聖子",
+   "qid": "Q263703",
+   "by": "auto",
+   "check": false
+  },
+  "san-5998003": {
+   "name": "浅尾慶一郎",
+   "title": "浅尾慶一郎",
+   "qid": "Q1737907",
+   "by": "auto",
+   "check": false
+  },
+  "san-5998022": {
+   "name": "小池晃",
+   "title": "小池晃",
+   "qid": "Q418771",
+   "by": "auto",
+   "check": false
+  },
+  "san-5998030": {
+   "name": "櫻井充",
+   "title": "桜井充",
+   "qid": "Q939558",
+   "by": "auto",
+   "check": false
+  },
+  "san-5998036": {
+   "name": "鶴保庸介",
+   "title": "鶴保庸介",
+   "qid": "Q8062688",
+   "by": "auto",
+   "check": false
+  },
+  "san-5998049": {
+   "name": "福島みずほ",
+   "title": "福島瑞穂",
+   "qid": "Q264290",
+   "by": "auto",
+   "check": false
+  },
+  "san-5998050": {
+   "name": "福山哲郎",
+   "title": "福山哲郎",
+   "qid": "Q507405",
+   "by": "auto",
+   "check": false
+  },
+  "san-7001001": {
+   "name": "大門実紀史",
+   "title": "大門実紀史",
+   "qid": "Q6849902",
+   "by": "auto",
+   "check": false
+  },
+  "san-7001006": {
+   "name": "有村治子",
+   "title": "有村治子",
+   "qid": "Q11516489",
+   "by": "auto",
+   "check": false
+  },
+  "san-7001027": {
+   "name": "榛葉賀津也",
+   "title": "榛葉賀津也",
+   "qid": "Q6345808",
+   "by": "auto",
+   "check": false
+  },
+  "san-7001037": {
+   "name": "野上浩太郎",
+   "title": "野上浩太郎",
+   "qid": "Q11644968",
+   "by": "auto",
+   "check": false
+  },
+  "san-7001046": {
+   "name": "松山政司",
+   "title": "松山政司",
+   "qid": "Q6782407",
+   "by": "auto",
+   "check": false
+  },
+  "san-7001047": {
+   "name": "森ゆうこ",
+   "title": "森裕子",
+   "qid": "Q11540315",
+   "by": "auto",
+   "check": false
+  },
+  "san-7003005": {
+   "name": "関口昌一",
+   "title": "関口昌一",
+   "qid": "Q6782441",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004012": {
+   "name": "岡田直樹",
+   "title": "岡田直樹",
+   "qid": "Q6964565",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004013": {
+   "name": "山谷えり子",
+   "title": "山谷えり子",
+   "qid": "Q534539",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004033": {
+   "name": "末松信介",
+   "title": "末松信介",
+   "qid": "Q7497773",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004036": {
+   "name": "谷合正明",
+   "title": "谷合正明",
+   "qid": "Q6782266",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004043": {
+   "name": "西田実仁",
+   "title": "西田実仁",
+   "qid": "Q6739963",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004045": {
+   "name": "仁比聡平",
+   "title": "仁比聡平",
+   "qid": "Q7554691",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004046": {
+   "name": "野村哲郎",
+   "title": "野村哲郎",
+   "qid": "Q7706917",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004050": {
+   "name": "広田一",
+   "title": "広田一",
+   "qid": "Q5639964",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004056": {
+   "name": "松下新平",
+   "title": "松下新平",
+   "qid": "Q7497735",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004057": {
+   "name": "松村祥史",
+   "title": "松村祥史",
+   "qid": "Q8056019",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004058": {
+   "name": "水岡俊一",
+   "title": "水岡俊一",
+   "qid": "Q7505073",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004060": {
+   "name": "蓮舫",
+   "title": "蓮舫",
+   "qid": "Q465290",
+   "by": "auto",
+   "check": false
+  },
+  "san-7004062": {
+   "name": "山本順三",
+   "title": "山本順三",
+   "qid": "Q6314438",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007006": {
+   "name": "青木愛",
+   "title": "青木愛 (政治家)",
+   "qid": "Q3544200",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007007": {
+   "name": "石井準一",
+   "title": "石井準一",
+   "qid": "Q6313056",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007017": {
+   "name": "大島九州男",
+   "title": "大島九州男",
+   "qid": "Q11434840",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007022": {
+   "name": "川合孝典",
+   "title": "川合孝典",
+   "qid": "Q7677198",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007041": {
+   "name": "長浜博行",
+   "title": "長浜博行",
+   "qid": "Q1620315",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007044": {
+   "name": "西田昌司",
+   "title": "西田昌司",
+   "qid": "Q7500159",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007052": {
+   "name": "舟山康江",
+   "title": "舟山康江",
+   "qid": "Q8049955",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007053": {
+   "name": "古川俊治",
+   "title": "古川俊治",
+   "qid": "Q7827658",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007054": {
+   "name": "牧野たかお",
+   "title": "牧野京夫",
+   "qid": "Q7677224",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007055": {
+   "name": "牧山ひろえ",
+   "title": "牧山弘恵",
+   "qid": "Q5770121",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007061": {
+   "name": "森まさこ",
+   "title": "森まさこ",
+   "qid": "Q1755981",
+   "by": "auto",
+   "check": false
+  },
+  "san-7007071": {
+   "name": "吉川沙織",
+   "title": "吉川沙織",
+   "qid": "Q7420872",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010001": {
+   "name": "青木一彦",
+   "title": "青木一彦",
+   "qid": "Q1737543",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010003": {
+   "name": "秋野公造",
+   "title": "秋野公造",
+   "qid": "Q11595863",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010005": {
+   "name": "石井浩郎",
+   "title": "石井浩郎",
+   "qid": "Q1620262",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010006": {
+   "name": "石川博崇",
+   "title": "石川博崇",
+   "qid": "Q11585722",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010007": {
+   "name": "石橋通宏",
+   "title": "石橋通宏",
+   "qid": "Q11586712",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010008": {
+   "name": "磯崎仁彦",
+   "title": "磯﨑仁彦",
+   "qid": "Q11587972",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010009": {
+   "name": "猪口邦子",
+   "title": "猪口邦子",
+   "qid": "Q534585",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010013": {
+   "name": "上野通子",
+   "title": "上野通子",
+   "qid": "Q11360463",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010018": {
+   "name": "大家敏志",
+   "title": "大家敏志",
+   "qid": "Q11434490",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010020": {
+   "name": "片山さつき",
+   "title": "片山さつき",
+   "qid": "Q7426488",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010024": {
+   "name": "小西洋之",
+   "title": "小西洋之",
+   "qid": "Q11463616",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010027": {
+   "name": "斎藤嘉隆",
+   "title": "斎藤嘉隆",
+   "qid": "Q11500523",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010029": {
+   "name": "柴田巧",
+   "title": "柴田巧",
+   "qid": "Q11534806",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010033": {
+   "name": "竹谷とし子",
+   "title": "竹谷とし子",
+   "qid": "Q32968",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010036": {
+   "name": "徳永エリ",
+   "title": "徳永エリ",
+   "qid": "Q11490337",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010038": {
+   "name": "中西祐介",
+   "title": "中西祐介",
+   "qid": "Q11367073",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010043": {
+   "name": "長谷川岳",
+   "title": "長谷川岳",
+   "qid": "Q5517693",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010045": {
+   "name": "福岡資麿",
+   "title": "福岡資麿",
+   "qid": "Q7677127",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010046": {
+   "name": "藤川政人",
+   "title": "藤川政人",
+   "qid": "Q11624019",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010048": {
+   "name": "三原じゅん子",
+   "title": "三原じゅん子",
+   "qid": "Q3545132",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010050": {
+   "name": "宮沢洋一",
+   "title": "宮澤洋一",
+   "qid": "Q1313628",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010052": {
+   "name": "横山信一",
+   "title": "横山信一",
+   "qid": "Q11542504",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010053": {
+   "name": "吉田忠智",
+   "title": "吉田忠智",
+   "qid": "Q11413794",
+   "by": "auto",
+   "check": false
+  },
+  "san-7010055": {
+   "name": "渡辺猛之",
+   "title": "渡辺猛之",
+   "qid": "Q11562408",
+   "by": "auto",
+   "check": false
+  },
+  "san-7012005": {
+   "name": "山田太郎",
+   "title": "山田太郎 (参議院議員)",
+   "qid": "Q11470292",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013001": {
+   "name": "江島潔",
+   "title": "江島潔",
+   "qid": "Q11550848",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013006": {
+   "name": "井上義行",
+   "title": "井上義行",
+   "qid": "Q11373187",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013010": {
+   "name": "石田昌宏",
+   "title": "石田昌宏",
+   "qid": "Q16264050",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013011": {
+   "name": "礒崎哲史",
+   "title": "礒﨑哲史",
+   "qid": "Q16264106",
+   "by": "auto",
+   "check": false
+  },
   "san-7013016": {
    "name": "木村義雄",
    "title": "木村義雄 (香川県の政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q8056232"
+  },
+  "san-7013017": {
+   "name": "吉良よし子",
+   "title": "吉良佳子 (政治家)",
+   "qid": "Q14778194",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013019": {
+   "name": "北村経夫",
+   "title": "北村経夫",
+   "qid": "Q17129442",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013021": {
+   "name": "古賀友一郎",
+   "title": "古賀友一郎",
+   "qid": "Q17157982",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013022": {
+   "name": "上月良祐",
+   "title": "上月良祐",
+   "qid": "Q17130344",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013024": {
+   "name": "酒井庸行",
+   "title": "酒井庸行",
+   "qid": "Q17158633",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013028": {
+   "name": "杉久武",
+   "title": "杉久武",
+   "qid": "Q17159888",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013030": {
+   "name": "高橋克法",
+   "title": "高橋克法",
+   "qid": "Q11671042",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013032": {
+   "name": "滝波宏文",
+   "title": "滝波宏文",
+   "qid": "Q17160669",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013044": {
+   "name": "馬場成志",
+   "title": "馬場成志",
+   "qid": "Q11667886",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013045": {
+   "name": "浜野喜史",
+   "title": "浜野喜史",
+   "qid": "Q17220553",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013046": {
+   "name": "平木大作",
+   "title": "平木大作",
+   "qid": "Q17226328",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013048": {
+   "name": "堀井巌",
+   "title": "堀井巌",
+   "qid": "Q17219667",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013049": {
+   "name": "舞立昇治",
+   "title": "舞立昇治",
+   "qid": "Q17220804",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013050": {
+   "name": "松沢成文",
+   "title": "松沢成文",
+   "qid": "Q1725744",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013053": {
+   "name": "宮本周司",
+   "title": "宮本周司",
+   "qid": "Q17215910",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013054": {
+   "name": "森本真治",
+   "title": "森本真治",
+   "qid": "Q17220450",
+   "by": "auto",
+   "check": false
+  },
+  "san-7013060": {
+   "name": "山下雄平",
+   "title": "山下雄平",
+   "qid": "Q17223414",
+   "by": "auto",
+   "check": false
+  },
+  "san-7014002": {
+   "name": "阿達雅志",
+   "title": "阿達雅志",
+   "qid": "Q18700441",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016003": {
+   "name": "浅田均",
+   "title": "浅田均",
+   "qid": "Q11557153",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016004": {
+   "name": "朝日健太郎",
+   "title": "朝日健太郎",
+   "qid": "Q6391997",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016005": {
+   "name": "伊藤孝江",
+   "title": "伊藤孝江",
+   "qid": "Q26044244",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016006": {
+   "name": "伊藤孝恵",
+   "title": "伊藤孝恵",
+   "qid": "Q26044232",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016007": {
+   "name": "伊波洋一",
+   "title": "伊波洋一",
+   "qid": "Q11379661",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016009": {
+   "name": "石井苗子",
+   "title": "石井苗子",
+   "qid": "Q11585080",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016010": {
+   "name": "今井絵理子",
+   "title": "今井絵理子",
+   "qid": "Q3056615",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016011": {
+   "name": "岩渕友",
+   "title": "岩渕友",
+   "qid": "Q26043966",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016012": {
+   "name": "小川克巳",
+   "title": "小川克巳",
+   "qid": "Q27150792",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016013": {
+   "name": "小野田紀美",
+   "title": "小野田紀美",
+   "qid": "Q25939253",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016014": {
+   "name": "片山大介",
+   "title": "片山大介",
+   "qid": "Q26044301",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016015": {
+   "name": "木戸口英司",
+   "title": "木戸口英司",
+   "qid": "Q26043933",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016017": {
+   "name": "こやり隆史",
+   "title": "小鑓隆史",
+   "qid": "Q26043802",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016018": {
+   "name": "古賀之士",
+   "title": "古賀ゆきひと",
+   "qid": "Q11411630",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016019": {
+   "name": "佐藤啓",
+   "title": "佐藤啓 (参議院議員)",
+   "qid": "Q28682073",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016020": {
+   "name": "里見隆治",
+   "title": "里見隆治",
+   "qid": "Q26045720",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016021": {
+   "name": "自見はなこ",
+   "title": "自見英子",
+   "qid": "Q26043982",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016022": {
+   "name": "進藤金日子",
+   "title": "進藤金日子",
+   "qid": "Q27150761",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016023": {
+   "name": "杉尾秀哉",
+   "title": "杉尾秀哉",
+   "qid": "Q11521820",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016025": {
+   "name": "田名部匡代",
+   "title": "田名部匡代",
+   "qid": "Q6782781",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016026": {
+   "name": "高木かおり",
+   "title": "高木佳保里",
+   "qid": "Q26044639",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016032": {
+   "name": "浜口誠",
+   "title": "濱口誠",
+   "qid": "Q26044181",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016033": {
+   "name": "平山佐知子",
+   "title": "平山佐知子",
+   "qid": "Q11482488",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016034": {
+   "name": "藤木眞也",
+   "title": "藤木眞也",
+   "qid": "Q27150379",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016035": {
+   "name": "松川るい",
+   "title": "松川るい",
+   "qid": "Q26044243",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016036": {
+   "name": "三浦信祐",
+   "title": "三浦信祐",
+   "qid": "Q26045561",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016037": {
+   "name": "宮崎勝",
+   "title": "宮崎勝",
+   "qid": "Q28682170",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016042": {
+   "name": "山添拓",
+   "title": "山添拓",
+   "qid": "Q26044103",
+   "by": "auto",
+   "check": false
+  },
+  "san-7016043": {
+   "name": "山田宏",
+   "title": "山田宏",
+   "qid": "Q1620290",
+   "by": "auto",
+   "check": false
+  },
+  "san-7017001": {
+   "name": "竹内真二",
+   "title": "竹内真二",
+   "qid": "Q43425331",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019003": {
+   "name": "石垣のりこ",
+   "title": "石垣のりこ",
+   "qid": "Q23947229",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019005": {
+   "name": "岩本剛人",
+   "title": "岩本剛人",
+   "qid": "Q65556787",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019006": {
+   "name": "打越さく良",
+   "title": "打越さく良",
+   "qid": "Q65556997",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019007": {
+   "name": "梅村みずほ",
+   "title": "梅村みずほ",
+   "qid": "Q11537690",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019008": {
+   "name": "小沢雅仁",
+   "title": "小沢雅仁",
+   "qid": "Q66365165",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019011": {
+   "name": "加田裕之",
+   "title": "加田裕之",
+   "qid": "Q65557030",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019012": {
+   "name": "嘉田由紀子",
+   "title": "嘉田由紀子",
+   "qid": "Q152728",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019013": {
+   "name": "勝部賢志",
+   "title": "勝部賢志",
+   "qid": "Q65556913",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019015": {
+   "name": "木村英子",
+   "title": "木村英子",
+   "qid": "Q65730363",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019016": {
+   "name": "岸真紀子",
+   "title": "岸真紀子",
+   "qid": "Q66365101",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019017": {
+   "name": "熊谷裕人",
+   "title": "熊谷裕人",
+   "qid": "Q65556971",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019018": {
+   "name": "清水真人",
+   "title": "清水真人",
+   "qid": "Q65556962",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019020": {
+   "name": "塩村あやか",
+   "title": "塩村文夏",
+   "qid": "Q11428744",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019021": {
+   "name": "下野六太",
+   "title": "下野六太",
+   "qid": "Q65557053",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019023": {
+   "name": "鈴木宗男",
+   "title": "鈴木宗男",
+   "qid": "Q840609",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019024": {
+   "name": "田島麻衣子",
+   "title": "田島麻衣子",
+   "qid": "Q65557014",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019025": {
+   "name": "田村まみ",
+   "title": "田村麻美",
+   "qid": "Q66365111",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019026": {
+   "name": "高橋はるみ",
+   "title": "高橋はるみ",
+   "qid": "Q459145",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019027": {
+   "name": "高橋光男",
+   "title": "高橋光男",
+   "qid": "Q65557029",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019030": {
+   "name": "寺田静",
+   "title": "寺田静",
+   "qid": "Q65556954",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019031": {
+   "name": "ながえ孝子",
+   "title": "永江孝子",
+   "qid": "Q11550147",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019032": {
+   "name": "芳賀道也",
+   "title": "芳賀道也",
+   "qid": "Q11615846",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019034": {
+   "name": "本田顕子",
+   "title": "本田顕子",
+   "qid": "Q66365089",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019040": {
+   "name": "横沢高徳",
+   "title": "横澤高徳",
+   "qid": "Q65556950",
+   "by": "auto",
+   "check": false
+  },
+  "san-7019042": {
+   "name": "上田清司",
+   "title": "上田清司",
+   "qid": "Q638431",
+   "by": "auto",
+   "check": false
+  },
+  "san-7021002": {
+   "name": "羽田次郎",
+   "title": "羽田次郎",
+   "qid": "Q41805280",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022002": {
+   "name": "青島健太",
+   "title": "青島健太",
+   "qid": "Q11661379",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022003": {
+   "name": "赤松健",
+   "title": "赤松健",
+   "qid": "Q311589",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022004": {
+   "name": "生稲晃子",
+   "title": "生稲晃子",
+   "qid": "Q2829039",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022005": {
+   "name": "猪瀬直樹",
+   "title": "猪瀬直樹",
+   "qid": "Q1280894",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022006": {
+   "name": "上田勇",
+   "title": "上田勇",
+   "qid": "Q11359720",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022007": {
+   "name": "臼井正一",
+   "title": "臼井正一",
+   "qid": "Q112238035",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022008": {
+   "name": "越智俊之",
+   "title": "越智俊之",
+   "qid": "Q113566603",
+   "by": "auto",
+   "check": false
   },
   "san-7022009": {
    "name": "鬼木誠",
    "title": "鬼木誠 (1963年生の政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q113566585"
+  },
+  "san-7022010": {
+   "name": "加藤明良",
+   "title": "加藤明良",
+   "qid": "Q113026122",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022012": {
+   "name": "梶原大介",
+   "title": "梶原大介",
+   "qid": "Q113566550",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022013": {
+   "name": "金子道仁",
+   "title": "金子道仁",
+   "qid": "Q113566592",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022014": {
+   "name": "神谷宗幣",
+   "title": "神谷宗幣",
+   "qid": "Q11590855",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022015": {
+   "name": "神谷政幸",
+   "title": "神谷政幸",
+   "qid": "Q113566601",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022016": {
+   "name": "串田誠一",
+   "title": "串田誠一",
+   "qid": "Q41770750",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022017": {
+   "name": "窪田哲也",
+   "title": "窪田哲也",
+   "qid": "Q113566596",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022018": {
+   "name": "小林一大",
+   "title": "小林一大",
+   "qid": "Q113566560",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022019": {
+   "name": "古賀千景",
+   "title": "古賀千景",
+   "qid": "Q113566587",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022020": {
+   "name": "古庄玄知",
+   "title": "古庄玄知",
+   "qid": "Q65617562",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022021": {
+   "name": "柴愼一",
+   "title": "柴慎一",
+   "qid": "Q113566589",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022023": {
+   "name": "高木真理",
+   "title": "高木真理",
+   "qid": "Q113566546",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022024": {
+   "name": "竹詰仁",
+   "title": "竹詰仁",
+   "qid": "Q113566598",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022025": {
+   "name": "辻元清美",
+   "title": "辻元清美",
+   "qid": "Q405533",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022026": {
+   "name": "天畠大輔",
+   "title": "天畠大輔",
+   "qid": "Q88924356",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022027": {
+   "name": "堂込麻紀子",
+   "title": "堂込麻紀子",
+   "qid": "Q113026152",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022028": {
+   "name": "友納理緒",
+   "title": "友納理緒",
+   "qid": "Q113565709",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022029": {
+   "name": "中条きよし",
+   "title": "中条きよし",
+   "qid": "Q11366133",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022030": {
+   "name": "永井学",
+   "title": "永井学",
+   "qid": "Q113565697",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022031": {
+   "name": "長谷川英晴",
+   "title": "長谷川英晴",
+   "qid": "Q113566581",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022033": {
+   "name": "藤井一博",
+   "title": "藤井一博",
+   "qid": "Q113566548",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022034": {
+   "name": "船橋利実",
+   "title": "船橋利実",
+   "qid": "Q11614128",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022035": {
+   "name": "星北斗",
+   "title": "星北斗",
+   "qid": "Q113004581",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022036": {
+   "name": "松野明美",
+   "title": "松野明美",
+   "qid": "Q4700603",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022037": {
+   "name": "三上えり",
+   "title": "三上絵里",
+   "qid": "Q11354136",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022039": {
+   "name": "村田享子",
+   "title": "村田享子",
+   "qid": "Q113012539",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022040": {
+   "name": "山本啓介",
+   "title": "山本啓介 (政治家)",
+   "qid": "Q113566553",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022041": {
+   "name": "山本佐知子",
+   "title": "山本佐知子",
+   "qid": "Q65617529",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022042": {
+   "name": "吉井章",
+   "title": "吉井章 (政治家)",
+   "qid": "Q113566562",
+   "by": "auto",
+   "check": false
+  },
+  "san-7022043": {
+   "name": "若林洋平",
+   "title": "若林洋平",
+   "qid": "Q17230793",
+   "by": "auto",
+   "check": false
+  },
+  "san-7023002": {
+   "name": "齊藤健一郎",
+   "title": "齊藤健一郎",
+   "qid": "Q111113981",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025002": {
+   "name": "足立康史",
+   "title": "足立康史",
+   "qid": "Q11637002",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025003": {
+   "name": "安達悠司",
+   "title": "安達悠司",
+   "qid": "Q135642035",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025004": {
+   "name": "安藤裕",
+   "title": "安藤裕 (政治家)",
+   "qid": "Q11451405",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025005": {
+   "name": "安野貴博",
+   "title": "安野貴博",
+   "qid": "Q126992672",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025006": {
+   "name": "ラサール石井",
+   "title": "ラサール石井",
+   "qid": "Q999260",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025007": {
+   "name": "泉房穂",
+   "title": "泉房穂",
+   "qid": "Q11554827",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025008": {
+   "name": "伊勢崎賢治",
+   "title": "伊勢崎賢治",
+   "qid": "Q11379014",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025009": {
+   "name": "伊藤辰夫",
+   "title": "伊藤辰夫",
+   "qid": "Q135689807",
+   "by": "auto",
+   "check": false
   },
   "san-7025010": {
    "name": "いんどう周作",
    "title": "犬童周作",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q134508173"
+  },
+  "san-7025011": {
+   "name": "江原くみ子",
+   "title": "江原久美子",
+   "qid": "Q135689797",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025012": {
+   "name": "奥田ふみよ",
+   "title": "奥田芙美代",
+   "qid": "Q135689857",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025013": {
+   "name": "大津力",
+   "title": "大津力",
+   "qid": "Q135642336",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025014": {
+   "name": "岡崎太",
+   "title": "岡崎太",
+   "qid": "Q135432303",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025015": {
+   "name": "奥村祥大",
+   "title": "奥村祥大",
+   "qid": "Q135434616",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025016": {
+   "name": "かごしま彰宏",
+   "title": "籠島彰宏",
+   "qid": "Q135689833",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025017": {
+   "name": "かまやち敏",
+   "title": "釜萢敏",
+   "qid": "Q89438033",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025018": {
+   "name": "川村雄大",
+   "title": "川村雄大",
+   "qid": "Q135434687",
+   "by": "auto",
+   "check": false
   },
   "san-7025019": {
    "name": "石平",
    "title": "石平 (評論家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q8461707"
+  },
+  "san-7025020": {
+   "name": "北村晴男",
+   "title": "北村晴男",
+   "qid": "Q11401991",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025021": {
+   "name": "見坂茂範",
+   "title": "見坂茂範",
+   "qid": "Q118696661",
+   "by": "auto",
+   "check": false
   },
   "san-7025022": {
    "name": "郡山りょう",
    "title": "郡山玲",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q135689823"
   },
   "san-7025023": {
    "name": "小島とも子",
    "title": "小島智子 (政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q135689776"
+  },
+  "san-7025024": {
+   "name": "後藤翔太",
+   "title": "後藤翔太",
+   "qid": "Q11488597",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025025": {
+   "name": "後藤斎",
+   "title": "後藤斎",
+   "qid": "Q5872336",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025026": {
+   "name": "小林孝一郎",
+   "title": "小林孝一郎",
+   "qid": "Q135598212",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025027": {
+   "name": "高良沙哉",
+   "title": "高良沙哉",
+   "qid": "Q135471809",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025028": {
+   "name": "櫻井祥子",
+   "title": "櫻井祥子",
+   "qid": "Q135642233",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025029": {
+   "name": "佐々木雅文",
+   "title": "佐々木雅文",
+   "qid": "Q135689825",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025030": {
+   "name": "塩入清香",
+   "title": "塩入清香",
+   "qid": "Q135422570",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025031": {
+   "name": "白川容子",
+   "title": "白川容子",
+   "qid": "Q41805225",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025032": {
+   "name": "尾辻朋実",
+   "title": "尾辻朋実",
+   "qid": "Q135448465",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025033": {
+   "name": "杉本純子",
+   "title": "杉本純子",
+   "qid": "Q135642289",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025034": {
+   "name": "鈴木大地",
+   "title": "鈴木大地",
+   "qid": "Q1157528",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025035": {
+   "name": "牛田茉友",
+   "title": "牛田茉友",
+   "qid": "Q11570204",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025036": {
+   "name": "司隆史",
+   "title": "司隆史",
+   "qid": "Q135689845",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025037": {
+   "name": "出川桃子",
+   "title": "出川桃子",
+   "qid": "Q135499635",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025038": {
+   "name": "岩本麻奈",
+   "title": "岩本麻奈",
+   "qid": "Q21699132",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025039": {
+   "name": "中田優子",
+   "title": "中田優子",
+   "qid": "Q135560583",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025040": {
+   "name": "佐々木りえ",
+   "title": "佐々木理江",
+   "qid": "Q11382286",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025041": {
+   "name": "小林さやか",
+   "title": "小林さやか (政治家)",
+   "qid": "Q135689789",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025042": {
+   "name": "新実彰平",
+   "title": "新実彰平",
+   "qid": "Q11501718",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025043": {
+   "name": "西田英範",
+   "title": "西田英範",
+   "qid": "Q135689836",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025044": {
+   "name": "庭田幸恵",
+   "title": "庭田幸恵",
+   "qid": "Q11539664",
+   "by": "auto",
+   "check": false
   },
   "san-7025045": {
    "name": "石井めぐみ",
    "title": "石井めぐみ (茨城県の政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q135689785"
+  },
+  "san-7025046": {
+   "name": "初鹿野裕樹",
+   "title": "初鹿野裕樹",
+   "qid": "Q135458411",
+   "by": "auto",
+   "check": false
   },
   "san-7025047": {
    "name": "原田大二郎",
    "title": "原田大二郎 (政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q135690081"
+  },
+  "san-7025048": {
+   "name": "原田秀一",
+   "title": "原田秀一",
+   "qid": "Q135689813",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025049": {
+   "name": "東野秀樹",
+   "title": "東野秀樹",
+   "qid": "Q135690085",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025050": {
+   "name": "百田尚樹",
+   "title": "百田尚樹",
+   "qid": "Q11580823",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025051": {
+   "name": "平戸航太",
+   "title": "平戸航太",
+   "qid": "Q135689814",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025052": {
+   "name": "福士珠美",
+   "title": "福士珠美",
+   "qid": "Q134507802",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025053": {
+   "name": "福山守",
+   "title": "福山守",
+   "qid": "Q11592023",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025054": {
+   "name": "松田学",
+   "title": "松田学",
+   "qid": "Q11532042",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025055": {
+   "name": "水野孝一",
+   "title": "水野孝一",
+   "qid": "Q105704284",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025056": {
+   "name": "宮出千慧",
+   "title": "宮出千慧",
+   "qid": "Q135438346",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025057": {
+   "name": "宮本和宏",
+   "title": "宮本和宏",
+   "qid": "Q21702379",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025058": {
+   "name": "望月良男",
+   "title": "望月良男",
+   "qid": "Q28687837",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025059": {
+   "name": "山内佳菜子",
+   "title": "山内佳菜子",
+   "qid": "Q135689795",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025060": {
+   "name": "山田吉彦",
+   "title": "山田吉彦",
+   "qid": "Q11470248",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025061": {
+   "name": "山中泉",
+   "title": "山中泉",
+   "qid": "Q116936314",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025062": {
+   "name": "若井敦子",
+   "title": "若井敦子",
+   "qid": "Q2869852",
+   "by": "auto",
+   "check": false
+  },
+  "san-7025063": {
+   "name": "脇雅昭",
+   "title": "脇雅昭",
+   "qid": "Q135499027",
+   "by": "auto",
+   "check": false
   },
   "san-7025064": {
    "name": "上野ほたる",
    "title": "上野蛍",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q130726689"
+  },
+  "shu-001": {
+   "name": "逢沢一郎",
+   "title": "逢沢一郎",
+   "qid": "Q467453",
+   "by": "auto",
+   "check": false
+  },
+  "shu-002": {
+   "name": "青木ひとみ",
+   "title": "青木ひとみ",
+   "qid": "Q138123242",
+   "by": "auto",
+   "check": false
+  },
+  "shu-003": {
+   "name": "青柳仁士",
+   "title": "青柳仁士",
+   "qid": "Q41770689",
+   "by": "auto",
+   "check": false
+  },
+  "shu-004": {
+   "name": "青山繁晴",
+   "title": "青山繁晴",
+   "qid": "Q11661317",
+   "by": "auto",
+   "check": false
+  },
+  "shu-005": {
+   "name": "青山周平",
+   "title": "青山周平 (政治家)",
+   "qid": "Q11661236",
+   "by": "auto",
+   "check": false
+  },
+  "shu-006": {
+   "name": "赤澤亮正",
+   "title": "赤沢亮正",
+   "qid": "Q7385320",
+   "by": "auto",
+   "check": false
+  },
+  "shu-007": {
+   "name": "赤羽一嘉",
+   "title": "赤羽一嘉",
+   "qid": "Q6381788",
+   "by": "auto",
+   "check": false
+  },
+  "shu-008": {
+   "name": "あかま二郎",
+   "title": "赤間二郎",
+   "qid": "Q6203082",
+   "by": "auto",
+   "check": false
+  },
+  "shu-009": {
+   "name": "秋葉賢也",
+   "title": "秋葉賢也",
+   "qid": "Q49996",
+   "by": "auto",
+   "check": false
+  },
+  "shu-010": {
+   "name": "浅田眞澄美",
+   "title": "浅田ますみ",
+   "qid": "Q138348372",
+   "by": "auto",
+   "check": false
+  },
+  "shu-011": {
+   "name": "浅野哲",
+   "title": "浅野哲",
+   "qid": "Q41770642",
+   "by": "auto",
+   "check": false
+  },
+  "shu-012": {
+   "name": "東国幹",
+   "title": "東国幹",
+   "qid": "Q109342279",
+   "by": "auto",
+   "check": false
+  },
+  "shu-013": {
+   "name": "東徹",
+   "title": "東徹 (政治家)",
+   "qid": "Q16263684",
+   "by": "auto",
+   "check": false
+  },
+  "shu-014": {
+   "name": "畦元将吾",
+   "title": "畦元将吾",
+   "qid": "Q24340430",
+   "by": "auto",
+   "check": false
+  },
+  "shu-015": {
+   "name": "麻生太郎",
+   "title": "麻生太郎",
+   "qid": "Q132596",
+   "by": "auto",
+   "check": false
+  },
+  "shu-016": {
+   "name": "阿部圭史",
+   "title": "阿部圭史",
+   "qid": "Q130746313",
+   "by": "auto",
+   "check": false
+  },
+  "shu-017": {
+   "name": "阿部司",
+   "title": "阿部司",
+   "qid": "Q108777328",
+   "by": "auto",
+   "check": false
+  },
+  "shu-018": {
+   "name": "あべ俊子",
+   "title": "阿部俊子",
+   "qid": "Q7827692",
+   "by": "auto",
+   "check": false
+  },
+  "shu-019": {
+   "name": "阿部弘樹",
+   "title": "阿部弘樹",
+   "qid": "Q109598988",
+   "by": "auto",
+   "check": false
+  },
+  "shu-020": {
+   "name": "有田芳生",
+   "title": "有田芳生",
+   "qid": "Q11516618",
+   "by": "auto",
+   "check": false
   },
   "shu-021": {
    "name": "安藤たかお",
    "title": "安藤高夫",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q41805191"
+  },
+  "shu-022": {
+   "name": "飯泉嘉門",
+   "title": "飯泉嘉門",
+   "qid": "Q1670854",
+   "by": "auto",
+   "check": false
   },
   "shu-023": {
    "name": "五十嵐清",
    "title": "五十嵐清 (政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q109362574"
+  },
+  "shu-024": {
+   "name": "池下卓",
+   "title": "池下卓",
+   "qid": "Q109349388",
+   "by": "auto",
+   "check": false
+  },
+  "shu-025": {
+   "name": "池畑浩太朗",
+   "title": "池畑浩太朗",
+   "qid": "Q41770920",
+   "by": "auto",
+   "check": false
+  },
+  "shu-026": {
+   "name": "伊佐進一",
+   "title": "伊佐進一",
+   "qid": "Q11378895",
+   "by": "auto",
+   "check": false
+  },
+  "shu-027": {
+   "name": "石井啓一",
+   "title": "石井啓一",
+   "qid": "Q1737905",
+   "by": "auto",
+   "check": false
+  },
+  "shu-028": {
+   "name": "石井拓",
+   "title": "石井拓",
+   "qid": "Q109378463",
+   "by": "auto",
+   "check": false
+  },
+  "shu-029": {
+   "name": "石川昭政",
+   "title": "石川昭政",
+   "qid": "Q11585840",
+   "by": "auto",
+   "check": false
+  },
+  "shu-030": {
+   "name": "石川勝",
+   "title": "石川勝",
+   "qid": "Q138357535",
+   "by": "auto",
+   "check": false
+  },
+  "shu-031": {
+   "name": "石坂太",
+   "title": "石坂太",
+   "qid": "Q138145234",
+   "by": "auto",
+   "check": false
+  },
+  "shu-032": {
+   "name": "石田真敏",
+   "title": "石田真敏",
+   "qid": "Q6782738",
+   "by": "auto",
+   "check": false
+  },
+  "shu-033": {
+   "name": "石破茂",
+   "title": "石破茂",
+   "qid": "Q1335527",
+   "by": "auto",
+   "check": false
+  },
+  "shu-034": {
+   "name": "石橋林太郎",
+   "title": "石橋林太郎",
+   "qid": "Q109598962",
+   "by": "auto",
+   "check": false
+  },
+  "shu-035": {
+   "name": "石原宏高",
+   "title": "石原宏高",
+   "qid": "Q506730",
+   "by": "auto",
+   "check": false
+  },
+  "shu-036": {
+   "name": "石原正敬",
+   "title": "石原正敬",
+   "qid": "Q11585279",
+   "by": "auto",
+   "check": false
+  },
+  "shu-037": {
+   "name": "泉健太",
+   "title": "泉健太",
+   "qid": "Q6391984",
+   "by": "auto",
+   "check": false
+  },
+  "shu-038": {
+   "name": "一谷勇一郎",
+   "title": "一谷勇一郎",
+   "qid": "Q109598975",
+   "by": "auto",
+   "check": false
+  },
+  "shu-039": {
+   "name": "市村浩一郎",
+   "title": "市村浩一郎",
+   "qid": "Q6426248",
+   "by": "auto",
+   "check": false
+  },
+  "shu-040": {
+   "name": "井出庸生",
+   "title": "井出庸生",
+   "qid": "Q11373350",
+   "by": "auto",
+   "check": false
+  },
+  "shu-041": {
+   "name": "井戸まさえ",
+   "title": "井戸正枝",
+   "qid": "Q11373555",
+   "by": "auto",
+   "check": false
+  },
+  "shu-042": {
+   "name": "伊藤恵介",
+   "title": "伊藤恵介",
+   "qid": "Q138347973",
+   "by": "auto",
+   "check": false
+  },
+  "shu-043": {
+   "name": "伊藤聡",
+   "title": "伊藤聡 (政治家)",
+   "qid": "Q138304276",
+   "by": "auto",
+   "check": false
+  },
+  "shu-044": {
+   "name": "伊藤信太郎",
+   "title": "伊藤信太郎",
+   "qid": "Q7497782",
+   "by": "auto",
+   "check": false
+  },
+  "shu-045": {
+   "name": "伊藤忠彦",
+   "title": "伊藤忠彦",
+   "qid": "Q7674280",
+   "by": "auto",
+   "check": false
+  },
+  "shu-046": {
+   "name": "伊藤達也",
+   "title": "伊藤達也",
+   "qid": "Q614476",
+   "by": "auto",
+   "check": false
+  },
+  "shu-047": {
+   "name": "伊東信久",
+   "title": "伊東信久",
+   "qid": "Q11379447",
+   "by": "auto",
+   "check": false
+  },
+  "shu-048": {
+   "name": "伊東良孝",
+   "title": "伊東良孝",
+   "qid": "Q11379575",
+   "by": "auto",
+   "check": false
+  },
+  "shu-049": {
+   "name": "稲田朋美",
+   "title": "稲田朋美",
+   "qid": "Q1654408",
+   "by": "auto",
+   "check": false
+  },
+  "shu-050": {
+   "name": "稲葉大輔",
+   "title": "稲葉大輔",
+   "qid": "Q138140455",
+   "by": "auto",
+   "check": false
+  },
+  "shu-051": {
+   "name": "犬飼明佳",
+   "title": "犬飼明佳",
+   "qid": "Q138337370",
+   "by": "auto",
+   "check": false
+  },
+  "shu-052": {
+   "name": "井野俊郎",
+   "title": "井野俊郎",
+   "qid": "Q11373778",
+   "by": "auto",
+   "check": false
+  },
+  "shu-053": {
+   "name": "井上信治",
+   "title": "井上信治",
+   "qid": "Q7497583",
+   "by": "auto",
+   "check": false
+  },
+  "shu-054": {
+   "name": "井上貴博",
+   "title": "井上貴博 (政治家)",
+   "qid": "Q11373245",
+   "by": "auto",
+   "check": false
+  },
+  "shu-055": {
+   "name": "井上英孝",
+   "title": "井上英孝",
+   "qid": "Q11373203",
+   "by": "auto",
+   "check": false
+  },
+  "shu-056": {
+   "name": "井林辰憲",
+   "title": "井林辰憲",
+   "qid": "Q11373633",
+   "by": "auto",
+   "check": false
+  },
+  "shu-057": {
+   "name": "井原巧",
+   "title": "井原巧",
+   "qid": "Q16264294",
+   "by": "auto",
+   "check": false
+  },
+  "shu-058": {
+   "name": "井原隆",
+   "title": "井原隆",
+   "qid": "Q138170361",
+   "by": "auto",
+   "check": false
+  },
+  "shu-059": {
+   "name": "今枝宗一郎",
+   "title": "今枝宗一郎",
+   "qid": "Q11377132",
+   "by": "auto",
+   "check": false
+  },
+  "shu-060": {
+   "name": "今岡植",
+   "title": "今岡植",
+   "qid": "Q138048446",
+   "by": "auto",
+   "check": false
+  },
+  "shu-061": {
+   "name": "岩崎比菜",
+   "title": "岩崎比菜",
+   "qid": "Q138297668",
+   "by": "auto",
+   "check": false
+  },
+  "shu-062": {
+   "name": "岩田和親",
+   "title": "岩田和親",
+   "qid": "Q11475456",
+   "by": "auto",
+   "check": false
+  },
+  "shu-063": {
+   "name": "岩谷良平",
+   "title": "岩谷良平",
+   "qid": "Q109349708",
+   "by": "auto",
+   "check": false
+  },
+  "shu-064": {
+   "name": "岩屋毅",
+   "title": "岩屋毅",
+   "qid": "Q1654639",
+   "by": "auto",
+   "check": false
+  },
+  "shu-065": {
+   "name": "上杉謙太郎",
+   "title": "上杉謙太郎",
+   "qid": "Q41770625",
+   "by": "auto",
+   "check": false
+  },
+  "shu-066": {
+   "name": "上田英俊",
+   "title": "上田英俊",
+   "qid": "Q109288290",
+   "by": "auto",
+   "check": false
+  },
+  "shu-067": {
+   "name": "上野賢一郎",
+   "title": "上野賢一郎",
+   "qid": "Q6389276",
+   "by": "auto",
+   "check": false
+  },
+  "shu-068": {
+   "name": "上野宏史",
+   "title": "上野宏史",
+   "qid": "Q11360320",
+   "by": "auto",
+   "check": false
+  },
+  "shu-069": {
+   "name": "上原正裕",
+   "title": "上原正裕",
+   "qid": "Q138298592",
+   "by": "auto",
+   "check": false
+  },
+  "shu-070": {
+   "name": "浮島智子",
+   "title": "浮島とも子",
+   "qid": "Q7820173",
+   "by": "auto",
+   "check": false
+  },
+  "shu-071": {
+   "name": "宇佐美登",
+   "title": "宇佐美登",
+   "qid": "Q11449090",
+   "by": "auto",
+   "check": false
+  },
+  "shu-072": {
+   "name": "臼木秀剛",
+   "title": "臼木秀剛",
+   "qid": "Q130726954",
+   "by": "auto",
+   "check": false
   },
   "shu-073": {
    "name": "内山こう",
    "title": "内山航",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q138127656"
+  },
+  "shu-074": {
+   "name": "梅村聡",
+   "title": "梅村聡",
+   "qid": "Q7426422",
+   "by": "auto",
+   "check": false
+  },
+  "shu-075": {
+   "name": "浦野靖人",
+   "title": "浦野靖人",
+   "qid": "Q11558377",
+   "by": "auto",
+   "check": false
+  },
+  "shu-076": {
+   "name": "うるま譲司",
+   "title": "漆間譲司",
+   "qid": "Q109349172",
+   "by": "auto",
+   "check": false
+  },
+  "shu-077": {
+   "name": "江渡聡徳",
+   "title": "江渡聡徳",
+   "qid": "Q49999",
+   "by": "auto",
+   "check": false
+  },
+  "shu-078": {
+   "name": "江藤拓",
+   "title": "江藤拓",
+   "qid": "Q7678527",
+   "by": "auto",
+   "check": false
+  },
+  "shu-079": {
+   "name": "衛藤博昭",
+   "title": "衛藤博昭",
+   "qid": "Q138089893",
+   "by": "auto",
+   "check": false
+  },
+  "shu-080": {
+   "name": "英利アルフィヤ",
+   "title": "英利アルフィヤ",
+   "qid": "Q116272189",
+   "by": "auto",
+   "check": false
+  },
+  "shu-081": {
+   "name": "遠藤敬",
+   "title": "遠藤敬",
+   "qid": "Q11642258",
+   "by": "auto",
+   "check": false
+  },
+  "shu-082": {
+   "name": "遠藤寛明",
+   "title": "遠藤寛明",
+   "qid": "Q138122126",
+   "by": "auto",
+   "check": false
+  },
+  "shu-083": {
+   "name": "大岡敏孝",
+   "title": "大岡敏孝",
+   "qid": "Q11434738",
+   "by": "auto",
+   "check": false
+  },
+  "shu-084": {
+   "name": "大串正樹",
+   "title": "大串正樹",
+   "qid": "Q11431868",
+   "by": "auto",
+   "check": false
+  },
+  "shu-085": {
+   "name": "大島敦",
+   "title": "大島敦",
+   "qid": "Q4817826",
+   "by": "auto",
+   "check": false
+  },
+  "shu-086": {
+   "name": "大空幸星",
+   "title": "大空幸星",
+   "qid": "Q108776690",
+   "by": "auto",
+   "check": false
+  },
+  "shu-087": {
+   "name": "大塚拓",
+   "title": "大塚拓",
+   "qid": "Q7678536",
+   "by": "auto",
+   "check": false
+  },
+  "shu-088": {
+   "name": "大西洋平",
+   "title": "大西洋平 (政治家)",
+   "qid": "Q130727259",
+   "by": "auto",
+   "check": false
+  },
+  "shu-089": {
+   "name": "大野敬太郎",
+   "title": "大野敬太郎",
+   "qid": "Q11439619",
+   "by": "auto",
+   "check": false
+  },
+  "shu-090": {
+   "name": "大森江里子",
+   "title": "大森江里子",
+   "qid": "Q130828253",
+   "by": "auto",
+   "check": false
+  },
+  "shu-091": {
+   "name": "緒方林太郎",
+   "title": "緒方林太郎",
+   "qid": "Q6140382",
+   "by": "auto",
+   "check": false
+  },
+  "shu-092": {
+   "name": "岡野純子",
+   "title": "岡野純子",
+   "qid": "Q41805222",
+   "by": "auto",
+   "check": false
+  },
+  "shu-093": {
+   "name": "岡本三成",
+   "title": "岡本三成",
+   "qid": "Q16264927",
+   "by": "auto",
+   "check": false
+  },
+  "shu-094": {
+   "name": "岡本康宏",
+   "title": "岡本康宏",
+   "qid": "Q138315364",
+   "by": "auto",
+   "check": false
+  },
+  "shu-095": {
+   "name": "小川淳也",
+   "title": "小川淳也",
+   "qid": "Q6314413",
+   "by": "auto",
+   "check": false
+  },
+  "shu-096": {
+   "name": "奥下剛光",
+   "title": "奥下剛光",
+   "qid": "Q41770908",
+   "by": "auto",
+   "check": false
+  },
+  "shu-097": {
+   "name": "尾崎正直",
+   "title": "尾﨑正直",
+   "qid": "Q656644",
+   "by": "auto",
+   "check": false
+  },
+  "shu-098": {
+   "name": "長田紘一郎",
+   "title": "長田紘一郎",
+   "qid": "Q138336870",
+   "by": "auto",
+   "check": false
+  },
+  "shu-099": {
+   "name": "小里泰弘",
+   "title": "小里泰弘",
+   "qid": "Q8049988",
+   "by": "auto",
+   "check": false
+  },
+  "shu-100": {
+   "name": "小竹凱",
+   "title": "小竹凱",
+   "qid": "Q130732955",
+   "by": "auto",
+   "check": false
+  },
+  "shu-101": {
+   "name": "小田原潔",
+   "title": "小田原潔",
+   "qid": "Q11462993",
+   "by": "auto",
+   "check": false
+  },
+  "shu-102": {
+   "name": "落合貴之",
+   "title": "落合貴之",
+   "qid": "Q18700919",
+   "by": "auto",
+   "check": false
   },
   "shu-103": {
    "name": "鬼木誠",
    "title": "鬼木誠 (1972年生の政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q11673487"
+  },
+  "shu-104": {
+   "name": "小野寺五典",
+   "title": "小野寺五典",
+   "qid": "Q49969",
+   "by": "auto",
+   "check": false
+  },
+  "shu-105": {
+   "name": "尾花瑛仁",
+   "title": "尾花瑛仁",
+   "qid": "Q138047041",
+   "by": "auto",
+   "check": false
+  },
+  "shu-106": {
+   "name": "小渕優子",
+   "title": "小渕優子",
+   "qid": "Q455848",
+   "by": "auto",
+   "check": false
+  },
+  "shu-107": {
+   "name": "尾身朝子",
+   "title": "尾身朝子",
+   "qid": "Q11465449",
+   "by": "auto",
+   "check": false
+  },
+  "shu-108": {
+   "name": "河西宏一",
+   "title": "河西宏一",
+   "qid": "Q109376555",
+   "by": "auto",
+   "check": false
+  },
+  "shu-109": {
+   "name": "鹿嶋祐介",
+   "title": "鹿嶋祐介",
+   "qid": "Q138303382",
+   "by": "auto",
+   "check": false
+  },
+  "shu-110": {
+   "name": "梶山弘志",
+   "title": "梶山弘志",
+   "qid": "Q5770884",
+   "by": "auto",
+   "check": false
+  },
+  "shu-111": {
+   "name": "柏倉祐司",
+   "title": "柏倉祐司",
+   "qid": "Q11533657",
+   "by": "auto",
+   "check": false
+  },
+  "shu-112": {
+   "name": "勝俣孝明",
+   "title": "勝俣孝明",
+   "qid": "Q11400147",
+   "by": "auto",
+   "check": false
+  },
+  "shu-113": {
+   "name": "勝目康",
+   "title": "勝目康",
+   "qid": "Q109349061",
+   "by": "auto",
+   "check": false
+  },
+  "shu-114": {
+   "name": "門寛子",
+   "title": "門寛子",
+   "qid": "Q128850526",
+   "by": "auto",
+   "check": false
+  },
+  "shu-115": {
+   "name": "加藤鮎子",
+   "title": "加藤鮎子",
+   "qid": "Q18701018",
+   "by": "auto",
+   "check": false
+  },
+  "shu-116": {
+   "name": "加藤勝信",
+   "title": "加藤勝信",
+   "qid": "Q6378155",
+   "by": "auto",
+   "check": false
+  },
+  "shu-117": {
+   "name": "加藤貴弘",
+   "title": "加藤貴弘",
+   "qid": "Q138047028",
+   "by": "auto",
+   "check": false
+  },
+  "shu-118": {
+   "name": "加藤大博",
+   "title": "加藤大博",
+   "qid": "Q138312696",
+   "by": "auto",
+   "check": false
+  },
+  "shu-119": {
+   "name": "加藤竜祥",
+   "title": "加藤竜祥",
+   "qid": "Q109360284",
+   "by": "auto",
+   "check": false
+  },
+  "shu-120": {
+   "name": "門山宏哲",
+   "title": "門山宏哲",
+   "qid": "Q16769971",
+   "by": "auto",
+   "check": false
+  },
+  "shu-121": {
+   "name": "金澤結衣",
+   "title": "金澤結衣",
+   "qid": "Q138266720",
+   "by": "auto",
+   "check": false
   },
   "shu-122": {
    "name": "金子恵美",
    "title": "金子恵美 (1965年生の政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q5371065"
+  },
+  "shu-123": {
+   "name": "金子恭之",
+   "title": "金子恭之",
+   "qid": "Q8050092",
+   "by": "auto",
+   "check": false
+  },
+  "shu-124": {
+   "name": "金子容三",
+   "title": "金子容三",
+   "qid": "Q123181788",
+   "by": "auto",
+   "check": false
+  },
+  "shu-125": {
+   "name": "金村龍那",
+   "title": "金村龍那",
+   "qid": "Q109376020",
+   "by": "auto",
+   "check": false
+  },
+  "shu-126": {
+   "name": "上川陽子",
+   "title": "上川陽子",
+   "qid": "Q276275",
+   "by": "auto",
+   "check": false
+  },
+  "shu-127": {
+   "name": "神谷裕",
+   "title": "神谷裕",
+   "qid": "Q41618899",
+   "by": "auto",
+   "check": false
+  },
+  "shu-128": {
+   "name": "川裕一郎",
+   "title": "川裕一郎",
+   "qid": "Q128840737",
+   "by": "auto",
+   "check": false
+  },
+  "shu-129": {
+   "name": "河井昭成",
+   "title": "河井昭成",
+   "qid": "Q138357409",
+   "by": "auto",
+   "check": false
+  },
+  "shu-130": {
+   "name": "河合道雄",
+   "title": "河合道雄",
+   "qid": "Q138135685",
+   "by": "auto",
+   "check": false
+  },
+  "shu-131": {
+   "name": "川崎ひでと",
+   "title": "川崎秀人",
+   "qid": "Q109348767",
+   "by": "auto",
+   "check": false
+  },
+  "shu-132": {
+   "name": "河野正美",
+   "title": "河野正美",
+   "qid": "Q11554229",
+   "by": "auto",
+   "check": false
   },
   "shu-133": {
    "name": "河野義博",
    "title": "河野義博 (政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q20041481"
+  },
+  "shu-134": {
+   "name": "川松真一朗",
+   "title": "川松真一朗",
+   "qid": "Q11478849",
+   "by": "auto",
+   "check": false
+  },
+  "shu-135": {
+   "name": "河村たかし",
+   "title": "河村たかし",
+   "qid": "Q440000",
+   "by": "auto",
+   "check": false
+  },
+  "shu-136": {
+   "name": "菅家一郎",
+   "title": "菅家一郎",
+   "qid": "Q11619261",
+   "by": "auto",
+   "check": false
+  },
+  "shu-137": {
+   "name": "神田潤一",
+   "title": "神田潤一",
+   "qid": "Q109288222",
+   "by": "auto",
+   "check": false
+  },
+  "shu-138": {
+   "name": "城内実",
+   "title": "城内実",
+   "qid": "Q11425985",
+   "by": "auto",
+   "check": false
+  },
+  "shu-139": {
+   "name": "黄川田仁志",
+   "title": "黄川田仁志",
+   "qid": "Q11677736",
+   "by": "auto",
+   "check": false
+  },
+  "shu-140": {
+   "name": "菊田真紀子",
+   "title": "菊田真紀子",
+   "qid": "Q6739516",
+   "by": "auto",
+   "check": false
+  },
+  "shu-141": {
+   "name": "岸信千世",
+   "title": "岸信千世",
+   "qid": "Q116947344",
+   "by": "auto",
+   "check": false
+  },
+  "shu-142": {
+   "name": "岸田文雄",
+   "title": "岸田文雄",
+   "qid": "Q359480",
+   "by": "auto",
+   "check": false
+  },
+  "shu-143": {
+   "name": "喜多義典",
+   "title": "喜多義典",
+   "qid": "Q41777910",
+   "by": "auto",
+   "check": false
+  },
+  "shu-144": {
+   "name": "北神圭朗",
+   "title": "北神圭朗",
+   "qid": "Q6383814",
+   "by": "auto",
+   "check": false
+  },
+  "shu-145": {
+   "name": "木下敏之",
+   "title": "木下敏之",
+   "qid": "Q11518042",
+   "by": "auto",
+   "check": false
+  },
+  "shu-146": {
+   "name": "木原誠二",
+   "title": "木原誠二",
+   "qid": "Q11518222",
+   "by": "auto",
+   "check": false
+  },
+  "shu-147": {
+   "name": "木原稔",
+   "title": "木原稔",
+   "qid": "Q11518220",
+   "by": "auto",
+   "check": false
+  },
+  "shu-148": {
+   "name": "木村次郎",
+   "title": "木村次郎",
+   "qid": "Q41770594",
+   "by": "auto",
+   "check": false
+  },
+  "shu-149": {
+   "name": "金城泰邦",
+   "title": "金城泰邦",
+   "qid": "Q109598961",
+   "by": "auto",
+   "check": false
+  },
+  "shu-150": {
+   "name": "草間剛",
+   "title": "草間剛",
+   "qid": "Q130741560",
+   "by": "auto",
+   "check": false
+  },
+  "shu-151": {
+   "name": "工藤彰三",
+   "title": "工藤彰三",
+   "qid": "Q11479573",
+   "by": "auto",
+   "check": false
+  },
+  "shu-152": {
+   "name": "工藤聖子",
+   "title": "工藤聖子",
+   "qid": "Q138340718",
+   "by": "auto",
+   "check": false
+  },
+  "shu-153": {
+   "name": "国定勇人",
+   "title": "国定勇人",
+   "qid": "Q11420709",
+   "by": "auto",
+   "check": false
+  },
+  "shu-154": {
+   "name": "國重徹",
+   "title": "國重徹",
+   "qid": "Q11422753",
+   "by": "auto",
+   "check": false
+  },
+  "shu-155": {
+   "name": "国光あやの",
+   "title": "国光文乃",
+   "qid": "Q41770647",
+   "by": "auto",
+   "check": false
+  },
+  "shu-156": {
+   "name": "熊田裕通",
+   "title": "熊田裕通",
+   "qid": "Q11568677",
+   "by": "auto",
+   "check": false
+  },
+  "shu-157": {
+   "name": "栗原渉",
+   "title": "栗原渉",
+   "qid": "Q130742862",
+   "by": "auto",
+   "check": false
+  },
+  "shu-158": {
+   "name": "黒崎祐一",
+   "title": "黒崎祐一",
+   "qid": "Q131417512",
+   "by": "auto",
+   "check": false
+  },
+  "shu-159": {
+   "name": "黒田征樹",
+   "title": "黒田征樹",
+   "qid": "Q130726950",
+   "by": "auto",
+   "check": false
+  },
+  "shu-160": {
+   "name": "小池正昭",
+   "title": "小池正昭",
+   "qid": "Q130741350",
+   "by": "auto",
+   "check": false
+  },
+  "shu-161": {
+   "name": "小泉進次郎",
+   "title": "小泉進次郎",
+   "qid": "Q661410",
+   "by": "auto",
+   "check": false
+  },
+  "shu-162": {
+   "name": "小泉龍司",
+   "title": "小泉龍司",
+   "qid": "Q11462582",
+   "by": "auto",
+   "check": false
+  },
+  "shu-163": {
+   "name": "河野太郎",
+   "title": "河野太郎",
+   "qid": "Q1161024",
+   "by": "auto",
+   "check": false
+  },
+  "shu-164": {
+   "name": "高村正大",
+   "title": "高村正大",
+   "qid": "Q41777917",
+   "by": "auto",
+   "check": false
   },
   "shu-165": {
    "name": "こうらい啓一郎",
    "title": "高麗啓一郎",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q138348623"
+  },
+  "shu-166": {
+   "name": "古賀篤",
+   "title": "古賀篤",
+   "qid": "Q11411691",
+   "by": "auto",
+   "check": false
+  },
+  "shu-167": {
+   "name": "國場幸之助",
+   "title": "國場幸之助",
+   "qid": "Q11422694",
+   "by": "auto",
+   "check": false
+  },
+  "shu-168": {
+   "name": "輿水恵一",
+   "title": "輿水恵一",
+   "qid": "Q11637774",
+   "by": "auto",
+   "check": false
+  },
+  "shu-169": {
+   "name": "小寺裕雄",
+   "title": "小寺裕雄",
+   "qid": "Q41770869",
+   "by": "auto",
+   "check": false
+  },
+  "shu-170": {
+   "name": "後藤茂之",
+   "title": "後藤茂之",
+   "qid": "Q7496422",
+   "by": "auto",
+   "check": false
+  },
+  "shu-171": {
+   "name": "後藤祐一",
+   "title": "後藤祐一",
+   "qid": "Q11488572",
+   "by": "auto",
+   "check": false
+  },
+  "shu-172": {
+   "name": "許斐亮太郎",
+   "title": "許斐亮太郎",
+   "qid": "Q130742373",
+   "by": "auto",
+   "check": false
+  },
+  "shu-173": {
+   "name": "小林茂樹",
+   "title": "小林茂樹",
+   "qid": "Q11461866",
+   "by": "auto",
+   "check": false
+  },
+  "shu-174": {
+   "name": "小林修平",
+   "title": "小林修平",
+   "qid": "Q138049668",
+   "by": "auto",
+   "check": false
+  },
+  "shu-175": {
+   "name": "小林鷹之",
+   "title": "小林鷹之",
+   "qid": "Q11461955",
+   "by": "auto",
+   "check": false
+  },
+  "shu-176": {
+   "name": "小林史明",
+   "title": "小林史明",
+   "qid": "Q11461458",
+   "by": "auto",
+   "check": false
+  },
+  "shu-177": {
+   "name": "小森卓郎",
+   "title": "小森卓郎",
+   "qid": "Q109347399",
+   "by": "auto",
+   "check": false
+  },
+  "shu-178": {
+   "name": "今洋佑",
+   "title": "今洋佑",
+   "qid": "Q138315455",
+   "by": "auto",
+   "check": false
+  },
+  "shu-179": {
+   "name": "近藤和也",
+   "title": "近藤和也",
+   "qid": "Q11638747",
+   "by": "auto",
+   "check": false
+  },
+  "shu-180": {
+   "name": "近藤雅彦",
+   "title": "近藤雅彦",
+   "qid": "Q138173957",
+   "by": "auto",
+   "check": false
+  },
+  "shu-181": {
+   "name": "斉木武志",
+   "title": "斉木武志",
+   "qid": "Q11500159",
+   "by": "auto",
+   "check": false
+  },
+  "shu-182": {
+   "name": "西條昌良",
+   "title": "西條昌良",
+   "qid": "Q138124170",
+   "by": "auto",
+   "check": false
+  },
+  "shu-183": {
+   "name": "斎藤アレックス",
+   "title": "斎藤アレックス",
+   "qid": "Q109598958",
+   "by": "auto",
+   "check": false
+  },
+  "shu-184": {
+   "name": "齋藤健",
+   "title": "齋藤健",
+   "qid": "Q11679075",
+   "by": "auto",
+   "check": false
+  },
+  "shu-185": {
+   "name": "斉藤鉄夫",
+   "title": "斉藤鉄夫",
+   "qid": "Q926287",
+   "by": "auto",
+   "check": false
+  },
+  "shu-186": {
+   "name": "斎藤洋明",
+   "title": "斎藤洋明",
+   "qid": "Q17158549",
+   "by": "auto",
+   "check": false
+  },
+  "shu-187": {
+   "name": "斉藤りえ",
+   "title": "斉藤里恵",
+   "qid": "Q11500383",
+   "by": "auto",
+   "check": false
+  },
+  "shu-188": {
+   "name": "坂井学",
+   "title": "坂井学",
+   "qid": "Q6746574",
+   "by": "auto",
+   "check": false
+  },
+  "shu-189": {
+   "name": "坂本哲志",
+   "title": "坂本哲志",
+   "qid": "Q7706925",
+   "by": "auto",
+   "check": false
+  },
+  "shu-190": {
+   "name": "坂本竜太郎",
+   "title": "坂本竜太郎",
+   "qid": "Q130710772",
+   "by": "auto",
+   "check": false
+  },
+  "shu-191": {
+   "name": "笹川博義",
+   "title": "笹川博義",
+   "qid": "Q11602573",
+   "by": "auto",
+   "check": false
+  },
+  "shu-192": {
+   "name": "佐々木紀",
+   "title": "佐々木紀",
+   "qid": "Q17158871",
+   "by": "auto",
+   "check": false
+  },
+  "shu-193": {
+   "name": "佐々木真琴",
+   "title": "佐々木真琴",
+   "qid": "Q138132506",
+   "by": "auto",
+   "check": false
+  },
+  "shu-194": {
+   "name": "佐藤英道",
+   "title": "佐藤英道",
+   "qid": "Q11384409",
+   "by": "auto",
+   "check": false
+  },
+  "shu-195": {
+   "name": "佐藤主迪",
+   "title": "佐藤主迪",
+   "qid": "Q138299098",
+   "by": "auto",
+   "check": false
+  },
+  "shu-196": {
+   "name": "塩川鉄也",
+   "title": "塩川鉄也",
+   "qid": "Q7706956",
+   "by": "auto",
+   "check": false
+  },
+  "shu-197": {
+   "name": "塩崎彰久",
+   "title": "塩崎彰久",
+   "qid": "Q109288314",
+   "by": "auto",
+   "check": false
+  },
+  "shu-198": {
+   "name": "重徳和彦",
+   "title": "重徳和彦",
+   "qid": "Q11644760",
+   "by": "auto",
+   "check": false
+  },
+  "shu-199": {
+   "name": "繁本護",
+   "title": "繁本護",
+   "qid": "Q41794101",
+   "by": "auto",
+   "check": false
+  },
+  "shu-200": {
+   "name": "階猛",
+   "title": "階猛",
+   "qid": "Q49875",
+   "by": "auto",
+   "check": false
+  },
+  "shu-201": {
+   "name": "柴山昌彦",
+   "title": "柴山昌彦",
+   "qid": "Q6782350",
+   "by": "auto",
+   "check": false
+  },
+  "shu-202": {
+   "name": "島尻安伊子",
+   "title": "島尻安伊子",
+   "qid": "Q4696975",
+   "by": "auto",
+   "check": false
+  },
+  "shu-203": {
+   "name": "島田智明",
+   "title": "島田智明",
+   "qid": "Q52717578",
+   "by": "auto",
+   "check": false
   },
   "shu-204": {
    "name": "島村かおる",
    "title": "島村薫",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q138340132"
+  },
+  "shu-205": {
+   "name": "下村博文",
+   "title": "下村博文",
+   "qid": "Q1655220",
+   "by": "auto",
+   "check": false
+  },
+  "shu-206": {
+   "name": "庄子賢一",
+   "title": "庄子賢一",
+   "qid": "Q109362242",
+   "by": "auto",
+   "check": false
+  },
+  "shu-207": {
+   "name": "白坂亜紀",
+   "title": "白坂亜紀",
+   "qid": "Q115529373",
+   "by": "auto",
+   "check": false
+  },
+  "shu-208": {
+   "name": "新谷正義",
+   "title": "新谷正義",
+   "qid": "Q15220933",
+   "by": "auto",
+   "check": false
+  },
+  "shu-209": {
+   "name": "新藤義孝",
+   "title": "新藤義孝",
+   "qid": "Q529792",
+   "by": "auto",
+   "check": false
+  },
+  "shu-210": {
+   "name": "菅原一秀",
+   "title": "菅原一秀",
+   "qid": "Q11619136",
+   "by": "auto",
+   "check": false
+  },
+  "shu-211": {
+   "name": "鈴木英敬",
+   "title": "鈴木英敬",
+   "qid": "Q1303796",
+   "by": "auto",
+   "check": false
+  },
+  "shu-212": {
+   "name": "鈴木馨祐",
+   "title": "鈴木馨祐",
+   "qid": "Q6383909",
+   "by": "auto",
+   "check": false
+  },
+  "shu-213": {
+   "name": "鈴木俊一",
+   "title": "鈴木俊一 (衆議院議員)",
+   "qid": "Q3482658",
+   "by": "auto",
+   "check": false
+  },
+  "shu-214": {
+   "name": "鈴木淳司",
+   "title": "鈴木淳司",
+   "qid": "Q11649031",
+   "by": "auto",
+   "check": false
+  },
+  "shu-215": {
+   "name": "鈴木貴子",
+   "title": "鈴木貴子 (政治家)",
+   "qid": "Q17160031",
+   "by": "auto",
+   "check": false
+  },
+  "shu-216": {
+   "name": "鈴木拓海",
+   "title": "鈴木拓海",
+   "qid": "Q138126586",
+   "by": "auto",
+   "check": false
+  },
+  "shu-217": {
+   "name": "鈴木憲和",
+   "title": "鈴木憲和",
+   "qid": "Q11648868",
+   "by": "auto",
+   "check": false
+  },
+  "shu-218": {
+   "name": "鈴木隼人",
+   "title": "鈴木隼人 (政治家)",
+   "qid": "Q20040828",
+   "by": "auto",
+   "check": false
+  },
+  "shu-219": {
+   "name": "鈴木美香",
+   "title": "鈴木美香 (政治家)",
+   "qid": "Q138351652",
+   "by": "auto",
+   "check": false
+  },
+  "shu-220": {
+   "name": "鈴木義弘",
+   "title": "鈴木義弘",
+   "qid": "Q11649189",
+   "by": "auto",
+   "check": false
+  },
+  "shu-221": {
+   "name": "須田英太郎",
+   "title": "須田英太郎",
+   "qid": "Q136693520",
+   "by": "auto",
+   "check": false
+  },
+  "shu-222": {
+   "name": "住吉寛紀",
+   "title": "住吉寛紀",
+   "qid": "Q109602495",
+   "by": "auto",
+   "check": false
+  },
+  "shu-223": {
+   "name": "関健一郎",
+   "title": "関健一郎",
+   "qid": "Q41770844",
+   "by": "auto",
+   "check": false
+  },
+  "shu-224": {
+   "name": "関芳弘",
+   "title": "関芳弘",
+   "qid": "Q8056061",
+   "by": "auto",
+   "check": false
+  },
+  "shu-225": {
+   "name": "世古万美子",
+   "title": "世古万美子",
+   "qid": "Q138328629",
+   "by": "auto",
+   "check": false
+  },
+  "shu-226": {
+   "name": "世耕弘成",
+   "title": "世耕弘成",
+   "qid": "Q5771167",
+   "by": "auto",
+   "check": false
+  },
+  "shu-227": {
+   "name": "瀬戸隆一",
+   "title": "瀬戸隆一",
+   "qid": "Q11566681",
+   "by": "auto",
+   "check": false
+  },
+  "shu-228": {
+   "name": "園崎弘道",
+   "title": "園崎弘道",
+   "qid": "Q124656026",
+   "by": "auto",
+   "check": false
+  },
+  "shu-229": {
+   "name": "平将明",
+   "title": "平将明",
+   "qid": "Q6782264",
+   "by": "auto",
+   "check": false
+  },
+  "shu-230": {
+   "name": "高市早苗",
+   "title": "高市早苗",
+   "qid": "Q1705028",
+   "by": "auto",
+   "check": false
+  },
+  "shu-231": {
+   "name": "高階恵美子",
+   "title": "髙階恵美子",
+   "qid": "Q11673208",
+   "by": "auto",
+   "check": false
+  },
+  "shu-232": {
+   "name": "高木啓",
+   "title": "高木啓",
+   "qid": "Q41805239",
+   "by": "auto",
+   "check": false
+  },
+  "shu-233": {
+   "name": "高木宏壽",
+   "title": "高木宏壽",
+   "qid": "Q11670038",
+   "by": "auto",
+   "check": false
+  },
+  "shu-234": {
+   "name": "高沢一基",
+   "title": "高沢一基",
+   "qid": "Q138296768",
+   "by": "auto",
+   "check": false
+  },
+  "shu-235": {
+   "name": "高鳥修一",
+   "title": "髙鳥修一",
+   "qid": "Q7504756",
+   "by": "auto",
+   "check": false
+  },
+  "shu-236": {
+   "name": "高橋祐介",
+   "title": "髙橋祐介",
+   "qid": "Q130726479",
+   "by": "auto",
+   "check": false
+  },
+  "shu-237": {
+   "name": "高見康裕",
+   "title": "高見康裕",
+   "qid": "Q109350078",
+   "by": "auto",
+   "check": false
+  },
+  "shu-238": {
+   "name": "高見亮",
+   "title": "高見亮",
+   "qid": "Q138340006",
+   "by": "auto",
+   "check": false
+  },
+  "shu-239": {
+   "name": "高山聡史",
+   "title": "高山聡史",
+   "qid": "Q136693508",
+   "by": "auto",
+   "check": false
+  },
+  "shu-240": {
+   "name": "武井俊輔",
+   "title": "武井俊輔",
+   "qid": "Q11545768",
+   "by": "auto",
+   "check": false
+  },
+  "shu-241": {
+   "name": "武田良太",
+   "title": "武田良太",
+   "qid": "Q7385342",
+   "by": "auto",
+   "check": false
+  },
+  "shu-242": {
+   "name": "武部新",
+   "title": "武部新",
+   "qid": "Q11546586",
+   "by": "auto",
+   "check": false
+  },
+  "shu-243": {
+   "name": "武村展英",
+   "title": "武村展英",
+   "qid": "Q11546026",
+   "by": "auto",
+   "check": false
+  },
+  "shu-244": {
+   "name": "田嶋要",
+   "title": "田嶋要",
+   "qid": "Q6360573",
+   "by": "auto",
+   "check": false
+  },
+  "shu-245": {
+   "name": "橘慶一郎",
+   "title": "橘慶一郎",
+   "qid": "Q11544282",
+   "by": "auto",
+   "check": false
+  },
+  "shu-246": {
+   "name": "辰巳孝太郎",
+   "title": "辰巳孝太郎",
+   "qid": "Q17160794",
+   "by": "auto",
+   "check": false
+  },
+  "shu-247": {
+   "name": "田所嘉徳",
+   "title": "田所嘉徳",
+   "qid": "Q11576787",
+   "by": "auto",
+   "check": false
+  },
+  "shu-248": {
+   "name": "田中和徳",
+   "title": "田中和徳",
+   "qid": "Q6381615",
+   "by": "auto",
+   "check": false
+  },
+  "shu-249": {
+   "name": "田中健",
+   "title": "田中健 (政治家)",
+   "qid": "Q42290522",
+   "by": "auto",
+   "check": false
+  },
+  "shu-250": {
+   "name": "田中昌史",
+   "title": "田中昌史",
+   "qid": "Q116936626",
+   "by": "auto",
+   "check": false
+  },
+  "shu-251": {
+   "name": "田中良生",
+   "title": "田中良生",
+   "qid": "Q7385322",
+   "by": "auto",
+   "check": false
+  },
+  "shu-252": {
+   "name": "棚橋泰文",
+   "title": "棚橋泰文",
+   "qid": "Q1340817",
+   "by": "auto",
+   "check": false
+  },
+  "shu-253": {
+   "name": "谷公一",
+   "title": "谷公一",
+   "qid": "Q6426240",
+   "by": "auto",
+   "check": false
+  },
+  "shu-254": {
+   "name": "谷浩一郎",
+   "title": "谷浩一郎",
+   "qid": "Q138336370",
+   "by": "auto",
+   "check": false
+  },
+  "shu-255": {
+   "name": "谷川とむ",
+   "title": "谷川とむ",
+   "qid": "Q20041303",
+   "by": "auto",
+   "check": false
+  },
+  "shu-256": {
+   "name": "田野瀬太道",
+   "title": "田野瀬太道",
+   "qid": "Q11577481",
+   "by": "auto",
+   "check": false
+  },
+  "shu-257": {
+   "name": "田畑裕明",
+   "title": "田畑裕明",
+   "qid": "Q11577205",
+   "by": "auto",
+   "check": false
+  },
+  "shu-258": {
+   "name": "玉木雄一郎",
+   "title": "玉木雄一郎",
+   "qid": "Q11572647",
+   "by": "auto",
+   "check": false
+  },
+  "shu-259": {
+   "name": "田宮寿人",
+   "title": "田宮寿人",
+   "qid": "Q138304208",
+   "by": "auto",
+   "check": false
+  },
+  "shu-260": {
+   "name": "田村智子",
+   "title": "田村智子",
+   "qid": "Q11576938",
+   "by": "auto",
+   "check": false
+  },
+  "shu-261": {
+   "name": "田村憲久",
+   "title": "田村憲久",
+   "qid": "Q1656878",
+   "by": "auto",
+   "check": false
+  },
+  "shu-262": {
+   "name": "俵田祐児",
+   "title": "俵田祐児",
+   "qid": "Q138239970",
+   "by": "auto",
+   "check": false
+  },
+  "shu-263": {
+   "name": "丹野みどり",
+   "title": "丹野みどり",
+   "qid": "Q11368688",
+   "by": "auto",
+   "check": false
+  },
+  "shu-264": {
+   "name": "辻清人",
+   "title": "辻清人",
+   "qid": "Q11638274",
+   "by": "auto",
+   "check": false
+  },
+  "shu-265": {
+   "name": "辻秀樹",
+   "title": "辻秀樹",
+   "qid": "Q138319905",
+   "by": "auto",
+   "check": false
+  },
+  "shu-266": {
+   "name": "辻由布子",
+   "title": "辻由布子",
+   "qid": "Q138297079",
+   "by": "auto",
+   "check": false
+  },
+  "shu-267": {
+   "name": "津島淳",
+   "title": "津島淳",
+   "qid": "Q11556075",
+   "by": "auto",
+   "check": false
+  },
+  "shu-268": {
+   "name": "土田慎",
+   "title": "土田慎",
+   "qid": "Q109345880",
+   "by": "auto",
+   "check": false
+  },
+  "shu-269": {
+   "name": "土屋品子",
+   "title": "土屋品子",
+   "qid": "Q11423241",
+   "by": "auto",
+   "check": false
+  },
+  "shu-270": {
+   "name": "角田秀穂",
+   "title": "角田秀穂",
+   "qid": "Q20041482",
+   "by": "auto",
+   "check": false
+  },
+  "shu-271": {
+   "name": "寺田稔",
+   "title": "寺田稔",
+   "qid": "Q6869306",
+   "by": "auto",
+   "check": false
+  },
+  "shu-272": {
+   "name": "土井亨",
+   "title": "土井亨",
+   "qid": "Q7862709",
+   "by": "auto",
+   "check": false
+  },
+  "shu-273": {
+   "name": "渡海紀三朗",
+   "title": "渡海紀三朗",
+   "qid": "Q1133136",
+   "by": "auto",
+   "check": false
+  },
+  "shu-274": {
+   "name": "冨樫博之",
+   "title": "冨樫博之",
+   "qid": "Q11395120",
+   "by": "auto",
+   "check": false
+  },
+  "shu-275": {
+   "name": "とかしきなおみ",
+   "title": "渡嘉敷奈緒美",
+   "qid": "Q11561908",
+   "by": "auto",
+   "check": false
+  },
+  "shu-276": {
+   "name": "土橋章宏",
+   "title": "土橋章宏",
+   "qid": "Q18817852",
+   "by": "auto",
+   "check": false
+  },
+  "shu-277": {
+   "name": "豊田真由子",
+   "title": "豊田真由子",
+   "qid": "Q11634137",
+   "by": "auto",
+   "check": false
+  },
+  "shu-278": {
+   "name": "永岡桂子",
+   "title": "永岡桂子",
+   "qid": "Q6383690",
+   "by": "auto",
+   "check": false
   },
   "shu-279": {
    "name": "中川こういち",
    "title": "中川紘一",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q138115789"
+  },
+  "shu-280": {
+   "name": "中川貴元",
+   "title": "中川貴元",
+   "qid": "Q109378513",
+   "by": "auto",
+   "check": false
+  },
+  "shu-281": {
+   "name": "中川宏昌",
+   "title": "中川宏昌",
+   "qid": "Q109378223",
+   "by": "auto",
+   "check": false
+  },
+  "shu-282": {
+   "name": "中川康洋",
+   "title": "中川康洋",
+   "qid": "Q20041786",
+   "by": "auto",
+   "check": false
+  },
+  "shu-283": {
+   "name": "長坂康正",
+   "title": "長坂康正",
+   "qid": "Q11651619",
+   "by": "auto",
+   "check": false
+  },
+  "shu-284": {
+   "name": "長澤興祐",
+   "title": "長沢興祐",
+   "qid": "Q138272284",
+   "by": "auto",
+   "check": false
+  },
+  "shu-285": {
+   "name": "長島昭久",
+   "title": "長島昭久",
+   "qid": "Q4700952",
+   "by": "auto",
+   "check": false
+  },
+  "shu-286": {
+   "name": "中曽根康隆",
+   "title": "中曽根康隆",
+   "qid": "Q41770661",
+   "by": "auto",
+   "check": false
+  },
+  "shu-287": {
+   "name": "中田宏",
+   "title": "中田宏",
+   "qid": "Q1457689",
+   "by": "auto",
+   "check": false
+  },
+  "shu-288": {
+   "name": "永田磨梨奈",
+   "title": "永田磨梨奈",
+   "qid": "Q138128608",
+   "by": "auto",
+   "check": false
+  },
+  "shu-289": {
+   "name": "中谷元",
+   "title": "中谷元",
+   "qid": "Q5530859",
+   "by": "auto",
+   "check": false
+  },
+  "shu-290": {
+   "name": "中谷真一",
+   "title": "中谷真一",
+   "qid": "Q7477634",
+   "by": "auto",
+   "check": false
+  },
+  "shu-291": {
+   "name": "中司宏",
+   "title": "中司宏",
+   "qid": "Q11363234",
+   "by": "auto",
+   "check": false
+  },
+  "shu-292": {
+   "name": "長妻昭",
+   "title": "長妻昭",
+   "qid": "Q263777",
+   "by": "auto",
+   "check": false
+  },
+  "shu-293": {
+   "name": "長友慎治",
+   "title": "長友慎治",
+   "qid": "Q109598994",
+   "by": "auto",
+   "check": false
+  },
+  "shu-294": {
+   "name": "中西健治",
+   "title": "中西健治",
+   "qid": "Q11367021",
+   "by": "auto",
+   "check": false
+  },
+  "shu-295": {
+   "name": "中根一幸",
+   "title": "中根一幸",
+   "qid": "Q6381814",
+   "by": "auto",
+   "check": false
+  },
+  "shu-296": {
+   "name": "中野英幸",
+   "title": "中野英幸",
+   "qid": "Q109344844",
+   "by": "auto",
+   "check": false
+  },
+  "shu-297": {
+   "name": "中野洋昌",
+   "title": "中野洋昌",
+   "qid": "Q11367646",
+   "by": "auto",
+   "check": false
+  },
+  "shu-298": {
+   "name": "長野春信",
+   "title": "長野春信",
+   "qid": "Q138297636",
+   "by": "auto",
+   "check": false
   },
   "shu-299": {
    "name": "中村はやと",
    "title": "中村勇太 (政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q130710819"
+  },
+  "shu-300": {
+   "name": "中村裕之",
+   "title": "中村裕之",
+   "qid": "Q11365989",
+   "by": "auto",
+   "check": false
   },
   "shu-301": {
    "name": "なかやめぐ",
    "title": "中谷めぐみ",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q138315427"
+  },
+  "shu-302": {
+   "name": "中山展宏",
+   "title": "中山展宏",
+   "qid": "Q11364144",
+   "by": "auto",
+   "check": false
+  },
+  "shu-303": {
+   "name": "中山泰秀",
+   "title": "中山泰秀",
+   "qid": "Q8049965",
+   "by": "auto",
+   "check": false
+  },
+  "shu-304": {
+   "name": "鍋島勢理",
+   "title": "鍋島勢理",
+   "qid": "Q138238733",
+   "by": "auto",
+   "check": false
+  },
+  "shu-305": {
+   "name": "仁木博文",
+   "title": "仁木博文",
+   "qid": "Q11376392",
+   "by": "auto",
+   "check": false
+  },
+  "shu-306": {
+   "name": "西岡秀子",
+   "title": "西岡秀子",
+   "qid": "Q41771028",
+   "by": "auto",
+   "check": false
+  },
+  "shu-307": {
+   "name": "西岡義高",
+   "title": "西岡義高",
+   "qid": "Q130760769",
+   "by": "auto",
+   "check": false
+  },
+  "shu-308": {
+   "name": "西園勝秀",
+   "title": "西園勝秀",
+   "qid": "Q130831088",
+   "by": "auto",
+   "check": false
+  },
+  "shu-309": {
+   "name": "西田薫",
+   "title": "西田薫",
+   "qid": "Q130730409",
+   "by": "auto",
+   "check": false
+  },
+  "shu-310": {
+   "name": "西田昭二",
+   "title": "西田昭二",
+   "qid": "Q41770784",
+   "by": "auto",
+   "check": false
+  },
+  "shu-311": {
+   "name": "西野太亮",
+   "title": "西野太亮",
+   "qid": "Q41771037",
+   "by": "auto",
+   "check": false
+  },
+  "shu-312": {
+   "name": "西村明宏",
+   "title": "西村明宏",
+   "qid": "Q4700938",
+   "by": "auto",
+   "check": false
+  },
+  "shu-313": {
+   "name": "西村智奈美",
+   "title": "西村智奈美",
+   "qid": "Q5100105",
+   "by": "auto",
+   "check": false
+  },
+  "shu-314": {
+   "name": "西村康稔",
+   "title": "西村康稔",
+   "qid": "Q8050121",
+   "by": "auto",
+   "check": false
+  },
+  "shu-315": {
+   "name": "西銘恒三郎",
+   "title": "西銘恒三郎",
+   "qid": "Q11629931",
+   "by": "auto",
+   "check": false
+  },
+  "shu-316": {
+   "name": "西山尚利",
+   "title": "西山尚利",
+   "qid": "Q138129992",
+   "by": "auto",
+   "check": false
+  },
+  "shu-317": {
+   "name": "新田章文",
+   "title": "新田章文",
+   "qid": "Q123405850",
+   "by": "auto",
+   "check": false
+  },
+  "shu-318": {
+   "name": "丹羽秀樹",
+   "title": "丹羽秀樹",
+   "qid": "Q5752415",
+   "by": "auto",
+   "check": false
+  },
+  "shu-319": {
+   "name": "額賀福志郎",
+   "title": "額賀福志郎",
+   "qid": "Q1207174",
+   "by": "auto",
+   "check": false
+  },
+  "shu-320": {
+   "name": "沼崎満子",
+   "title": "沼崎満子",
+   "qid": "Q130827109",
+   "by": "auto",
+   "check": false
+  },
+  "shu-321": {
+   "name": "根本拓",
+   "title": "根本拓",
+   "qid": "Q130726958",
+   "by": "auto",
+   "check": false
+  },
+  "shu-322": {
+   "name": "根本幸典",
+   "title": "根本幸典",
+   "qid": "Q11536382",
+   "by": "auto",
+   "check": false
+  },
+  "shu-323": {
+   "name": "野田聖子",
+   "title": "野田聖子",
+   "qid": "Q459698",
+   "by": "auto",
+   "check": false
+  },
+  "shu-324": {
+   "name": "野田佳彦",
+   "title": "野田佳彦",
+   "qid": "Q57647",
+   "by": "auto",
+   "check": false
+  },
+  "shu-325": {
+   "name": "野中厚",
+   "title": "野中厚",
+   "qid": "Q11645002",
+   "by": "auto",
+   "check": false
+  },
+  "shu-326": {
+   "name": "野間健",
+   "title": "野間健",
+   "qid": "Q11646177",
+   "by": "auto",
+   "check": false
+  },
+  "shu-327": {
+   "name": "野村美穂",
+   "title": "野村美穂",
+   "qid": "Q138357289",
+   "by": "auto",
+   "check": false
+  },
+  "shu-328": {
+   "name": "萩生田光一",
+   "title": "萩生田光一",
+   "qid": "Q6426211",
+   "by": "auto",
+   "check": false
+  },
+  "shu-329": {
+   "name": "萩原佳",
+   "title": "萩原佳",
+   "qid": "Q130726953",
+   "by": "auto",
+   "check": false
+  },
+  "shu-330": {
+   "name": "橋本岳",
+   "title": "橋本岳",
+   "qid": "Q5517695",
+   "by": "auto",
+   "check": false
+  },
+  "shu-331": {
+   "name": "橋本幹彦",
+   "title": "橋本幹彦",
+   "qid": "Q130741284",
+   "by": "auto",
+   "check": false
+  },
+  "shu-332": {
+   "name": "長谷川淳二",
+   "title": "長谷川淳二",
+   "qid": "Q109359179",
+   "by": "auto",
+   "check": false
+  },
+  "shu-333": {
+   "name": "畑野君枝",
+   "title": "畑野君枝",
+   "qid": "Q11578505",
+   "by": "auto",
+   "check": false
+  },
+  "shu-334": {
+   "name": "鳩山二郎",
+   "title": "鳩山二郎",
+   "qid": "Q17219387",
+   "by": "auto",
+   "check": false
+  },
+  "shu-335": {
+   "name": "葉梨康弘",
+   "title": "葉梨康弘",
+   "qid": "Q8049977",
+   "by": "auto",
+   "check": false
+  },
+  "shu-336": {
+   "name": "馬場伸幸",
+   "title": "馬場伸幸",
+   "qid": "Q11667848",
+   "by": "auto",
+   "check": false
+  },
+  "shu-337": {
+   "name": "浜田靖一",
+   "title": "浜田靖一",
+   "qid": "Q1132836",
+   "by": "auto",
+   "check": false
+  },
+  "shu-338": {
+   "name": "浜地雅一",
+   "title": "濱地雅一",
+   "qid": "Q17220479",
+   "by": "auto",
+   "check": false
+  },
+  "shu-339": {
+   "name": "林拓海",
+   "title": "林拓海",
+   "qid": "Q138115623",
+   "by": "auto",
+   "check": false
+  },
+  "shu-340": {
+   "name": "林芳正",
+   "title": "林芳正",
+   "qid": "Q1141271",
+   "by": "auto",
+   "check": false
+  },
+  "shu-341": {
+   "name": "原田直樹",
+   "title": "原田直樹 (政治家)",
+   "qid": "Q138332880",
+   "by": "auto",
+   "check": false
+  },
+  "shu-342": {
+   "name": "原山大亮",
+   "title": "原山大亮",
+   "qid": "Q138340238",
+   "by": "auto",
+   "check": false
+  },
+  "shu-343": {
+   "name": "東田淳平",
+   "title": "東田淳平",
+   "qid": "Q138351543",
+   "by": "auto",
+   "check": false
+  },
+  "shu-344": {
+   "name": "日野紗里亜",
+   "title": "日野紗里亜",
+   "qid": "Q130719714",
+   "by": "auto",
+   "check": false
+  },
+  "shu-345": {
+   "name": "平井卓也",
+   "title": "平井卓也",
+   "qid": "Q7678622",
+   "by": "auto",
+   "check": false
+  },
+  "shu-346": {
+   "name": "平口洋",
+   "title": "平口洋",
+   "qid": "Q5770815",
+   "by": "auto",
+   "check": false
+  },
+  "shu-347": {
+   "name": "平沢勝栄",
+   "title": "平沢勝栄",
+   "qid": "Q6378065",
+   "by": "auto",
+   "check": false
+  },
+  "shu-348": {
+   "name": "平沼正二郎",
+   "title": "平沼正二郎",
+   "qid": "Q41805276",
+   "by": "auto",
+   "check": false
+  },
+  "shu-349": {
+   "name": "平林晃",
+   "title": "平林晃",
+   "qid": "Q109598959",
+   "by": "auto",
+   "check": false
+  },
+  "shu-350": {
+   "name": "広瀬建",
+   "title": "広瀬建",
+   "qid": "Q130710525",
+   "by": "auto",
+   "check": false
+  },
+  "shu-351": {
+   "name": "深作ヘスス",
+   "title": "深作ヘスス",
+   "qid": "Q130719882",
+   "by": "auto",
+   "check": false
+  },
+  "shu-352": {
+   "name": "深澤陽一",
+   "title": "深澤陽一",
+   "qid": "Q92672402",
+   "by": "auto",
+   "check": false
+  },
+  "shu-353": {
+   "name": "福重隆浩",
+   "title": "福重隆浩",
+   "qid": "Q109363078",
+   "by": "auto",
+   "check": false
+  },
+  "shu-354": {
+   "name": "福田徹",
+   "title": "福田徹",
+   "qid": "Q130726956",
+   "by": "auto",
+   "check": false
+  },
+  "shu-355": {
+   "name": "福田かおる",
+   "title": "福田かおる",
+   "qid": "Q130726947",
+   "by": "auto",
+   "check": false
+  },
+  "shu-356": {
+   "name": "福田達夫",
+   "title": "福田達夫",
+   "qid": "Q2506910",
+   "by": "auto",
+   "check": false
+  },
+  "shu-357": {
+   "name": "福原淳嗣",
+   "title": "福原淳嗣",
+   "qid": "Q21701643",
+   "by": "auto",
+   "check": false
+  },
+  "shu-358": {
+   "name": "藤井比早之",
+   "title": "藤井比早之",
+   "qid": "Q11622818",
+   "by": "auto",
+   "check": false
+  },
+  "shu-359": {
+   "name": "藤沢忠盛",
+   "title": "藤澤忠盛",
+   "qid": "Q138320473",
+   "by": "auto",
+   "check": false
+  },
+  "shu-360": {
+   "name": "藤田ひかる",
+   "title": "藤田ひかる",
+   "qid": "Q138094326",
+   "by": "auto",
+   "check": false
+  },
+  "shu-361": {
+   "name": "藤田文武",
+   "title": "藤田文武",
+   "qid": "Q41770882",
+   "by": "auto",
+   "check": false
+  },
+  "shu-362": {
+   "name": "藤田誠",
+   "title": "藤田誠 (政治家)",
+   "qid": "Q138304246",
+   "by": "auto",
+   "check": false
+  },
+  "shu-363": {
+   "name": "藤田洋司",
+   "title": "藤田洋司",
+   "qid": "Q138339362",
+   "by": "auto",
+   "check": false
+  },
+  "shu-364": {
+   "name": "藤丸敏",
+   "title": "藤丸敏",
+   "qid": "Q11622647",
+   "by": "auto",
+   "check": false
+  },
+  "shu-365": {
+   "name": "藤原崇",
+   "title": "藤原崇",
+   "qid": "Q11623218",
+   "by": "auto",
+   "check": false
+  },
+  "shu-366": {
+   "name": "文月涼",
+   "title": "文月涼",
+   "qid": "Q138306018",
+   "by": "auto",
+   "check": false
+  },
+  "shu-367": {
+   "name": "船田元",
+   "title": "船田元",
+   "qid": "Q5639959",
+   "by": "auto",
+   "check": false
+  },
+  "shu-368": {
+   "name": "古井康介",
+   "title": "古井康介",
+   "qid": "Q110403236",
+   "by": "auto",
+   "check": false
+  },
+  "shu-369": {
+   "name": "古川あおい",
+   "title": "古川あおい",
+   "qid": "Q138129349",
+   "by": "auto",
+   "check": false
+  },
+  "shu-370": {
+   "name": "古川直季",
+   "title": "古川直季",
+   "qid": "Q109346697",
+   "by": "auto",
+   "check": false
+  },
+  "shu-371": {
+   "name": "古川元久",
+   "title": "古川元久",
+   "qid": "Q1949760",
+   "by": "auto",
+   "check": false
+  },
+  "shu-372": {
+   "name": "古川康",
+   "title": "古川康",
+   "qid": "Q2576940",
+   "by": "auto",
+   "check": false
+  },
+  "shu-373": {
+   "name": "古川禎久",
+   "title": "古川禎久",
+   "qid": "Q8056070",
+   "by": "auto",
+   "check": false
+  },
+  "shu-374": {
+   "name": "古屋圭司",
+   "title": "古屋圭司",
+   "qid": "Q1704969",
+   "by": "auto",
+   "check": false
+  },
+  "shu-375": {
+   "name": "穂坂泰",
+   "title": "穂坂泰",
+   "qid": "Q41770690",
+   "by": "auto",
+   "check": false
+  },
+  "shu-376": {
+   "name": "星野剛士",
+   "title": "星野剛士",
+   "qid": "Q11513088",
+   "by": "auto",
+   "check": false
+  },
+  "shu-377": {
+   "name": "細田健一",
+   "title": "細田健一",
+   "qid": "Q11606064",
+   "by": "auto",
+   "check": false
+  },
+  "shu-378": {
+   "name": "細野豪志",
+   "title": "細野豪志",
+   "qid": "Q1135729",
+   "by": "auto",
+   "check": false
+  },
+  "shu-379": {
+   "name": "堀内詔子",
+   "title": "堀内詔子",
+   "qid": "Q11427301",
+   "by": "auto",
+   "check": false
+  },
+  "shu-380": {
+   "name": "本田太郎",
+   "title": "本田太郎",
+   "qid": "Q41770873",
+   "by": "auto",
+   "check": false
+  },
+  "shu-381": {
+   "name": "前川恵",
+   "title": "前川恵",
+   "qid": "Q11397152",
+   "by": "auto",
+   "check": false
+  },
+  "shu-382": {
+   "name": "前原誠司",
+   "title": "前原誠司",
+   "qid": "Q132280",
+   "by": "auto",
+   "check": false
+  },
+  "shu-383": {
+   "name": "牧島かれん",
+   "title": "牧島かれん",
+   "qid": "Q11570409",
+   "by": "auto",
+   "check": false
+  },
+  "shu-384": {
+   "name": "牧野俊一",
+   "title": "牧野俊一",
+   "qid": "Q138348517",
+   "by": "auto",
+   "check": false
+  },
+  "shu-385": {
+   "name": "松下英樹",
+   "title": "松下英樹",
+   "qid": "Q138118497",
+   "by": "auto",
+   "check": false
+  },
+  "shu-386": {
+   "name": "松島みどり",
+   "title": "松島みどり",
+   "qid": "Q6842917",
+   "by": "auto",
+   "check": false
+  },
+  "shu-387": {
+   "name": "松野博一",
+   "title": "松野博一",
+   "qid": "Q5770251",
+   "by": "auto",
+   "check": false
+  },
+  "shu-388": {
+   "name": "松本泉",
+   "title": "松本泉",
+   "qid": "Q138304111",
+   "by": "auto",
+   "check": false
+  },
+  "shu-389": {
+   "name": "松本尚",
+   "title": "松本尚",
+   "qid": "Q11531011",
+   "by": "auto",
+   "check": false
+  },
+  "shu-390": {
+   "name": "松本洋平",
+   "title": "松本洋平",
+   "qid": "Q5680924",
+   "by": "auto",
+   "check": false
   },
   "shu-391": {
    "name": "丸尾なつ子",
    "title": "丸尾南都子",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q138048787"
+  },
+  "shu-392": {
+   "name": "丸川珠代",
+   "title": "丸川珠代",
+   "qid": "Q7680979",
+   "by": "auto",
+   "check": false
+  },
+  "shu-393": {
+   "name": "丸田康一郎",
+   "title": "丸田康一郎",
+   "qid": "Q138298988",
+   "by": "auto",
+   "check": false
+  },
+  "shu-394": {
+   "name": "三木圭恵",
+   "title": "三木圭恵",
+   "qid": "Q11355593",
+   "by": "auto",
+   "check": false
   },
   "shu-395": {
    "name": "水野よしひこ",
    "title": "水野良彦",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q138314735"
+  },
+  "shu-396": {
+   "name": "三反園訓",
+   "title": "三反園訓",
+   "qid": "Q11354596",
+   "by": "auto",
+   "check": false
+  },
+  "shu-397": {
+   "name": "三谷英弘",
+   "title": "三谷英弘",
+   "qid": "Q11357294",
+   "by": "auto",
+   "check": false
+  },
+  "shu-398": {
+   "name": "三ッ林裕巳",
+   "title": "三ッ林裕巳",
+   "qid": "Q11353993",
+   "by": "auto",
+   "check": false
+  },
+  "shu-399": {
+   "name": "峰島侑也",
+   "title": "峰島侑也",
+   "qid": "Q138049851",
+   "by": "auto",
+   "check": false
+  },
+  "shu-400": {
+   "name": "美延映夫",
+   "title": "美延映夫",
+   "qid": "Q41770900",
+   "by": "auto",
+   "check": false
+  },
+  "shu-401": {
+   "name": "御法川信英",
+   "title": "御法川信英",
+   "qid": "Q49988",
+   "by": "auto",
+   "check": false
+  },
+  "shu-402": {
+   "name": "三原朝利",
+   "title": "三原朝利",
+   "qid": "Q138296955",
+   "by": "auto",
+   "check": false
+  },
+  "shu-403": {
+   "name": "宮内秀樹",
+   "title": "宮内秀樹",
+   "qid": "Q11453336",
+   "by": "auto",
+   "check": false
+  },
+  "shu-404": {
+   "name": "宮崎政久",
+   "title": "宮崎政久",
+   "qid": "Q11454333",
+   "by": "auto",
+   "check": false
+  },
+  "shu-405": {
+   "name": "宮路拓馬",
+   "title": "宮路拓馬",
+   "qid": "Q21655823",
+   "by": "auto",
+   "check": false
+  },
+  "shu-406": {
+   "name": "宮下一郎",
+   "title": "宮下一郎",
+   "qid": "Q5986289",
+   "by": "auto",
+   "check": false
+  },
+  "shu-407": {
+   "name": "向山淳",
+   "title": "向山淳",
+   "qid": "Q130726946",
+   "by": "auto",
+   "check": false
+  },
+  "shu-408": {
+   "name": "向山好一",
+   "title": "向山好一",
+   "qid": "Q11415936",
+   "by": "auto",
+   "check": false
+  },
+  "shu-409": {
+   "name": "武藤かず子",
+   "title": "武藤かず子",
+   "qid": "Q138075791",
+   "by": "auto",
+   "check": false
+  },
+  "shu-410": {
+   "name": "武藤容治",
+   "title": "武藤容治",
+   "qid": "Q8054534",
+   "by": "auto",
+   "check": false
+  },
+  "shu-411": {
+   "name": "宗清皇一",
+   "title": "宗清皇一",
+   "qid": "Q18818207",
+   "by": "auto",
+   "check": false
+  },
+  "shu-412": {
+   "name": "村井英樹",
+   "title": "村井英樹",
+   "qid": "Q11523004",
+   "by": "auto",
+   "check": false
+  },
+  "shu-413": {
+   "name": "村岡敏英",
+   "title": "村岡敏英",
+   "qid": "Q11523193",
+   "by": "auto",
+   "check": false
+  },
+  "shu-414": {
+   "name": "村上誠一郎",
+   "title": "村上誠一郎",
+   "qid": "Q7446719",
+   "by": "auto",
+   "check": false
+  },
+  "shu-415": {
+   "name": "村上智信",
+   "title": "村上智信",
+   "qid": "Q130739594",
+   "by": "auto",
+   "check": false
+  },
+  "shu-416": {
+   "name": "村木汀",
+   "title": "村木汀",
+   "qid": "Q138133305",
+   "by": "auto",
+   "check": false
+  },
+  "shu-417": {
+   "name": "茂木敏充",
+   "title": "茂木敏充",
+   "qid": "Q1655453",
+   "by": "auto",
+   "check": false
+  },
+  "shu-418": {
+   "name": "森英介",
+   "title": "森英介",
+   "qid": "Q1133194",
+   "by": "auto",
+   "check": false
   },
   "shu-419": {
    "name": "森ようすけ",
    "title": "森洋介 (政治家)",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q130736349"
+  },
+  "shu-420": {
+   "name": "森下千里",
+   "title": "森下千里",
+   "qid": "Q3547905",
+   "by": "auto",
+   "check": false
+  },
+  "shu-421": {
+   "name": "森原紀代子",
+   "title": "森原紀代子",
+   "qid": "Q138297121",
+   "by": "auto",
+   "check": false
+  },
+  "shu-422": {
+   "name": "森山裕",
+   "title": "森山裕",
+   "qid": "Q337762",
+   "by": "auto",
+   "check": false
+  },
+  "shu-423": {
+   "name": "盛山正仁",
+   "title": "盛山正仁",
+   "qid": "Q6782391",
+   "by": "auto",
+   "check": false
+  },
+  "shu-424": {
+   "name": "保岡宏武",
+   "title": "保岡宏武",
+   "qid": "Q41805182",
+   "by": "auto",
+   "check": false
+  },
+  "shu-425": {
+   "name": "簗和生",
+   "title": "簗和生",
+   "qid": "Q11603860",
+   "by": "auto",
+   "check": false
+  },
+  "shu-426": {
+   "name": "山岡達丸",
+   "title": "山岡達丸",
+   "qid": "Q11467842",
+   "by": "auto",
+   "check": false
+  },
+  "shu-427": {
+   "name": "山際大志郎",
+   "title": "山際大志郎",
+   "qid": "Q5209617",
+   "by": "auto",
+   "check": false
+  },
+  "shu-428": {
+   "name": "山口俊一",
+   "title": "山口俊一",
+   "qid": "Q7505080",
+   "by": "auto",
+   "check": false
+  },
+  "shu-429": {
+   "name": "山口晋",
+   "title": "山口晋 (政治家)",
+   "qid": "Q109344952",
+   "by": "auto",
+   "check": false
+  },
+  "shu-430": {
+   "name": "山口壯",
+   "title": "山口壯",
+   "qid": "Q704345",
+   "by": "auto",
+   "check": false
+  },
+  "shu-431": {
+   "name": "山崎正恭",
+   "title": "山崎正恭",
+   "qid": "Q109598960",
+   "by": "auto",
+   "check": false
+  },
+  "shu-432": {
+   "name": "山下史守朗",
+   "title": "山下史守朗",
+   "qid": "Q11465911",
+   "by": "auto",
+   "check": false
+  },
+  "shu-433": {
+   "name": "山下貴司",
+   "title": "山下貴司",
+   "qid": "Q11466071",
+   "by": "auto",
+   "check": false
+  },
+  "shu-434": {
+   "name": "山田瑛理",
+   "title": "山田瑛理",
+   "qid": "Q138135640",
+   "by": "auto",
+   "check": false
+  },
+  "shu-435": {
+   "name": "山田賢司",
+   "title": "山田賢司",
+   "qid": "Q11470671",
+   "by": "auto",
+   "check": false
+  },
+  "shu-436": {
+   "name": "山田美樹",
+   "title": "山田美樹",
+   "qid": "Q11470608",
+   "by": "auto",
+   "check": false
+  },
+  "shu-437": {
+   "name": "山田基靖",
+   "title": "山田基靖",
+   "qid": "Q138314679",
+   "by": "auto",
+   "check": false
+  },
+  "shu-438": {
+   "name": "山本香苗",
+   "title": "山本香苗",
+   "qid": "Q6360206",
+   "by": "auto",
+   "check": false
+  },
+  "shu-439": {
+   "name": "山本左近",
+   "title": "山本左近",
+   "qid": "Q171394",
+   "by": "auto",
+   "check": false
+  },
+  "shu-440": {
+   "name": "山本ジョージ",
+   "title": "山本譲司",
+   "qid": "Q11469361",
+   "by": "auto",
+   "check": false
+  },
+  "shu-441": {
+   "name": "山本深",
+   "title": "山本深",
+   "qid": "Q138136155",
+   "by": "auto",
+   "check": false
+  },
+  "shu-442": {
+   "name": "山本大地",
+   "title": "山本大地",
+   "qid": "Q130742296",
+   "by": "auto",
+   "check": false
+  },
+  "shu-443": {
+   "name": "山本裕三",
+   "title": "山本裕三",
+   "qid": "Q138312776",
+   "by": "auto",
+   "check": false
+  },
+  "shu-444": {
+   "name": "横田光弘",
+   "title": "横田光弘",
+   "qid": "Q138088259",
+   "by": "auto",
+   "check": false
+  },
+  "shu-445": {
+   "name": "吉川里奈",
+   "title": "吉川里奈",
+   "qid": "Q130707085",
+   "by": "auto",
+   "check": false
+  },
+  "shu-446": {
+   "name": "吉田真次",
+   "title": "吉田真次",
+   "qid": "Q117834697",
+   "by": "auto",
+   "check": false
+  },
+  "shu-447": {
+   "name": "吉田宣弘",
+   "title": "吉田宣弘",
+   "qid": "Q21703015",
+   "by": "auto",
+   "check": false
+  },
+  "shu-448": {
+   "name": "吉田有理",
+   "title": "吉田有理",
+   "qid": "Q138133619",
+   "by": "auto",
+   "check": false
+  },
+  "shu-449": {
+   "name": "吉村悠",
+   "title": "吉村悠",
+   "qid": "Q138135852",
+   "by": "auto",
+   "check": false
+  },
+  "shu-450": {
+   "name": "米内紘正",
+   "title": "米内紘正",
+   "qid": "Q138045292",
+   "by": "auto",
+   "check": false
+  },
+  "shu-451": {
+   "name": "笠浩史",
+   "title": "笠浩史",
+   "qid": "Q5770152",
+   "by": "auto",
+   "check": false
+  },
+  "shu-452": {
+   "name": "若狹清史",
+   "title": "若狹清史",
+   "qid": "Q138337253",
+   "by": "auto",
+   "check": false
+  },
+  "shu-453": {
+   "name": "若林健太",
+   "title": "若林健太",
+   "qid": "Q1739044",
+   "by": "auto",
+   "check": false
+  },
+  "shu-454": {
+   "name": "若宮健嗣",
+   "title": "若宮健嗣",
+   "qid": "Q6389383",
+   "by": "auto",
+   "check": false
+  },
+  "shu-455": {
+   "name": "若山慎司",
+   "title": "若山慎司",
+   "qid": "Q130732952",
+   "by": "auto",
+   "check": false
+  },
+  "shu-456": {
+   "name": "鷲尾英一郎",
+   "title": "鷲尾英一郎",
+   "qid": "Q5349200",
+   "by": "auto",
+   "check": false
   },
   "shu-457": {
    "name": "早稲田ゆき",
    "title": "早稲田夕季",
-   "by": "manual"
+   "by": "manual",
+   "qid": "Q41770746"
+  },
+  "shu-458": {
+   "name": "和田政宗",
+   "title": "和田政宗",
+   "qid": "Q11418015",
+   "by": "auto",
+   "check": false
+  },
+  "shu-459": {
+   "name": "和田義明",
+   "title": "和田義明",
+   "qid": "Q23907516",
+   "by": "auto",
+   "check": false
+  },
+  "shu-460": {
+   "name": "渡辺藍理",
+   "title": "渡辺藍理",
+   "qid": "Q138336965",
+   "by": "auto",
+   "check": false
+  },
+  "shu-461": {
+   "name": "渡辺勝幸",
+   "title": "渡辺勝幸",
+   "qid": "Q138049410",
+   "by": "auto",
+   "check": false
+  },
+  "shu-463": {
+   "name": "渡辺真太朗",
+   "title": "渡邊真太朗",
+   "qid": "Q138129724",
+   "by": "auto",
+   "check": false
+  },
+  "shu-464": {
+   "name": "渡辺創",
+   "title": "渡辺創",
+   "qid": "Q109335900",
+   "by": "auto",
+   "check": false
+  },
+  "shu-465": {
+   "name": "渡辺博道",
+   "title": "渡辺博道",
+   "qid": "Q11562133",
+   "by": "auto",
+   "check": false
   }
  }
 }
