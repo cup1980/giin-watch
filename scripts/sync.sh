@@ -15,7 +15,15 @@ echo "== GitHubから取り込み"
 git pull --rebase --autostash origin main
 
 if [ -z "$(git status --porcelain)" ]; then
-  echo "== 手元の変更なし。取り込みのみ完了。"
+  # マージ等でコミット済みだが、まだGitHubに送っていないコミットがあれば push する
+  ahead="$(git rev-list --count origin/main..HEAD)"
+  if [ "$ahead" -gt 0 ]; then
+    echo "== 未送信のコミットが${ahead}件あります。push します。"
+    git push origin main
+    echo "== push完了"
+  else
+    echo "== 手元の変更なし。取り込みのみ完了。"
+  fi
   exit 0
 fi
 

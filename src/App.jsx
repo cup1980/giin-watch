@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.13.3";
+const VERSION = "v0.13.4";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1550,7 +1550,13 @@ export default function App() {
   };
 
   const groups = useMemo(
-    () => ["all", ...Array.from(new Set(period.members.map(partyOf))).sort()],
+    // 会派は人数の多い順。無所属は最後に回す
+    () => {
+      const cnt = new Map();
+      period.members.forEach((m) => { const g = partyOf(m); cnt.set(g, (cnt.get(g) || 0) + 1); });
+      const last = (g) => (g === "無所属" ? 1 : 0);
+      return ["all", ...[...cnt.keys()].sort((a, b) => last(a) - last(b) || cnt.get(b) - cnt.get(a) || a.localeCompare(b, "ja"))];
+    },
     [period]
   );
 
