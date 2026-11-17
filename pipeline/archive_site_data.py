@@ -50,6 +50,7 @@ def main():
         sys.exit("NG: site_data が不完全です。アーカイブを作りません")
 
     for p in periods:
+        p.pop("committees", None)  # 会議ページは最新・過去の期間だけで出す（アーカイブには持たない）
         for m in p["members"]:
             for k in DROP:
                 m.pop(k, None)

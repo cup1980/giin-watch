@@ -43,7 +43,7 @@ stage3_collect_speech.py
       answerCount    : 答弁数（政府側）
       procedureCount : 議事進行の発言数（参考値・質疑には含めない）
       questionChars  : 質疑の総文字数
-      meetings       : 会議別の質疑数 上位
+      meetings       : 会議別の質疑数（全会議。[{name, house, cid, count}]。house は開催院、cid は会議ID）
       chairOf        : 議事進行役を務めた会議名のリスト
       recentQuestions: 直近の質疑 最大10件 [{date, meeting, excerpt, url}]
       questionDays    : 質疑に立った日数（質疑の発言があった日付の数）
@@ -52,6 +52,12 @@ stage3_collect_speech.py
       answerMonthly   : 月別の答弁発言数（政府側）
       recentSittings  : 直近の会議 最大8件
                         [{date, meeting, count, chars, url, excerpts:[{excerpt, url}]}]
+
+  committees : 会議（委員会等）ごとの集計。会議ID（cid）は「開催院の略号-会議名のハッシュ8桁」で期間をまたいで同じ
+      id, house(衆/参/両院), name, sittingCount, questionCount, questionChars,
+      questioners [{id, count, sittings}] / formerQuestioners [{name, group, count}]
+      answerers [{id, count}] / chairs [{id, count}] / monthly {"2026-03": n}
+      sittings   : 期間内の全会議 [{issueID, date, issue, url, questioners:[{id|name, count}], answerers:[id]}]
 
 【質疑数の読み方】questionCount は「発言の数」であり「質問に立った回数」ではない。
   1回の質疑では質問→答弁→再質問…と往復するため、1日で10〜30発言になる。
@@ -63,6 +69,7 @@ stage3_collect_speech.py
 依存: requests
 """
 
+import hashlib
 import json
 import os
 import re
@@ -152,6 +159,17 @@ def speech_url(r):
     if iid and order is not None:
         return f"https://kokkai.ndl.go.jp/#/detail?minId={iid}&spkNum={order}"
     return ""
+
+
+HOUSE_SHORT = {"衆議院": ("shu", "衆"), "参議院": ("san", "参")}
+
+
+def committee_key(r):
+    """会議の開催院と会議名 → (cid, 院の略称, 会議名)。cid は期間をまたいで同じ値になる"""
+    venue = (r.get("nameOfHouse") or "").strip()
+    name = (r.get("nameOfMeeting") or "").strip()
+    slug, short = HOUSE_SHORT.get(venue, ("ryo", "両院"))
+    return f"{slug}-{hashlib.sha1(name.encode('utf-8')).hexdigest()[:8]}", short, name
 
 
 def norm_name(s):
@@ -249,6 +267,19 @@ def main():
         "_recent": [], "_days": set(), "_monthly": Counter(), "_amonthly": Counter(),
     } for m in master}
 
+    coms = {}                # 会議ごとの集計（委員会ページ用）
+
+    def com_of(r):
+        cid, short, name = committee_key(r)
+        c = coms.setdefault(cid, {"id": cid, "house": short, "name": name,
+                                  "_q": Counter(), "_qsit": defaultdict(set), "_fq": Counter(), "_fgroup": {},
+                                  "_a": Counter(), "_chair": Counter(), "_monthly": Counter(),
+                                  "questionChars": 0, "_sits": {}})
+        iid = r.get("issueID") or f"{r.get('date')}|{name}"
+        sit = c["_sits"].setdefault(iid, {"issueID": iid, "date": r.get("date") or "", "issue": r.get("issue") or "",
+                                          "url": (r.get("meetingURL") or "").strip(), "_q": Counter(), "_a": set()})
+        return c, sit
+
     diag = Counter()
     unmatched = Counter()
     former = {}              # 名簿にない発言者＝元議員等。過去を遡る際に使うので捨てない
@@ -257,6 +288,7 @@ def main():
     for r in recs:
         raw = r.get("speaker", "")
         group_api = (r.get("speakerGroup") or "").strip()
+        com, sit = com_of(r)
         if not group_api or raw in NON_PERSON:
             diag["議員以外（除外）"] += 1
             continue
@@ -276,6 +308,9 @@ def main():
                 f["procedureCount"] += 1
             elif not (r.get("speakerPosition") or "").strip():
                 f["questionCount"] += 1
+                com["_fq"][raw] += 1
+                com["_fgroup"][raw] = group_api
+                sit["_q"]["name:" + raw] += 1
             continue
         if len(cands) == 1:
             m = cands[0]
@@ -291,11 +326,15 @@ def main():
         meeting = r.get("nameOfMeeting", "")
         s = stats[m["id"]]
 
+        cid = com["id"]
         if is_procedure(label):
             s["procedureCount"] += 1
             s["_chair"][meeting] += 1
+            com["_chair"][m["id"]] += 1
             diag["議事進行"] += 1
         elif position:
+            com["_a"][m["id"]] += 1
+            sit["_a"].add(m["id"])
             s["answerCount"] += 1
             s["speechCount"] += 1
             s["_amonthly"][(r.get("date") or "")[:7]] += 1
@@ -304,7 +343,12 @@ def main():
             s["questionCount"] += 1
             s["speechCount"] += 1
             s["questionChars"] += len(body)
-            s["_meetings"][meeting] += 1
+            s["_meetings"][(cid, com["house"], meeting)] += 1
+            com["_q"][m["id"]] += 1
+            com["_qsit"][m["id"]].add(sit["issueID"])
+            com["_monthly"][(r.get("date") or "")[:7]] += 1
+            com["questionChars"] += len(body)
+            sit["_q"]["id:" + m["id"]] += 1
             day = r.get("date") or ""
             s["_days"].add(day)
             s["_monthly"][day[:7]] += 1
@@ -326,7 +370,9 @@ def main():
 
     members_out = []
     for s in stats.values():
-        s["meetings"] = [{"name": k, "count": v} for k, v in s.pop("_meetings").most_common(5)]
+        # 全会議を残す（委員会ページから逆引きできるように）
+        s["meetings"] = [{"name": k[2], "house": k[1], "cid": k[0], "count": v}
+                         for k, v in s.pop("_meetings").most_common()]
         s["chairOf"] = [k for k, _ in s.pop("_chair").most_common()]
         recent = s.pop("_recent")
 
@@ -359,6 +405,33 @@ def main():
         members_out.append(s)
     members_out.sort(key=lambda x: -x["questionCount"])
 
+    def who(k):
+        kind, v = k.split(":", 1)
+        return {"id": v} if kind == "id" else {"name": v}
+
+    committees_out = []
+    for c in coms.values():
+        sits = []
+        for g in sorted(c.pop("_sits").values(), key=lambda g: (g["date"], str(g["issue"])), reverse=True):
+            q = g.pop("_q")
+            a = g.pop("_a")
+            g["questioners"] = [{**who(k), "count": v} for k, v in q.most_common()]
+            g["answerers"] = sorted(a)
+            sits.append(g)
+        qsit = c.pop("_qsit")
+        fgroup = c.pop("_fgroup")
+        c["sittingCount"] = len(sits)
+        c["questionCount"] = sum(c["_q"].values())
+        c["questioners"] = [{"id": k, "count": v, "sittings": len(qsit[k])} for k, v in c.pop("_q").most_common()]
+        c["formerQuestioners"] = [{"name": k, "group": fgroup.get(k, ""), "count": v}
+                                  for k, v in c.pop("_fq").most_common()]
+        c["answerers"] = [{"id": k, "count": v} for k, v in c.pop("_a").most_common()]
+        c["chairs"] = [{"id": k, "count": v} for k, v in c.pop("_chair").most_common()]
+        c["monthly"] = {k: v for k, v in sorted(c.pop("_monthly").items()) if k}
+        c["sittings"] = sits
+        committees_out.append(c)
+    committees_out.sort(key=lambda c: (-c["questionCount"], -c["sittingCount"]))
+
     active = [m for m in members_out if m["speechCount"] > 0 or m["procedureCount"] > 0]
     chairs = [m for m in members_out if m["chairOf"]]
 
@@ -382,6 +455,8 @@ def main():
         "members": members_out,
         # 名簿に無い発言者。過去期間ではここに元議員が入る
         "formerMembers": sorted(former.values(), key=lambda x: -x["count"]),
+        # 会議（委員会等）ごとの集計
+        "committees": committees_out,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ── 目次を更新（同じlabelは置き換え） ──
@@ -411,6 +486,9 @@ def main():
         print(f"    {m['name']}（{m['house']}・{m['group']}・{m['electionCount']}回）"
               f"質疑{m['questionCount']} 答弁{m['answerCount']} 議事進行{m['procedureCount']}")
     print(f"■ 国会回次の内訳: {dict(meta['sessions'])}")
+    print(f"■ 会議（委員会等）: {len(committees_out)}件 / 会議の開催 {sum(c['sittingCount'] for c in committees_out)}回")
+    for c in committees_out[:8]:
+        print(f"    {c['house']} {c['name']}：{c['sittingCount']}回・質疑{c['questionCount']}・質疑した議員{len(c['questioners'])}名")
     if former:
         top = sorted(former.values(), key=lambda x: -x["count"])[:5]
         print(f"■ 名簿外（元議員等）: {len(former)}名  ※過去期間では退任議員が入る")

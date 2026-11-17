@@ -215,6 +215,8 @@ def build_period(master, period, with_party=True):
         "hasSittings": any(r["recentSittings"] for r in rows),
         "hasPartyRank": with_party,
         "formerMemberCount": len(sp.get("formerMembers", [])),
+        # 会議（委員会等）ごとの集計。画面では一覧だけ同梱し、詳細は会議ページを開いたときに読む
+        "committees": sp.get("committees", []),
         "cohorts": cohort_meta,
         "members": rows,
     }

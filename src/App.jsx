@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.9.4";
+const VERSION = "v0.11.0";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -93,18 +93,30 @@ function sittingsOf(m) {
 }
 
 // URLの体系（静的ページと同じものをSPA側でも実URLとして扱う）
-//   /                              最新の一覧
-//   /giin/{id}/                    最新の議員詳細
-//   /archive/{YYYY-MM-DD}/         その時点の一覧
-//   /archive/{YYYY-MM-DD}/giin/{id}/  その時点の議員詳細
+//   /                                 最新の期間の一覧
+//   /giin/{id}/                       最新の期間の議員詳細
+//   /{期間}/  /{期間}/giin/{id}/       過去の期間（例：/2025/）。期間は暦年なら年、そうでなければ期間ラベル
+//   /archive/{YYYY-MM-DD}/            時点アーカイブ（最新の期間の、その時点の状態）
+//   /archive/{YYYY-MM-DD}/giin/{id}/
+//   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
+const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null };
 function parsePath() {
-  if (typeof window === "undefined") return { asOf: null, id: null };
-  const mt = window.location.pathname.match(/^(?:\/archive\/(\d{4}-\d{2}-\d{2}))?(?:\/giin\/([^/]+))?\/?$/);
-  if (!mt) return { asOf: null, id: null };
-  return { asOf: mt[1] || null, id: mt[2] ? decodeURIComponent(mt[2]) : null };
+  if (typeof window === "undefined") return EMPTY_ROUTE;
+  const mt = window.location.pathname.match(
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/kaigi)(?:/([^/]+))?)?/?$`));
+  if (!mt) return EMPTY_ROUTE;
+  return {
+    asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
+    cmt: mt[4] ? (mt[5] ? decodeURIComponent(mt[5]) : "") : null,   // ""＝会議の一覧
+  };
 }
-const baseOf = (asOf) => (asOf ? `/archive/${asOf}` : "");
-const urlOf = (r) => `${baseOf(r.asOf)}${r.id ? `/giin/${r.id}/` : "/"}`;
+const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : "/"}`;
+// 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
+const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
+const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)
+  ? `${p.dateFrom.slice(0, 4)}年` : `${fmtDate(p.dateFrom)}〜${fmtDate(p.dateUntil)}`);
 
 // 同期内の位置を5段階の帯にする。順位ベースなので突出値に影響されない。
 // 数値1つ（±100等）に押し込めると突出組の差が消えるため、一覧は帯で丸め、
@@ -398,6 +410,214 @@ function CareerSection({ pr }) {
   );
 }
 
+// 会議（委員会等）の詳細を必要になった時点で読み込む。戻り値: null=読み込み中 / {}=無し
+function useCommittee(period, cid, exists) {
+  const [c, setC] = useState(null);
+  useEffect(() => {
+    if (!exists) { setC({}); return; }
+    setC(null);
+    let alive = true;
+    fetch(`/kaigi-data/${period.label}/${encodeURIComponent(cid)}.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => { if (alive) setC(d || {}); })
+      .catch(() => { if (alive) setC({}); });
+    return () => { alive = false; };
+  }, [period.label, cid, exists]);
+  return c;
+}
+
+const HOUSES = [["衆", "衆議院"], ["参", "参議院"], ["両院", "両院"]];
+const houseName = (h) => (HOUSES.find(([k]) => k === h) || [h, h])[1];
+const comTitle = (c) => `${houseName(c.house)} ${c.name}`;
+
+// 期間内に開かれた会議の一覧（院ごと、質疑の発言数の多い順）
+function CommitteeIndex({ period, base, onOpen }) {
+  const [q, setQ] = useState("");
+  const all = period.committeeIndex || [];
+  const list = all.filter((c) => !q || c.name.includes(q.trim()));
+  return (
+    <div className="detail">
+      <h1 className="ptitle">委員会・会議から探す</h1>
+      <p className="note readblock">
+        集計期間（{fmtDate(period.dateFrom)}〜{fmtDate(period.dateUntil)}）に開かれた会議です。質疑の発言数が多い順に並べています。
+        会議名を選ぶと、その会議で質疑した議員と、開催ごとの発言者を見られます。
+      </p>
+      {all.length === 0 ? (
+        <p className="note readblock">この期間の会議のデータはまだありません。</p>
+      ) : (
+        <div className="controls">
+          <input className="search" placeholder="会議名で絞り込み（例：予算、外務）" value={q}
+            onChange={(e) => setQ(e.target.value)} />
+        </div>
+      )}
+      {HOUSES.map(([h, label]) => {
+        const xs = list.filter((c) => c.house === h);
+        if (!xs.length) return null;
+        return (
+          <section className="sec" key={h}>
+            <h2>{label}（{xs.length}）</h2>
+            <div className="ctable">
+              <div className="crow chead"><span>会議</span><span className="n">開催</span><span className="n">質疑の発言</span><span className="n">質疑した議員</span></div>
+              {xs.map((c) => (
+                <div key={c.id} className="crow">
+                  <span><a href={`${base}/kaigi/${c.id}/`} onClick={(e) => { e.preventDefault(); onOpen(c.id); }}>{c.name}</a></span>
+                  <span className="n mono">{num(c.sittingCount)}回</span>
+                  <span className="n mono">{num(c.questionCount)}件</span>
+                  <span className="n mono">{num(c.questionerCount)}名</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+// 会議（委員会等）の詳細：会派別の割合・質疑した議員・開催ごとの発言者
+function CommitteeView({ period, cid, base, onPick, onIndex }) {
+  const info = (period.committeeIndex || []).find((x) => x.id === cid);
+  const c = useCommittee(period, cid, !!info);
+  const byId = useMemo(() => new Map(period.members.map((m) => [m.id, m])), [period]);
+  const [allSits, setAllSits] = useState(false);
+  const back = <button className="back" onClick={onIndex}>← 会議の一覧へ</button>;
+  if (!info) {
+    return <div className="detail">{back}<p className="note">選択中の期間には、この会議の記録がありません。</p></div>;
+  }
+  const head = (
+    <div className="dhead">
+      <h1>{comTitle(info)}</h1>
+      <span className="chip">{fmtDate(period.dateFrom)}〜{fmtDate(period.dateUntil)}</span>
+    </div>
+  );
+  if (!c || !c.id) {
+    return <div className="detail">{back}{head}<p className="note">{c ? "データを読み込めませんでした。" : "読み込み中…"}</p></div>;
+  }
+  const mlink = (id, label) => {
+    const m = byId.get(id);
+    if (!m) return <span>{label || id}</span>;
+    return <a href={`${base}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a>;
+  };
+  // 会派別の質疑の発言数（名簿外の元議員は当時の会派名で数える）
+  const share = new Map();
+  for (const q of c.questioners || []) { const m = byId.get(q.id); const k = m ? partyOf(m) : "不明"; share.set(k, (share.get(k) || 0) + q.count); }
+  for (const f of c.formerQuestioners || []) { const k = `${f.group || "不明"}（名簿外）`; share.set(k, (share.get(k) || 0) + f.count); }
+  const shareList = [...share.entries()].sort((a, b) => b[1] - a[1]);
+  const total = shareList.reduce((a, [, v]) => a + v, 0) || 1;
+  const sits = allSits ? c.sittings : c.sittings.slice(0, 15);
+  const hasMonthly = c.monthly && Object.keys(c.monthly).length > 0;
+
+  return (
+    <div className="detail">
+      {back}
+      {head}
+      <div className="stats">
+        {[["会議の開催", `${num(c.sittingCount)}回`], ["質疑の発言", `${num(c.questionCount)}件`],
+          ["質疑した議員", `${num((c.questioners || []).length + (c.formerQuestioners || []).length)}名`],
+          ["答弁した議員", `${num((c.answerers || []).length)}名`]].map(([l, v]) => (
+          <div key={l} className="stat"><div className="sl">{l}</div><div className="sv">{v}</div></div>
+        ))}
+      </div>
+      <p className="note readblock">
+        質疑の発言数は、議員（大臣・副大臣などとしての答弁と、委員長などの議事進行を除く）の発言を1つ1件として数えたものです。
+        政府参考人や参考人の発言は含みません。
+      </p>
+
+      {shareList.length > 0 && (
+        <section className="sec">
+          <h2>会派ごとの質疑の発言</h2>
+          <div className="sharebar">
+            {shareList.map(([k, v]) => (
+              <span key={k} title={`${k} ${v}件`} style={{ width: `${(v / total) * 100}%`, background: rgba(k, 0.55) }} />
+            ))}
+          </div>
+          <div className="sharelist">
+            {shareList.map(([k, v]) => (
+              <span key={k}><i style={{ background: rgba(k, 0.55) }} />{k} <b className="mono">{num(v)}</b>件（{Math.round((v / total) * 100)}%）</span>
+            ))}
+          </div>
+          <p className="note readblock">質疑の時間は会派の議席数などに応じて配分されるため、割合は会派の活発さをそのまま表すものではありません。</p>
+        </section>
+      )}
+
+      {(c.questioners || []).length + (c.formerQuestioners || []).length > 0 && (
+        <section className="sec">
+          <h2>質疑した議員</h2>
+          <div className="ctable">
+            <div className="crow chead qrow"><span className="n">#</span><span>議員</span><span>会派</span><span className="n">発言</span><span className="n">会議</span></div>
+            {(c.questioners || []).map((q, i) => {
+              const m = byId.get(q.id);
+              return (
+                <div key={q.id} className="crow qrow">
+                  <span className="n mono dim">{i + 1}</span>
+                  <span>{mlink(q.id)}</span>
+                  <span className="dim">{m ? `${partyOf(m)}・${m.house}` : ""}</span>
+                  <span className="n mono">{num(q.count)}</span>
+                  <span className="n mono">{num(q.sittings)}</span>
+                </div>
+              );
+            })}
+            {(c.formerQuestioners || []).map((f) => (
+              <div key={`f-${f.name}`} className="crow qrow">
+                <span className="n mono dim">—</span><span>{f.name}</span><span className="dim">{f.group}（名簿外）</span>
+                <span className="n mono">{num(f.count)}</span><span className="n mono">—</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {hasMonthly && (
+        <section className="sec">
+          <h2>月別の質疑の発言</h2>
+          <Monthly months={monthsOf(period)} series={c.monthly} label="質疑の発言数" />
+        </section>
+      )}
+
+      {c.sittings && c.sittings.length > 0 && (
+        <section className="sec">
+          <h2>開催ごとの発言者（新しい順）</h2>
+          <div className="sits">
+            {sits.map((g) => (
+              <div key={g.issueID} className="sit">
+                <div className="sithead">
+                  <span className="mono">{fmtDate(g.date)}</span>
+                  {g.issue && <span className="dim">{g.issue}</span>}
+                  {g.url && <a className="sitlink" href={g.url} target="_blank" rel="noreferrer">会議録 ↗</a>}
+                </div>
+                {g.questioners.length > 0 ? (
+                  <div className="sitq">質疑：{g.questioners.map((q, i) => (
+                    <span key={i} className="sitwho">{q.id ? mlink(q.id) : q.name}<span className="dim mono">（{q.count}）</span></span>
+                  ))}</div>
+                ) : <div className="sitq dim">議員の質疑はありません</div>}
+                {g.answerers && g.answerers.length > 0 && (
+                  <div className="sita dim">答弁：{g.answerers.map((id, i) => <span key={id} className="sitwho">{mlink(id)}</span>)}</div>
+                )}
+              </div>
+            ))}
+          </div>
+          {c.sittings.length > 15 && !allSits && (
+            <button className="more" onClick={() => setAllSits(true)}>すべて表示（{c.sittings.length}回）</button>
+          )}
+        </section>
+      )}
+
+      {(c.answerers || []).length > 0 && (
+        <section className="sec">
+          <h2>答弁に立った議員（大臣・副大臣など）</h2>
+          <div className="chips">{c.answerers.map((a) => <span key={a.id} className="chip">{mlink(a.id)} {num(a.count)}件</span>)}</div>
+        </section>
+      )}
+      {(c.chairs || []).length > 0 && (
+        <section className="sec">
+          <h2>議事進行（委員長など）</h2>
+          <div className="chips">{c.chairs.map((a) => <span key={a.id} className="chip">{mlink(a.id)}</span>)}</div>
+        </section>
+      )}
+    </div>
+  );
+}
+
 // 月別の発言数。棒の高さは本人の最大月に合わせる（他の議員との比較用ではない）。
 function Monthly({ months, series, label }) {
   const max = Math.max(...months.map((k) => series[k] || 0), 1);
@@ -667,7 +887,8 @@ function ListView({ period, meta, base, rows, sort, toggle, groups, filters, set
 
 /* ───────── 詳細 ───────── */
 
-function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
+function DetailView({ m, period, archived, onPick, onBack, onLatest, cbase, onCommittee }) {
+  const [allMeets, setAllMeets] = useState(false);
   const exGov = period.govSideCount != null ? "（答弁側を除く）" : "";
   const cohort = period.cohorts.find((c) => c.house === m.house && c.electionCount === m.electionCount);
   const peers = period.members
@@ -761,10 +982,23 @@ function DetailView({ m, period, archived, onPick, onBack, onLatest }) {
         <section className="sec" id="sec-meetings">
           <h2>よく質疑に立った会議</h2>
           <div className="meets">
-            {m.meetings.map((x) => (
-              <div key={x.name} className="meet"><span>{x.name}</span><span className="mono">発言{x.count}件</span></div>
+            {(allMeets ? m.meetings : m.meetings.slice(0, 8)).map((x) => (
+              <div key={x.cid || x.name} className="meet">
+                <span>{x.cid ? (
+                  <a href={`${cbase}/kaigi/${x.cid}/`} onClick={(e) => { e.preventDefault(); onCommittee(x.cid); }}>
+                    {x.house && x.house !== m.house ? `${houseName(x.house)} ` : ""}{x.name}
+                  </a>
+                ) : x.name}</span>
+                <span className="mono">発言{x.count}件</span>
+              </div>
             ))}
           </div>
+          {m.meetings.length > 8 && !allMeets && (
+            <button className="more" onClick={() => setAllMeets(true)}>すべて表示（{m.meetings.length}会議）</button>
+          )}
+          {m.meetings.some((x) => x.cid) && (
+            <p className="note readblock">会議名を選ぶと、同じ会議で質疑した他の議員と、開催ごとの発言者を見られます。</p>
+          )}
         </section>
       )}
 
@@ -866,16 +1100,24 @@ export default function App() {
     return () => { alive = false; };
   }, [route.asOf]);
 
-  const periods = shown.periods;
-  // 期間は開始日で持つ（時点を切り替えても同じ期間を指せるように）
-  const [pFrom, setPFrom] = useState(periods[0].dateFrom);
-  const period = periods.find((p) => p.dateFrom === pFrom) || periods[0];
+  // 期間はURLで決まる。最新の期間はURLに出さず、過去の期間だけ /{期間}/ を付ける。
+  // 時点アーカイブは「その時点で最も新しい期間」だけを持つ扱い。
   const archive = route.asOf ? ARCHIVES.find((a) => a.asOf === route.asOf) : null;
-  // アーカイブ表示中に対象外の期間が選ばれていたら、その時点の最新期間へ寄せる
+  const latest = data.periods[0];
+  const pastPeriods = data.periods.slice(1);
+  const period = route.asOf
+    ? (shown.periods.find((p) => archive && p.dateFrom === currentFromOf(archive)) || shown.periods[0])
+    : route.per ? (pastPeriods.find((p) => periodSlug(p) === route.per) || latest) : latest;
+  // 存在しない期間・最新の期間を指すURL・アーカイブと期間の併用は正規のURLへ置き換える
   useEffect(() => {
-    if (archive && !archiveFits(archive, period)) setPFrom(currentFromOf(archive));
-  }, [archive, period]);
-  const asOfList = ARCHIVES.filter((a) => archiveFits(a, period));
+    if (!route.per) return;
+    if (route.asOf || !pastPeriods.some((p) => periodSlug(p) === route.per)) go({ ...route, per: null }, false);
+  }, [route.per, route.asOf]);
+  const asOfList = route.per || route.cmt != null ? [] : ARCHIVES.filter((a) => archiveFits(a, latest));
+  // 会議ページはアーカイブには無いので、時点を外して開き直す
+  useEffect(() => { if (route.asOf && route.cmt != null) go({ ...route, asOf: null }, false); }, [route.asOf, route.cmt]);
+  const cbase = baseOf({ per: route.per });
+  const comInfo = route.cmt ? (period.committeeIndex || []).find((x) => x.id === route.cmt) : null;
 
   const [dq, setDq] = useState("");   // 検索実行後の絞り込み語
   const [filters, setFilters] = useState({ group: "all", house: "all", onlyActive: true });
@@ -885,18 +1127,20 @@ export default function App() {
   // そこに居ない議員（在職外など）の場合は一覧を出す。
   const sel = route.id ? period.members.find((x) => x.id === route.id) || null : null;
   useEffect(() => {
-    if (!loading && route.id && !sel) go({ asOf: route.asOf, id: null }, false);
+    if (!loading && route.id && !sel) go({ ...route, id: null }, false);
   }, [loading, route.id, sel]);
 
-  useEffect(() => { if (route.id) window.scrollTo({ top: 0 }); }, [route.id]);
+  useEffect(() => { if (route.id || route.cmt != null) window.scrollTo({ top: 0 }); }, [route.id, route.cmt]);
 
   // タブ名・共有時のタイトルを議員ごとに変える（静的ページ側の title と揃える）
   useEffect(() => {
-    const tail = route.asOf ? `（${fmtDate(route.asOf)}時点）` : "";
+    const tail = route.asOf ? `（${fmtDate(route.asOf)}時点）` : route.per ? `（${periodName(period)}）` : "";
     document.title = sel
       ? `${sel.name}（${partyOf(sel)}・${sel.house}議院）の国会質疑・発言記録${tail} | 国会ウォッチ`
+      : comInfo ? `${comTitle(comInfo)}で質疑した議員${tail} | 国会ウォッチ`
+      : route.cmt === "" ? `委員会・会議から探す${tail} | 国会ウォッチ`
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, route.asOf]);
+  }, [sel, comInfo, route.asOf, route.per, route.cmt]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -905,8 +1149,14 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const openMember = (m) => go({ asOf: route.asOf, id: m ? m.id : null });
-  const setAsOf = (asOf) => { setFilters((f) => ({ ...f, group: "all" })); go({ asOf, id: route.id }); };
+  const openMember = (m) => go({ ...route, cmt: null, id: m ? m.id : null });
+  const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
+  const setAsOf = (asOf) => { setFilters((f) => ({ ...f, group: "all" })); go({ asOf, per: null, id: route.id }); };
+  // 期間の切替は別URLへの移動。議員を開いていればその議員のまま移る
+  const goPeriod = (p) => {
+    setFilters((f) => ({ ...f, group: "all" }));
+    go({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt });
+  };
 
   const groups = useMemo(
     () => ["all", ...Array.from(new Set(period.members.map(partyOf))).sort()],
@@ -941,39 +1191,45 @@ export default function App() {
       ? { key, dir: s.dir === "asc" ? "desc" : "asc" }
       : { key, dir: isNum ? "desc" : "asc" }));
 
-  const SiteTitle = sel ? "p" : "h1";   // 詳細では議員名が h1 になる
+  const sub = !!sel || route.cmt != null;   // 議員・会議のページ（ヘッダーを畳む）
+  const SiteTitle = sub ? "p" : "h1";       // 詳細では議員名・会議名が h1 になる
 
   return (
     <div className="wrap">
       {/* 議員詳細ではサイト説明・注記を畳み、議員名がすぐ見えるようにする */}
-      <header className={`head ${sel ? "compact" : ""}`}>
-        {!sel && <p className="eyebrow">国会での発言の記録 ／ 非公式</p>}
+      <header className={`head ${sub ? "compact" : ""}`}>
+        {!sub && <p className="eyebrow">国会での発言の記録 ／ 非公式</p>}
         <SiteTitle className="sitename">
           <a href="/" className="sitetitle"
-            onClick={(e) => { e.preventDefault(); go({ asOf: null, id: null }); window.scrollTo({ top: 0 }); }}>
+            onClick={(e) => { e.preventDefault(); go(EMPTY_ROUTE); window.scrollTo({ top: 0 }); }}>
             国会ウォッチ
           </a>
         </SiteTitle>
-        {!sel && (
+        {!sub && (
           <p className="lede readblock">
             各議員が国会でどれだけ質疑をしているかを、当選回数の近い議員どうし・同じ会派の議員どうしで比べられるようにしたデータベースです。
           </p>
         )}
+        {!sub && (period.committeeIndex || []).length > 0 && (
+          <p className="lede readblock">
+            <a href={`${cbase}/kaigi/`} onClick={(e) => { e.preventDefault(); openCommittee(""); }}>委員会・会議から探す →</a>
+          </p>
+        )}
         <div className="periodbar">
           <span className="plabel">期間</span>
-          {periods.map((p) => {
-            const off = !!archive && !archiveFits(archive, p);
+          {data.periods.map((p) => {
+            const on = route.asOf ? p === latest : p === period;
+            const href = urlOf({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt });
             return (
-              <button key={p.label} className={`pbtn ${p === period ? "on" : ""}`} disabled={off}
-                title={off ? `${fmtDate(route.asOf)}時点のアーカイブにはこの期間がありません` : undefined}
-                onClick={() => setPFrom(p.dateFrom)}>
+              <a key={p.label} href={href} className={`pbtn ${on ? "on" : ""}`}
+                onClick={(e) => { e.preventDefault(); goPeriod(p); }}>
                 {fmtDate(p.dateFrom)}〜{fmtDate(p.dateUntil)}
-              </button>
+              </a>
             );
           })}
         </div>
         {/* 時点の切替は、その期間に当てはまるアーカイブがあるときだけ出す（過去期間では行ごと出さない） */}
-        {asOfList.length > 0 && !sel && (
+        {asOfList.length > 0 && !sub && (
           <div className="periodbar asofbar">
             <span className="plabel">時点</span>
             <button className={`pbtn ${!route.asOf ? "on" : ""}`} onClick={() => setAsOf(null)}>
@@ -987,7 +1243,7 @@ export default function App() {
             ))}
           </div>
         )}
-        {periods.length > 1 && !sel && (
+        {data.periods.length > 1 && !sub && (
           <p className="note readblock">
             2026年2月の衆議院選挙で顔ぶれが変わったため、期間をまたいだ比較はしていません。
             数値・順位はいずれも選択中の期間の中だけで計算しています。
@@ -1002,15 +1258,28 @@ export default function App() {
         </p>
       )}
 
+      {route.per && !route.asOf && (
+        <p className="archbanner">
+          <b>{periodName(period)}</b>の記録を表示しています。会派・選挙区は議員名簿（{fmtDate(data.meta.rosterAsOf)}時点）のものです。
+          <button onClick={() => goPeriod(latest)}>最新の期間を見る</button>
+        </p>
+      )}
+
       {loading ? (
         <p className="note">読み込み中…</p>
+      ) : route.cmt === "" ? (
+        <CommitteeIndex period={period} base={cbase} onOpen={openCommittee} />
+      ) : route.cmt ? (
+        <CommitteeView period={period} cid={route.cmt} base={cbase} onPick={openMember}
+          onIndex={() => openCommittee("")} />
       ) : !sel ? (
-        <ListView period={period} meta={shown.meta} base={baseOf(route.asOf)}
+        <ListView period={period} meta={shown.meta} base={baseOf(route)}
           rows={rows} sort={sort} toggle={toggle} groups={groups}
           filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onPick={openMember} />
       ) : (
         <DetailView m={sel} period={period} archived={!!route.asOf} onPick={openMember}
-          onBack={() => openMember(null)} onLatest={() => go({ asOf: null, id: sel.id })} />
+          onBack={() => openMember(null)} onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}
+          cbase={cbase} onCommittee={openCommittee} />
       )}
 
       <footer className="foot">

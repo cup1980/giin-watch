@@ -29,8 +29,18 @@ const profiles = existsSync("src/data/profiles.json")
   ? (JSON.parse(readFileSync("src/data/profiles.json", "utf8")).members || {})
   : {};
 let period = data.periods[0]; // 既定表示の期間（最新）で生成する。アーカイブ生成時に差し替える
-let base = "";                 // URLの接頭辞。アーカイブでは /archive/{日付}
-let asOfNote = "";             // タイトル等に付ける「（YYYY/MM/DD時点）」
+let base = "";                 // URLの接頭辞。過去の期間では /{期間}、アーカイブでは /archive/{日付}
+let asOfNote = "";             // タイトル等に付ける「（2025年）」「（YYYY/MM/DD時点）」
+let mode = "latest";           // latest＝最新の期間 / period＝過去の期間 / archive＝時点アーカイブ
+
+// 期間のURL上の名前と表示名（App.jsx と同じ規則）
+const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
+const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)
+  ? `${p.dateFrom.slice(0, 4)}年` : `${p.dateFrom.replaceAll("-", "/")}〜${p.dateUntil.replaceAll("-", "/")}`);
+const LATEST = data.periods[0];
+let comCount = 0;              // 会議ページの数（全期間）
+const PAST = data.periods.slice(1);
+const urlIn = (p, rest) => `${p === LATEST ? "" : `/${periodSlug(p)}`}${rest}`;
 
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -55,7 +65,7 @@ const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).re
 function metaBlock({ title, desc, path, type = "article", jsonld = null }) {
   return [
     // アーカイブは最新ページと内容が重なるため検索結果に出さない（リンクはたどらせる）
-    ...(base ? [`<meta name="robots" content="noindex,follow">`] : []),
+    ...(mode === "archive" ? [`<meta name="robots" content="noindex,follow">`] : []),
     `<meta name="description" content="${esc(desc)}">`,
     `<link rel="canonical" href="${ORIGIN}${path}">`,
     `<meta property="og:type" content="${type}">`,
@@ -65,7 +75,7 @@ function metaBlock({ title, desc, path, type = "article", jsonld = null }) {
     `<meta property="og:url" content="${ORIGIN}${path}">`,
     `<meta property="og:site_name" content="国会ウォッチ">`,
     `<meta name="twitter:card" content="summary">`,
-    ...(jsonld && !base ? [ld(jsonld)] : []),
+    ...(jsonld && mode !== "archive" ? [ld(jsonld)] : []),
   ].join("\n");
 }
 
@@ -139,6 +149,87 @@ function relatedHtml(m) {
   ].join("\n");
 }
 
+// ── 会議（委員会等）のページ ──
+const HOUSE_NAME = { 衆: "衆議院", 参: "参議院", 両院: "両院" };
+const comTitle = (c) => `${HOUSE_NAME[c.house] || c.house} ${c.name}`;
+
+function meetingsHtml(m) {
+  const xs = (m.meetings || []).slice(0, 8);
+  if (!xs.length) return "";
+  const li = xs.map((x) => x.cid && mode !== "archive"
+    ? `<li><a href="${base}/kaigi/${esc(x.cid)}/">${esc(x.name)}</a>（質疑の発言${fmt(x.count)}件）</li>`
+    : `<li>${esc(x.name)}（質疑の発言${fmt(x.count)}件）</li>`).join("");
+  return `<h2>よく質疑に立った会議</h2><ul>${li}</ul>`;
+}
+
+function committeeIndexHtml(coms) {
+  const sec = ["衆", "参", "両院"].map((h) => {
+    const xs = coms.filter((c) => c.house === h);
+    if (!xs.length) return "";
+    return `<h2>${HOUSE_NAME[h]}</h2><ul>${xs.map((c) =>
+      `<li><a href="${base}/kaigi/${esc(c.id)}/">${esc(c.name)}</a>（開催${fmt(c.sittingCount)}回・質疑の発言${fmt(c.questionCount)}件・質疑した議員${fmt((c.questioners || []).length)}名）</li>`).join("")}</ul>`;
+  }).join("\n");
+  return `
+  <article>
+    <h1>委員会・会議から探す${esc(asOfNote)}</h1>
+    <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)} に開かれた国会の会議と、質疑した議員の数。</p>
+    ${sec}
+    <p><a href="${base}/">議員一覧へ</a></p>
+  </article>`;
+}
+
+function committeeHtml(c) {
+  const byId = new Map(period.members.map((m) => [m.id, m]));
+  const who = (q) => { const m = q.id && byId.get(q.id); return m ? `<a href="${base}/giin/${esc(m.id)}/">${esc(m.name)}</a>` : esc(q.name || q.id); };
+  const qs = (c.questioners || []).map((q) => { const m = byId.get(q.id);
+    return `<li>${who(q)}${m ? `（${esc(partyOf(m))}・${esc(m.house)}議院）` : ""} 質疑の発言${fmt(q.count)}件・${fmt(q.sittings)}回の会議</li>`; }).join("");
+  const sits = (c.sittings || []).slice(0, 30).map((g) =>
+    `<li>${esc(g.date)} ${esc(g.issue || "")}：${g.questioners.length ? g.questioners.map(who).join("、") : "議員の質疑なし"}${g.url ? `（<a href="${esc(g.url)}">会議録</a>）` : ""}</li>`).join("");
+  return `
+  <article>
+    <h1>${esc(comTitle(c))}で質疑した議員${esc(asOfNote)}</h1>
+    <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}：会議の開催${fmt(c.sittingCount)}回、議員の質疑の発言${fmt(c.questionCount)}件、質疑した議員${fmt((c.questioners || []).length)}名。</p>
+    ${qs ? `<h2>質疑した議員（発言の多い順）</h2><ul>${qs}</ul>` : ""}
+    ${sits ? `<h2>開催ごとの発言者（新しい順）</h2><ul>${sits}</ul>` : ""}
+    <p>出典：国会会議録検索システム（国立国会図書館）。本ページは公開情報を整理した非公式のものです。</p>
+    <p><a href="${base}/kaigi/">会議の一覧へ</a>／<a href="${base}/">議員一覧へ</a></p>
+  </article>`;
+}
+
+// 会議の一覧と各会議のページを書き出す（最新・過去の期間のみ）
+function emitCommittees(outDir) {
+  const coms = period.committees || [];
+  if (!coms.length || mode === "archive") return 0;
+  const page = (title, desc, path, body) => tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc, path, type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  mkdirSync(`${outDir}/kaigi`, { recursive: true });
+  const ipath = `${base}/kaigi/`;
+  writeFileSync(`${outDir}/kaigi/index.html`, page(`委員会・会議から探す${asOfNote} | 国会ウォッチ`,
+    `国会の委員会・会議ごとに、質疑した議員と開催ごとの発言者をまとめた一覧（${period.dateFrom}〜${period.dateUntil}）。`, ipath, committeeIndexHtml(coms)));
+  urls.push(`${ORIGIN}${ipath}`);
+  for (const c of coms) {
+    const path = `${base}/kaigi/${c.id}/`;
+    const top = (c.questioners || []).slice(0, 3).map((q) => (period.members.find((m) => m.id === q.id) || {}).name).filter(Boolean);
+    const desc = `${comTitle(c)}（${period.dateFrom}〜${period.dateUntil}）：開催${c.sittingCount}回、質疑した議員${(c.questioners || []).length}名。` +
+      (top.length ? `${top.join("・")}ほか。` : "");
+    mkdirSync(`${outDir}/kaigi/${c.id}`, { recursive: true });
+    writeFileSync(`${outDir}/kaigi/${c.id}/index.html`,
+      page(`${comTitle(c)}で質疑した議員${asOfNote} | 国会ウォッチ`, desc.slice(0, 120), path, committeeHtml(c)));
+    urls.push(`${ORIGIN}${path}`);
+  }
+  return coms.length;
+}
+
+// 同じ議員の他の期間のページへのリンク（期間ごとに別URL）
+function otherPeriodsHtml(m) {
+  if (mode === "archive") return "";
+  const others = data.periods.filter((p) => p !== period && p.members.some((x) => x.id === m.id));
+  if (!others.length) return "";
+  return `<p>他の期間：${others.map((p) => `<a href="${urlIn(p, `/giin/${esc(m.id)}/`)}">${esc(periodName(p))}${p === LATEST ? "（最新）" : ""}</a>`).join("／")}</p>`;
+}
+
 function memberHtml(m) {
   const band =
     m.cohortPercentile == null ? "" :
@@ -163,10 +254,12 @@ function memberHtml(m) {
        ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
+    ${meetingsHtml(m)}
     ${careerHtml(m)}
     ${relatedHtml(m)}
     <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本ページは公開情報を整理した非公式のものです。</p>
-    ${base ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。会派・順位は当時のものです。<a href="/giin/${esc(m.id)}/">最新の情報を見る</a></p>` : ""}
+    ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。会派・順位は当時のものです。<a href="/giin/${esc(m.id)}/">最新の情報を見る</a></p>` : ""}
+    ${otherPeriodsHtml(m)}
     <p><a href="${base}/">議員一覧へ</a></p>
   </article>`;
 }
@@ -196,8 +289,12 @@ function topHtml() {
   return `
   <article>
     <h1>国会ウォッチ${esc(asOfNote)}</h1>
-    <p>${esc(base ? `国会議員${period.members.length}名の質疑・答弁の記録。` : topDesc)}</p>
-    ${base ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/">最新の一覧を見る</a></p>` : archiveLinks()}
+    <p>${esc(mode === "latest" ? topDesc : `国会議員${period.members.length}名の質疑・答弁の記録。`)}</p>
+    ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/">最新の一覧を見る</a></p>` : ""}
+    ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
+    ${mode === "latest" ? archiveLinks() : ""}
+    ${(period.committees || []).length && mode !== "archive" ? `<p><a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}
+    ${PAST.length ? `<p>期間：${data.periods.map((p) => `<a href="${urlIn(p, "/")}">${esc(periodName(p))}${p === LATEST ? "（最新）" : ""}</a>`).join("／")}</p>` : ""}
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}／データ収集日 ${esc((period.collectedAt || "").slice(0, 10))}</p>
     <h2>議員一覧（質疑の発言が多い順）</h2>
     <ul>
@@ -210,8 +307,9 @@ ${rows}
 // 一覧ページ1枚と議員別ページ一式を書き出す（最新・アーカイブ共通）
 const urls = [];
 function emit(outDir) {
-  const desc = base
+  const desc = mode === "archive"
     ? `${asOfNote.slice(1, -1)}の国会議員${period.members.length}名の質疑・答弁の記録（アーカイブ）。`
+    : mode === "period" ? `${periodName(period)}の国会議員${period.members.length}名の質疑・答弁を国会会議録から集計した記録。`
     : topDesc;
   const topTitle = base ? `国会ウォッチ${asOfNote}` : "国会ウォッチ｜国会議員の質疑・発言データベース";
   let top = tpl
@@ -222,7 +320,7 @@ function emit(outDir) {
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(topTitle)}</title>`);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/index.html`, top);
-  if (!base) urls.push(`${ORIGIN}/`);   // サイトマップには最新のページだけを載せる
+  if (mode !== "archive") urls.push(`${ORIGIN}${base}/`);   // アーカイブはサイトマップに載せない
 
   let n = 0;
   for (const m of period.members) {
@@ -241,16 +339,28 @@ function emit(outDir) {
       .replace('<div id="root"></div>', `<div id="root">${memberHtml(m)}</div>`);
     mkdirSync(`${outDir}/giin/${m.id}`, { recursive: true });
     writeFileSync(`${outDir}/giin/${m.id}/index.html`, html);
-    if (!base) urls.push(`${ORIGIN}${path}`);
+    if (mode !== "archive") urls.push(`${ORIGIN}${path}`);
     n++;
   }
+  comCount += emitCommittees(outDir);
   return n;
 }
 
 // ── 最新 ──
 let count = emit("dist");
 
+// ── 過去の期間（/{期間}/ の別URL） ──
+let perCount = 0;
+for (const p of PAST) {
+  period = p;
+  mode = "period";
+  base = `/${periodSlug(p)}`;
+  asOfNote = `（${periodName(p)}）`;
+  perCount += emit(`dist${base}`);
+}
+
 // ── 時点アーカイブ ──
+mode = "archive";
 let archCount = 0;
 for (const a of archives) {
   const ad = JSON.parse(readFileSync(`src/data/archive/${a.asOf}/site_data.json`, "utf8"));
@@ -271,4 +381,4 @@ writeFileSync(
 );
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
-console.log(`prerender: 議員ページ ${count}件 + アーカイブ ${archives.length}時点（${archCount}件） + sitemap(${urls.length}URL) + robots.txt を生成`);
+console.log(`prerender: 議員ページ ${count}件 + 会議ページ ${comCount}件 + 過去の期間 ${PAST.length}期間（${perCount}件） + アーカイブ ${archives.length}時点（${archCount}件） + sitemap(${urls.length}URL) + robots.txt を生成`);
