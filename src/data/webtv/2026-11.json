@@ -1,0 +1,5574 @@
+{
+ "meetings": [
+  {
+   "key": "san-9299",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-04",
+   "name": "本会議",
+   "minutes": 11,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9299",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "id": "san-7003005",
+     "offset": 1930.6
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9300",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-04",
+   "name": "政治改革に関する特別委員会",
+   "minutes": 6,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9300",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 2696.06
+    },
+    {
+     "name": "藤井比早之",
+     "label": "総務大臣、内閣府特命担当大臣（地方創生）、地域未来戦略担当、副首都整備等推進担当",
+     "kind": "answer",
+     "offset": 2729.71
+    }
+   ],
+   "answerers": [
+    {
+     "name": "藤井比早之",
+     "label": "総務大臣、内閣府特命担当大臣（地方創生）、地域未来戦略担当、副首都整備等推進担当"
+    }
+   ]
+  },
+  {
+   "key": "san-9301",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-04",
+   "name": "消費税・支援金法案に関する特別委員会",
+   "minutes": 4,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9301",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "上田清司",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019042",
+     "offset": 2098.76
+    },
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 2145.87
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9302",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-04",
+   "name": "憲法審査会",
+   "minutes": 83,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9302",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "長浜博行",
+     "label": "憲法審査会会長",
+     "kind": "chair",
+     "id": "san-7007041",
+     "offset": 1852.57
+    },
+    {
+     "name": "北村経夫",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7013019",
+     "offset": 2003.04
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 2404.3
+    },
+    {
+     "name": "上田清司",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019042",
+     "offset": 2860.82
+    },
+    {
+     "name": "伊藤孝江",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016005",
+     "offset": 3189.11
+    },
+    {
+     "name": "片山大介",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7016014",
+     "offset": 3620.83
+    },
+    {
+     "name": "安達悠司",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025003",
+     "offset": 4000.7
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 4409.36
+    },
+    {
+     "name": "奥田ふみよ",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025012",
+     "offset": 4755.01
+    },
+    {
+     "name": "百田尚樹",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025050",
+     "offset": 5189.99
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56504",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-04",
+   "name": "内閣委員会",
+   "minutes": 429,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504",
+   "agenda": [
+    "警察官職務執行法の一部を改正する法律案（222国会閣15）"
+   ],
+   "speakers": [
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=1194.0"
+    },
+    {
+     "name": "黒田征樹",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-159",
+     "start": "09:00",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=1225.3"
+    },
+    {
+     "name": "長妻昭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-292",
+     "start": "09:21",
+     "minutes": 51,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=2480.4"
+    },
+    {
+     "name": "大島敦",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-085",
+     "start": "10:12",
+     "minutes": 52,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=5557.4"
+    },
+    {
+     "name": "吉田宣弘",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-447",
+     "start": "11:04",
+     "minutes": 50,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=8668.0"
+    },
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "13:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=15594.5"
+    },
+    {
+     "name": "佐藤主迪",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-195",
+     "start": "13:00",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=15599.0"
+    },
+    {
+     "name": "今洋佑",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-178",
+     "start": "13:16",
+     "minutes": 15,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=16546.5"
+    },
+    {
+     "name": "野村美穂",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-327",
+     "start": "13:31",
+     "minutes": 48,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=17467.0"
+    },
+    {
+     "name": "森ようすけ",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-419",
+     "start": "14:19",
+     "minutes": 50,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=20340.4"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "15:09",
+     "minutes": 51,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=23356.1"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "16:00",
+     "minutes": 39,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=26426.9"
+    },
+    {
+     "name": "辰巳孝太郎",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-246",
+     "start": "16:39",
+     "minutes": 31,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56504&time=28760.6"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長 領土問題担当 ＣＢＲＮＥテロ対策担当 内閣府特命担当大臣（沖縄及び北方対策 消費者及び食品安全 アイヌ施策）",
+     "id": "shu-335"
+    }
+   ]
+  },
+  {
+   "key": "shu-56505",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-04",
+   "name": "財務金融委員会",
+   "minutes": 443,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505",
+   "agenda": [
+    "就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案（222国会衆1）",
+    "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案（222国会閣1）"
+   ],
+   "speakers": [
+    {
+     "name": "根本幸典",
+     "label": "財務金融委員長",
+     "kind": "chair",
+     "id": "shu-322",
+     "start": "09:02",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=1325.0"
+    },
+    {
+     "name": "浅野哲",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-011",
+     "start": "09:02",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=1341.9"
+    },
+    {
+     "name": "浅田眞澄美",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-010",
+     "start": "09:06",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=1592.2"
+    },
+    {
+     "name": "金子容三",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-124",
+     "start": "09:26",
+     "minutes": 26,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=2797.1"
+    },
+    {
+     "name": "赤羽一嘉",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-007",
+     "start": "09:52",
+     "minutes": 49,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=4308.0"
+    },
+    {
+     "name": "重徳和彦",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-198",
+     "start": "10:41",
+     "minutes": 52,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=7273.9"
+    },
+    {
+     "name": "大森江里子",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-090",
+     "start": "11:33",
+     "minutes": 31,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=10381.7"
+    },
+    {
+     "name": "根本幸典",
+     "label": "財務金融委員長",
+     "kind": "chair",
+     "id": "shu-322",
+     "start": "13:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=15590.3"
+    },
+    {
+     "name": "大森江里子",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-090",
+     "start": "13:00",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=15595.6"
+    },
+    {
+     "name": "池下卓",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-024",
+     "start": "13:17",
+     "minutes": 26,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=16629.5"
+    },
+    {
+     "name": "萩原佳",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-329",
+     "start": "13:43",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=18179.5"
+    },
+    {
+     "name": "鈴木義弘",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-220",
+     "start": "14:04",
+     "minutes": 44,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=19443.1"
+    },
+    {
+     "name": "田中健",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-249",
+     "start": "14:48",
+     "minutes": 44,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=22098.3"
+    },
+    {
+     "name": "牧野俊一",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-384",
+     "start": "15:32",
+     "minutes": 50,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=24740.0"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "16:22",
+     "minutes": 37,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=27711.5"
+    },
+    {
+     "name": "河村たかし",
+     "label": "無所属",
+     "kind": "question",
+     "id": "shu-135",
+     "start": "16:59",
+     "minutes": 14,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56505&time=29960.8"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "近藤雅彦",
+     "label": "国民民主党・無所属クラブ",
+     "id": "shu-180"
+    },
+    {
+     "name": "片山さつき",
+     "label": "財務大臣 内閣府特命担当大臣（金融） 租税特別措置・補助金見直し担当 消費税・支援金法案担当"
+    },
+    {
+     "name": "今井絵理子",
+     "label": "内閣府副大臣"
+    },
+    {
+     "name": "鈴木英敬",
+     "label": "総務副大臣兼内閣府副大臣",
+     "id": "shu-211"
+    },
+    {
+     "name": "若林健太",
+     "label": "財務副大臣兼内閣府副大臣",
+     "id": "shu-453"
+    },
+    {
+     "name": "小寺裕雄",
+     "label": "農林水産副大臣",
+     "id": "shu-169"
+    },
+    {
+     "name": "田中昌史",
+     "label": "厚生労働大臣政務官",
+     "id": "shu-250"
+    },
+    {
+     "name": "石井苗子",
+     "label": "経済産業大臣政務官"
+    }
+   ]
+  },
+  {
+   "key": "shu-56506",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-04",
+   "name": "外務委員会",
+   "minutes": 154,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506",
+   "agenda": [
+    "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件（222国会条1）"
+   ],
+   "speakers": [
+    {
+     "name": "山田賢司",
+     "label": "外務委員長",
+     "kind": "chair",
+     "id": "shu-435",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=1193.1"
+    },
+    {
+     "name": "東田淳平",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-343",
+     "start": "09:00",
+     "minutes": 10,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=1231.7"
+    },
+    {
+     "name": "近藤和也",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-179",
+     "start": "09:10",
+     "minutes": 32,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=1822.7"
+    },
+    {
+     "name": "原田直樹",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-341",
+     "start": "09:42",
+     "minutes": 29,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=3741.4"
+    },
+    {
+     "name": "横田光弘",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-444",
+     "start": "10:11",
+     "minutes": 10,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=5478.8"
+    },
+    {
+     "name": "佐々木真琴",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-193",
+     "start": "10:21",
+     "minutes": 37,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=6090.4"
+    },
+    {
+     "name": "木下敏之",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-145",
+     "start": "10:58",
+     "minutes": 19,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=8270.1"
+    },
+    {
+     "name": "土橋章宏",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-276",
+     "start": "11:17",
+     "minutes": 14,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56506&time=9414.7"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "茂木敏充",
+     "label": "外務大臣",
+     "id": "shu-417"
+    },
+    {
+     "name": "保岡宏武",
+     "label": "農林水産大臣政務官",
+     "id": "shu-424"
+    }
+   ]
+  },
+  {
+   "key": "san-9303",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "内閣委員会",
+   "minutes": 202,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9303",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 2389.66
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 2436.57
+    },
+    {
+     "name": "木戸口英司",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7016015",
+     "offset": 4322.02
+    },
+    {
+     "name": "江原くみ子",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025011",
+     "offset": 6111.62
+    },
+    {
+     "name": "上田勇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022006",
+     "offset": 7991.47
+    },
+    {
+     "name": "大津力",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025013",
+     "offset": 9853.23
+    },
+    {
+     "name": "大門実紀史",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7001001",
+     "offset": 11041.68
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 12326.23
+    },
+    {
+     "name": "中司宏",
+     "label": "内閣府特命担当大臣（こども政策、少子化対策、若者活躍、規制改革、共生・共助）、行政改革担当、国家公務員制度担当",
+     "kind": "answer",
+     "offset": 13628.47
+    }
+   ],
+   "answerers": [
+    {
+     "name": "中司宏",
+     "label": "内閣府特命担当大臣（こども政策、少子化対策、若者活躍、規制改革、共生・共助）、行政改革担当、国家公務員制度担当"
+    }
+   ]
+  },
+  {
+   "key": "san-9304",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "総務委員会",
+   "minutes": 252,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9304",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "杉尾秀哉",
+     "label": "総務委員長",
+     "kind": "chair",
+     "id": "san-7016023",
+     "offset": 2028.63
+    },
+    {
+     "name": "山田太郎",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7012005",
+     "offset": 2125.0
+    },
+    {
+     "name": "いんどう周作",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7025010",
+     "offset": 3270.45
+    },
+    {
+     "name": "鬼木誠",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022009",
+     "offset": 4853.06
+    },
+    {
+     "name": "足立康史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025002",
+     "offset": 7899.97
+    },
+    {
+     "name": "杉尾秀哉",
+     "label": "総務委員長",
+     "kind": "chair",
+     "id": "san-7016023",
+     "offset": 12652.93
+    },
+    {
+     "name": "佐々木雅文",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025029",
+     "offset": 12697.6
+    },
+    {
+     "name": "岡崎太",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025014",
+     "offset": 14239.66
+    },
+    {
+     "name": "中田優子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025039",
+     "offset": 15734.02
+    },
+    {
+     "name": "伊波洋一",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7016007",
+     "offset": 17201.07
+    },
+    {
+     "name": "安野貴博",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025005",
+     "offset": 18151.9
+    },
+    {
+     "name": "齊藤健一郎",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7023002",
+     "offset": 18955.11
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9305",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "法務委員会",
+   "minutes": 144,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9305",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "竹内真二",
+     "label": "法務委員長",
+     "kind": "chair",
+     "id": "san-7017001",
+     "offset": 1849.17
+    },
+    {
+     "name": "熊谷裕人",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019017",
+     "offset": 1895.37
+    },
+    {
+     "name": "水野孝一",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025055",
+     "offset": 3727.18
+    },
+    {
+     "name": "伊藤孝江",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016005",
+     "offset": 5106.02
+    },
+    {
+     "name": "嘉田由紀子",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7019012",
+     "offset": 6546.26
+    },
+    {
+     "name": "安達悠司",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025003",
+     "offset": 7227.53
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 8209.43
+    },
+    {
+     "name": "北村晴男",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025020",
+     "offset": 9267.5
+    },
+    {
+     "name": "山下貴司",
+     "label": "法務大臣、内閣府特命担当大臣（男女共同参画）、女性活躍担当、法制度検証・改革担当",
+     "kind": "answer",
+     "offset": 10211.17
+    }
+   ],
+   "answerers": [
+    {
+     "name": "山下貴司",
+     "label": "法務大臣、内閣府特命担当大臣（男女共同参画）、女性活躍担当、法制度検証・改革担当"
+    }
+   ]
+  },
+  {
+   "key": "san-9306",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "外交防衛委員会",
+   "minutes": 143,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9306",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "三浦信祐",
+     "label": "外交防衛委員長",
+     "kind": "chair",
+     "id": "san-7016036",
+     "offset": 1863.48
+    },
+    {
+     "name": "田島麻衣子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019024",
+     "offset": 1903.36
+    },
+    {
+     "name": "榛葉賀津也",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7001027",
+     "offset": 3913.32
+    },
+    {
+     "name": "平木大作",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7013046",
+     "offset": 5270.37
+    },
+    {
+     "name": "松沢成文",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7013050",
+     "offset": 6655.78
+    },
+    {
+     "name": "山中泉",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025061",
+     "offset": 7526.77
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 8307.44
+    },
+    {
+     "name": "福島みずほ",
+     "label": "社会民主党",
+     "kind": "question",
+     "id": "san-5998049",
+     "offset": 9201.47
+    },
+    {
+     "name": "小泉進次郎",
+     "label": "防衛大臣",
+     "kind": "answer",
+     "offset": 10250.77
+    }
+   ],
+   "answerers": [
+    {
+     "name": "小泉進次郎",
+     "label": "防衛大臣"
+    }
+   ]
+  },
+  {
+   "key": "san-9307",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "厚生労働委員会",
+   "minutes": 258,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9307",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "自見はなこ",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "san-7016021",
+     "offset": 1849.51
+    },
+    {
+     "name": "小川克巳",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7016012",
+     "offset": 1898.77
+    },
+    {
+     "name": "高木真理",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022023",
+     "offset": 3494.84
+    },
+    {
+     "name": "山内佳菜子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7025059",
+     "offset": 5201.01
+    },
+    {
+     "name": "田村まみ",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019025",
+     "offset": 6788.3
+    },
+    {
+     "name": "自見はなこ",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "san-7016021",
+     "offset": 14750.52
+    },
+    {
+     "name": "里見隆治",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016020",
+     "offset": 14766.9
+    },
+    {
+     "name": "原田大二郎",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025047",
+     "offset": 15436.59
+    },
+    {
+     "name": "新実彰平",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025042",
+     "offset": 16551.56
+    },
+    {
+     "name": "岩本麻奈",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025038",
+     "offset": 18053.15
+    },
+    {
+     "name": "白川容子",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7025031",
+     "offset": 19897.33
+    },
+    {
+     "name": "天畠大輔",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7022026",
+     "offset": 20971.84
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9308",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "農林水産委員会",
+   "minutes": 278,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9308",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "船橋利実",
+     "label": "農林水産委員長",
+     "kind": "chair",
+     "id": "san-7022034",
+     "offset": 1849.61
+    },
+    {
+     "name": "上月良祐",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7013022",
+     "offset": 1965.67
+    },
+    {
+     "name": "徳永エリ",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010036",
+     "offset": 4080.27
+    },
+    {
+     "name": "吉田忠智",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010053",
+     "offset": 6227.62
+    },
+    {
+     "name": "船橋利実",
+     "label": "農林水産委員長",
+     "kind": "chair",
+     "id": "san-7022034",
+     "offset": 12649.11
+    },
+    {
+     "name": "かごしま彰宏",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025016",
+     "offset": 12669.24
+    },
+    {
+     "name": "高橋光男",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7019027",
+     "offset": 15133.74
+    },
+    {
+     "name": "佐々木りえ",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025040",
+     "offset": 17566.49
+    },
+    {
+     "name": "杉本純子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025033",
+     "offset": 19054.2
+    },
+    {
+     "name": "岩渕友",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016011",
+     "offset": 20833.23
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9309",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "国土交通委員会",
+   "minutes": 245,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9309",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "古賀之士",
+     "label": "国土交通委員長",
+     "kind": "chair",
+     "id": "san-7016018",
+     "offset": 1857.51
+    },
+    {
+     "name": "臼井正一",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022007",
+     "offset": 1916.02
+    },
+    {
+     "name": "羽田次郎",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7021002",
+     "offset": 3409.42
+    },
+    {
+     "name": "礒崎哲史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7013011",
+     "offset": 6440.43
+    },
+    {
+     "name": "古賀之士",
+     "label": "国土交通委員長",
+     "kind": "chair",
+     "id": "san-7016018",
+     "offset": 12651.5
+    },
+    {
+     "name": "司隆史",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025036",
+     "offset": 12683.65
+    },
+    {
+     "name": "石井めぐみ",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025045",
+     "offset": 14217.1
+    },
+    {
+     "name": "初鹿野裕樹",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025046",
+     "offset": 15784.66
+    },
+    {
+     "name": "木村英子",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7019015",
+     "offset": 17303.56
+    },
+    {
+     "name": "ながえ孝子",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7019031",
+     "offset": 18435.81
+    },
+    {
+     "name": "平山佐知子",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7016033",
+     "offset": 19305.94
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9310",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "環境委員会",
+   "minutes": 222,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9310",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "猪口邦子",
+     "label": "環境委員長",
+     "kind": "chair",
+     "id": "san-7010009",
+     "offset": 1850.73
+    },
+    {
+     "name": "永井学",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022030",
+     "offset": 1924.19
+    },
+    {
+     "name": "三上えり",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022037",
+     "offset": 3137.83
+    },
+    {
+     "name": "浜野喜史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7013045",
+     "offset": 5287.97
+    },
+    {
+     "name": "横山信一",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010052",
+     "offset": 6504.82
+    },
+    {
+     "name": "串田誠一",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022016",
+     "offset": 7683.32
+    },
+    {
+     "name": "猪口邦子",
+     "label": "環境委員長",
+     "kind": "chair",
+     "id": "san-7010009",
+     "offset": 12655.17
+    },
+    {
+     "name": "梅村みずほ",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7019007",
+     "offset": 12688.29
+    },
+    {
+     "name": "奥田ふみよ",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025012",
+     "offset": 13889.97
+    },
+    {
+     "name": "高良沙哉",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7025027",
+     "offset": 15140.0
+    },
+    {
+     "name": "尾辻朋実",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025032",
+     "offset": 16296.34
+    },
+    {
+     "name": "望月良男",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7025058",
+     "offset": 17479.23
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56507",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "災害対策特別委員会",
+   "minutes": 13,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56507",
+   "agenda": [
+    "大臣、副大臣及び大臣政務官の発言"
+   ],
+   "speakers": [
+    {
+     "name": "御法川信英",
+     "label": "災害対策特別委員長",
+     "kind": "chair",
+     "id": "shu-401",
+     "start": "09:30",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56507&time=1196.1"
+    },
+    {
+     "name": "細野豪志",
+     "label": "防災大臣 復興大臣 福島原子力発電所事故再生総括担当 国土強靱化担当 国際防災協力担当",
+     "kind": "answer",
+     "id": "shu-378",
+     "start": "09:30",
+     "minutes": 8,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56507&time=1197.7"
+    },
+    {
+     "name": "金子道仁",
+     "label": "防災副大臣兼内閣府副大臣",
+     "kind": "answer",
+     "start": "09:38",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56507&time=1708.3"
+    },
+    {
+     "name": "大西洋平",
+     "label": "防災大臣政務官兼内閣府大臣政務官",
+     "kind": "answer",
+     "id": "shu-088",
+     "start": "09:39",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56507&time=1751.9"
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56508",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "内閣委員会",
+   "minutes": 379,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508",
+   "agenda": [
+    "警察官職務執行法の一部を改正する法律案（222国会閣15）"
+   ],
+   "speakers": [
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=1195.7"
+    },
+    {
+     "name": "成瀬剛",
+     "label": "参考人 東京大学大学院法学政治学研究科教授",
+     "kind": "other",
+     "start": "09:01",
+     "minutes": 10,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=1296.3"
+    },
+    {
+     "name": "尾崎愛美",
+     "label": "参考人 筑波大学ビジネスサイエンス系准教授",
+     "kind": "other",
+     "start": "09:11",
+     "minutes": 11,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=1867.0"
+    },
+    {
+     "name": "野口貴公美",
+     "label": "参考人 一橋大学大学院法学研究科教授",
+     "kind": "other",
+     "start": "09:22",
+     "minutes": 10,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=2509.9"
+    },
+    {
+     "name": "小西葉子",
+     "label": "参考人 関西学院大学総合政策学部准教授",
+     "kind": "other",
+     "start": "09:32",
+     "minutes": 11,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=3145.5"
+    },
+    {
+     "name": "大岡敏孝",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-083",
+     "start": "09:43",
+     "minutes": 15,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=3805.1"
+    },
+    {
+     "name": "山崎正恭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-431",
+     "start": "09:58",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=4719.9"
+    },
+    {
+     "name": "市村浩一郎",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-039",
+     "start": "10:14",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=5636.7"
+    },
+    {
+     "name": "野村美穂",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-327",
+     "start": "10:30",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=6589.1"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "10:47",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=7660.3"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "11:03",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=8619.9"
+    },
+    {
+     "name": "辰巳孝太郎",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-246",
+     "start": "11:20",
+     "minutes": 18,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=9645.4"
+    },
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "13:30",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=17396.8"
+    },
+    {
+     "name": "長田紘一郎",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-098",
+     "start": "13:30",
+     "minutes": 15,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=17429.6"
+    },
+    {
+     "name": "早稲田ゆき",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-457",
+     "start": "13:45",
+     "minutes": 35,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=18331.9"
+    },
+    {
+     "name": "長妻昭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-292",
+     "start": "14:20",
+     "minutes": 31,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=20406.2"
+    },
+    {
+     "name": "西田薫",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-309",
+     "start": "14:51",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=22254.5"
+    },
+    {
+     "name": "河井昭成",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-129",
+     "start": "15:07",
+     "minutes": 47,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=23217.8"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "15:54",
+     "minutes": 25,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=26078.9"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "16:19",
+     "minutes": 18,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=27566.6"
+    },
+    {
+     "name": "辰巳孝太郎",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-246",
+     "start": "16:37",
+     "minutes": 12,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=28623.4"
+    },
+    {
+     "name": "中村はやと",
+     "label": "無所属",
+     "kind": "question",
+     "id": "shu-299",
+     "start": "16:49",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56508&time=29335.7"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長 領土問題担当 ＣＢＲＮＥテロ対策担当 内閣府特命担当大臣（沖縄及び北方対策 消費者及び食品安全 アイヌ施策）",
+     "id": "shu-335"
+    },
+    {
+     "name": "武村展英",
+     "label": "法務副大臣兼内閣府副大臣",
+     "id": "shu-243"
+    }
+   ]
+  },
+  {
+   "key": "shu-56509",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-05",
+   "name": "憲法審査会",
+   "minutes": 83,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509",
+   "agenda": [
+    "日本国憲法及び日本国憲法に密接に関連する基本法制に関する件（日本国憲法及び憲法改正国民投票法の改正を巡る諸問題）"
+   ],
+   "speakers": [
+    {
+     "name": "古屋圭司",
+     "label": "憲法審査会会長",
+     "kind": "chair",
+     "id": "shu-374",
+     "start": "10:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=1244.0"
+    },
+    {
+     "name": "新藤義孝",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-209",
+     "start": "10:01",
+     "minutes": 8,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=1305.2"
+    },
+    {
+     "name": "國重徹",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-154",
+     "start": "10:09",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=1759.3"
+    },
+    {
+     "name": "阿部圭史",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-016",
+     "start": "10:16",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=2173.6"
+    },
+    {
+     "name": "玉木雄一郎",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-258",
+     "start": "10:23",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=2607.0"
+    },
+    {
+     "name": "和田政宗",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-458",
+     "start": "10:29",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=2950.9"
+    },
+    {
+     "name": "古川あおい",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-369",
+     "start": "10:36",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=3371.7"
+    },
+    {
+     "name": "畑野君枝",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-333",
+     "start": "10:43",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=3794.1"
+    },
+    {
+     "name": "古屋圭司",
+     "label": "憲法審査会会長",
+     "kind": "chair",
+     "id": "shu-374",
+     "start": "10:49",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=4184.6"
+    },
+    {
+     "name": "鬼木誠",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-103",
+     "start": "10:50",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=4238.9"
+    },
+    {
+     "name": "階猛",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-200",
+     "start": "10:56",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=4557.4"
+    },
+    {
+     "name": "池畑浩太朗",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-025",
+     "start": "11:01",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=4867.9"
+    },
+    {
+     "name": "飯泉嘉門",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-022",
+     "start": "11:05",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=5141.5"
+    },
+    {
+     "name": "北神圭朗",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-144",
+     "start": "11:10",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=5420.4"
+    },
+    {
+     "name": "和田義明",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-459",
+     "start": "11:15",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56509&time=5714.7"
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9311",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "災害対策及び東日本大震災復興特別委員会",
+   "minutes": 25,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9311",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "窪田哲也",
+     "label": "災害対策及び東日本大震災復興特別委員長",
+     "kind": "chair",
+     "id": "san-7022017",
+     "offset": 1882.15
+    },
+    {
+     "name": "細野豪志",
+     "label": "防災大臣、復興大臣、福島原子力発電所事故再生総括担当、国土強靱化担当、国際防災協力担当",
+     "kind": "answer",
+     "offset": 1927.46
+    },
+    {
+     "name": "細野豪志",
+     "label": "防災大臣、復興大臣、福島原子力発電所事故再生総括担当、国土強靱化担当、国際防災協力担当",
+     "kind": "answer",
+     "offset": 2420.44
+    }
+   ],
+   "answerers": [
+    {
+     "name": "細野豪志",
+     "label": "防災大臣、復興大臣、福島原子力発電所事故再生総括担当、国土強靱化担当、国際防災協力担当"
+    }
+   ]
+  },
+  {
+   "key": "san-9312",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "政治改革に関する特別委員会",
+   "minutes": 129,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9312",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 1853.01
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 1919.46
+    },
+    {
+     "name": "田島麻衣子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019024",
+     "offset": 2860.21
+    },
+    {
+     "name": "原田秀一",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025048",
+     "offset": 4131.94
+    },
+    {
+     "name": "石川博崇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010006",
+     "offset": 5684.41
+    },
+    {
+     "name": "山中泉",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025061",
+     "offset": 7186.76
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 8033.1
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 8676.65
+    },
+    {
+     "name": "石橋通宏",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010007",
+     "offset": 9186.68
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9313",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "北朝鮮による拉致問題等に関する特別委員会",
+   "minutes": 124,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9313",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "福岡資麿",
+     "label": "北朝鮮による拉致問題等に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010045",
+     "offset": 2539.22
+    },
+    {
+     "name": "小林一大",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022018",
+     "offset": 2593.72
+    },
+    {
+     "name": "三上えり",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022037",
+     "offset": 3132.59
+    },
+    {
+     "name": "川合孝典",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7007022",
+     "offset": 4672.6
+    },
+    {
+     "name": "谷合正明",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7004036",
+     "offset": 5635.69
+    },
+    {
+     "name": "中条きよし",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022029",
+     "offset": 6278.47
+    },
+    {
+     "name": "櫻井祥子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025028",
+     "offset": 6963.17
+    },
+    {
+     "name": "松田学",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025054",
+     "offset": 7384.42
+    },
+    {
+     "name": "百田尚樹",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025050",
+     "offset": 7972.36
+    },
+    {
+     "name": "福島みずほ",
+     "label": "社会民主党",
+     "kind": "question",
+     "id": "san-5998049",
+     "offset": 8738.2
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56510",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "本会議",
+   "minutes": 51,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510",
+   "agenda": [
+    "公害健康被害の補償等に関する法律の一部を改正する法律案（222国会閣14）",
+    "公立学校の学校医、学校歯科医及び学校薬剤師の公務災害補償に関する法律の一部を改正する法律案（222国会閣8）",
+    "特定Ｂ型肝炎ウイルス感染者給付金等の支給に関する特別措置法の一部を改正する法律案（222国会閣9）",
+    "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件（222国会条1）",
+    "就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案（222国会衆1）",
+    "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案（222国会閣1）"
+   ],
+   "speakers": [
+    {
+     "name": "森英介",
+     "label": "衆議院議長",
+     "kind": "chair",
+     "id": "shu-418",
+     "start": "13:02",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=1314.7"
+    },
+    {
+     "name": "菅家一郎",
+     "label": "環境委員長",
+     "kind": "chair",
+     "id": "shu-136",
+     "start": "13:02",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=1325.5"
+    },
+    {
+     "name": "鈴木憲和",
+     "label": "文部科学委員長",
+     "kind": "chair",
+     "id": "shu-217",
+     "start": "13:05",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=1474.4"
+    },
+    {
+     "name": "瀬戸隆一",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "shu-227",
+     "start": "13:07",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=1613.1"
+    },
+    {
+     "name": "山田賢司",
+     "label": "外務委員長",
+     "kind": "chair",
+     "id": "shu-435",
+     "start": "13:09",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=1744.2"
+    },
+    {
+     "name": "根本幸典",
+     "label": "財務金融委員長",
+     "kind": "chair",
+     "id": "shu-322",
+     "start": "13:13",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=1951.8"
+    },
+    {
+     "name": "伊佐進一",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-026",
+     "start": "13:17",
+     "minutes": 10,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=2228.6"
+    },
+    {
+     "name": "田中健",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-249",
+     "start": "13:27",
+     "minutes": 11,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=2838.2"
+    },
+    {
+     "name": "牧野俊一",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-384",
+     "start": "13:38",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=3475.7"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "13:43",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56510&time=3806.1"
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56511",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "財務金融委員会",
+   "minutes": 152,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511",
+   "agenda": [
+    "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案（222国会閣1）",
+    "就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案（222国会衆1）"
+   ],
+   "speakers": [
+    {
+     "name": "根本幸典",
+     "label": "財務金融委員長",
+     "kind": "chair",
+     "id": "shu-322",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=1193.9"
+    },
+    {
+     "name": "岡本三成",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-093",
+     "start": "09:01",
+     "minutes": 26,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=1244.2"
+    },
+    {
+     "name": "田中健",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-249",
+     "start": "09:27",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=2834.3"
+    },
+    {
+     "name": "牧野俊一",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-384",
+     "start": "09:44",
+     "minutes": 9,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=3838.2"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "09:53",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=4410.0"
+    },
+    {
+     "name": "河村たかし",
+     "label": "無所属",
+     "kind": "question",
+     "id": "shu-135",
+     "start": "10:00",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=4807.7"
+    },
+    {
+     "name": "北神圭朗",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-144",
+     "start": "10:03",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=4991.8"
+    },
+    {
+     "name": "重徳和彦",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-198",
+     "start": "10:10",
+     "minutes": 22,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=5413.4"
+    },
+    {
+     "name": "近藤雅彦",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-180",
+     "start": "10:32",
+     "minutes": 13,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=6764.8"
+    },
+    {
+     "name": "牧野俊一",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-384",
+     "start": "10:45",
+     "minutes": 8,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=7524.5"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "10:53",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=7960.8"
+    },
+    {
+     "name": "河村たかし",
+     "label": "無所属",
+     "kind": "question",
+     "id": "shu-135",
+     "start": "10:58",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=8264.0"
+    },
+    {
+     "name": "根本幸典",
+     "label": "財務金融委員長",
+     "kind": "chair",
+     "id": "shu-322",
+     "start": "11:14",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=9270.4"
+    },
+    {
+     "name": "大森江里子",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-090",
+     "start": "11:15",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=9308.8"
+    },
+    {
+     "name": "田中健",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-249",
+     "start": "11:18",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=9511.3"
+    },
+    {
+     "name": "牧野俊一",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-384",
+     "start": "11:21",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=9689.5"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "11:24",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56511&time=9864.5"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "高市早苗",
+     "label": "内閣総理大臣",
+     "id": "shu-230"
+    },
+    {
+     "name": "片山さつき",
+     "label": "財務大臣 内閣府特命担当大臣（金融） 租税特別措置・補助金見直し担当 消費税・支援金法案担当"
+    },
+    {
+     "name": "若林健太",
+     "label": "財務副大臣兼内閣府副大臣",
+     "id": "shu-453"
+    },
+    {
+     "name": "小寺裕雄",
+     "label": "農林水産副大臣",
+     "id": "shu-169"
+    }
+   ]
+  },
+  {
+   "key": "shu-56512",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "経済産業委員会",
+   "minutes": 289,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512",
+   "agenda": [
+    "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案（222国会閣11）",
+    "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案（222国会閣12）"
+   ],
+   "speakers": [
+    {
+     "name": "岩田和親",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "shu-062",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=1193.7"
+    },
+    {
+     "name": "山岡達丸",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-426",
+     "start": "09:01",
+     "minutes": 32,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=1299.2"
+    },
+    {
+     "name": "河野義博",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-133",
+     "start": "09:33",
+     "minutes": 28,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=3168.1"
+    },
+    {
+     "name": "吉田宣弘",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-447",
+     "start": "10:01",
+     "minutes": 32,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=4860.4"
+    },
+    {
+     "name": "落合貴之",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-102",
+     "start": "10:33",
+     "minutes": 32,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=6812.9"
+    },
+    {
+     "name": "丹野みどり",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-263",
+     "start": "11:05",
+     "minutes": 35,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=8705.5"
+    },
+    {
+     "name": "鈴木義弘",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-220",
+     "start": "11:40",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=10824.4"
+    },
+    {
+     "name": "岩田和親",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "shu-062",
+     "start": "13:57",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=19036.8"
+    },
+    {
+     "name": "鈴木義弘",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-220",
+     "start": "13:57",
+     "minutes": 22,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=19041.2"
+    },
+    {
+     "name": "牧野俊一",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-384",
+     "start": "14:19",
+     "minutes": 41,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=20363.1"
+    },
+    {
+     "name": "小林修平",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-174",
+     "start": "15:00",
+     "minutes": 32,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=22841.7"
+    },
+    {
+     "name": "山岡達丸",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-426",
+     "start": "15:32",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56512&time=24760.9"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "赤澤亮正",
+     "label": "経済産業大臣 原子力経済被害担当 ＧＸ実行推進担当 産業競争力担当 中東情勢に伴う重要物資安定確保担当 ＡＸ社会実装担当 内閣府特命担当大臣（原子力損害賠償・廃炉等支援機構）",
+     "id": "shu-006"
+    },
+    {
+     "name": "若山慎司",
+     "label": "経済産業大臣政務官兼内閣府大臣政務官",
+     "id": "shu-455"
+    }
+   ]
+  },
+  {
+   "key": "shu-56513",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "法務委員会",
+   "minutes": 186,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513",
+   "agenda": [
+    "商法及び国際海上物品運送法の一部を改正する法律案（222国会閣21）"
+   ],
+   "speakers": [
+    {
+     "name": "前原誠司",
+     "label": "法務委員長",
+     "kind": "chair",
+     "id": "shu-382",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=1192.2"
+    },
+    {
+     "name": "辻由布子",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-266",
+     "start": "09:00",
+     "minutes": 25,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=1234.4"
+    },
+    {
+     "name": "西村智奈美",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-313",
+     "start": "09:25",
+     "minutes": 48,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=2689.2"
+    },
+    {
+     "name": "有田芳生",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-020",
+     "start": "10:13",
+     "minutes": 23,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=5613.9"
+    },
+    {
+     "name": "柏倉祐司",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-111",
+     "start": "10:36",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=6961.8"
+    },
+    {
+     "name": "小竹凱",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-100",
+     "start": "10:57",
+     "minutes": 24,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=8202.9"
+    },
+    {
+     "name": "井戸まさえ",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-041",
+     "start": "11:21",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=9659.5"
+    },
+    {
+     "name": "和田政宗",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-458",
+     "start": "11:37",
+     "minutes": 27,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56513&time=10623.4"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "山下貴司",
+     "label": "法務大臣 内閣府特命担当大臣（男女共同参画） 女性活躍担当 法制度検証・改革担当",
+     "id": "shu-433"
+    }
+   ]
+  },
+  {
+   "key": "shu-56514",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "地域・こども・デジタル特別委員会",
+   "minutes": 183,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514",
+   "agenda": [
+    "地域活性化・こども政策・デジタル社会形成の総合的な対策に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "田中良生",
+     "label": "地域・こども・デジタル特別委員長",
+     "kind": "chair",
+     "id": "shu-251",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=1187.5"
+    },
+    {
+     "name": "山本左近",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-439",
+     "start": "09:00",
+     "minutes": 12,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=1232.8"
+    },
+    {
+     "name": "武藤かず子",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-409",
+     "start": "09:12",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=1908.9"
+    },
+    {
+     "name": "大森江里子",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-090",
+     "start": "09:29",
+     "minutes": 41,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=2962.7"
+    },
+    {
+     "name": "早稲田ゆき",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-457",
+     "start": "10:10",
+     "minutes": 31,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=5377.2"
+    },
+    {
+     "name": "喜多義典",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-143",
+     "start": "10:41",
+     "minutes": 11,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=7285.4"
+    },
+    {
+     "name": "日野紗里亜",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-344",
+     "start": "10:52",
+     "minutes": 44,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=7899.6"
+    },
+    {
+     "name": "谷浩一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-254",
+     "start": "11:36",
+     "minutes": 24,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56514&time=10595.2"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "藤井比早之",
+     "label": "総務大臣 内閣府特命担当大臣（地方創生） 地域未来戦略担当 副首都整備等推進担当",
+     "id": "shu-358"
+    },
+    {
+     "name": "古川俊治",
+     "label": "デジタル大臣 ＡＩ・デジタル改革推進担当 サイバー安全保障担当 コンテンツ戦略担当 内閣府特命担当大臣（知的財産戦略 科学技術政策 宇宙政策 人工知能戦略 海洋政策 サイバー安全保障）"
+    },
+    {
+     "name": "中司宏",
+     "label": "内閣府特命担当大臣（こども政策 少子化対策 若者活躍 規制改革 共生・共助）  行政改革担当 国家公務員制度担当",
+     "id": "shu-291"
+    }
+   ]
+  },
+  {
+   "key": "shu-56515",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-06",
+   "name": "内閣委員会",
+   "minutes": 393,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515",
+   "agenda": [
+    "警察官職務執行法の一部を改正する法律案（222国会閣15）"
+   ],
+   "speakers": [
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=1183.5"
+    },
+    {
+     "name": "原田直樹",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-341",
+     "start": "09:00",
+     "minutes": 51,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=1214.4"
+    },
+    {
+     "name": "犬飼明佳",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-051",
+     "start": "09:51",
+     "minutes": 50,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=4238.4"
+    },
+    {
+     "name": "山崎正恭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-431",
+     "start": "10:41",
+     "minutes": 50,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=7287.7"
+    },
+    {
+     "name": "野村美穂",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-327",
+     "start": "11:31",
+     "minutes": 47,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=10251.7"
+    },
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "13:58",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=19070.7"
+    },
+    {
+     "name": "森ようすけ",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-419",
+     "start": "13:58",
+     "minutes": 52,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=19076.0"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "14:50",
+     "minutes": 54,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=22211.9"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "15:44",
+     "minutes": 39,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=25444.7"
+    },
+    {
+     "name": "辰巳孝太郎",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-246",
+     "start": "16:23",
+     "minutes": 30,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=27784.1"
+    },
+    {
+     "name": "山崎正恭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-431",
+     "start": "16:53",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=29608.5"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "16:56",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=29756.0"
+    },
+    {
+     "name": "辰巳孝太郎",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-246",
+     "start": "16:58",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=29911.2"
+    },
+    {
+     "name": "山崎正恭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-431",
+     "start": "17:02",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56515&time=30111.5"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長 領土問題担当 ＣＢＲＮＥテロ対策担当 内閣府特命担当大臣（沖縄及び北方対策 消費者及び食品安全 アイヌ施策）",
+     "id": "shu-335"
+    }
+   ]
+  },
+  {
+   "key": "san-9314",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-09",
+   "name": "トー・ラム・ベトナム共産党中央執行委員会書記長・ベトナム社会主義共和国主席夫妻歓迎会",
+   "minutes": 57,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9314",
+   "agenda": [],
+   "speakers": [],
+   "answerers": []
+  },
+  {
+   "key": "shu-56516",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-09",
+   "name": "ベトナム共産党書記長兼国家主席夫妻歓迎会",
+   "minutes": 57,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56516",
+   "agenda": [
+    "トー・ラム・ベトナム共産党中央執行委員会書記長・ベトナム社会主義共和国主席夫妻歓迎に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "森英介",
+     "label": "衆議院議長",
+     "kind": "chair",
+     "id": "shu-418",
+     "start": "16:24",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56516&time=2642.4"
+    },
+    {
+     "name": "トー・ラム",
+     "label": "ベトナム共産党中央執行委員会書記長・ベトナム社会主義共和国主席",
+     "kind": "other",
+     "start": "16:27",
+     "minutes": 19,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56516&time=2851.6"
+    },
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "start": "16:46",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56516&time=3996.0"
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9315",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-10",
+   "name": "内閣委員会",
+   "minutes": 125,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9315",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 1860.12
+    },
+    {
+     "name": "岸真紀子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019016",
+     "offset": 1930.85
+    },
+    {
+     "name": "江原くみ子",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025011",
+     "offset": 4185.76
+    },
+    {
+     "name": "上田勇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022006",
+     "offset": 5464.65
+    },
+    {
+     "name": "高木かおり",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7016026",
+     "offset": 6649.32
+    },
+    {
+     "name": "大津力",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025013",
+     "offset": 7230.16
+    },
+    {
+     "name": "大門実紀史",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7001001",
+     "offset": 7893.6
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 8451.87
+    },
+    {
+     "name": "大門実紀史",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7001001",
+     "offset": 9052.12
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9316",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-10",
+   "name": "総務委員会",
+   "minutes": 191,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9316",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "杉尾秀哉",
+     "label": "総務委員長",
+     "kind": "chair",
+     "id": "san-7016023",
+     "offset": 7530.64
+    },
+    {
+     "name": "脇雅昭",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7025063",
+     "offset": 7628.03
+    },
+    {
+     "name": "小沢雅仁",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019008",
+     "offset": 8158.23
+    },
+    {
+     "name": "足立康史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025002",
+     "offset": 10556.28
+    },
+    {
+     "name": "宮崎勝",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016037",
+     "offset": 12141.07
+    },
+    {
+     "name": "岡崎太",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025014",
+     "offset": 13683.82
+    },
+    {
+     "name": "杉尾秀哉",
+     "label": "総務委員長",
+     "kind": "chair",
+     "id": "san-7016023",
+     "offset": 14484.99
+    },
+    {
+     "name": "中田優子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025039",
+     "offset": 14522.63
+    },
+    {
+     "name": "伊波洋一",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7016007",
+     "offset": 15934.41
+    },
+    {
+     "name": "安野貴博",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025005",
+     "offset": 16873.95
+    },
+    {
+     "name": "齊藤健一郎",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7023002",
+     "offset": 17820.25
+    },
+    {
+     "name": "藤井比早之",
+     "label": "総務大臣、内閣府特命担当大臣（地方創生）、地域未来戦略担当、副首都整備等推進担当",
+     "kind": "answer",
+     "offset": 18770.8
+    }
+   ],
+   "answerers": [
+    {
+     "name": "藤井比早之",
+     "label": "総務大臣、内閣府特命担当大臣（地方創生）、地域未来戦略担当、副首都整備等推進担当"
+    }
+   ]
+  },
+  {
+   "key": "san-9317",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-10",
+   "name": "法務委員会",
+   "minutes": 133,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9317",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "竹内真二",
+     "label": "法務委員長",
+     "kind": "chair",
+     "id": "san-7017001",
+     "offset": 1857.9
+    },
+    {
+     "name": "打越さく良",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019006",
+     "offset": 1925.28
+    },
+    {
+     "name": "熊谷裕人",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019017",
+     "offset": 3399.25
+    },
+    {
+     "name": "水野孝一",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025055",
+     "offset": 3777.53
+    },
+    {
+     "name": "伊藤孝江",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016005",
+     "offset": 5208.47
+    },
+    {
+     "name": "安達悠司",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025003",
+     "offset": 6637.09
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 7635.6
+    },
+    {
+     "name": "北村晴男",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025020",
+     "offset": 8679.78
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9318",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-10",
+   "name": "厚生労働委員会",
+   "minutes": 3,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9318",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "自見はなこ",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "san-7016021",
+     "offset": 1854.97
+    },
+    {
+     "name": "上野賢一郎",
+     "label": "厚生労働大臣",
+     "kind": "answer",
+     "offset": 1870.47
+    }
+   ],
+   "answerers": [
+    {
+     "name": "上野賢一郎",
+     "label": "厚生労働大臣"
+    }
+   ]
+  },
+  {
+   "key": "san-9319",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-10",
+   "name": "環境委員会",
+   "minutes": 5,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9319",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "猪口邦子",
+     "label": "環境委員長",
+     "kind": "chair",
+     "id": "san-7010009",
+     "offset": 1862.63
+    },
+    {
+     "name": "笹川博義",
+     "label": "環境大臣、内閣府特命担当大臣（原子力防災）、クマ被害対策担当",
+     "kind": "answer",
+     "offset": 1909.16
+    }
+   ],
+   "answerers": [
+    {
+     "name": "笹川博義",
+     "label": "環境大臣、内閣府特命担当大臣（原子力防災）、クマ被害対策担当"
+    }
+   ]
+  },
+  {
+   "key": "shu-56517",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-10",
+   "name": "本会議",
+   "minutes": 118,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517",
+   "agenda": [
+    "アイスランドグリムル・グリムソン国会議員団団長一行本会議傍聴につき紹介",
+    "商法及び国際海上物品運送法の一部を改正する法律案（222国会閣21）",
+    "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案（222国会閣11）",
+    "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案（222国会閣12）",
+    "警察官職務執行法の一部を改正する法律案（222国会閣15）",
+    "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の一部を改正する法律案（222国会閣18）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律案（222国会閣19）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律の施行に伴う関係法律の整備等に関する法律案（222国会閣20）"
+   ],
+   "speakers": [
+    {
+     "name": "森英介",
+     "label": "衆議院議長",
+     "kind": "chair",
+     "id": "shu-418",
+     "start": "13:02",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=1320.0"
+    },
+    {
+     "name": "前原誠司",
+     "label": "法務委員長",
+     "kind": "chair",
+     "id": "shu-382",
+     "start": "13:03",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=1379.4"
+    },
+    {
+     "name": "岩田和親",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "shu-062",
+     "start": "13:05",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=1513.9"
+    },
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "13:08",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=1699.7"
+    },
+    {
+     "name": "原田直樹",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-341",
+     "start": "13:10",
+     "minutes": 9,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=1801.4"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "13:19",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=2371.9"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "13:23",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=2579.5"
+    },
+    {
+     "name": "小野田紀美",
+     "label": "経済安全保障担当 感染症危機管理担当 外国人との秩序ある共生社会推進担当 内閣府特命担当大臣（経済安全保障）",
+     "kind": "answer",
+     "start": "13:27",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=2832.0"
+    },
+    {
+     "name": "山崎正恭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-431",
+     "start": "13:33",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=3192.5"
+    },
+    {
+     "name": "高見亮",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-238",
+     "start": "13:54",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=4468.6"
+    },
+    {
+     "name": "石井啓一",
+     "label": "衆議院副議長",
+     "kind": "chair",
+     "id": "shu-027",
+     "start": "14:11",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=5459.7"
+    },
+    {
+     "name": "深作ヘスス",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-351",
+     "start": "14:11",
+     "minutes": 26,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=5467.0"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "14:37",
+     "minutes": 9,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=7019.9"
+    },
+    {
+     "name": "土橋章宏",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-276",
+     "start": "14:46",
+     "minutes": 11,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56517&time=7568.7"
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9320",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-11",
+   "name": "本会議",
+   "minutes": 158,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9320",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "id": "san-7003005",
+     "offset": 1917.33
+    },
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "kind": "answer",
+     "id": "san-7010020",
+     "offset": 2073.25
+    },
+    {
+     "name": "末松信介",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7004033",
+     "offset": 2298.5
+    },
+    {
+     "name": "柴愼一",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022021",
+     "offset": 2898.93
+    },
+    {
+     "name": "竹詰仁",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7022024",
+     "offset": 4906.31
+    },
+    {
+     "name": "里見隆治",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016020",
+     "offset": 6714.18
+    },
+    {
+     "name": "片山大介",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7016014",
+     "offset": 8246.32
+    },
+    {
+     "name": "安藤裕",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025004",
+     "offset": 9031.09
+    },
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 10149.72
+    },
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 10362.81
+    },
+    {
+     "name": "竹内真二",
+     "label": "法務委員長",
+     "kind": "chair",
+     "id": "san-7017001",
+     "offset": 10663.85
+    },
+    {
+     "name": "藤川政人",
+     "label": "議院運営委員長",
+     "kind": "chair",
+     "id": "san-7010046",
+     "offset": 10817.65
+    }
+   ],
+   "answerers": [
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "id": "san-7010020"
+    }
+   ]
+  },
+  {
+   "key": "san-9321",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-11",
+   "name": "消費者問題に関する特別委員会",
+   "minutes": 188,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9321",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "松沢成文",
+     "label": "消費者問題に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7013050",
+     "offset": 2301.62
+    },
+    {
+     "name": "若林洋平",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022043",
+     "offset": 2381.98
+    },
+    {
+     "name": "熊谷裕人",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019017",
+     "offset": 3598.43
+    },
+    {
+     "name": "古賀千景",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022019",
+     "offset": 4902.47
+    },
+    {
+     "name": "舟山康江",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7007052",
+     "offset": 6104.57
+    },
+    {
+     "name": "田村まみ",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019025",
+     "offset": 7464.02
+    },
+    {
+     "name": "川村雄大",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025018",
+     "offset": 7959.46
+    },
+    {
+     "name": "串田誠一",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022016",
+     "offset": 9822.38
+    },
+    {
+     "name": "後藤翔太",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025024",
+     "offset": 10905.12
+    },
+    {
+     "name": "大門実紀史",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7001001",
+     "offset": 12116.85
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56518",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-11",
+   "name": "厚生労働委員会",
+   "minutes": 252,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518",
+   "agenda": [
+    "厚生労働関係の基本施策に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "瀬戸隆一",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "shu-227",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=1197.6"
+    },
+    {
+     "name": "岩崎比菜",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-061",
+     "start": "09:00",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=1227.5"
+    },
+    {
+     "name": "岡本康宏",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-094",
+     "start": "09:20",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=2420.1"
+    },
+    {
+     "name": "沼崎満子",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-320",
+     "start": "09:40",
+     "minutes": 26,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=3618.3"
+    },
+    {
+     "name": "早稲田ゆき",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-457",
+     "start": "10:06",
+     "minutes": 25,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=5162.5"
+    },
+    {
+     "name": "浜地雅一",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-338",
+     "start": "10:31",
+     "minutes": 22,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=6697.7"
+    },
+    {
+     "name": "阿部圭史",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-016",
+     "start": "10:53",
+     "minutes": 22,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=7974.9"
+    },
+    {
+     "name": "井戸まさえ",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-041",
+     "start": "11:15",
+     "minutes": 29,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=9303.0"
+    },
+    {
+     "name": "日野紗里亜",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-344",
+     "start": "11:44",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=11086.4"
+    },
+    {
+     "name": "瀬戸隆一",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "shu-227",
+     "start": "13:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=15596.7"
+    },
+    {
+     "name": "豊田真由子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-277",
+     "start": "13:00",
+     "minutes": 26,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=15601.1"
+    },
+    {
+     "name": "林拓海",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-339",
+     "start": "13:26",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=17180.5"
+    },
+    {
+     "name": "辰巳孝太郎",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-246",
+     "start": "13:46",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=18370.1"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "上野賢一郎",
+     "label": "厚生労働大臣",
+     "id": "shu-067"
+    },
+    {
+     "name": "平沼正二郎",
+     "label": "内閣府副大臣",
+     "id": "shu-348"
+    },
+    {
+     "name": "堀井巌",
+     "label": "外務副大臣"
+    },
+    {
+     "name": "浦野靖人",
+     "label": "厚生労働副大臣",
+     "id": "shu-075"
+    },
+    {
+     "name": "上杉謙太郎",
+     "label": "防衛大臣政務官兼内閣府大臣政務官",
+     "id": "shu-065"
+    }
+   ]
+  },
+  {
+   "key": "shu-56519",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-11",
+   "name": "文部科学委員会",
+   "minutes": 189,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519",
+   "agenda": [
+    "理事の補欠選任",
+    "文部科学行政の基本施策に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "鈴木憲和",
+     "label": "文部科学委員長",
+     "kind": "chair",
+     "id": "shu-217",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=1194.9"
+    },
+    {
+     "name": "井原隆",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-058",
+     "start": "09:00",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=1240.6"
+    },
+    {
+     "name": "浮島智子",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-070",
+     "start": "09:17",
+     "minutes": 37,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=2259.6"
+    },
+    {
+     "name": "山崎正恭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-431",
+     "start": "09:54",
+     "minutes": 36,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=4429.5"
+    },
+    {
+     "name": "村上智信",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-415",
+     "start": "10:30",
+     "minutes": 15,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=6591.4"
+    },
+    {
+     "name": "西岡義高",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-307",
+     "start": "10:45",
+     "minutes": 41,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=7505.9"
+    },
+    {
+     "name": "渡辺藍理",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-460",
+     "start": "11:26",
+     "minutes": 22,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=9996.5"
+    },
+    {
+     "name": "河合道雄",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-130",
+     "start": "11:48",
+     "minutes": 18,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=11315.4"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "関芳弘",
+     "label": "文部科学大臣",
+     "id": "shu-224"
+    },
+    {
+     "name": "山本大地",
+     "label": "文部科学大臣政務官",
+     "id": "shu-442"
+    },
+    {
+     "name": "高橋祐介",
+     "label": "国土交通大臣政務官",
+     "id": "shu-236"
+    }
+   ]
+  },
+  {
+   "key": "shu-56520",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-11",
+   "name": "内閣委員会",
+   "minutes": 218,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520",
+   "agenda": [
+    "内閣の重要政策に関する件",
+    "公務員の制度及び給与並びに行政機構に関する件",
+    "栄典及び公式制度に関する件",
+    "男女共同参画社会の形成の促進に関する件",
+    "国民生活の安定及び向上に関する件",
+    "警察に関する件",
+    "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の一部を改正する法律案（222国会閣18）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律案（222国会閣19）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律の施行に伴う関係法律の整備等に関する法律案（222国会閣20）"
+   ],
+   "speakers": [
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "09:13",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=2017.7"
+    },
+    {
+     "name": "土田慎",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-268",
+     "start": "09:14",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=2073.8"
+    },
+    {
+     "name": "黒田征樹",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-159",
+     "start": "09:46",
+     "minutes": 15,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=4004.3"
+    },
+    {
+     "name": "長妻昭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-292",
+     "start": "10:01",
+     "minutes": 25,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=4865.6"
+    },
+    {
+     "name": "西村智奈美",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-313",
+     "start": "10:26",
+     "minutes": 30,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=6381.2"
+    },
+    {
+     "name": "野村美穂",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-327",
+     "start": "10:56",
+     "minutes": 38,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=8175.7"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "11:34",
+     "minutes": 22,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=10450.0"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "11:56",
+     "minutes": 17,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=11802.5"
+    },
+    {
+     "name": "塩川鉄也",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-196",
+     "start": "12:13",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=12784.0"
+    },
+    {
+     "name": "小野田紀美",
+     "label": "経済安全保障担当 感染症危機管理担当 外国人との秩序ある共生社会推進担当 内閣府特命担当大臣（経済安全保障）",
+     "kind": "answer",
+     "start": "12:29",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56520&time=13784.6"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "木原稔",
+     "label": "内閣官房長官 沖縄基地負担軽減担当 拉致問題担当",
+     "id": "shu-147"
+    },
+    {
+     "name": "古川俊治",
+     "label": "デジタル大臣 ＡＩ・デジタル改革推進担当 サイバー安全保障担当 コンテンツ戦略担当 内閣府特命担当大臣（知的財産戦略 科学技術政策 宇宙政策 人工知能戦略 海洋政策 サイバー安全保障）"
+    },
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長 領土問題担当 ＣＢＲＮＥテロ対策担当 内閣府特命担当大臣（沖縄及び北方対策 消費者及び食品安全 アイヌ施策）",
+     "id": "shu-335"
+    },
+    {
+     "name": "中司宏",
+     "label": "内閣府特命担当大臣（こども政策 少子化対策 若者活躍 規制改革 共生・共助）  行政改革担当 国家公務員制度担当",
+     "id": "shu-291"
+    },
+    {
+     "name": "塩崎彰久",
+     "label": "デジタル副大臣兼内閣府副大臣",
+     "id": "shu-197"
+    },
+    {
+     "name": "坂本竜太郎",
+     "label": "内閣府大臣政務官兼復興大臣政務官",
+     "id": "shu-190"
+    }
+   ]
+  },
+  {
+   "key": "san-9322",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-12",
+   "name": "総務委員会",
+   "minutes": 121,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9322",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "杉尾秀哉",
+     "label": "総務委員長",
+     "kind": "chair",
+     "id": "san-7016023",
+     "offset": 1854.16
+    },
+    {
+     "name": "鬼木誠",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022009",
+     "offset": 1931.85
+    },
+    {
+     "name": "奥村祥大",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025015",
+     "offset": 3731.78
+    },
+    {
+     "name": "佐々木雅文",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025029",
+     "offset": 4866.6
+    },
+    {
+     "name": "中田優子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025039",
+     "offset": 5997.13
+    },
+    {
+     "name": "伊波洋一",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7016007",
+     "offset": 7271.79
+    },
+    {
+     "name": "安野貴博",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025005",
+     "offset": 7895.82
+    },
+    {
+     "name": "齊藤健一郎",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7023002",
+     "offset": 8487.28
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9323",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-12",
+   "name": "外交防衛委員会",
+   "minutes": 160,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9323",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "三浦信祐",
+     "label": "外交防衛委員長",
+     "kind": "chair",
+     "id": "san-7016036",
+     "offset": 1852.79
+    },
+    {
+     "name": "小林一大",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022018",
+     "offset": 1906.57
+    },
+    {
+     "name": "広田一",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7004050",
+     "offset": 2677.58
+    },
+    {
+     "name": "山田吉彦",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025060",
+     "offset": 4703.38
+    },
+    {
+     "name": "平木大作",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7013046",
+     "offset": 6077.23
+    },
+    {
+     "name": "石平",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025019",
+     "offset": 7548.19
+    },
+    {
+     "name": "山中泉",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025061",
+     "offset": 8487.02
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 9403.19
+    },
+    {
+     "name": "福島みずほ",
+     "label": "社会民主党",
+     "kind": "question",
+     "id": "san-5998049",
+     "offset": 10324.04
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9324",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-12",
+   "name": "厚生労働委員会",
+   "minutes": 180,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9324",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "自見はなこ",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "san-7016021",
+     "offset": 298.58
+    },
+    {
+     "name": "山内佳菜子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7025059",
+     "offset": 351.27
+    },
+    {
+     "name": "浜口誠",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7016032",
+     "offset": 3019.52
+    },
+    {
+     "name": "原田大二郎",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025047",
+     "offset": 5031.61
+    },
+    {
+     "name": "新実彰平",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025042",
+     "offset": 6335.35
+    },
+    {
+     "name": "岩本麻奈",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025038",
+     "offset": 7226.5
+    },
+    {
+     "name": "白川容子",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7025031",
+     "offset": 8523.34
+    },
+    {
+     "name": "天畠大輔",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7022026",
+     "offset": 9282.4
+    },
+    {
+     "name": "石橋通宏",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010007",
+     "offset": 10576.05
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9325",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-12",
+   "name": "経済産業委員会",
+   "minutes": 9,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9325",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "川合孝典",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "san-7007022",
+     "offset": 1850.78
+    },
+    {
+     "name": "赤澤亮正",
+     "label": "経済産業大臣、原子力経済被害担当、ＧＸ実行推進担当、産業競争力担当、中東情勢に伴う重要物資安定確保担当、ＡＸ社会実装担当、内閣府特命担当大臣（原子力損害賠償・廃炉等支援機構）",
+     "kind": "answer",
+     "offset": 1908.36
+    }
+   ],
+   "answerers": [
+    {
+     "name": "赤澤亮正",
+     "label": "経済産業大臣、原子力経済被害担当、ＧＸ実行推進担当、産業競争力担当、中東情勢に伴う重要物資安定確保担当、ＡＸ社会実装担当、内閣府特命担当大臣（原子力損害賠償・廃炉等支援機構）"
+    }
+   ]
+  },
+  {
+   "key": "san-9326",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-12",
+   "name": "環境委員会",
+   "minutes": 133,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9326",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "猪口邦子",
+     "label": "環境委員長",
+     "kind": "chair",
+     "id": "san-7010009",
+     "offset": 1852.29
+    },
+    {
+     "name": "友納理緒",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022028",
+     "offset": 1931.59
+    },
+    {
+     "name": "三上えり",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022037",
+     "offset": 2835.93
+    },
+    {
+     "name": "浜野喜史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7013045",
+     "offset": 4039.7
+    },
+    {
+     "name": "横山信一",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010052",
+     "offset": 4777.29
+    },
+    {
+     "name": "串田誠一",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022016",
+     "offset": 5367.14
+    },
+    {
+     "name": "梅村みずほ",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7019007",
+     "offset": 5955.77
+    },
+    {
+     "name": "奥田ふみよ",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025012",
+     "offset": 6608.99
+    },
+    {
+     "name": "高良沙哉",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7025027",
+     "offset": 7245.52
+    },
+    {
+     "name": "尾辻朋実",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025032",
+     "offset": 7906.71
+    },
+    {
+     "name": "望月良男",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7025058",
+     "offset": 8453.17
+    },
+    {
+     "name": "奥田ふみよ",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025012",
+     "offset": 8960.01
+    },
+    {
+     "name": "奥田ふみよ",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025012",
+     "offset": 9205.24
+    },
+    {
+     "name": "梅村みずほ",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7019007",
+     "offset": 9494.97
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56521",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-12",
+   "name": "憲法審査会",
+   "minutes": 85,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521",
+   "agenda": [
+    "日本国憲法及び日本国憲法に密接に関連する基本法制に関する件（「９条及び自衛隊の位置づけ」に関する集中的な討議）"
+   ],
+   "speakers": [
+    {
+     "name": "古屋圭司",
+     "label": "憲法審査会会長",
+     "kind": "chair",
+     "id": "shu-374",
+     "start": "10:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=1207.6"
+    },
+    {
+     "name": "新藤義孝",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-209",
+     "start": "10:01",
+     "minutes": 8,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=1268.8"
+    },
+    {
+     "name": "國重徹",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-154",
+     "start": "10:09",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=1745.8"
+    },
+    {
+     "name": "阿部圭史",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-016",
+     "start": "10:16",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=2165.2"
+    },
+    {
+     "name": "玉木雄一郎",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-258",
+     "start": "10:23",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=2590.5"
+    },
+    {
+     "name": "新藤義孝",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-209",
+     "start": "10:25",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=2696.2"
+    },
+    {
+     "name": "阿部圭史",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-016",
+     "start": "10:26",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=2776.8"
+    },
+    {
+     "name": "玉木雄一郎",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-258",
+     "start": "10:27",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=2852.7"
+    },
+    {
+     "name": "和田政宗",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-458",
+     "start": "10:31",
+     "minutes": 7,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=3078.1"
+    },
+    {
+     "name": "古川あおい",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-369",
+     "start": "10:38",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=3452.8"
+    },
+    {
+     "name": "畑野君枝",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-333",
+     "start": "10:44",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=3829.4"
+    },
+    {
+     "name": "古屋圭司",
+     "label": "憲法審査会会長",
+     "kind": "chair",
+     "id": "shu-374",
+     "start": "10:50",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=4227.3"
+    },
+    {
+     "name": "盛山正仁",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-423",
+     "start": "10:52",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=4279.2"
+    },
+    {
+     "name": "河西宏一",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-108",
+     "start": "10:56",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=4570.1"
+    },
+    {
+     "name": "西田薫",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-309",
+     "start": "11:01",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=4871.1"
+    },
+    {
+     "name": "浅野哲",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-011",
+     "start": "11:07",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=5211.0"
+    },
+    {
+     "name": "北神圭朗",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-144",
+     "start": "11:12",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=5497.1"
+    },
+    {
+     "name": "本田太郎",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-380",
+     "start": "11:18",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=5854.7"
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9327",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-13",
+   "name": "本会議",
+   "minutes": 127,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9327",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "id": "san-7003005",
+     "offset": 1920.12
+    },
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長、領土問題担当、ＣＢＲＮＥテロ対策担当、内閣府特命担当大臣（沖縄及び北方対策、消費者及び食品安全、アイヌ施策）",
+     "kind": "answer",
+     "offset": 1939.42
+    },
+    {
+     "name": "舞立昇治",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7013049",
+     "offset": 2314.77
+    },
+    {
+     "name": "石垣のりこ",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019003",
+     "offset": 3000.17
+    },
+    {
+     "name": "牛田茉友",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025035",
+     "offset": 4825.65
+    },
+    {
+     "name": "窪田哲也",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022017",
+     "offset": 6299.09
+    },
+    {
+     "name": "大津力",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025013",
+     "offset": 7274.22
+    },
+    {
+     "name": "杉尾秀哉",
+     "label": "総務委員長",
+     "kind": "chair",
+     "id": "san-7016023",
+     "offset": 8439.88
+    },
+    {
+     "name": "猪口邦子",
+     "label": "環境委員長",
+     "kind": "chair",
+     "id": "san-7010009",
+     "offset": 8610.48
+    },
+    {
+     "name": "三浦信祐",
+     "label": "外交防衛委員長",
+     "kind": "chair",
+     "id": "san-7016036",
+     "offset": 8817.99
+    },
+    {
+     "name": "自見はなこ",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "san-7016021",
+     "offset": 8974.97
+    }
+   ],
+   "answerers": [
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長、領土問題担当、ＣＢＲＮＥテロ対策担当、内閣府特命担当大臣（沖縄及び北方対策、消費者及び食品安全、アイヌ施策）"
+    }
+   ]
+  },
+  {
+   "key": "san-9328",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-13",
+   "name": "災害対策及び東日本大震災復興特別委員会",
+   "minutes": 237,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9328",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "窪田哲也",
+     "label": "災害対策及び東日本大震災復興特別委員長",
+     "kind": "chair",
+     "id": "san-7022017",
+     "offset": 1849.23
+    },
+    {
+     "name": "森まさこ",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7007061",
+     "offset": 1945.77
+    },
+    {
+     "name": "横沢高徳",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019040",
+     "offset": 2799.94
+    },
+    {
+     "name": "吉川沙織",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7007071",
+     "offset": 4224.56
+    },
+    {
+     "name": "足立康史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025002",
+     "offset": 6093.56
+    },
+    {
+     "name": "平木大作",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7013046",
+     "offset": 8281.7
+    },
+    {
+     "name": "嘉田由紀子",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7019012",
+     "offset": 10426.33
+    },
+    {
+     "name": "梅村みずほ",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7019007",
+     "offset": 11412.81
+    },
+    {
+     "name": "杉本純子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025033",
+     "offset": 12039.65
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 12932.64
+    },
+    {
+     "name": "天畠大輔",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7022026",
+     "offset": 14178.54
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9329",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-13",
+   "name": "消費税・支援金法案に関する特別委員会",
+   "minutes": 194,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9329",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 1860.93
+    },
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "kind": "answer",
+     "id": "san-7010020",
+     "offset": 1958.2
+    },
+    {
+     "name": "石橋通宏",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010007",
+     "offset": 2166.01
+    },
+    {
+     "name": "熊谷裕人",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019017",
+     "offset": 3604.12
+    },
+    {
+     "name": "上田清司",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019042",
+     "offset": 4812.77
+    },
+    {
+     "name": "杉久武",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7013028",
+     "offset": 6539.86
+    },
+    {
+     "name": "安藤裕",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025004",
+     "offset": 8252.32
+    },
+    {
+     "name": "小池晃",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-5998022",
+     "offset": 9691.57
+    },
+    {
+     "name": "大島九州男",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7007017",
+     "offset": 10598.74
+    },
+    {
+     "name": "佐藤啓",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7016019",
+     "offset": 11412.32
+    },
+    {
+     "name": "串田誠一",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022016",
+     "offset": 12176.6
+    },
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 13340.21
+    }
+   ],
+   "answerers": [
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "id": "san-7010020"
+    }
+   ]
+  },
+  {
+   "key": "shu-56522",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-13",
+   "name": "政治改革特別委員会",
+   "minutes": 138,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522",
+   "agenda": [
+    "理事の補欠選任",
+    "政党等の政治資金の収入に関する制度の在り方に係る措置に関する法律案（221国会衆12）",
+    "政治資金規正法の一部を改正する法律案（221国会衆1）",
+    "政治資金規正法の一部を改正する法律案（221国会衆14）"
+   ],
+   "speakers": [
+    {
+     "name": "井上英孝",
+     "label": "政治改革特別委員長",
+     "kind": "chair",
+     "id": "shu-055",
+     "start": "13:23",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=1394.0"
+    },
+    {
+     "name": "小森卓郎",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-177",
+     "start": "13:25",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=1502.6"
+    },
+    {
+     "name": "重徳和彦",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-198",
+     "start": "13:45",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=2695.8"
+    },
+    {
+     "name": "阿部司",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-017",
+     "start": "14:06",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=4000.2"
+    },
+    {
+     "name": "臼木秀剛",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-072",
+     "start": "14:27",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=5227.4"
+    },
+    {
+     "name": "石川勝",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-030",
+     "start": "14:47",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=6451.5"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "15:03",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=7363.1"
+    },
+    {
+     "name": "塩川鉄也",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-196",
+     "start": "15:19",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56522&time=8342.1"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "国定勇人",
+     "label": "自由民主党・無所属の会",
+     "id": "shu-153"
+    },
+    {
+     "name": "落合貴之",
+     "label": "中道",
+     "id": "shu-102"
+    },
+    {
+     "name": "勝目康",
+     "label": "自由民主党・無所属の会",
+     "id": "shu-113"
+    },
+    {
+     "name": "金村龍那",
+     "label": "日本維新の会",
+     "id": "shu-125"
+    },
+    {
+     "name": "中野洋昌",
+     "label": "中道",
+     "id": "shu-297"
+    },
+    {
+     "name": "和田政宗",
+     "label": "参政党",
+     "id": "shu-458"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "id": "shu-239"
+    }
+   ]
+  },
+  {
+   "key": "shu-56523",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-13",
+   "name": "内閣委員会",
+   "minutes": 429,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523",
+   "agenda": [
+    "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の一部を改正する法律案（222国会閣18）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律案（222国会閣19）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律の施行に伴う関係法律の整備等に関する法律案（222国会閣20）",
+    "参考人出頭要求に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=1193.6"
+    },
+    {
+     "name": "村木汀",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-416",
+     "start": "09:01",
+     "minutes": 15,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=1250.2"
+    },
+    {
+     "name": "吉田有理",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-448",
+     "start": "09:16",
+     "minutes": 14,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=2149.9"
+    },
+    {
+     "name": "長妻昭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-292",
+     "start": "09:30",
+     "minutes": 50,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=3036.2"
+    },
+    {
+     "name": "大島敦",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-085",
+     "start": "10:20",
+     "minutes": 53,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=5987.4"
+    },
+    {
+     "name": "吉田宣弘",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-447",
+     "start": "11:13",
+     "minutes": 50,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=9169.4"
+    },
+    {
+     "name": "井出庸生",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "shu-040",
+     "start": "13:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=15593.7"
+    },
+    {
+     "name": "市村浩一郎",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-039",
+     "start": "13:00",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=15598.1"
+    },
+    {
+     "name": "野村美穂",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-327",
+     "start": "13:21",
+     "minutes": 42,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=16858.2"
+    },
+    {
+     "name": "森ようすけ",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-419",
+     "start": "14:03",
+     "minutes": 56,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=19366.5"
+    },
+    {
+     "name": "川裕一郎",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-128",
+     "start": "14:59",
+     "minutes": 52,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=22756.6"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "15:51",
+     "minutes": 38,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=25844.9"
+    },
+    {
+     "name": "畑野君枝",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-333",
+     "start": "16:29",
+     "minutes": 31,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56523&time=28181.3"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "小野田紀美",
+     "label": "経済安全保障担当 感染症危機管理担当 外国人との秩序ある共生社会推進担当 内閣府特命担当大臣（経済安全保障）"
+    },
+    {
+     "name": "山中伸介",
+     "label": "原子力規制委員会委員長"
+    }
+   ]
+  },
+  {
+   "key": "shu-56524",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-13",
+   "name": "経済産業委員会",
+   "minutes": 297,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524",
+   "agenda": [
+    "経済産業の基本施策に関する件",
+    "私的独占の禁止及び公正取引に関する件",
+    "独立行政法人エネルギー・金属鉱物資源機構法の一部を改正する法律案（222国会閣13）"
+   ],
+   "speakers": [
+    {
+     "name": "岩田和親",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "shu-062",
+     "start": "09:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=1201.1"
+    },
+    {
+     "name": "大島敦",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-085",
+     "start": "09:00",
+     "minutes": 30,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=1243.3"
+    },
+    {
+     "name": "山岡達丸",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-426",
+     "start": "09:30",
+     "minutes": 27,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=3009.9"
+    },
+    {
+     "name": "落合貴之",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-102",
+     "start": "09:57",
+     "minutes": 24,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=4660.7"
+    },
+    {
+     "name": "浜地雅一",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-338",
+     "start": "10:21",
+     "minutes": 30,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=6087.8"
+    },
+    {
+     "name": "阿部司",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "shu-017",
+     "start": "10:51",
+     "minutes": 18,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=7905.0"
+    },
+    {
+     "name": "金澤結衣",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-121",
+     "start": "11:09",
+     "minutes": 16,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=8929.4"
+    },
+    {
+     "name": "岩田和親",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "shu-062",
+     "start": "12:25",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=13499.7"
+    },
+    {
+     "name": "丹野みどり",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-263",
+     "start": "12:25",
+     "minutes": 36,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=13504.0"
+    },
+    {
+     "name": "鈴木義弘",
+     "label": "国民民主党・無所属クラブ",
+     "kind": "question",
+     "id": "shu-220",
+     "start": "13:01",
+     "minutes": 36,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=15682.9"
+    },
+    {
+     "name": "牧野俊一",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-384",
+     "start": "13:37",
+     "minutes": 41,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=17852.3"
+    },
+    {
+     "name": "小林修平",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-174",
+     "start": "14:18",
+     "minutes": 30,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=20296.8"
+    },
+    {
+     "name": "赤澤亮正",
+     "label": "経済産業大臣 原子力経済被害担当 ＧＸ実行推進担当 産業競争力担当 中東情勢に伴う重要物資安定確保担当 ＡＸ社会実装担当 内閣府特命担当大臣（原子力損害賠償・廃炉等支援機構）",
+     "kind": "answer",
+     "id": "shu-006",
+     "start": "14:48",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56524&time=22108.3"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "塩崎彰久",
+     "label": "デジタル副大臣兼内閣府副大臣",
+     "id": "shu-197"
+    },
+    {
+     "name": "高木啓",
+     "label": "経済産業副大臣",
+     "id": "shu-232"
+    },
+    {
+     "name": "山口晋",
+     "label": "財務大臣政務官兼内閣府大臣政務官",
+     "id": "shu-429"
+    },
+    {
+     "name": "若山慎司",
+     "label": "経済産業大臣政務官兼内閣府大臣政務官",
+     "id": "shu-455"
+    }
+   ]
+  },
+  {
+   "key": "san-9330",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-16",
+   "name": "行政監視委員会",
+   "minutes": 200,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9330",
+   "agenda": [
+    "理事補欠選任の件",
+    "国政調査に関する件",
+    "政府参考人の出席要求に関する件",
+    "行政監視、行政評価及び行政に対する苦情に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "田村まみ",
+     "label": "行政監視委員長",
+     "kind": "chair",
+     "id": "san-7019025",
+     "offset": 1855.13
+    },
+    {
+     "name": "藤井比早之",
+     "label": "総務大臣、内閣府特命担当大臣（地方創生）、地域未来戦略担当、副首都整備等推進担当",
+     "kind": "answer",
+     "offset": 2069.83
+    },
+    {
+     "name": "広田一",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7004050",
+     "offset": 2436.02
+    },
+    {
+     "name": "水野孝一",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025055",
+     "offset": 4018.37
+    },
+    {
+     "name": "白川容子",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7025031",
+     "offset": 5545.99
+    },
+    {
+     "name": "大島九州男",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7007017",
+     "offset": 6186.22
+    },
+    {
+     "name": "上月良祐",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7013022",
+     "offset": 6744.7
+    },
+    {
+     "name": "原田大二郎",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025047",
+     "offset": 8241.82
+    },
+    {
+     "name": "猪瀬直樹",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022005",
+     "offset": 9165.66
+    },
+    {
+     "name": "岩本麻奈",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025038",
+     "offset": 10087.38
+    },
+    {
+     "name": "杉本純子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025033",
+     "offset": 10577.22
+    },
+    {
+     "name": "北村晴男",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025020",
+     "offset": 11055.41
+    },
+    {
+     "name": "高良沙哉",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7025027",
+     "offset": 11714.79
+    },
+    {
+     "name": "安野貴博",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025005",
+     "offset": 12402.44
+    },
+    {
+     "name": "福島みずほ",
+     "label": "社会民主党",
+     "kind": "question",
+     "id": "san-5998049",
+     "offset": 13072.67
+    }
+   ],
+   "answerers": [
+    {
+     "name": "藤井比早之",
+     "label": "総務大臣、内閣府特命担当大臣（地方創生）、地域未来戦略担当、副首都整備等推進担当"
+    }
+   ]
+  },
+  {
+   "key": "san-9331",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-16",
+   "name": "消費税・支援金法案に関する特別委員会",
+   "minutes": 287,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9331",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 1852.2
+    },
+    {
+     "name": "本田顕子",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7019034",
+     "offset": 1877.21
+    },
+    {
+     "name": "小林孝一郎",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7025026",
+     "offset": 2894.46
+    },
+    {
+     "name": "徳永エリ",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010036",
+     "offset": 3990.6
+    },
+    {
+     "name": "勝部賢志",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019013",
+     "offset": 6467.39
+    },
+    {
+     "name": "柴愼一",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022021",
+     "offset": 9343.55
+    },
+    {
+     "name": "原田秀一",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025048",
+     "offset": 10860.8
+    },
+    {
+     "name": "かごしま彰宏",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025016",
+     "offset": 12881.12
+    },
+    {
+     "name": "上田勇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022006",
+     "offset": 14897.03
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9332",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-17",
+   "name": "内閣委員会",
+   "minutes": 318,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9332",
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "警察官職務執行法の一部を改正する法律案（閣法第１５号）",
+    "参考人の出席要求に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 1853.77
+    },
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長、領土問題担当、ＣＢＲＮＥテロ対策担当、内閣府特命担当大臣（沖縄及び北方対策、消費者及び食品安全、アイヌ施策）",
+     "kind": "answer",
+     "offset": 1891.34
+    },
+    {
+     "name": "山下雄平",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7013060",
+     "offset": 2203.84
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 3913.43
+    },
+    {
+     "name": "木戸口英司",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7016015",
+     "offset": 6686.18
+    },
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 12651.61
+    },
+    {
+     "name": "牛田茉友",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025035",
+     "offset": 12681.82
+    },
+    {
+     "name": "江原くみ子",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025011",
+     "offset": 14463.24
+    },
+    {
+     "name": "窪田哲也",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022017",
+     "offset": 15388.04
+    },
+    {
+     "name": "柴田巧",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7010029",
+     "offset": 18167.32
+    },
+    {
+     "name": "大津力",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025013",
+     "offset": 19413.82
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 20928.46
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 22478.02
+    }
+   ],
+   "answerers": [
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長、領土問題担当、ＣＢＲＮＥテロ対策担当、内閣府特命担当大臣（沖縄及び北方対策、消費者及び食品安全、アイヌ施策）"
+    }
+   ]
+  },
+  {
+   "key": "san-9333",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-17",
+   "name": "法務委員会",
+   "minutes": 150,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9333",
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "法務及び司法行政等に関する調査",
+    "商法及び国際海上物品運送法の一部を改正する法律案（閣法第２１号）"
+   ],
+   "speakers": [
+    {
+     "name": "竹内真二",
+     "label": "法務委員長",
+     "kind": "chair",
+     "id": "san-7017001",
+     "offset": 1849.91
+    },
+    {
+     "name": "打越さく良",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019006",
+     "offset": 1966.91
+    },
+    {
+     "name": "小林さやか",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025041",
+     "offset": 3805.87
+    },
+    {
+     "name": "伊藤孝江",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016005",
+     "offset": 5259.33
+    },
+    {
+     "name": "嘉田由紀子",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7019012",
+     "offset": 6735.02
+    },
+    {
+     "name": "安達悠司",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025003",
+     "offset": 7399.1
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 8390.0
+    },
+    {
+     "name": "北村晴男",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025020",
+     "offset": 9518.59
+    },
+    {
+     "name": "山下貴司",
+     "label": "法務大臣、内閣府特命担当大臣（男女共同参画）、女性活躍担当、法制度検証・改革担当",
+     "kind": "answer",
+     "offset": 10578.12
+    }
+   ],
+   "answerers": [
+    {
+     "name": "山下貴司",
+     "label": "法務大臣、内閣府特命担当大臣（男女共同参画）、女性活躍担当、法制度検証・改革担当"
+    }
+   ]
+  },
+  {
+   "key": "san-9334",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-17",
+   "name": "経済産業委員会",
+   "minutes": 182,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9334",
+   "agenda": [
+    "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案（閣法第１１号）",
+    "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案（閣法第１２号）"
+   ],
+   "speakers": [
+    {
+     "name": "川合孝典",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "san-7007022",
+     "offset": 1848.62
+    },
+    {
+     "name": "小山堅",
+     "label": "参考人　一般財団法人日本エネルギー経済研究所顧問",
+     "kind": "other",
+     "offset": 1961.53
+    },
+    {
+     "name": "中出哲",
+     "label": "参考人　早稲田大学商学学術院教授",
+     "kind": "other",
+     "offset": 3085.46
+    },
+    {
+     "name": "木藤俊一",
+     "label": "参考人　石油連盟会長",
+     "kind": "chair",
+     "offset": 4244.87
+    },
+    {
+     "name": "越智俊之",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022008",
+     "offset": 5285.4
+    },
+    {
+     "name": "森本真治",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7013054",
+     "offset": 6186.13
+    },
+    {
+     "name": "平戸航太",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025051",
+     "offset": 7078.54
+    },
+    {
+     "name": "川村雄大",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025018",
+     "offset": 7954.23
+    },
+    {
+     "name": "上野ほたる",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025064",
+     "offset": 8914.49
+    },
+    {
+     "name": "櫻井祥子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025028",
+     "offset": 9784.84
+    },
+    {
+     "name": "百田尚樹",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025050",
+     "offset": 10720.78
+    },
+    {
+     "name": "泉房穂",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7025007",
+     "offset": 11692.32
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "shu-56525",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-17",
+   "name": "政治改革特別委員会",
+   "minutes": 10,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56525",
+   "agenda": [
+    "衆議院議員の選挙制度改革及び定数削減に関する法律案（221国会衆28）",
+    "現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案（222国会衆3）",
+    "参考人出頭要求に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "井上英孝",
+     "label": "政治改革特別委員長",
+     "kind": "chair",
+     "id": "shu-055",
+     "start": "12:10",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56525&time=1214.5"
+    },
+    {
+     "name": "加藤勝信",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "shu-116",
+     "start": "12:11",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56525&time=1257.2"
+    }
+   ],
+   "answerers": []
+  }
+ ]
+}
