@@ -538,3 +538,12 @@ thead th.b, td.b { text-align: left; }
 td.b .band { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; vertical-align: middle; }
 td.b .btext { display: block; font-size: 11px; line-height: 1.2; }
 td.b .bcell { width: 9px; height: 6px; border-radius: 1.5px; }
+
+/* ── v0.13.3 ── 下層ページ（議員・会議・速報）は読む幅に絞る。ヘッダーとトップは広いまま */
+.detail { max-width: 880px; margin-left: auto; margin-right: auto; }
+/* 質疑の抜粋は2列のカードにして、1行の長さを抑える（狭い画面では1列） */
+.detail .rqs { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+.detail .rq { display: flex; flex-direction: column; padding: 14px 16px; }
+.detail .rqbody { max-width: none; font-size: 13.5px; line-height: 1.9; }
+.detail .rq > .rqlink { margin-top: auto; }
+@media (max-width: 560px) { .detail .rqs { grid-template-columns: 1fr; } }
