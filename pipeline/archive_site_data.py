@@ -68,6 +68,8 @@ def main():
         "asOf": a.as_of,
         "memberCount": len(periods[0]["members"]),
         "periods": [p["label"] for p in periods],
+        # 時点の切替を有効にする期間（この時点で最も新しい期間）の開始日
+        "currentFrom": max(p["dateFrom"] for p in periods),
         "builtAt": d["meta"].get("builtAt", ""),
         "note": a.note,
     }

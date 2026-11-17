@@ -55,6 +55,7 @@ a { color: var(--accent); }
   border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer;
 }
 .pbtn.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+.pbtn:disabled { opacity: .4; cursor: not-allowed; border-style: dashed; }
 
 .sitetitle { color: inherit; text-decoration: none; }
 .sitetitle:hover { opacity: .72; }

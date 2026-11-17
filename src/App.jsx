@@ -10,7 +10,16 @@ const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
 // 最新データと同じ時点のアーカイブは、切替に出しても同じ画面になるので除く
 const ARCHIVES = (archiveIndex.archives || []).filter((a) => a.asOf !== data.meta.rosterAsOf);
 
-const VERSION = "v0.8.1";
+// 時点の切替が意味を持つのは「その時点で最も新しい期間」だけ。
+// それより前の期間（例：2025年）は、どの時点の名簿で見ても当時の顔ぶれではないため切替を無効にする。
+// 期間は終了日が延びてラベルが変わることがあるので、開始日で対応づける。
+const fromOfLabel = (l) => (String(l).match(/^(\d{4}-\d{2}-\d{2})_/) || [])[1] || null;
+const currentFromOf = (a) =>
+  a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
+const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
+const ASOF_OFF_TITLE = "この期間には時点の切替がありません（切替は各時点で最も新しい期間だけが対象です）";
+
+const VERSION = "v0.8.2";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -748,8 +757,14 @@ export default function App() {
   }, [route.asOf]);
 
   const periods = shown.periods;
-  const [pIdx, setPIdx] = useState(0);
-  const period = periods[Math.min(pIdx, periods.length - 1)];
+  // 期間は開始日で持つ（時点を切り替えても同じ期間を指せるように）
+  const [pFrom, setPFrom] = useState(periods[0].dateFrom);
+  const period = periods.find((p) => p.dateFrom === pFrom) || periods[0];
+  const archive = route.asOf ? ARCHIVES.find((a) => a.asOf === route.asOf) : null;
+  // アーカイブ表示中に対象外の期間が選ばれていたら、その時点の最新期間へ寄せる
+  useEffect(() => {
+    if (archive && !archiveFits(archive, period)) setPFrom(currentFromOf(archive));
+  }, [archive, period]);
 
   const [dq, setDq] = useState("");   // 検索実行後の絞り込み語
   const [filters, setFilters] = useState({ group: "all", house: "all", onlyActive: true });
@@ -835,11 +850,16 @@ export default function App() {
         )}
         <div className="periodbar">
           <span className="plabel">期間</span>
-          {periods.map((p, i) => (
-            <button key={p.label} className={`pbtn ${i === pIdx ? "on" : ""}`} onClick={() => setPIdx(i)}>
-              {fmtDate(p.dateFrom)}〜{fmtDate(p.dateUntil)}
-            </button>
-          ))}
+          {periods.map((p) => {
+            const off = !!archive && !archiveFits(archive, p);
+            return (
+              <button key={p.label} className={`pbtn ${p === period ? "on" : ""}`} disabled={off}
+                title={off ? `${fmtDate(route.asOf)}時点のアーカイブにはこの期間がありません` : undefined}
+                onClick={() => setPFrom(p.dateFrom)}>
+                {fmtDate(p.dateFrom)}〜{fmtDate(p.dateUntil)}
+              </button>
+            );
+          })}
         </div>
         {ARCHIVES.length > 0 && !sel && (
           <div className="periodbar asofbar">
@@ -847,12 +867,15 @@ export default function App() {
             <button className={`pbtn ${!route.asOf ? "on" : ""}`} onClick={() => setAsOf(null)}>
               最新{data.meta.rosterAsOf ? `（${fmtDate(data.meta.rosterAsOf)}）` : ""}
             </button>
-            {ARCHIVES.map((a) => (
-              <button key={a.asOf} className={`pbtn ${route.asOf === a.asOf ? "on" : ""}`}
-                title={a.note || ""} onClick={() => setAsOf(a.asOf)}>
-                {fmtDate(a.asOf)}時点
-              </button>
-            ))}
+            {ARCHIVES.map((a) => {
+              const off = !archiveFits(a, period);
+              return (
+                <button key={a.asOf} className={`pbtn ${route.asOf === a.asOf ? "on" : ""}`} disabled={off}
+                  title={off ? ASOF_OFF_TITLE : a.note || ""} onClick={() => setAsOf(a.asOf)}>
+                  {fmtDate(a.asOf)}時点
+                </button>
+              );
+            })}
           </div>
         )}
         {periods.length > 1 && !sel && (
