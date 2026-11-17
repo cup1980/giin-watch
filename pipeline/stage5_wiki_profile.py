@@ -67,7 +67,9 @@ FALLBACK_DATES = {
 
 def api(url, params, tries=5):
     """MediaWiki API を POST で呼ぶ（記事名を大量に渡すためURLに載せない）"""
-    body = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2", "maxlag": "5"}).encode()
+    # 読み取り専用なので maxlag（編集ボット向けの混雑時停止）は付けない。
+    # Wikidataでは検索サービスの遅延でも maxlag が返り、読み取りまで止まるため。
+    body = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"}).encode()
     for t in range(tries):
         try:
             req = urllib.request.Request(url, data=body, headers={"User-Agent": UA})
@@ -613,7 +615,11 @@ def main():
     dates = election_dates()
     qids = [by_title[mp[m["id"]]["title"]].get("qid") for m in members
             if mp.get(m["id"], {}).get("title") in by_title]
-    wd = wikidata(qids)
+    try:
+        wd = wikidata(qids)
+    except Exception as e:  # noqa: BLE001  SNS等が取れなくても経歴・選挙歴は書き出す
+        print(f"  警告: Wikidataを取得できませんでした（公式サイト・SNSは記事の記載のみ）: {e}", file=sys.stderr)
+        wd = {}
 
     profiles = {}
     for m in members:

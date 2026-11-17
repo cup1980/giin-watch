@@ -211,7 +211,7 @@ function emit(outDir) {
   const desc = base
     ? `${asOfNote.slice(1, -1)}の国会議員${period.members.length}名の質疑・答弁の記録（アーカイブ）。`
     : topDesc;
-  const topTitle = base ? `国会ウォッチ${asOfNote}` : "国会ウォッチ｜国会議員の質疑・発言データベース（非公式）";
+  const topTitle = base ? `国会ウォッチ${asOfNote}` : "国会ウォッチ｜国会議員の質疑・発言データベース";
   let top = tpl
     .replace("</head>", `${metaBlock({ title: topTitle, desc, path: `${base}/`, type: "website", jsonld: {
       "@context": "https://schema.org", "@type": "WebSite", name: "国会ウォッチ", url: `${ORIGIN}/`, inLanguage: "ja", description: topDesc,
