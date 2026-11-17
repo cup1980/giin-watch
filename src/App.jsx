@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.12.0";
+const VERSION = "v0.12.1";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -1220,11 +1220,28 @@ export default function App() {
   const loading = !ds;
   const shown = ds || data;                          // 読み込み中も hooks の順序を保つための代用
 
+  // スクロール位置は履歴ごとに history.state.y に持ち、戻る/進むで自前で復元する
+  // （ブラウザ任せだと、一覧を描き直す前の短いページで復元されて位置がずれる）
+  const navRef = useRef("init");   // init＝初回表示 / push＝リンク移動 / pop＝戻る・進む
   const go = (next, push = true) => {
+    if (push) {
+      window.history.replaceState({ ...(window.history.state || {}), y: window.scrollY }, "");
+      navRef.current = "push";
+      window.history.pushState({ y: 0 }, "", urlOf(next));
+    } else {
+      window.history.replaceState(window.history.state, "", urlOf(next));
+    }
     setRoute(next);
-    if (push) window.history.pushState(null, "", urlOf(next));
-    else window.history.replaceState(null, "", urlOf(next));
   };
+
+  // 起動時：ブラウザの自動復元を止め、器（.boot）を外す。離脱時に位置を保存しておく
+  useLayoutEffect(() => {
+    document.querySelector(".boot")?.remove();
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    const save = () => window.history.replaceState({ ...(window.history.state || {}), y: window.scrollY }, "");
+    window.addEventListener("pagehide", save);
+    return () => window.removeEventListener("pagehide", save);
+  }, []);
 
   // アーカイブを必要になった時点で読み込む。存在しない日付なら最新へ戻す。
   useEffect(() => {
@@ -1269,7 +1286,35 @@ export default function App() {
     if (!loading && route.id && !sel) go({ ...route, id: null }, false);
   }, [loading, route.id, sel]);
 
-  useEffect(() => { if (route.id || route.cmt != null || route.live) window.scrollTo({ top: 0 }); }, [route.id, route.cmt, route.live]);
+  useEffect(() => {
+    if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
+    if (route.id || route.cmt != null || route.live) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live]);
+
+  // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
+  // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
+  useLayoutEffect(() => {
+    const kind = navRef.current;
+    if (kind === "push") return;
+    const y = (window.history.state && window.history.state.y) || 0;
+    if (kind === "init" && !y) return;
+    let raf = 0, stop = false;
+    const t0 = performance.now();
+    const cancel = () => { stop = true; };
+    const opts = { passive: true };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => window.addEventListener(ev, cancel, opts));
+    const tick = () => {
+      if (stop) return;
+      window.scrollTo(0, y);
+      if (Math.abs(window.scrollY - y) < 2 || performance.now() - t0 > 2000) return;
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => {
+      stop = true; cancelAnimationFrame(raf);
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => window.removeEventListener(ev, cancel, opts));
+    };
+  }, [route, loading]);
 
   // タブ名・共有時のタイトルを議員ごとに変える（静的ページ側の title と揃える）
   useEffect(() => {
@@ -1284,7 +1329,7 @@ export default function App() {
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
-    const onPop = () => setRoute(parsePath());
+    const onPop = () => { navRef.current = "pop"; setRoute(parsePath()); };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
