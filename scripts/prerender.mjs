@@ -22,7 +22,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 const ORIGIN = (process.env.SITE_ORIGIN || "https://giin-watch-indol.vercel.app").replace(/\/$/, "");
 
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
-const tpl = readFileSync("dist/index.html", "utf8");
+// 器のHTML。説明文はページごとに差し込むので、器にある既定の説明文は外す（重複させない）
+const tpl = readFileSync("dist/index.html", "utf8").replace(/\s*<meta name="description"[^>]*>/, "");
 // 経歴・選挙歴（pipeline/stage5_wiki_profile.py の出力。無ければ空）
 const profiles = existsSync("src/data/profiles.json")
   ? (JSON.parse(readFileSync("src/data/profiles.json", "utf8")).members || {})
@@ -48,15 +49,23 @@ function excerptsOf(m) {
   return (m.recentQuestions || []).slice(0, 3);
 }
 
-function metaBlock({ title, desc, path }) {
+// 構造化データ（JSON-LD）。</script> を含まないよう < を逃がす
+const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+
+function metaBlock({ title, desc, path, type = "article", jsonld = null }) {
   return [
+    // アーカイブは最新ページと内容が重なるため検索結果に出さない（リンクはたどらせる）
+    ...(base ? [`<meta name="robots" content="noindex,follow">`] : []),
     `<meta name="description" content="${esc(desc)}">`,
     `<link rel="canonical" href="${ORIGIN}${path}">`,
-    `<meta property="og:type" content="article">`,
+    `<meta property="og:type" content="${type}">`,
+    `<meta property="og:locale" content="ja_JP">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${ORIGIN}${path}">`,
     `<meta property="og:site_name" content="国会ウォッチ">`,
+    `<meta name="twitter:card" content="summary">`,
+    ...(jsonld && !base ? [ld(jsonld)] : []),
   ].join("\n");
 }
 
@@ -85,6 +94,50 @@ function careerHtml(m) {
     <p>経歴・選挙歴の出典：Wikipedia日本語版「<a href="${esc(pr.wiki.url)}">${esc(pr.wiki.title)}</a>」の記載から事実のみを抽出（CC BY-SA 4.0）。</p>`;
 }
 
+const stripGrad = (s) => s.replace(/(卒業|修了|中退|満期退学|単位取得退学)$/, "").trim();
+
+// ProfilePage＋Person（schema.org）。経歴データがあれば生年月日・出身・学歴・関連URLも載せる
+function memberLd(m, path) {
+  const pr = profiles[m.id] || {};
+  const links = pr.links || {};
+  const sameAs = [pr.wiki && pr.wiki.url, links.site, links.x, links.instagram, links.youtube, links.facebook,
+    m.profileUrl].filter(Boolean);
+  const person = {
+    "@type": "Person",
+    name: m.name,
+    jobTitle: `${m.house}議院議員`,
+    ...(m.groupFull || partyOf(m) ? { affiliation: { "@type": "Organization", name: m.groupFull || partyOf(m) } } : {}),
+    ...(pr.birthDate ? { birthDate: pr.birthDate } : {}),
+    ...(pr.birthPlace ? { birthPlace: { "@type": "Place", name: pr.birthPlace } } : {}),
+    ...((pr.schools || []).length ? { alumniOf: pr.schools.map((x) => ({ "@type": "EducationalOrganization", name: stripGrad(x) })) } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "ProfilePage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: `${m.name}の国会質疑・発言記録`,
+        inLanguage: "ja", isPartOf: { "@type": "WebSite", name: "国会ウォッチ", url: `${ORIGIN}/` }, mainEntity: person },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "国会ウォッチ", item: `${ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: m.name, item: `${ORIGIN}${path}` },
+      ] },
+    ],
+  };
+}
+
+// 関連する議員へのリンク（同じ院・当選回数、同じ会派）。クローラが議員ページ間をたどれるようにする
+function relatedHtml(m) {
+  const link = (x) => `<a href="${base}/giin/${esc(x.id)}/">${esc(x.name)}</a>`;
+  const by = (f) => period.members.filter((x) => x.id !== m.id && f(x))
+    .sort((a, b) => b.questionCount - a.questionCount).slice(0, 30);
+  const coh = by((x) => x.house === m.house && x.electionCount === m.electionCount);
+  const par = by((x) => x.house === m.house && partyOf(x) === partyOf(m));
+  return [
+    coh.length ? `<h2>同じ当選回数（${esc(m.house)}議院・${esc(m.electionCount)}回）の議員</h2><p>${coh.map(link).join("／")}</p>` : "",
+    par.length ? `<h2>同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院）の議員</h2><p>${par.map(link).join("／")}</p>` : "",
+  ].join("\n");
+}
+
 function memberHtml(m) {
   const band =
     m.cohortPercentile == null ? "" :
@@ -109,6 +162,7 @@ function memberHtml(m) {
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
     ${careerHtml(m)}
+    ${relatedHtml(m)}
     <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本ページは公開情報を整理した非公式のものです。</p>
     ${base ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。会派・順位は当時のものです。<a href="/giin/${esc(m.id)}/">最新の情報を見る</a></p>` : ""}
     <p><a href="${base}/">議員一覧へ</a></p>
@@ -157,32 +211,35 @@ function emit(outDir) {
   const desc = base
     ? `${asOfNote.slice(1, -1)}の国会議員${period.members.length}名の質疑・答弁の記録（アーカイブ）。`
     : topDesc;
-  const topTitle = `国会ウォッチ${asOfNote}`;
+  const topTitle = base ? `国会ウォッチ${asOfNote}` : "国会ウォッチ｜国会議員の質疑・発言データベース（非公式）";
   let top = tpl
-    .replace("</head>", `${metaBlock({ title: topTitle, desc, path: `${base}/` }).replace('content="article"', 'content="website"')}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${topHtml()}</div>`);
-  if (base) top = top.replace(/<title>[^<]*<\/title>/, `<title>${esc(topTitle)}</title>`);
+    .replace("</head>", `${metaBlock({ title: topTitle, desc, path: `${base}/`, type: "website", jsonld: {
+      "@context": "https://schema.org", "@type": "WebSite", name: "国会ウォッチ", url: `${ORIGIN}/`, inLanguage: "ja", description: topDesc,
+    } })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${topHtml()}</div>`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(topTitle)}</title>`);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/index.html`, top);
-  urls.push(`${ORIGIN}${base}/`);
+  if (!base) urls.push(`${ORIGIN}/`);   // サイトマップには最新のページだけを載せる
 
   let n = 0;
   for (const m of period.members) {
     const title = `${m.name}（${partyOf(m)}・${m.house}議院）の国会質疑・発言記録${asOfNote} | 国会ウォッチ`;
     const firstQ = excerptsOf(m)[0];
     const d = (
-      `${m.name}の国会活動：質疑の発言${fmt(m.questionCount)}件・答弁${fmt(m.answerCount)}件` +
+      `${m.name}（${partyOf(m)}・${m.house}議院・${m.district}・当選${m.electionCount}回）の国会活動：` +
+      `質疑の発言${fmt(m.questionCount)}件・答弁${fmt(m.answerCount)}件` +
       `（${period.dateFrom}〜${period.dateUntil}）。` +
       (firstQ ? `${firstQ.meeting}での質疑ほか。` : "")
     ).slice(0, 120);
     const path = `${base}/giin/${m.id}/`;
     const html = tpl
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-      .replace("</head>", `${metaBlock({ title, desc: d, path })}\n</head>`)
+      .replace("</head>", `${metaBlock({ title, desc: d, path, jsonld: memberLd(m, path) })}\n</head>`)
       .replace('<div id="root"></div>', `<div id="root">${memberHtml(m)}</div>`);
     mkdirSync(`${outDir}/giin/${m.id}`, { recursive: true });
     writeFileSync(`${outDir}/giin/${m.id}/index.html`, html);
-    urls.push(`${ORIGIN}${path}`);
+    if (!base) urls.push(`${ORIGIN}${path}`);
     n++;
   }
   return n;
@@ -202,7 +259,7 @@ for (const a of archives) {
 }
 
 // ── sitemap / robots ──
-const today = new Date().toISOString().slice(0, 10);
+const today = String(data.meta.builtAt || new Date().toISOString()).slice(0, 10);
 writeFileSync(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n` +

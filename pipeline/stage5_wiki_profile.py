@@ -50,6 +50,7 @@ WD_API = "https://www.wikidata.org/w/api.php"
 WP_BASE = "https://ja.wikipedia.org/wiki/"
 UA = "giin-watch/1.0 (+https://github.com/cup1980/giin-watch) python-urllib"
 WAIT = 0.4  # リクエスト間隔（秒）
+RETRY_CODES = {"maxlag", "ratelimited", "cirrussearch-backend-error", "readonly", "cirrussearch-too-busy-error"}
 
 # 国政選挙の投票日（取得元のモジュールが読めなかったときの予備）
 FALLBACK_DATES = {
@@ -73,7 +74,12 @@ def api(url, params, tries=5):
             with urllib.request.urlopen(req, timeout=90) as r:
                 j = json.loads(r.read().decode("utf-8"))
             if "error" in j:
-                if j["error"].get("code") == "maxlag":
+                code = j["error"].get("code", "")
+                # 一時的な混雑・検索基盤の不調は待って再試行する
+                if code in RETRY_CODES or code.startswith("internal_api_error"):
+                    if t == tries - 1:
+                        raise RuntimeError(j["error"])
+                    print(f"  一時エラー（{code}）。{5 * (t + 1)}秒待って再試行", file=sys.stderr)
                     time.sleep(5 * (t + 1))
                     continue
                 raise RuntimeError(j["error"])
@@ -198,8 +204,12 @@ def resolve(members, mp, remap):
                 found[m["id"]] = best
     # 3回目は検索。氏名が本文にあり、選挙区も一致するものだけ採る
     for m in [m for m in todo if m["id"] not in found]:
-        j = api(WP_API, {"action": "query", "list": "search", "srnamespace": "0", "srlimit": "6",
-                         "srsearch": f"{nk(m['name'])} {m['house']}議院議員"})
+        try:
+            j = api(WP_API, {"action": "query", "list": "search", "srnamespace": "0", "srlimit": "6",
+                             "srsearch": f"{nk(m['name'])} {m['house']}議院議員"})
+        except RuntimeError as e:  # 検索が使えなくても全体は止めない（次回の実行で探し直す）
+            print(f"  検索できず: {m['id']} {nk(m['name'])}（{e}）", file=sys.stderr)
+            continue
         ts = [x["title"] for x in j.get("query", {}).get("search", [])
               if not re.search(r"一覧|選挙|^第|^\d{4}年", x["title"])][:5]
         got = fetch_pages(ts)

@@ -156,3 +156,14 @@
 1. `wiki-profile` を `commit=false` で実行し、ログの「要確認」「記事なし」「警告」を確認 → `commit=true`
 2. 政党の変遷を、会議録の会派（speakerGroup）＋毎月の名簿スナップショットで日付つきにする（未着手）
 3. 秋の臨時国会（10/5〜12/12予定）閉会後、期間を 2026/01/01〜12/31 にして発言を再収集
+
+### 9-5. v0.9.1（2026-11-17午後）
+- `stage5_wiki_profile.py`：検索基盤の一時エラー（`cirrussearch-backend-error` など）で停止していた。待って再試行し、それでも駄目な議員は飛ばして次回に回すよう修正
+- 氏名の表記：姓名の間を半角スペースに統一。`stage4_build_site_data.py` の `disp_name()` で出力時に変換。既存の `site_data.json` と 2026-07-28 アーカイブも変換済み（名簿 `members_master.json` は原表記のまま）
+- SEO（`prerender.mjs` ほか）
+  - 議員ページに構造化データ（ProfilePage＋Person＋BreadcrumbList。経歴があれば生年月日・出生地・学歴・関連URL）
+  - 議員ページに「同じ当選回数」「同じ会派」の議員へのリンク（各30名まで）
+  - トップのタイトルを「国会ウォッチ｜国会議員の質疑・発言データベース（非公式）」に。WebSite の構造化データ
+  - `og:locale`、`twitter:card`、説明文に会派・選挙区・当選回数
+  - 時点アーカイブは `noindex,follow`、サイトマップから除外。サイトマップの更新日はデータ構築日
+- SEOの残り：OGP画像、独自ドメイン、Google Search Console への登録とサイトマップ送信（利用者側の作業）

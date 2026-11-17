@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.9.0";
+const VERSION = "v0.9.1";
 
 // 会派の表示色（党派色を避けた識別用の中立パレット）
 const PARTY_RGBA = {
@@ -894,7 +894,7 @@ export default function App() {
     const tail = route.asOf ? `（${fmtDate(route.asOf)}時点）` : "";
     document.title = sel
       ? `${sel.name}（${partyOf(sel)}・${sel.house}議院）の国会質疑・発言記録${tail} | 国会ウォッチ`
-      : `国会ウォッチ（仮）${tail}`;
+      : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース（非公式）");
   }, [sel, route.asOf]);
 
   // 戻る/進むはURLから復元する

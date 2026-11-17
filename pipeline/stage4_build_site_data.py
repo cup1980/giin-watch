@@ -53,6 +53,7 @@ stage4_build_site_data.py
 """
 
 import json
+import re
 import statistics
 import sys
 from collections import Counter, defaultdict
@@ -73,6 +74,11 @@ GOV_MIN_ANSWERS = 5   # これ以上の答弁があり質疑より多ければ�
 # 衆参で略称が異なる同一政党の表示名を揃える（左: 名簿の略称 → 右: 表示名）
 PARTY_ALIAS = {"民主": "国民", "みら": "みらい", "無": "無所属"}
 
+
+
+def disp_name(s):
+    """表示用の氏名。姓と名の間は半角スペース1つ（名簿の原表記は全角スペース）"""
+    return re.sub(r"[\s\u3000]+", " ", s or "").strip()
 
 def percentile_of(val, vals):
     """vals の中で val より小さい値の割合（0〜100）。"""
@@ -102,7 +108,7 @@ def build_period(master, period, with_party=True):
         gov = a >= GOV_MIN_ANSWERS and a > q
         sittings = s.get("recentSittings")
         rows.append({
-            "id": m["id"], "name": m["name"], "house": m["house"],
+            "id": m["id"], "name": disp_name(m["name"]), "house": m["house"],
             "group": m["group"], "groupFull": m.get("groupFull", ""),
             "party": PARTY_ALIAS.get(m["group"], m["group"]),
             "govSide": gov,
