@@ -1,0 +1,55 @@
+name: kuwari
+
+# 衆議院小選挙区の区割り（市区町村 → 選挙区）を公職選挙法 別表第一（e-Gov法令API）から作る。
+# 出力: src/data/kuwari.json 。区割りが変わったときだけ手動で実行すればよい。
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Build kuwari.json
+        run: python pipeline/stage7_kuwari.py
+
+      - name: Upload artifact (review)
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuwari
+          path: src/data/kuwari.json
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/kuwari.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: kuwari (公職選挙法 別表第一)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done

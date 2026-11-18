@@ -36,6 +36,40 @@ for (const p of data.periods) {
     }
   }
 }
+// 議員ごとの全会議（質疑・答弁に立った会議）。議員詳細の「すべての会議」で読み込む
+//   public/sittings/{期間ラベル}/{議員ID}.json … [{d:日付, cid, h:院, n:会議名, i:号, k:"q"|"a", c:発言数, u:会議録URL}]
+rmSync("public/sittings", { recursive: true, force: true });
+let sitFiles = 0;
+for (const p of data.periods) {
+  const per = new Map();
+  const add = (id, row) => { if (!id) return; if (!per.has(id)) per.set(id, []); per.get(id).push(row); };
+  for (const c of p.committees || []) {
+    for (const st of c.sittings || []) {
+      const base = { d: st.date, cid: c.id, h: c.house, n: c.name, i: st.issue || "", u: st.url || "" };
+      for (const q of st.questioners || []) add(q.id, { ...base, k: "q", c: q.count || 0 });
+      for (const a of st.answerers || []) add(typeof a === "string" ? a : a && a.id, { ...base, k: "a" });
+    }
+  }
+  if (!per.size) continue;
+  const dir = `public/sittings/${p.label}`;
+  mkdirSync(dir, { recursive: true });
+  for (const m of p.members) {
+    const xs = per.get(m.id);
+    m.sitCount = xs ? xs.length : 0;
+    if (!xs) continue;
+    xs.sort((a, b) => b.d.localeCompare(a.d) || a.n.localeCompare(b.n));
+    writeFileSync(`${dir}/${m.id}.json`, JSON.stringify(xs));
+    sitFiles++;
+  }
+}
+console.log(`split_data: 全会議の一覧 ${sitFiles}ファイル`);
+
+// 区割り（pipeline/stage7_kuwari.py の出力）。地域から探すときだけ読み込む
+if (existsSync("src/data/kuwari.json")) {
+  mkdirSync("public", { recursive: true });
+  writeFileSync("public/kuwari.json", readFileSync("src/data/kuwari.json", "utf8"));
+}
+
 // 会議（委員会等）。一覧に要る数値だけ core に残し、詳細（会議ごとの発言者・開催一覧）は別ファイルへ
 rmSync("public/kaigi-data", { recursive: true, force: true });
 let comFiles = 0;

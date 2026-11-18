@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.15.0";
+const VERSION = "v0.16.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -908,33 +908,61 @@ function ToTop() {
 
 /* ───────── 説明・案内 ───────── */
 
-// ⓘ ボタン。押すとその場に説明を出す（もう一度押すか外側で閉じる）
+// ⓘ ボタン。押すとアイコンのすぐ下（下に余裕がなければ上）に吹き出しで説明を出す。
+// 表の横スクロール枠に切られないよう、画面基準（position: fixed）で置く。スクロールしたら閉じる
 function Info({ text, label = "説明を表示" }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
+  const [pos, setPos] = useState(null);
+  const btn = useRef(null);
+  const pop = useRef(null);
+  const open = !!pos;
+  const place = () => {
+    const r = btn.current.getBoundingClientRect();
+    const w = Math.min(320, window.innerWidth - 16);
+    const cx = r.left + r.width / 2;
+    const left = Math.max(8, Math.min(cx - w / 2, window.innerWidth - w - 8));
+    const up = r.bottom + 180 > window.innerHeight && r.top > 200;
+    setPos({ top: up ? r.top - 10 : r.bottom + 10, left, w, ax: cx - left, up });
+  };
   useEffect(() => {
     if (!open) return;
-    const f = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-    document.addEventListener("click", f);
-    return () => document.removeEventListener("click", f);
+    const close = () => setPos(null);
+    const onDoc = (e) => {
+      if (btn.current && btn.current.contains(e.target)) return;
+      if (pop.current && pop.current.contains(e.target)) return;
+      close();
+    };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("click", onDoc);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    return () => {
+      document.removeEventListener("click", onDoc);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+    };
   }, [open]);
   return (
-    <span className="info" ref={ref}>
-      <button type="button" className="infobtn" aria-label={label} aria-expanded={open}
-        onClick={(e) => { e.stopPropagation(); setOpen(!open); }}>i</button>
-      {open && <span className="infopop" role="note">{text}</span>}
-    </span>
+    <>
+      <button ref={btn} type="button" className="infobtn" aria-label={label} aria-expanded={open}
+        onClick={(e) => { e.stopPropagation(); if (open) setPos(null); else place(); }}>i</button>
+      {open && (
+        <span ref={pop} className={`infopop ${pos.up ? "up" : ""}`} role="tooltip"
+          style={{ top: pos.top, left: pos.left, width: pos.w, "--ax": `${pos.ax}px` }}>{text}</span>
+      )}
+    </>
   );
 }
 
 // 検索・絞り込みで0件のときの案内
-function EmptyHelp({ dq, onSearch, onReset }) {
+function EmptyHelp({ dq, onSearch, onReset, kuwari }) {
   return (
     <div className="emptyhelp">
       <p className="ehhead">{dq ? `「${dq}」に当てはまる議員はいません。` : "条件に当てはまる議員はいません。"}</p>
       <ul>
         <li>議員名は、姓だけや名前の一部でも探せます（例：上野）。</li>
-        <li>選挙区は都道府県名で探せます（例：神奈川）。市区町村名には、まだ対応していません。</li>
+        <li>{kuwari ? "選挙区は都道府県名・市区町村名で探せます（例：神奈川、横浜、葉山町）。" : "選挙区は都道府県名で探せます（例：神奈川）。市区町村名には、まだ対応していません。"}</li>
         <li>衆議院の比例代表の議員は、ブロック名で探せます（例：南関東）。</li>
         <li>「発言のあった議員のみ」を外すと、この期間に発言のない議員も表示します。</li>
       </ul>
@@ -943,6 +971,124 @@ function EmptyHelp({ dq, onSearch, onReset }) {
         <button type="button" className="more" onClick={onReset}>絞り込みをすべて解除</button>
       </div>
     </div>
+  );
+}
+
+/* ───────── 地域から探す ───────── */
+
+const PREF_LIST = ["北海道", "青森", "岩手", "宮城", "秋田", "山形", "福島", "茨城", "栃木", "群馬", "埼玉", "千葉",
+  "東京", "神奈川", "新潟", "富山", "石川", "福井", "山梨", "長野", "岐阜", "静岡", "愛知", "三重", "滋賀", "京都",
+  "大阪", "兵庫", "奈良", "和歌山", "鳥取", "島根", "岡山", "広島", "山口", "徳島", "香川", "愛媛", "高知", "福岡",
+  "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄"];
+// 衆議院の比例代表ブロック
+const BLOCKS = {
+  北海道: ["北海道"], 東北: ["青森", "岩手", "宮城", "秋田", "山形", "福島"], 北関東: ["茨城", "栃木", "群馬", "埼玉"],
+  南関東: ["千葉", "神奈川", "山梨"], 東京: ["東京"], 北陸信越: ["新潟", "富山", "石川", "福井", "長野"],
+  東海: ["岐阜", "静岡", "愛知", "三重"], 近畿: ["滋賀", "京都", "大阪", "兵庫", "奈良", "和歌山"],
+  中国: ["鳥取", "島根", "岡山", "広島", "山口"], 四国: ["徳島", "香川", "愛媛", "高知"],
+  九州: ["福岡", "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄"],
+};
+const blockOf = (p) => Object.keys(BLOCKS).find((b) => BLOCKS[b].includes(p));
+const prefOfQuery = (k) => PREF_LIST.find((p) => k === p || (p !== "北海道" && k === `${p}${p === "東京" ? "都" : p === "大阪" || p === "京都" ? "府" : "県"}`));
+
+// 区割り（pipeline/stage7_kuwari.py → public/kuwari.json）。無ければ都道府県の単位だけで動く
+let KUWARI_CACHE;
+function useKuwari(on) {
+  const [k, setK] = useState(KUWARI_CACHE || null);
+  useEffect(() => {
+    if (!on || KUWARI_CACHE !== undefined) return;
+    KUWARI_CACHE = null;
+    fetch("/kuwari.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((d) => { KUWARI_CACHE = d && d.districts ? d : null; setK(KUWARI_CACHE); });
+  }, [on]);
+  return k;
+}
+
+// 検索語から、当てはまる小選挙区を探す。戻り値: { title, pref, dists:[{pref,no,places,partial}] } / null
+function areaOf(k, kuwari) {
+  if (!k) return null;
+  const pref = prefOfQuery(k);
+  if (pref) {
+    const ds = kuwari ? kuwari.districts.filter((d) => d.pref === pref) : [];
+    return { title: `${pref}${pref === "北海道" ? "" : pref === "東京" ? "都" : pref === "大阪" || pref === "京都" ? "府" : "県"}の選挙区`, pref, byPref: true,
+      dists: ds.map((d) => ({ pref, no: d.no, places: d.places.map((x) => x.name), partial: false })) };
+  }
+  if (!kuwari || k.length < 2) return null;
+  const hit = [];
+  for (const d of kuwari.districts) {
+    const ps = d.places.filter((x) => x.name.includes(k) || (x.county || "").includes(k) || `${d.pref}${x.name}`.includes(k));
+    if (ps.length) hit.push({ pref: d.pref, no: d.no, places: ps.map((x) => x.name), partial: ps.some((x) => x.partial) });
+  }
+  if (!hit.length) return null;
+  const prefs = [...new Set(hit.map((h) => h.pref))];
+  return { title: `「${k}」を含む地域の選挙区`, pref: prefs.length === 1 ? prefs[0] : null, dists: hit };
+}
+
+function AreaPanel({ area, members, onPick, onSearch, setFilters, filters, base }) {
+  const shu = (pref, no) => members.filter((m) => m.house === "衆" && m.districtType === "小選挙区" && m.district === `${pref}${no}`);
+  // 区割りが無いときの都道府県表示は、議員名簿の選挙区から組み立てる
+  let dists = area.dists;
+  if (area.byPref && !dists.length) {
+    const nos = [...new Set(members.filter((m) => m.house === "衆" && m.districtType === "小選挙区" && m.district.startsWith(area.pref))
+      .map((m) => Number(m.district.slice(area.pref.length))).filter((n) => n > 0))].sort((a, b) => a - b);
+    dists = nos.map((no) => ({ pref: area.pref, no, places: [], partial: false }));
+  }
+  const shown = dists.slice(0, 24);
+  const prefs = area.pref ? [area.pref] : [...new Set(dists.map((d) => d.pref))].slice(0, 3);
+  const pick = (m) => (e) => { e.preventDefault(); onPick(m); };
+  return (
+    <section className="areapanel" aria-label="地域の選挙区">
+      <h3 className="aptitle">{area.title}</h3>
+      <div className="apgrid">
+        {shown.map((d) => {
+          const ms = shu(d.pref, d.no);
+          return (
+            <div key={`${d.pref}${d.no}`} className="apd">
+              <div className="apdh">
+                <span className="aptag">小選挙区</span>
+                <b>{d.pref}{d.no}区</b>
+                {d.partial && <span className="appart">区域の一部</span>}
+              </div>
+              {d.places.length > 0 && (
+                <p className="applaces">{d.places.slice(0, 8).join("・")}{d.places.length > 8 ? ` ほか${d.places.length - 8}` : ""}</p>
+              )}
+              <div className="apmem">
+                {ms.length ? ms.map((m) => (
+                  <a key={m.id} href={`${base}/giin/${m.id}/`} onClick={pick(m)}>
+                    <PartyChip g={partyOf(m)} /> {m.name}
+                  </a>
+                )) : <span className="dim">議員名簿に該当なし（欠員など）</span>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {dists.length > shown.length && <p className="note">ほか{dists.length - shown.length}の選挙区があります。地名をもう少し詳しく入れてください。</p>}
+      {prefs.map((p) => {
+        const blk = blockOf(p);
+        const nBlk = members.filter((m) => m.house === "衆" && m.districtType === "比例" && m.district === blk).length;
+        const san = members.find((m) => m.house === "参" && m.districtType === "選挙区" && m.district.split("・").includes(p));
+        const nSan = san ? members.filter((m) => m.house === "参" && m.district === san.district).length : 0;
+        return (
+          <div key={p} className="apother">
+            {blk && (
+              <button type="button" className="apbtn" onClick={() => { setFilters({ ...filters, house: "all" }); onSearch(blk); }}>
+                衆議院 比例代表 {blk}ブロックの議員（{nBlk}名）
+              </button>
+            )}
+            {san && (
+              <button type="button" className="apbtn" onClick={() => { setFilters({ ...filters, house: "参" }); onSearch(san.district); }}>
+                参議院 {san.district}選挙区の議員（{nSan}名）
+              </button>
+            )}
+          </div>
+        );
+      })}
+      <p className="note">
+        区割りは公職選挙法 別表第一によります。「区域の一部」は、その市区町村の一部だけがこの選挙区に属するものです。
+        お住まいの住所がどの選挙区かは、市区町村の選挙管理委員会でご確認ください。参議院の比例代表は全国が1つの区域です。
+      </p>
+    </section>
   );
 }
 
@@ -1138,6 +1284,12 @@ function Hero({ count, dq, onSearch, filters, setFilters, groups, period, showLi
               {groups.map((g) => <option key={g} value={g}>{g === "all" ? "すべて" : g}</option>)}
             </select>
           </label>
+          <label className="qsel">地域
+            <select value={PREF_LIST.includes(dq) ? dq : ""} onChange={(e) => onSearch(e.target.value)}>
+              <option value="">都道府県を選ぶ</option>
+              {PREF_LIST.map((p) => <option key={p} value={p}>{p}</option>)}
+            </select>
+          </label>
         </div>
       </div>
       <p className="fresh">
@@ -1222,9 +1374,9 @@ function MetaBox({ period, meta }) {
 function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onReset, onPick }) {
   const narrow = useNarrow();
   const [wide, setWide] = useState(false);       // 詳細な列も出す
-  const [tip, setTip] = useState(null);          // 見出しの ⓘ で開いた説明
   const COLS = colsOf(period).filter((c) => wide || !c.extra);
-  const tipCol = tip ? ALL_COLS.find((c) => c.key === tip) : null;
+  const kuwari = useKuwari(!!dq);
+  const area = useMemo(() => areaOf((dq || "").replace(/\s/g, ""), kuwari), [dq, kuwari]);
   const active = period.members.filter((m) => m.active);
   const topA = active.filter((m) => m.answerCount > 0)
     .sort((a, b) => b.answerCount - a.answerCount).slice(0, 5)
@@ -1284,7 +1436,10 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
           </label>
         </div>
 
-        {rows.length === 0 ? <EmptyHelp dq={dq} onSearch={onSearch} onReset={onReset} />
+        {area && <AreaPanel area={area} members={period.members} onPick={onPick} onSearch={onSearch}
+          setFilters={setFilters} filters={filters} base={base} />}
+        {rows.length === 0 && area ? <p className="note">議員名・選挙区名に「{dq}」を含む議員はいません。上の選挙区から議員を選べます。</p>
+        : rows.length === 0 ? <EmptyHelp dq={dq} onSearch={onSearch} onReset={onReset} kuwari={kuwari} />
         : narrow ? <MemberCards rows={rows} base={base} onPick={onPick} /> : <>
         <div className="tabletools">
           <span className="hint">見出しを押すと並べ替え／ⓘで項目の説明</span>
@@ -1293,12 +1448,6 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
             詳細な列も表示（会議数・答弁・議事進行）
           </label>
         </div>
-        {tipCol && (
-          <div className="tipbox" role="note">
-            <b>{tipCol.label}</b>：{tipCol.tip}
-            <button type="button" aria-label="説明を閉じる" onClick={() => setTip(null)}>×</button>
-          </div>
-        )}
         <p className="hint">
           <span className="legend">
             <span className="bseg">
@@ -1322,10 +1471,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
                         <button type="button" className="sortbtn" onClick={() => toggle(c.key, c.num)}>
                           {c.label}<span className="arrow" aria-hidden="true">{sort.key === c.key ? (sort.dir === "asc" ? "▲" : "▼") : ""}</span>
                         </button>
-                        {c.tip && (
-                          <button type="button" className="infobtn" aria-label={`${c.label}の説明`} aria-expanded={tip === c.key}
-                            onClick={() => setTip(tip === c.key ? null : c.key)}>i</button>
-                        )}
+                        {c.tip && <Info text={c.tip} label={`${c.label}の説明`} />}
                       </span>
                     </th>
                   ))}
@@ -1407,6 +1553,72 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
 
 /* ───────── 詳細 ───────── */
 
+// 質疑・答弁に立った全会議の一覧（split_data.mjs → public/sittings/{期間}/{議員ID}.json）
+function AllSittings({ m, period, cbase, onCommittee }) {
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState(null);
+  const [ym, setYm] = useState("all");
+  const [cm, setCm] = useState("all");
+  const [n, setN] = useState(30);
+  useEffect(() => {
+    if (!open || rows) return;
+    let alive = true;
+    fetch(`/sittings/${period.label}/${encodeURIComponent(m.id)}.json`)
+      .then((r) => (r.ok ? r.json() : [])).catch(() => [])
+      .then((d) => { if (alive) setRows(Array.isArray(d) ? d : []); });
+    return () => { alive = false; };
+  }, [open, m.id, period.label]);
+  useEffect(() => { setOpen(false); setRows(null); setYm("all"); setCm("all"); setN(30); }, [m.id, period.label]);
+  if (!open) {
+    return (
+      <button type="button" className="more" onClick={() => setOpen(true)}>
+        この期間のすべての会議を見る（{m.sitCount}回）
+      </button>
+    );
+  }
+  if (!rows) return <p className="note">読み込み中…</p>;
+  const months = [...new Set(rows.map((r) => r.d.slice(0, 7)))];
+  const coms = [];
+  rows.forEach((r) => { if (!coms.some((c) => c.cid === r.cid)) coms.push({ cid: r.cid, label: `${r.h === m.house ? "" : `${houseName(r.h)} `}${r.n}` }); });
+  const xs = rows.filter((r) => (ym === "all" || r.d.startsWith(ym)) && (cm === "all" || r.cid === cm));
+  return (
+    <div className="allsits">
+      <div className="asfilter">
+        <label className="qsel">年月
+          <select value={ym} onChange={(e) => { setYm(e.target.value); setN(30); }}>
+            <option value="all">すべて</option>
+            {months.map((x) => <option key={x} value={x}>{x.replace("-", "年")}月</option>)}
+          </select>
+        </label>
+        <label className="qsel">委員会・会議
+          <select value={cm} onChange={(e) => { setCm(e.target.value); setN(30); }}>
+            <option value="all">すべて</option>
+            {coms.map((c) => <option key={c.cid} value={c.cid}>{c.label}</option>)}
+          </select>
+        </label>
+        <span className="count">{xs.length}件</span>
+      </div>
+      <ul className="aslist">
+        {xs.slice(0, n).map((r, i) => (
+          <li key={i} className="asrow">
+            <span className="asdate mono">{fmtDate(r.d)}</span>
+            <span className="asmeet">
+              {r.h !== m.house && <span className="htag">{r.h}</span>}{" "}
+              <a href={`${cbase}/kaigi/${r.cid}/`} onClick={(e) => { e.preventDefault(); onCommittee(r.cid); }}>{r.n}</a>
+              {r.i && <span className="dim"> {r.i}</span>}
+            </span>
+            <span className="askind">{r.k === "q" ? `質疑の発言 ${r.c}件` : "答弁"}</span>
+            {r.u && <a className="aslink" href={r.u} target="_blank" rel="noreferrer">会議録 ↗</a>}
+          </li>
+        ))}
+      </ul>
+      {xs.length > n && <button type="button" className="more" onClick={() => setN(n + 50)}>さらに表示（残り{xs.length - n}件）</button>}
+      <p className="note">国会会議録に記録された会議のうち、この議員が質疑または答弁に立ったものです。発言の全文は「会議録」から読めます。</p>
+    </div>
+  );
+}
+
+
 function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
@@ -1422,7 +1634,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const live = useLive(m);
   const hasLive = !!(live && live.length);
   const sittings = sittingsOf(ex);
-  const showSpeeches = !archived && !!m.hasExcerpts && (exLoading || sittings.length > 0);
+  const showSpeeches = !archived && ((!!m.hasExcerpts && (exLoading || sittings.length > 0)) || m.sitCount > 0);
   const series = m.govSide ? m.answerMonthly : m.monthly;
   const hasMonthly = series && Object.keys(series).length > 0;
   const hasMeets = m.meetings.length > 0 || m.committees.length > 0;
@@ -1624,6 +1836,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           <div className="rqs">
             {sittings.map((s, i) => <SittingCard key={i} s={s} />)}
           </div>
+          {m.sitCount > 0 && <AllSittings m={m} period={period} cbase={cbase} onCommittee={onCommittee} />}
           <p className="note">
             {ex && ex.recentSittings && ex.recentSittings.length
               ? "選択中の期間内で新しい順に最大8回の会議。1回の会議につき、長い発言から最大2件を抜粋しています。"

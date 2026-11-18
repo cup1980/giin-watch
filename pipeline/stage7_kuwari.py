@@ -1,0 +1,173 @@
+"""
+stage7_kuwari.py — 衆議院小選挙区の区割り（市区町村 → 選挙区）を作る
+
+出典: 公職選挙法 別表第一（e-Gov法令API）。法令の本文そのものなので、改定があれば取り直すだけで追従できる。
+出力: src/data/kuwari.json
+  {
+    "source": "公職選挙法 別表第一（e-Gov法令検索）",
+    "fetchedAt": "YYYY-MM-DD",
+    "districts": [
+      {"pref": "神奈川", "no": 1, "area": "横浜市　中区　磯子区　金沢区",
+       "places": [{"name": "横浜市中区", "city": "横浜市", "partial": false}, ...]},
+      ...
+    ]
+  }
+  partial=true は「（…）」で区域の一部だけが属するもの（同じ市区町村が複数の選挙区にまたがる）。
+
+実行: python pipeline/stage7_kuwari.py            （取得して書き出す）
+      python pipeline/stage7_kuwari.py --xml FILE （保存済みのXMLから作る。動作確認用）
+"""
+import argparse
+import datetime
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+import requests
+
+LAW_ID = "325AC1000000100"   # 公職選挙法
+API = f"https://laws.e-gov.go.jp/api/1/lawdata/{LAW_ID}"
+OUT = "src/data/kuwari.json"
+
+PREFS = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県",
+         "埼玉県", "千葉県", "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県",
+         "岐阜県", "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県",
+         "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県", "香川県", "愛媛県", "高知県", "福岡県",
+         "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
+SHORT = {p: (p if p == "北海道" else p[:-1]) for p in PREFS}
+
+KANSUJI = {"〇": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+
+
+def kan2int(s):
+    """一〜九十九程度の漢数字を整数に（第三十区 など）"""
+    if s.isdigit():
+        return int(s)
+    n, cur = 0, 0
+    for ch in s:
+        if ch == "十":
+            n += (cur or 1) * 10
+            cur = 0
+        elif ch in KANSUJI:
+            cur = KANSUJI[ch]
+    return n + cur
+
+
+def text_of(el):
+    return re.sub(r"\s+", " ", "".join(el.itertext())).strip()
+
+
+def fetch_xml():
+    r = requests.get(API, timeout=120, headers={"User-Agent": "giin-watch/1.0 (+https://pl.giin-watch.com)"})
+    r.raise_for_status()
+    return r.content
+
+
+def find_table(root):
+    tables = [t for t in root.iter() if t.tag == "AppdxTable"]
+    titles = [text_of(t.find("AppdxTableTitle")) if t.find("AppdxTableTitle") is not None else "" for t in tables]
+    print("別表の一覧:", titles[:12], file=sys.stderr)
+    for t, title in zip(tables, titles):
+        if title.startswith("別表第一") and "別表第一の二" not in title:
+            return t
+    sys.exit("NG: 別表第一が見つかりません")
+
+
+def parse_places(area):
+    """区域の文から市区町村を取り出す。（…）付きは一部だけが属する"""
+    s = area.replace("、", " ").replace("　", " ")
+    # かっこ（入れ子あり）を内側から「※」に置き換え、直前の名称に一部の印を付ける
+    while re.search(r"（[^（）]*）", s):
+        s = re.sub(r"\s*（[^（）]*）", "※", s)
+    places, city, county = [], None, None
+    for tok in s.split():
+        partial = "※" in tok or "のうち" in tok
+        name = tok.replace("※", "")
+        name = re.sub(r"のうち.*$", "", name)
+        if not name or not re.search(r"[市区町村郡]$", name):
+            continue
+        if name.endswith("郡"):
+            # 郡全体が属する場合に備えて郡そのものも残す（後に町村が続けばそれも追加）
+            county, city = name, None
+            places.append({"name": name, "city": name, "partial": partial})
+            continue
+        if name.endswith("市"):
+            city, county = name, None
+            places.append({"name": name, "city": name, "partial": partial})
+            continue
+        if name.endswith("区") and city:
+            # 政令指定都市の行政区。直前の「○○市」の区として扱い、市そのものの行は一部扱いに直す
+            for p in places:
+                if p["name"] == city:
+                    p["partial"] = True
+                    p["hasWards"] = True
+            places.append({"name": f"{city}{name}", "city": city, "ward": name, "partial": partial})
+            continue
+        # 町・村（郡の下）、東京の特別区など
+        places.append({"name": name, "city": name, "county": county, "partial": partial})
+    # 区だけが並ぶ政令市は、市そのものの行は落とす（区の行で検索できる）
+    return [p for p in places if not p.get("hasWards")]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--xml")
+    a = ap.parse_args()
+    raw = open(a.xml, "rb").read() if a.xml else fetch_xml()
+    root = ET.fromstring(raw)
+    table = find_table(root)
+
+    districts, pref = [], None
+    for row in table.iter("TableRow"):
+        cols = [text_of(c) for c in row.iter("TableColumn")]
+        if not cols:
+            continue
+        for c in cols:
+            if c in PREFS:
+                pref = c
+        idx = next((i for i, c in enumerate(cols) if re.fullmatch(r"第[〇一二三四五六七八九十]+区", c)), None)
+        if idx is None:
+            # 「北海道第一区」のように1つのセルにまとまっている形にも対応
+            for i, c in enumerate(cols):
+                m = re.fullmatch(r"(.+?[都道府県])第([〇一二三四五六七八九十]+)区", c)
+                if m and m.group(1) in PREFS:
+                    pref, idx = m.group(1), i
+                    cols[i] = f"第{m.group(2)}区"
+                    break
+        if idx is None or pref is None:
+            continue
+        no = kan2int(cols[idx][1:-1])
+        area = " ".join(c for c in cols[idx + 1:] if c)
+        districts.append({"pref": SHORT[pref], "no": no, "area": area, "places": parse_places(area)})
+
+    # 検証：289区、都道府県ごとに1から連番
+    by = {}
+    for d in districts:
+        by.setdefault(d["pref"], []).append(d["no"])
+    bad = [p for p, ns in by.items() if sorted(ns) != list(range(1, len(ns) + 1))]
+    print(f"選挙区 {len(districts)}件 / 都道府県 {len(by)}", file=sys.stderr)
+    for d in districts[:3]:
+        print("  例:", json.dumps(d, ensure_ascii=False)[:300], file=sys.stderr)
+    if len(districts) != 289 or len(by) != 47 or bad:
+        print("NG: 件数または連番が合いません", bad[:10], file=sys.stderr)
+        # 調べやすいよう、先頭の行をそのまま出す
+        for row in list(table.iter("TableRow"))[:8]:
+            print("  行:", [text_of(c) for c in row.iter("TableColumn")], file=sys.stderr)
+        sys.exit(1)
+    empty = [f'{d["pref"]}{d["no"]}' for d in districts if not d["places"]]
+    if empty:
+        print("注意: 市区町村を読み取れなかった選挙区", empty[:20], file=sys.stderr)
+
+    out = {
+        "source": "公職選挙法 別表第一（e-Gov法令検索）",
+        "fetchedAt": datetime.date.today().isoformat(),
+        "districts": districts,
+    }
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"OK: {OUT} を書き出しました", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

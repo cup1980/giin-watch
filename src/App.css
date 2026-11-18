@@ -691,3 +691,46 @@ thead th.n .thin { justify-content: flex-end; width: 100%; }
   .fresh { margin-top: 10px; padding: 8px 12px; }
   .tabletools { display: none; }
 }
+
+
+/* ════ v0.16.0 ════ */
+/* ⓘの吹き出し（画面基準で配置。矢印はアイコンの真下／真上を指す） */
+.infopop { position: fixed; z-index: 200; right: auto; background: #1f2a2a; color: #fff; border: 0; border-radius: 10px;
+  padding: 11px 14px; font-size: 12.5px; line-height: 1.75; font-weight: 400; letter-spacing: 0; text-align: left;
+  white-space: normal; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+.infopop::before { content: ""; position: absolute; left: calc(var(--ax) - 6px); top: -6px; width: 12px; height: 12px;
+  background: #1f2a2a; transform: rotate(45deg); border-radius: 2px; }
+.infopop.up { transform: translateY(-100%); }
+.infopop.up::before { top: auto; bottom: -6px; }
+
+/* 地域の選挙区 */
+.areapanel { background: #fff; border: 1.5px solid var(--accent); border-radius: 14px; padding: 16px 18px; margin: 4px 0 16px; }
+.aptitle { font-size: 16px; font-weight: 800; margin: 0 0 12px; }
+.apgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.apd { background: var(--paper); border-radius: 10px; padding: 10px 12px; }
+.apdh { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.aptag { font-size: 10.5px; font-weight: 700; color: var(--accent); background: #e1f0ec; border-radius: 4px; padding: 0 5px; }
+.appart { font-size: 10.5px; color: #8a5a10; background: #fdf1dc; border-radius: 4px; padding: 0 5px; }
+.applaces { font-size: 12px; color: #4a4a54; margin: 4px 0 6px; line-height: 1.6; }
+.apmem { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
+.apmem a { font-weight: 700; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
+.apmem a:hover { color: var(--accent); }
+.apother { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.apbtn { font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); background: #fff; border: 1px solid var(--accent);
+  border-radius: 999px; padding: 7px 14px; min-height: 40px; cursor: pointer; }
+.apbtn:hover { background: #f2f7f6; }
+
+/* すべての会議 */
+.allsits { margin-top: 16px; border-top: 1px solid var(--hair); padding-top: 14px; }
+.asfilter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+.asfilter .count { margin-left: auto; }
+.aslist { list-style: none; margin: 0; padding: 0; }
+.asrow { display: grid; grid-template-columns: 6.5em 1fr auto auto; gap: 4px 14px; align-items: baseline;
+  padding: 9px 4px; border-bottom: 1px solid var(--hair); font-size: 13.5px; }
+.asdate { color: #4a4a54; font-size: 12.5px; }
+.askind { font-size: 12.5px; color: #3d3d46; white-space: nowrap; }
+.aslink { font-size: 12.5px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .asrow { grid-template-columns: 1fr auto; }
+  .asmeet { grid-column: 1 / -1; order: -1; }
+}
