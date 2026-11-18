@@ -117,6 +117,11 @@ def main():
     raw = open(a.xml, "rb").read() if a.xml else fetch_xml()
     root = ET.fromstring(raw)
     table = find_table(root)
+    # 別表第一の元データを保存しておく（読み取りの確認・修正を手元でできるように）
+    import os
+    os.makedirs("src/data/raw", exist_ok=True)
+    with open("src/data/raw/kuwari_appdx1.xml", "wb") as f:
+        f.write(ET.tostring(table, encoding="utf-8"))
 
     # 別表第一は「項目（Item）→ 細目（Subitem1〜）」の入れ子。
     #   項目   : 都道府県名 ／ 「第○区」 ／ 市・郡・特別区など
@@ -132,14 +137,22 @@ def main():
     districts, pref, cur = [], None, None
     for item in table.findall("Item"):
         raw = sent(item, "ItemSentence")
-        if raw in PREFS:
-            pref = raw
+        key = re.sub(r"\s", "", raw)          # 「青　森　県」のような字間の空白を除いて比べる
+        if key in PREFS:
+            pref = key
             continue
-        m = re.fullmatch(r"第([〇一二三四五六七八九十]+)区", raw)
+        m = re.fullmatch(r"第([〇一二三四五六七八九十]+)区", key)
         if m:
             if pref is None:
                 continue
-            cur = {"pref": SHORT[pref], "no": kan2int(m.group(1)), "places": []}
+            no = kan2int(m.group(1))
+            # 都道府県名の行を読み取れなかった場合でも、第一区に戻ったら別表の順（北から）で次の都道府県に進める
+            if no == 1 and any(d["pref"] == SHORT[pref] for d in districts):
+                i = PREFS.index(pref)
+                if i + 1 < len(PREFS):
+                    print(f"注意: {PREFS[i + 1]} の見出しを読めず、順番で補いました（直前の項目: {districts[-1]['pref']}{districts[-1]['no']}区）", file=sys.stderr)
+                    pref = PREFS[i + 1]
+            cur = {"pref": SHORT[pref], "no": no, "places": []}
             districts.append(cur)
             continue
         if cur is None:
@@ -163,6 +176,8 @@ def main():
             cur["places"].append({"name": name, "city": name, "partial": part_self or bool(subs)})
     for d in districts:
         d["area"] = "・".join(x["name"] for x in d["places"])
+    heads = [re.sub(r"\s", "", sent(it, "ItemSentence")) for it in table.findall("Item")]
+    print("都道府県らしき項目:", [h for h in heads if re.search(r"[都道府県]$", h)][:50], file=sys.stderr)
 
     # 検証：289区、都道府県ごとに1から連番
     by = {}
@@ -178,6 +193,22 @@ def main():
         for el in list(table.iter())[:40]:
             print("  タグ:", el.tag, el.attrib, (el.text or "").strip()[:60], file=sys.stderr)
         sys.exit(1)
+    # 議員名簿の選挙区（例：神奈川20）と、都道府県ごとの区の数が合うか確かめる
+    try:
+        sd = json.load(open("src/data/site_data.json", encoding="utf-8"))
+        mx = {}
+        for m in sd["periods"][0]["members"]:
+            if m.get("house") == "衆" and m.get("districtType") == "小選挙区":
+                mm = re.fullmatch(r"(\D+)(\d+)", m.get("district", ""))
+                if mm:
+                    mx[mm.group(1)] = max(mx.get(mm.group(1), 0), int(mm.group(2)))
+        diff = [f"{p}: 別表{len(by.get(p, []))}区／名簿{n}区" for p, n in mx.items() if len(by.get(p, [])) != n]
+        if diff:
+            print("NG: 議員名簿と区の数が合いません", diff, file=sys.stderr)
+            sys.exit(1)
+        print("議員名簿の選挙区の数と一致しました", file=sys.stderr)
+    except FileNotFoundError:
+        print("注意: site_data.json が無いため、名簿との照合を省きました", file=sys.stderr)
     empty = [f'{d["pref"]}{d["no"]}' for d in districts if not d["places"]]
     if empty:
         print("注意: 市区町村を読み取れなかった選挙区", empty[:20], file=sys.stderr)
