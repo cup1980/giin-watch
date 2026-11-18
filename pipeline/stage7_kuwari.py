@@ -118,40 +118,51 @@ def main():
     root = ET.fromstring(raw)
     table = find_table(root)
 
-    # 表の形式（TableRow／Item／List など）に頼らず、別表の中の文字を出てくる順に読む。
-    # 都道府県名で切り替え、「第○区」で選挙区を始め、次の「第○区」までを区域とする。
-    tokens = []
-    for el in table.iter():
-        if el.tag in ("AppdxTableTitle", "RelatedArticleNum"):
-            continue
-        for t in (el.text, el.tail):
-            if t and t.strip():
-                tokens.append(t.strip())
-    print("先頭の文字列:", tokens[:12], file=sys.stderr)
-    pref_re = "|".join(PREFS)
-    head = re.compile(rf"^({pref_re})?\s*第([〇一二三四五六七八九十]+)区\s*(.*)$", re.S)
+    # 別表第一は「項目（Item）→ 細目（Subitem1〜）」の入れ子。
+    #   項目   : 都道府県名 ／ 「第○区」 ／ 市・郡・特別区など
+    #   細目1  : 政令市の区、郡の町村（細目2以下があれば、その一部だけが属する）
+    #   細目2〜: 出張所管内・町丁目など（区域の一部を表す。選挙区の見出しとしては読まない）
+    def sent(el, tag):
+        t = el.find(tag)
+        return text_of(t) if t is not None else ""
+
+    def clean(x):
+        return re.sub(r"（.*?）", "", x).strip()
+
     districts, pref, cur = [], None, None
-    for tok in tokens:
-        for part in re.split(r"[\n]+", tok):
-            part = part.strip()
-            if not part:
+    for item in table.findall("Item"):
+        raw = sent(item, "ItemSentence")
+        if raw in PREFS:
+            pref = raw
+            continue
+        m = re.fullmatch(r"第([〇一二三四五六七八九十]+)区", raw)
+        if m:
+            if pref is None:
                 continue
-            if part in PREFS:
-                pref = part
-                continue
-            m = head.match(part)
-            if m:
-                if m.group(1):
-                    pref = m.group(1)
-                if pref is None:
-                    continue
-                cur = {"pref": SHORT[pref], "no": kan2int(m.group(2)), "area": m.group(3).strip()}
-                districts.append(cur)
-                continue
-            if cur is not None:
-                cur["area"] = (cur["area"] + "　" + part).strip("　")
+            cur = {"pref": SHORT[pref], "no": kan2int(m.group(1)), "places": []}
+            districts.append(cur)
+            continue
+        if cur is None:
+            continue
+        name = clean(raw)
+        if not re.search(r"[市区町村郡]$", name):
+            continue
+        subs = [(clean(sent(sb, "Subitem1Sentence")), sb) for sb in item.findall("Subitem1")]
+        part_self = "（" in raw or item.find("Subitem2") is not None
+        if subs and name.endswith("市") and all(w.endswith("区") for w, _ in subs):
+            for w, sb in subs:
+                cur["places"].append({"name": f"{name}{w}", "city": name, "ward": w,
+                                      "partial": sb.find("Subitem2") is not None or "（" in sent(sb, "Subitem1Sentence")})
+        elif subs and name.endswith("郡") and all(re.search(r"[町村]$", w) for w, _ in subs):
+            cur["places"].append({"name": name, "city": name, "partial": True})
+            for w, sb in subs:
+                cur["places"].append({"name": w, "city": w, "county": name,
+                                      "partial": sb.find("Subitem2") is not None or "（" in sent(sb, "Subitem1Sentence")})
+        else:
+            # 細目が町丁目などなら、その市区町村の一部だけが属する
+            cur["places"].append({"name": name, "city": name, "partial": part_self or bool(subs)})
     for d in districts:
-        d["places"] = parse_places(d["area"])
+        d["area"] = "・".join(x["name"] for x in d["places"])
 
     # 検証：289区、都道府県ごとに1から連番
     by = {}
