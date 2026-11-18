@@ -118,28 +118,40 @@ def main():
     root = ET.fromstring(raw)
     table = find_table(root)
 
-    districts, pref = [], None
-    for row in table.iter("TableRow"):
-        cols = [text_of(c) for c in row.iter("TableColumn")]
-        if not cols:
+    # 表の形式（TableRow／Item／List など）に頼らず、別表の中の文字を出てくる順に読む。
+    # 都道府県名で切り替え、「第○区」で選挙区を始め、次の「第○区」までを区域とする。
+    tokens = []
+    for el in table.iter():
+        if el.tag in ("AppdxTableTitle", "RelatedArticleNum"):
             continue
-        for c in cols:
-            if c in PREFS:
-                pref = c
-        idx = next((i for i, c in enumerate(cols) if re.fullmatch(r"第[〇一二三四五六七八九十]+区", c)), None)
-        if idx is None:
-            # 「北海道第一区」のように1つのセルにまとまっている形にも対応
-            for i, c in enumerate(cols):
-                m = re.fullmatch(r"(.+?[都道府県])第([〇一二三四五六七八九十]+)区", c)
-                if m and m.group(1) in PREFS:
-                    pref, idx = m.group(1), i
-                    cols[i] = f"第{m.group(2)}区"
-                    break
-        if idx is None or pref is None:
-            continue
-        no = kan2int(cols[idx][1:-1])
-        area = " ".join(c for c in cols[idx + 1:] if c)
-        districts.append({"pref": SHORT[pref], "no": no, "area": area, "places": parse_places(area)})
+        for t in (el.text, el.tail):
+            if t and t.strip():
+                tokens.append(t.strip())
+    print("先頭の文字列:", tokens[:12], file=sys.stderr)
+    pref_re = "|".join(PREFS)
+    head = re.compile(rf"^({pref_re})?\s*第([〇一二三四五六七八九十]+)区\s*(.*)$", re.S)
+    districts, pref, cur = [], None, None
+    for tok in tokens:
+        for part in re.split(r"[\n]+", tok):
+            part = part.strip()
+            if not part:
+                continue
+            if part in PREFS:
+                pref = part
+                continue
+            m = head.match(part)
+            if m:
+                if m.group(1):
+                    pref = m.group(1)
+                if pref is None:
+                    continue
+                cur = {"pref": SHORT[pref], "no": kan2int(m.group(2)), "area": m.group(3).strip()}
+                districts.append(cur)
+                continue
+            if cur is not None:
+                cur["area"] = (cur["area"] + "　" + part).strip("　")
+    for d in districts:
+        d["places"] = parse_places(d["area"])
 
     # 検証：289区、都道府県ごとに1から連番
     by = {}
@@ -151,9 +163,9 @@ def main():
         print("  例:", json.dumps(d, ensure_ascii=False)[:300], file=sys.stderr)
     if len(districts) != 289 or len(by) != 47 or bad:
         print("NG: 件数または連番が合いません", bad[:10], file=sys.stderr)
-        # 調べやすいよう、先頭の行をそのまま出す
-        for row in list(table.iter("TableRow"))[:8]:
-            print("  行:", [text_of(c) for c in row.iter("TableColumn")], file=sys.stderr)
+        # 調べやすいよう、別表の構造（タグの並び）と先頭の文字列を出す
+        for el in list(table.iter())[:40]:
+            print("  タグ:", el.tag, el.attrib, (el.text or "").strip()[:60], file=sys.stderr)
         sys.exit(1)
     empty = [f'{d["pref"]}{d["no"]}' for d in districts if not d["places"]]
     if empty:
