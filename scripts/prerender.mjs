@@ -277,10 +277,10 @@ function otherPeriodsHtml(m) {
 function memberHtml(m) {
   const band =
     m.cohortPercentile == null ? "" :
-    m.cohortPercentile >= 80 ? "同期の上位" :
-    m.cohortPercentile >= 60 ? "同期の中でやや多い" :
-    m.cohortPercentile >= 40 ? "同期なみ" :
-    m.cohortPercentile >= 20 ? "同期の中でやや少ない" : "同期の下位";
+    m.cohortPercentile >= 80 ? "当選回数が同じ議員の中で上位" :
+    m.cohortPercentile >= 60 ? "当選回数が同じ議員の中でやや多い" :
+    m.cohortPercentile >= 40 ? "当選回数が同じ議員なみ" :
+    m.cohortPercentile >= 20 ? "当選回数が同じ議員の中でやや少ない" : "当選回数が同じ議員の中で下位";
   const qs = excerptsOf(m).map((q) => `
     <section>
       <h3>${esc(q.date)}　${esc(q.meeting)}</h3>

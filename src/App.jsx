@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.14.0";
+const VERSION = "v0.15.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -52,17 +52,20 @@ const ageOf = (s) => {
 };
 
 // need: その列を出すのに必要な期間データ（無い期間では列ごと隠す）
+const TIP_Q = "質問・再質問など、質疑の中の発言1つを1件と数えた数です。1回の質疑で10件を超えることも多く、質問に立った回数ではありません。議員の活動全体を評価するものではありません。";
+const TIP_C = "同じ院で当選回数が同じ議員（初当選の時期ではありません）の中で、質疑の発言数がどの位置にあるかを5段階で示します。大臣など答弁側の議員は除きます。質疑の時間は会派ごとに配分されるため、与党の議員ほど低く出ます。";
+const TIP_P = "同じ院・同じ会派の議員の中で、質疑の発言数がどの位置にあるかを5段階で示します。";
 const ALL_COLS = [
   { key: "name", label: "議員", num: false },
   { key: "party", label: "会派", num: false },
   { key: "house", label: "院", num: false },
-  { key: "electionCount", label: "当選", num: true },
-  { key: "questionCount", label: "発言", num: true },
-  { key: "questionSittings", label: "会議数", num: true, need: "hasSittings" },
-  { key: "cohortPercentile", label: "同期中", num: true, band: true },
-  { key: "partyPercentile", label: "会派中", num: true, band: true, need: "hasPartyRank" },
-  { key: "answerCount", label: "答弁", num: true },
-  { key: "procedureCount", label: "議事進行", num: true },
+  { key: "electionCount", label: "当選", num: true, tip: "院の公式名簿による当選回数です。" },
+  { key: "questionCount", label: "質疑の発言", num: true, tip: TIP_Q },
+  { key: "questionSittings", label: "会議数", num: true, need: "hasSittings", extra: true, tip: "質疑に立った会議の数です。" },
+  { key: "cohortPercentile", label: "同回数内", num: true, band: true, tip: TIP_C },
+  { key: "partyPercentile", label: "会派内", num: true, band: true, need: "hasPartyRank", tip: TIP_P },
+  { key: "answerCount", label: "答弁", num: true, extra: true, tip: "大臣・副大臣・政務官などとしての答弁の数です。" },
+  { key: "procedureCount", label: "議事進行", num: true, extra: true, tip: "委員長など、議事を進める発言の数です。" },
 ];
 const colsOf = (period) => ALL_COLS.filter((c) => !c.need || period[c.need]);
 
@@ -275,7 +278,7 @@ function Dotplot({ me, peers, median, onPick }) {
   return (
     <div className="dotwrap">
       <svg viewBox="0 0 680 108" width="100%" role="img"
-        aria-label={`同期${peers.length}名の質疑数の分布。中央値${median}、この議員は${me.questionCount}。`}>
+        aria-label={`当選回数が同じ議員${peers.length}名の質疑数の分布。中央値${median}、この議員は${me.questionCount}。`}>
         <line x1={L} y1="66" x2={R} y2="66" stroke="var(--line)" strokeWidth="1" />
         {ticks.map((t) => (
           <g key={t}>
@@ -502,7 +505,17 @@ function LiveTeaser({ byId, onPick, onAll }) {
 
 // /shingi/：直近1か月分
 function LiveView({ byId, onPick }) {
+  const [q, setQ] = useState("");
+  const [house, setHouse] = useState("all");
+  const [date, setDate] = useState("all");
   if (!LIVE) return <div className="detail"><p className="note">審議中継のデータはまだありません。</p></div>;
+  const dates = [...new Set(LIVE.meetings.map((m) => m.date))];
+  const k = q.replace(/\s/g, "");
+  const ms = LIVE.meetings.filter((m) =>
+    (house === "all" || m.house === house) && (date === "all" || m.date === date) &&
+    (!k || [m.name, ...(m.agenda || []), ...m.people.map((p) => (byId.get(p.id) || {}).name || p.name || "")]
+      .some((t) => String(t).replace(/\s/g, "").includes(k))));
+  const H = [["all", "すべて"], ["衆", "衆議院"], ["参", "参議院"]];
   return (
     <div className="detail">
       <h1 className="ptitle">最近の国会の質疑 <span className="dim livebadge">速報</span></h1>
@@ -510,7 +523,31 @@ function LiveView({ byId, onPick }) {
         {fmtDate(LIVE.from)}〜{fmtDate(LIVE.latest)}に開かれた会議と、質疑・答弁に立った議員です。{LIVE_NOTE}
         持ち時間は衆議院のみで、答弁の時間を含みます。参議院は映像の区切りが休憩をまたぐため時間を出していません。
       </p>
-      <LiveList meetings={LIVE.meetings} byId={byId} base="" onPick={onPick} />
+      <div className="livefilter">
+        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+          aria-label="議員名・委員会・議題で絞り込み" placeholder="議員名・委員会・議題で絞り込み" />
+        <div className="qfilters">
+          {H.map(([v, l]) => (
+            <button key={v} type="button" className={`qbtn ${house === v ? "on" : ""}`} aria-pressed={house === v}
+              onClick={() => setHouse(v)}>{l}</button>
+          ))}
+          <label className="qsel">日付
+            <select value={date} onChange={(e) => setDate(e.target.value)}>
+              <option value="all">すべて</option>
+              {dates.map((d) => <option key={d} value={d}>{fmtMD(d)}</option>)}
+            </select>
+          </label>
+          <span className="count">{ms.length}件</span>
+        </div>
+      </div>
+      {ms.length ? <LiveList meetings={ms} byId={byId} base="" onPick={onPick} /> : (
+        <div className="emptyhelp">
+          <p className="ehead">条件に当てはまる会議はありません。</p>
+          <div className="ehbtns">
+            <button type="button" className="more" onClick={() => { setQ(""); setHouse("all"); setDate("all"); }}>絞り込みを解除</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -869,6 +906,46 @@ function ToTop() {
   );
 }
 
+/* ───────── 説明・案内 ───────── */
+
+// ⓘ ボタン。押すとその場に説明を出す（もう一度押すか外側で閉じる）
+function Info({ text, label = "説明を表示" }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const f = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("click", f);
+    return () => document.removeEventListener("click", f);
+  }, [open]);
+  return (
+    <span className="info" ref={ref}>
+      <button type="button" className="infobtn" aria-label={label} aria-expanded={open}
+        onClick={(e) => { e.stopPropagation(); setOpen(!open); }}>i</button>
+      {open && <span className="infopop" role="note">{text}</span>}
+    </span>
+  );
+}
+
+// 検索・絞り込みで0件のときの案内
+function EmptyHelp({ dq, onSearch, onReset }) {
+  return (
+    <div className="emptyhelp">
+      <p className="ehhead">{dq ? `「${dq}」に当てはまる議員はいません。` : "条件に当てはまる議員はいません。"}</p>
+      <ul>
+        <li>議員名は、姓だけや名前の一部でも探せます（例：上野）。</li>
+        <li>選挙区は都道府県名で探せます（例：神奈川）。市区町村名には、まだ対応していません。</li>
+        <li>衆議院の比例代表の議員は、ブロック名で探せます（例：南関東）。</li>
+        <li>「発言のあった議員のみ」を外すと、この期間に発言のない議員も表示します。</li>
+      </ul>
+      <div className="ehbtns">
+        {dq && <button type="button" className="more" onClick={() => onSearch("")}>検索語を消す</button>}
+        <button type="button" className="more" onClick={onReset}>絞り込みをすべて解除</button>
+      </div>
+    </div>
+  );
+}
+
 /* ───────── ロゴ・イラスト ───────── */
 
 function Logo() {
@@ -942,7 +1019,7 @@ function MemberCards({ rows, base, onPick }) {
                 </span>
                 <span className="mnum">
                   <span className="mq"><b>{num(m.questionCount)}</b> 件</span>
-                  <span className="mband">{m.govSide ? "答弁側" : b ? (b.label === "なみ" ? "同期なみ" : `同期で${b.label}`) : ""}</span>
+                  <span className="mband">{m.govSide ? "答弁側" : b ? `同回数内 ${b.label}` : ""}</span>
                 </span>
                 <span className="mchev" aria-hidden="true">›</span>
               </a>
@@ -950,7 +1027,6 @@ function MemberCards({ rows, base, onPick }) {
           );
         })}
       </ul>
-      {rows.length === 0 && <p className="empty">該当する議員がいません。</p>}
       {rows.length > n && (
         <button className="more wide" onClick={() => setN(n + 50)}>さらに表示（残り{rows.length - n}名）</button>
       )}
@@ -970,9 +1046,10 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
     document.addEventListener("click", onDoc);
     return () => document.removeEventListener("click", onDoc);
   }, []);
+  const [mopen, setMopen] = useState(false);
   const on = route.live ? "live" : route.cmt != null ? "cmt" : "list";
   const cur = route.asOf ? `${periodShort(period)}・${fmtDate(route.asOf)}時点` : periodShort(period);
-  const nav = (fn) => (e) => { e.preventDefault(); fn(); };
+  const nav = (fn) => (e) => { e.preventDefault(); setMopen(false); fn(); };
   return (
     <header className="gh">
       <div className="ghin">
@@ -980,6 +1057,14 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
           <Logo />
           <span className="logoname">国会ウォッチ</span>
         </a>
+        <button type="button" className="menubtn" aria-label={mopen ? "メニューを閉じる" : "メニューを開く"}
+          aria-expanded={mopen} aria-controls="gmenu" onClick={() => setMopen(!mopen)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            {mopen ? <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              : <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />}
+          </svg>
+        </button>
+        <div id="gmenu" className={`gmenu ${mopen ? "open" : ""}`}>
         <nav className="gnav" aria-label="サイト内">
           <a href={listHref} className={on === "list" ? "on" : ""} onClick={nav(onList)}>議員を探す</a>
           {hasCommittees && <a href={`${cbase}/kaigi/`} className={on === "cmt" ? "on" : ""} onClick={nav(onCommittees)}>委員会・会議</a>}
@@ -995,7 +1080,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
                 const href = urlOf({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt });
                 return (
                   <a key={p.label} href={href} className={`pmitem ${onp ? "on" : ""}`}
-                    onClick={(e) => { e.preventDefault(); close(); onPeriod(p); }}>
+                    onClick={(e) => { e.preventDefault(); close(); setMopen(false); onPeriod(p); }}>
                     {periodName(p)}{p === latest ? "（最新）" : ""}
                   </a>
                 );
@@ -1003,12 +1088,12 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
               {asOfList.length > 0 && (
                 <>
                   <p className="pmhead">議員名簿の時点</p>
-                  <button type="button" className={`pmitem ${!route.asOf ? "on" : ""}`} onClick={() => { close(); onAsOf(null); }}>
+                  <button type="button" className={`pmitem ${!route.asOf ? "on" : ""}`} onClick={() => { close(); setMopen(false); onAsOf(null); }}>
                     最新{rosterAsOf ? `（${fmtDate(rosterAsOf)}）` : ""}
                   </button>
                   {asOfList.map((a) => (
                     <button type="button" key={a.asOf} className={`pmitem ${route.asOf === a.asOf ? "on" : ""}`}
-                      title={a.note || ""} onClick={() => { close(); onAsOf(a.asOf); }}>
+                      title={a.note || ""} onClick={() => { close(); setMopen(false); onAsOf(a.asOf); }}>
                       {fmtDate(a.asOf)}時点
                     </button>
                   ))}
@@ -1020,6 +1105,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
             </div>
           </details>
         )}
+        </div>
       </div>
     </header>
   );
@@ -1058,6 +1144,11 @@ function Hero({ count, dq, onSearch, filters, setFilters, groups, period, showLi
         <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor" strokeWidth="1.3" /></svg>
         <span>集計済み：{fmtJDate(period.dateUntil)}まで</span>
         {showLive && LIVE && LIVE.latest && <><span className="fsep">｜</span><span>速報：{fmtJDate(LIVE.latest)}まで</span></>}
+        <Info label="データの範囲の説明" text={
+          `集計済み：国会会議録（国立国会図書館）から発言を集計した範囲です（${fmtJDate(period.dateFrom)}〜${fmtJDate(period.dateUntil)}、データ取得日 ${fmtJDate((period.collectedAt || "").slice(0, 10))}）。会議録は公開まで時間がかかるため、速報より前までになります。` +
+          (showLive && LIVE ? `　速報：衆議院・参議院のインターネット審議中継の発言者一覧から取り込んだもので、正式な記録ではありません（${fmtJDate(LIVE.from)}〜${fmtJDate(LIVE.latest)}）。` : "") +
+          (data.meta.rosterAsOf ? `　会派・選挙区：${fmtJDate(data.meta.rosterAsOf)}時点の議員名簿によります。` : "")
+        } />
       </p>
     </section>
   );
@@ -1128,9 +1219,12 @@ function MetaBox({ period, meta }) {
 
 /* ───────── 一覧 ───────── */
 
-function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onPick }) {
+function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onReset, onPick }) {
   const narrow = useNarrow();
-  const COLS = colsOf(period);
+  const [wide, setWide] = useState(false);       // 詳細な列も出す
+  const [tip, setTip] = useState(null);          // 見出しの ⓘ で開いた説明
+  const COLS = colsOf(period).filter((c) => wide || !c.extra);
+  const tipCol = tip ? ALL_COLS.find((c) => c.key === tip) : null;
   const active = period.members.filter((m) => m.active);
   const topA = active.filter((m) => m.answerCount > 0)
     .sort((a, b) => b.answerCount - a.answerCount).slice(0, 5)
@@ -1169,7 +1263,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
               <select value={`${sort.key}:${sort.dir}`}
                 onChange={(e) => { const [key, dir] = e.target.value.split(":"); setSort({ key, dir }); }}>
                 <option value="questionCount:desc">発言の多い順</option>
-                <option value="cohortPercentile:desc">同期の中で上位の順</option>
+                <option value="cohortPercentile:desc">当選回数が同じ議員の中で上位の順</option>
                 <option value="electionCount:desc">当選回数の多い順</option>
                 <option value="name:asc">名前順</option>
               </select>
@@ -1190,9 +1284,22 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
           </label>
         </div>
 
-        {narrow ? <MemberCards rows={rows} base={base} onPick={onPick} /> : <>
+        {rows.length === 0 ? <EmptyHelp dq={dq} onSearch={onSearch} onReset={onReset} />
+        : narrow ? <MemberCards rows={rows} base={base} onPick={onPick} /> : <>
+        <div className="tabletools">
+          <span className="hint">見出しを押すと並べ替え／ⓘで項目の説明</span>
+          <label className="chk">
+            <input type="checkbox" checked={wide} onChange={(e) => setWide(e.target.checked)} />
+            詳細な列も表示（会議数・答弁・議事進行）
+          </label>
+        </div>
+        {tipCol && (
+          <div className="tipbox" role="note">
+            <b>{tipCol.label}</b>：{tipCol.tip}
+            <button type="button" aria-label="説明を閉じる" onClick={() => setTip(null)}>×</button>
+          </div>
+        )}
         <p className="hint">
-          見出しを押すと並べ替え／横にスクロールで全項目
           <span className="legend">
             <span className="bseg">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -1208,9 +1315,18 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
               <thead>
                 <tr>
                   {COLS.map((c) => (
-                    <th key={c.key} onClick={() => toggle(c.key, c.num)}
+                    <th key={c.key}
+                      aria-sort={sort.key === c.key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
                       className={`${c.band ? "b" : c.num ? "n" : ""} ${sort.key === c.key ? "sorted" : ""} ${c.key === "name" ? "fix" : ""}`}>
-                      {c.label}<span className="arrow">{sort.key === c.key ? (sort.dir === "asc" ? "▲" : "▼") : ""}</span>
+                      <span className="thin">
+                        <button type="button" className="sortbtn" onClick={() => toggle(c.key, c.num)}>
+                          {c.label}<span className="arrow" aria-hidden="true">{sort.key === c.key ? (sort.dir === "asc" ? "▲" : "▼") : ""}</span>
+                        </button>
+                        {c.tip && (
+                          <button type="button" className="infobtn" aria-label={`${c.label}の説明`} aria-expanded={tip === c.key}
+                            onClick={() => setTip(tip === c.key ? null : c.key)}>i</button>
+                        )}
+                      </span>
                     </th>
                   ))}
                   <th className="pad" />
@@ -1219,29 +1335,29 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
               <tbody>
                 {rows.map((m) => (
                   <tr key={m.id} onClick={() => onPick(m)}>
-                    <td className="fix nm">
-                      {/* 行全体のクリックに加え、実リンクにしておく（キーボード操作・別タブ・クローラ用） */}
-                      <a href={`${base}/giin/${m.id}/`}
-                        onClick={(e) => {
-                          if (e.metaKey || e.ctrlKey || e.shiftKey) { e.stopPropagation(); return; }
-                          e.preventDefault();
-                        }}>{m.name}</a>
-                    </td>
-                    <td><PartyChip g={partyOf(m)} /></td>
-                    <td className="dim">{m.house}</td>
-                    <td className="n">{m.electionCount}</td>
-                    <td className="n strong">{num(m.questionCount)}</td>
-                    {period.hasSittings && <td className="n">{num(m.questionSittings)}</td>}
-                    <td className="b"><BandCell p={m.cohortPercentile} gov={m.govSide} /></td>
-                    {period.hasPartyRank && <td className="b"><BandCell p={m.partyPercentile} word="会派" gov={m.govSide} /></td>}
-                    <td className="n">{num(m.answerCount)}</td>
-                    <td className="n">{num(m.procedureCount)}</td>
+                    {COLS.map((c) => {
+                      switch (c.key) {
+                        case "name": return (
+                          <td key="name" className="fix nm">
+                            {/* 行全体のクリックに加え、実リンクにしておく（キーボード操作・別タブ・クローラ用） */}
+                            <a href={`${base}/giin/${m.id}/`}
+                              onClick={(e) => {
+                                if (e.metaKey || e.ctrlKey || e.shiftKey) { e.stopPropagation(); return; }
+                                e.preventDefault();
+                              }}>{m.name}</a>
+                          </td>
+                        );
+                        case "party": return <td key="party"><PartyChip g={partyOf(m)} /></td>;
+                        case "house": return <td key="house" className="dim">{m.house}</td>;
+                        case "questionCount": return <td key={c.key} className="n strong">{num(m.questionCount)}</td>;
+                        case "cohortPercentile": return <td key={c.key} className="b"><BandCell p={m.cohortPercentile} gov={m.govSide} /></td>;
+                        case "partyPercentile": return <td key={c.key} className="b"><BandCell p={m.partyPercentile} word="会派" gov={m.govSide} /></td>;
+                        default: return <td key={c.key} className="n">{num(m[c.key])}</td>;
+                      }
+                    })}
                     <td className="pad">›</td>
                   </tr>
                 ))}
-                {rows.length === 0 && (
-                  <tr><td colSpan={COLS.length + 1} className="empty">該当する議員がいません。</td></tr>
-                )}
               </tbody>
             </table>
           </div>
@@ -1253,14 +1369,14 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
           <p className="note">
             「質疑の発言」は、質問・再質問など発言1つを1件と数えた数です。1回の質疑で10件を超えることも多く、
             質問に立った回数とは異なります。
-            「同期の中で」は当選回数と院が同じ議員の中で、「会派の中で」は院と会派が同じ議員の中で、
+            「同回数内」は院と当選回数が同じ議員（初当選の時期ではありません）の中で、「会派内」は院と会派が同じ議員の中で、
             質疑の発言数の位置を5段階の帯で表したものです（順位ベースのため一部の突出した議員に影響されません）。
             対象が5人に満たない場合は「—」になります。
-            質疑の時間は会派ごとに配分され野党に多く割り当てられるため、同期の中での位置は与党の議員ほど低く出ます。
+            質疑の時間は会派ごとに配分され野党に多く割り当てられるため、同回数内の位置は与党の議員ほど低く出ます。
             会派の中での位置とあわせてご覧ください。
             {period.govSideCount != null
               ? "大臣・副大臣・政務官などとして答弁に立っている議員は、質疑に立つ機会が無いため比較の対象から外し「答弁側」と表示しています（答弁が5件以上あり、質疑より多い議員を発言記録から判定）。"
-              : "この時点のデータでは、大臣など答弁に立つ側の議員も同期の比較に含まれています。"}
+              : "この時点のデータでは、大臣など答弁に立つ側の議員も当選回数別の比較に含まれています。"}
             帯がそのまま評価を意味するものではありません。
           </p>
         </details>
@@ -1311,7 +1427,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const hasMonthly = series && Object.keys(series).length > 0;
   const hasMeets = m.meetings.length > 0 || m.committees.length > 0;
   const navItems = [
-    { id: "sec-cohort", label: "同期との比較", show: true },
+    { id: "sec-cohort", label: "当選回数別の比較", show: true },
     { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
     { id: "sec-meetings", label: "委員会・会議", show: hasMeets },
     { id: "sec-live", label: "最近の質疑・答弁", show: hasLive },
@@ -1334,8 +1450,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     ["質疑の発言", m.questionCount, "件", null],
     ["議事進行", m.procedureCount, "件", null],
   ] : [
-    ["質疑の発言", m.questionCount, "件", m.cohortMedian != null ? `同期の中央値 ${num(m.cohortMedian)}件` : null],
-    cr ? [`同期（${m.house}・当選${m.electionCount}回）での順位`, cr, `位 / ${m.cohortSize}名`, cr === 1 ? "同期で最多" : `上位${top}%`] : null,
+    ["質疑の発言", m.questionCount, "件", m.cohortMedian != null ? `同じ当選回数の中央値 ${num(m.cohortMedian)}件` : null],
+    cr ? [`当選回数が同じ議員（${m.house}・${m.electionCount}回）での順位`, cr, `位 / ${m.cohortSize}名`, cr === 1 ? "最多" : `上位${top}%`] : null,
     m.partyRank != null ? [`会派（${partyOf(m)}・${m.house}）での順位`, m.partyRank, `位 / ${m.partySize}名`, `会派の中央値 ${num(m.partyMedian)}件`] : null,
     m.questionDays != null
       ? ["質疑に立った日", m.questionDays, "日", m.questionSittings != null ? `会議${num(m.questionSittings)}回・${num(m.questionChars)}字` : null]
@@ -1372,7 +1488,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
         {m.govSide ? (
           <p className="psum">
             {periodShort(period)}は政府の役職（大臣・副大臣・政務官など）として<b>答弁{num(m.answerCount)}件</b>。
-            質疑に立つ機会が無いため、同期・会派内の比較の対象から外しています。
+            質疑に立つ機会が無いため、当選回数別・会派内の比較の対象から外しています。
           </p>
         ) : cr ? (
           <p className="psum">
@@ -1405,9 +1521,9 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       {navItems.length > 1 && <PageNav items={navItems} />}
 
       <section className="sec" id="sec-cohort">
-        <h2>同期との比較</h2>
+        <h2>当選回数が同じ議員との比較</h2>
         {m.govSide ? (
-          <p className="note">答弁側のため、同期との比較は表示していません。</p>
+          <p className="note">答弁側のため、当選回数別の比較は表示していません。</p>
         ) : m.cohortPercentile == null ? (
           <p className="note">
             {houseFull}・当選{m.electionCount}回の議員{exGov}は{cohort ? cohort.size : 0}名で、
@@ -1594,9 +1710,31 @@ export default function App() {
   const cbase = baseOf({ per: route.per });
   const comInfo = route.cmt ? (period.committeeIndex || []).find((x) => x.id === route.cmt) : null;
 
-  const [dq, setDq] = useState("");   // 検索実行後の絞り込み語
-  const [filters, setFilters] = useState({ group: "all", house: "all", onlyActive: true });
-  const [sort, setSort] = useState({ key: "questionCount", dir: "desc" });
+  // 検索条件はURLのクエリと対応させ、共有・ブックマークできるようにする
+  const Q0 = useMemo(() => new URLSearchParams(window.location.search), []);
+  const [dq, setDq] = useState(Q0.get("q") || "");   // 検索実行後の絞り込み語
+  const [filters, setFilters] = useState({
+    group: Q0.get("party") || "all",
+    house: ["衆", "参"].includes(Q0.get("house")) ? Q0.get("house") : "all",
+    onlyActive: Q0.get("all") !== "1",
+  });
+  const [sort, setSort] = useState(() => {
+    const [key, dir] = (Q0.get("sort") || "").split(":");
+    return ALL_COLS.some((c) => c.key === key) && ["asc", "desc"].includes(dir) ? { key, dir } : { key: "questionCount", dir: "desc" };
+  });
+  const resetFilters = () => { setDq(""); setFilters({ group: "all", house: "all", onlyActive: true }); };
+  useEffect(() => {
+    if (route.id || route.cmt != null || route.live) return;
+    const q = new URLSearchParams();
+    if (dq) q.set("q", dq);
+    if (filters.house !== "all") q.set("house", filters.house);
+    if (filters.group !== "all") q.set("party", filters.group);
+    if (!filters.onlyActive) q.set("all", "1");
+    if (sort.key !== "questionCount" || sort.dir !== "desc") q.set("sort", `${sort.key}:${sort.dir}`);
+    const qs = q.toString();
+    const url = urlOf(route) + (qs ? `?${qs}` : "");
+    if (url !== window.location.pathname + window.location.search) window.history.replaceState(window.history.state, "", url);
+  }, [dq, filters, sort, route]);
 
   // 期間・時点を切り替えても議員は開いたままにし、その数値に差し替える。
   // そこに居ない議員（在職外など）の場合は一覧を出す。
@@ -1750,7 +1888,7 @@ export default function App() {
           <div className="topmain">
             <ListView period={period} meta={shown.meta} base={baseOf(route)}
               rows={rows} sort={sort} toggle={toggle} setSort={setSort} groups={groups}
-              filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onPick={openMember} />
+              filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onReset={resetFilters} onPick={openMember} />
           </div>
           <aside className="topside">
             {!route.per && !route.asOf && <LiveSide byId={latestById} onPick={openLatestMember} onAll={openLive} />}
