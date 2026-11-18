@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.13.4";
+const VERSION = "v0.14.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -250,7 +250,7 @@ function SearchBox({ value, onSearch, big }) {
   return (
     <span className={`searchbox ${big ? "big" : ""}`}>
       <input className="search" type="search" aria-label="議員名・選挙区で探す"
-        placeholder={big ? "議員名・選挙区で探す（例：上野、東京）" : "議員名・選挙区で絞り込み"}
+        placeholder={big ? "議員名・選挙区を入力" : "議員名・選挙区で絞り込み"}
         value={text}
         onChange={(e) => {
           setText(e.target.value);
@@ -869,6 +869,95 @@ function ToTop() {
   );
 }
 
+/* ───────── ロゴ・イラスト ───────── */
+
+function Logo() {
+  return (
+    <svg className="logomark" viewBox="0 0 40 34" width="36" height="31" aria-hidden="true">
+      <path d="M8 2h24a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H17l-8 6v-6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" fill="#0f766e" />
+      <rect x="11" y="15" width="4" height="7" rx="1" fill="#fff" />
+      <rect x="18" y="11" width="4" height="11" rx="1" fill="#fff" />
+      <rect x="25" y="7" width="4" height="15" rx="1" fill="#fff" />
+    </svg>
+  );
+}
+
+// 議場をかたどった線画（装飾）。半円状に議席を並べる
+const HEMI = (() => {
+  const cx = 260, cy = 250, out = [];
+  [[110, 9], [140, 12], [170, 15], [200, 18], [230, 21]].forEach(([r, n]) => {
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI * (0.06 + (0.88 * (i + 0.5)) / n);
+      if (Math.abs(a - Math.PI / 2) < 0.09) continue;   // 中央の通路
+      out.push({ x: cx - r * Math.cos(a), y: cy - r * Math.sin(a), deg: (a * 180) / Math.PI - 90 });
+    }
+  });
+  return out;
+})();
+function Hemicycle() {
+  return (
+    <svg className="hemi" viewBox="0 0 520 260" aria-hidden="true">
+      <g fill="none" stroke="#0f766e" strokeWidth="1.4" opacity=".55">
+        {HEMI.map((p, i) => (
+          <rect key={i} x={p.x - 9} y={p.y - 5} width="18" height="10" rx="2"
+            transform={`rotate(${p.deg.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})`} />
+        ))}
+        <rect x="222" y="196" width="76" height="34" rx="3" />
+        <rect x="236" y="176" width="48" height="20" rx="2" />
+        <path d="M150 250h220" />
+      </g>
+    </svg>
+  );
+}
+
+// 画面幅がスマホかどうか
+function useNarrow(q = "(max-width: 560px)") {
+  const [v, setV] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(q);
+    const f = () => setV(mq.matches);
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, [q]);
+  return v;
+}
+
+// スマホの議員一覧（表の代わりのカード）
+function MemberCards({ rows, base, onPick }) {
+  const [n, setN] = useState(30);
+  useEffect(() => { setN(30); }, [rows]);
+  return (
+    <>
+      <ul className="mcards">
+        {rows.slice(0, n).map((m) => {
+          const g = partyOf(m);
+          const b = bandOf(m.cohortPercentile);
+          return (
+            <li key={m.id}>
+              <a className="mcard" href={`${base}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>
+                <span className="mav" style={{ color: rgba(g, 1), background: rgba(g, 0.12) }}>{m.name.trim()[0]}</span>
+                <span className="mmain">
+                  <b className="mname">{m.name}</b>
+                  <span className="msub"><PartyChip g={g} /> {m.house}・{m.district}・当選{m.electionCount}回</span>
+                </span>
+                <span className="mnum">
+                  <span className="mq"><b>{num(m.questionCount)}</b> 件</span>
+                  <span className="mband">{m.govSide ? "答弁側" : b ? (b.label === "なみ" ? "同期なみ" : `同期で${b.label}`) : ""}</span>
+                </span>
+                <span className="mchev" aria-hidden="true">›</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      {rows.length === 0 && <p className="empty">該当する議員がいません。</p>}
+      {rows.length > n && (
+        <button className="more wide" onClick={() => setN(n + 50)}>さらに表示（残り{rows.length - n}名）</button>
+      )}
+    </>
+  );
+}
+
 /* ───────── 全ページ共通のヘッダー ───────── */
 
 // 期間・時点の切替は、ヘッダー右の1つのメニューにまとめる
@@ -888,10 +977,11 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
     <header className="gh">
       <div className="ghin">
         <a href="/" className="logo" onClick={nav(onHome)}>
+          <Logo />
           <span className="logoname">国会ウォッチ</span>
         </a>
         <nav className="gnav" aria-label="サイト内">
-          <a href={listHref} className={on === "list" ? "on" : ""} onClick={nav(onList)}>議員</a>
+          <a href={listHref} className={on === "list" ? "on" : ""} onClick={nav(onList)}>議員を探す</a>
           {hasCommittees && <a href={`${cbase}/kaigi/`} className={on === "cmt" ? "on" : ""} onClick={nav(onCommittees)}>委員会・会議</a>}
           {LIVE && <a href="/shingi/" className={on === "live" ? "on" : ""} onClick={nav(onLive)}>最近の質疑<span className="gsub">（速報）</span></a>}
         </nav>
@@ -936,27 +1026,39 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
 }
 
 // トップの冒頭：説明と、最初に見える位置の検索・絞り込み
-function Hero({ count, dq, onSearch, filters, setFilters, groups }) {
+function Hero({ count, dq, onSearch, filters, setFilters, groups, period, showLive }) {
   const H = [["all", "すべて"], ["衆", "衆議院"], ["参", "参議院"]];
   return (
     <section className="hero">
-      <h1 className="herot">国会議員の質疑を、同期・同じ会派と比べる</h1>
-      <p className="herod">
-        衆参{num(count)}名の国会での質疑・答弁を国会会議録から集計し、当選回数の近い議員どうし・同じ会派の議員どうしで比べられるようにした非公式のデータベースです。
-      </p>
-      <SearchBox value={dq} onSearch={onSearch} big />
-      <div className="qfilters">
-        <span className="qlabel">絞り込み</span>
-        {H.map(([k, l]) => (
-          <button key={k} type="button" className={`qbtn ${filters.house === k ? "on" : ""}`} aria-pressed={filters.house === k}
-            onClick={() => setFilters({ ...filters, house: k })}>{l}</button>
-        ))}
-        <label className="qsel">会派
-          <select value={filters.group} onChange={(e) => setFilters({ ...filters, group: e.target.value })}>
-            {groups.map((g) => <option key={g} value={g}>{g === "all" ? "すべて" : g}</option>)}
-          </select>
-        </label>
+      <div className="herohead">
+        <div className="herocopy">
+          <h1 className="herot">国会で、誰が、<br />何を話したか。</h1>
+          <p className="herod">質疑の記録から、議員の活動を知る。</p>
+          <p className="herosub">衆参{num(count)}名の質疑・答弁を国会会議録から集計し、当選回数の近い議員どうし・同じ会派の議員どうしで比べられるようにした非公式のデータベースです。</p>
+        </div>
+        <Hemicycle />
       </div>
+      <div className="spanel">
+        <p className="spanelt">議員を探す</p>
+        <SearchBox value={dq} onSearch={onSearch} big />
+        <div className="qfilters">
+          {H.map(([k, l]) => (
+            <button key={k} type="button" className={`qbtn ${filters.house === k ? "on" : ""}`} aria-pressed={filters.house === k}
+              onClick={() => setFilters({ ...filters, house: k })}>{l}</button>
+          ))}
+          <span className="qdiv" aria-hidden="true" />
+          <label className="qsel">会派
+            <select value={filters.group} onChange={(e) => setFilters({ ...filters, group: e.target.value })}>
+              {groups.map((g) => <option key={g} value={g}>{g === "all" ? "すべて" : g}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+      <p className="fresh">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor" strokeWidth="1.3" /></svg>
+        <span>集計済み：{fmtJDate(period.dateUntil)}まで</span>
+        {showLive && LIVE && LIVE.latest && <><span className="fsep">｜</span><span>速報：{fmtJDate(LIVE.latest)}まで</span></>}
+      </p>
     </section>
   );
 }
@@ -1026,7 +1128,8 @@ function MetaBox({ period, meta }) {
 
 /* ───────── 一覧 ───────── */
 
-function ListView({ period, meta, base, rows, sort, toggle, groups, filters, setFilters, dq, onSearch, onPick }) {
+function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onPick }) {
+  const narrow = useNarrow();
   const COLS = colsOf(period);
   const active = period.members.filter((m) => m.active);
   const topA = active.filter((m) => m.answerCount > 0)
@@ -1060,8 +1163,18 @@ function ListView({ period, meta, base, rows, sort, toggle, groups, filters, set
     <>
       <section className="sec listsec">
         <div className="listhead">
-          <h2>議員一覧</h2>
-          <span className="count">{rows.length}名</span>
+          <h2>議員一覧 <span className="cpill">{num(rows.length)}名</span></h2>
+          {narrow && (
+            <label className="qsel">並び順
+              <select value={`${sort.key}:${sort.dir}`}
+                onChange={(e) => { const [key, dir] = e.target.value.split(":"); setSort({ key, dir }); }}>
+                <option value="questionCount:desc">発言の多い順</option>
+                <option value="cohortPercentile:desc">同期の中で上位の順</option>
+                <option value="electionCount:desc">当選回数の多い順</option>
+                <option value="name:asc">名前順</option>
+              </select>
+            </label>
+          )}
         </div>
         <div className="controls">
           {dq && (
@@ -1077,6 +1190,7 @@ function ListView({ period, meta, base, rows, sort, toggle, groups, filters, set
           </label>
         </div>
 
+        {narrow ? <MemberCards rows={rows} base={base} onPick={onPick} /> : <>
         <p className="hint">
           見出しを押すと並べ替え／横にスクロールで全項目
           <span className="legend">
@@ -1133,6 +1247,7 @@ function ListView({ period, meta, base, rows, sort, toggle, groups, filters, set
           </div>
           <div className={`fade ${more ? "on" : ""}`} />
         </div>
+        </>}
         <details className="explain">
           <summary>表の見方</summary>
           <p className="note">
@@ -1600,17 +1715,21 @@ export default function App() {
       onCommittees={() => openCommittee("")} onLive={openLive} onPeriod={goPeriod} onAsOf={setAsOf} />
     <div className="wrap">
       {route.asOf && (
-        <p className="archbanner">
-          <b>{fmtDate(route.asOf)}時点のアーカイブ</b>を表示しています。議員の顔ぶれ・会派・順位は当時のものです。
-          <button onClick={() => setAsOf(null)}>最新を見る</button>
-        </p>
+        <div className="archbanner">
+          <svg className="abicon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+          <b className="abt">{fmtJDate(route.asOf)}時点のアーカイブ</b>
+          <span className="abd">議員・会派・順位は当時の記録です。</span>
+          <button onClick={() => setAsOf(null)}>最新版に戻る</button>
+        </div>
       )}
 
       {route.per && !route.asOf && (
-        <p className="archbanner">
-          <b>{periodName(period)}</b>の記録を表示しています。会派・選挙区は議員名簿（{fmtDate(data.meta.rosterAsOf)}時点）のものです。
-          <button onClick={() => goPeriod(latest)}>最新の期間を見る</button>
-        </p>
+        <div className="archbanner">
+          <svg className="abicon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+          <b className="abt">{periodName(period)}の記録</b>
+          <span className="abd">会派・選挙区は議員名簿（{fmtDate(data.meta.rosterAsOf)}時点）のものです。</span>
+          <button onClick={() => goPeriod(latest)}>最新の期間に戻る</button>
+        </div>
       )}
 
       {loading ? (
@@ -1625,11 +1744,12 @@ export default function App() {
       ) : !sel ? (
         <>
         <Hero count={period.members.length} dq={dq} onSearch={setDq}
-          filters={filters} setFilters={setFilters} groups={groups} />
+          filters={filters} setFilters={setFilters} groups={groups}
+          period={period} showLive={!route.per && !route.asOf} />
         <div className="toplayout">
           <div className="topmain">
             <ListView period={period} meta={shown.meta} base={baseOf(route)}
-              rows={rows} sort={sort} toggle={toggle} groups={groups}
+              rows={rows} sort={sort} toggle={toggle} setSort={setSort} groups={groups}
               filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onPick={openMember} />
           </div>
           <aside className="topside">
