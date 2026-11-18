@@ -918,3 +918,11 @@ thead th.n .thin { justify-content: flex-end; width: 100%; }
   .ubbtn span { display: none; }
   .ubbtn svg { width: 20px; height: 20px; }
 }
+
+/* ── v0.17.1 重なり順：ポップアップ類を最前面に ──
+   帯（集計期間のメニュー）は固定ヘッダーより上の層に置く。
+   吹き出し・ダイアログは body 直下に描き、さらに上の層にする。 */
+.ubar { position: relative; z-index: 120; }
+.ubar .pmbody { z-index: 130; }
+.infopop { z-index: 1000; }
+.hdback { z-index: 1100; }

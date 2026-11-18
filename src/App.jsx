@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 // 数値だけの軽量データ（scripts/split_data.mjs がビルド前に site_data.json から生成）。
 // 質疑の抜粋は同梱せず、議員詳細を開いたときに /excerpts/ から読み込む。
 import data from "./data/gen/core.json";
@@ -18,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.17.0";
+const VERSION = "v0.17.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -949,9 +950,11 @@ function Info({ text, label = "説明を表示" }) {
     <>
       <button ref={btn} type="button" className="infobtn" aria-label={label} aria-expanded={open}
         onClick={(e) => { e.stopPropagation(); if (open) setPos(null); else place(); }}>i</button>
-      {open && (
+      {/* 吹き出しは body の直下に描く（表の見出し・固定ヘッダーなどの重なりの影響を受けないように） */}
+      {open && createPortal(
         <span ref={pop} className={`infopop ${pos.up ? "up" : ""}`} role="tooltip"
-          style={{ top: pos.top, left: pos.left, width: pos.w, "--ax": `${pos.ax}px` }}>{text}</span>
+          style={{ top: pos.top, left: pos.left, width: pos.w, "--ax": `${pos.ax}px` }}>{text}</span>,
+        document.body
       )}
     </>
   );
