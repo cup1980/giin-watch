@@ -117,11 +117,12 @@ def main():
     raw = open(a.xml, "rb").read() if a.xml else fetch_xml()
     root = ET.fromstring(raw)
     table = find_table(root)
-    # 別表第一の元データを保存しておく（読み取りの確認・修正を手元でできるように）
-    import os
-    os.makedirs("src/data/raw", exist_ok=True)
-    with open("src/data/raw/kuwari_appdx1.xml", "wb") as f:
-        f.write(ET.tostring(table, encoding="utf-8"))
+    # 別表第一の元データを保存しておく（読み取りの確認・修正を手元でできるように）。--xml で読んだときは上書きしない
+    if not a.xml:
+        import os
+        os.makedirs("src/data/raw", exist_ok=True)
+        with open("src/data/raw/kuwari_appdx1.xml", "wb") as f:
+            f.write(ET.tostring(table, encoding="utf-8"))
 
     # 別表第一は「項目（Item）→ 細目（Subitem1〜）」の入れ子。
     #   項目   : 都道府県名 ／ 「第○区」 ／ 市・郡・特別区など
@@ -158,9 +159,19 @@ def main():
         if cur is None:
             continue
         name = clean(raw)
-        if not re.search(r"[市区町村郡]$", name):
+        # 元データでは、次の都道府県名が直前の項目の細目として入っていることがある（例：…管内 の下に「青森県」）。
+        # 細目から外し、都道府県の切り替えとして扱う
+        subs, next_pref = [], None
+        for sb in item.findall("Subitem1"):
+            w = clean(sent(sb, "Subitem1Sentence"))
+            if re.sub(r"\s", "", w) in PREFS:
+                next_pref = re.sub(r"\s", "", w)
+            else:
+                subs.append((w, sb))
+        if not re.search(r"([市区町村郡]|管内)$", name):
+            if next_pref:
+                pref = next_pref
             continue
-        subs = [(clean(sent(sb, "Subitem1Sentence")), sb) for sb in item.findall("Subitem1")]
         part_self = "（" in raw or item.find("Subitem2") is not None
         if subs and name.endswith("市") and all(w.endswith("区") for w, _ in subs):
             for w, sb in subs:
@@ -172,8 +183,10 @@ def main():
                 cur["places"].append({"name": w, "city": w, "county": name,
                                       "partial": sb.find("Subitem2") is not None or "（" in sent(sb, "Subitem1Sentence")})
         else:
-            # 細目が町丁目などなら、その市区町村の一部だけが属する
+            # 細目が町丁目などなら、その市区町村の一部だけが属する（北海道の「○○総合振興局管内」もここ）
             cur["places"].append({"name": name, "city": name, "partial": part_self or bool(subs)})
+        if next_pref:
+            pref = next_pref
     for d in districts:
         d["area"] = "・".join(x["name"] for x in d["places"])
     heads = [re.sub(r"\s", "", sent(it, "ItemSentence")) for it in table.findall("Item")]

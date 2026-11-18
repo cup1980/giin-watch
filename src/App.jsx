@@ -18,7 +18,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.16.0";
+const VERSION = "v0.16.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -962,7 +962,7 @@ function EmptyHelp({ dq, onSearch, onReset, kuwari }) {
       <p className="ehhead">{dq ? `「${dq}」に当てはまる議員はいません。` : "条件に当てはまる議員はいません。"}</p>
       <ul>
         <li>議員名は、姓だけや名前の一部でも探せます（例：上野）。</li>
-        <li>{kuwari ? "選挙区は都道府県名・市区町村名で探せます（例：神奈川、横浜、葉山町）。" : "選挙区は都道府県名で探せます（例：神奈川）。市区町村名には、まだ対応していません。"}</li>
+        <li>{kuwari ? "選挙区は都道府県名・市区町村名で探せます（例：神奈川、横浜、鎌倉）。郡部の町村は郡の名前で探してください（例：三浦郡）。" : "選挙区は都道府県名で探せます（例：神奈川）。市区町村名には、まだ対応していません。"}</li>
         <li>衆議院の比例代表の議員は、ブロック名で探せます（例：南関東）。</li>
         <li>「発言のあった議員のみ」を外すと、この期間に発言のない議員も表示します。</li>
       </ul>
