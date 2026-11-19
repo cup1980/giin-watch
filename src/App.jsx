@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.18.0";
+const VERSION = "v0.18.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -58,12 +58,12 @@ const TIP_C = "同じ院で当選回数が同じ議員（初当選の時期で�
 const TIP_P = "同じ院・同じ会派の議員の中で、質疑の発言数がどの位置にあるかを5段階で示します。";
 const ALL_COLS = [
   { key: "name", label: "議員", num: false },
-  { key: "party", label: "会派", num: false },
-  { key: "house", label: "院", num: false },
-  { key: "electionCount", label: "当選", num: true, tip: "院の公式名簿による当選回数です。" },
+  { key: "party", label: "会派", num: false, merged: true },
+  { key: "house", label: "院", num: false, merged: true },
+  { key: "electionCount", label: "当選", num: true, merged: true, tip: "院の公式名簿による当選回数です。" },
   { key: "questionCount", label: "質疑の発言", num: true, tip: TIP_Q },
   { key: "questionSittings", label: "会議数", num: true, need: "hasSittings", extra: true, tip: "質疑に立った会議の数です。" },
-  { key: "cohortPercentile", label: "同回数内", num: true, band: true, tip: TIP_C },
+  { key: "cohortPercentile", label: "同当選回数内", num: true, band: true, tip: TIP_C },
   { key: "partyPercentile", label: "会派内", num: true, band: true, need: "hasPartyRank", tip: TIP_P },
   { key: "answerCount", label: "答弁", num: true, extra: true, tip: "大臣・副大臣・政務官などとしての答弁の数です。" },
   { key: "procedureCount", label: "議事進行", num: true, extra: true, tip: "委員長など、議事を進める発言の数です。" },
@@ -1161,7 +1161,7 @@ function MemberCards({ rows, base, onPick }) {
                 </span>
                 <span className="mnum">
                   <span className="mq"><b>{num(m.questionCount)}</b> 件</span>
-                  <span className="mband">{m.govSide ? "答弁側" : b ? `同回数内 ${b.label}` : ""}</span>
+                  <span className="mband">{m.govSide ? "答弁側" : b ? `同当選回数内 ${b.label}` : ""}</span>
                 </span>
                 <span className="mchev" aria-hidden="true">›</span>
               </a>
@@ -1460,7 +1460,7 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
         {tab === "data" ? (
           <dl className="hddl">
             <dt>質疑の発言</dt><dd>{TIP_Q}</dd>
-            <dt>同回数内（当選回数が同じ議員の中で）</dt><dd>{TIP_C}</dd>
+            <dt>同当選回数内（当選回数が同じ議員の中で）</dt><dd>{TIP_C}</dd>
             <dt>会派内</dt><dd>{TIP_P} 質疑の時間は会派ごとに配分されるため、あわせてご覧ください。</dd>
             <dt>答弁・議事進行</dt><dd>大臣・副大臣・政務官などとしての答弁と、委員長など議事を進める発言は、質疑の発言には含めていません。</dd>
             <dt>会議録の集計と審議速報</dt><dd>集計は国会会議録（国立国会図書館）の公開分によります。会議録は公開まで時間がかかるため、直近の会議は衆議院・参議院のインターネット審議中継の発言者一覧による速報で示しています。速報は正式な記録ではありません。</dd>
@@ -1510,7 +1510,8 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
   periods, latest, asOf, onPeriod, asOfList, onAsOf }) {
   const narrow = useNarrow();
   const [wide, setWide] = useState(false);       // 詳細な列も出す
-  const COLS = colsOf(period).filter((c) => wide || !c.extra);
+  const COLS = colsOf(period).filter((c) => !c.merged && (wide || !c.extra));
+  const qmax = Math.max(1, ...rows.map((r) => r.questionCount || 0));   // 発言数の棒の基準（表示中の議員の最大）
   const kuwari = useKuwari(!!dq);
   const area = useMemo(() => areaOf((dq || "").replace(/\s/g, ""), kuwari), [dq, kuwari]);
   const active = period.members.filter((m) => m.active);
@@ -1566,7 +1567,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
               </div>
             )}
           </div>
-          {narrow && (
+          {false && (
             <label className="qsel">並び順
               <select value={`${sort.key}:${sort.dir}`}
                 onChange={(e) => { const [key, dir] = e.target.value.split(":"); setSort({ key, dir }); }}>
@@ -1578,18 +1579,54 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
             </label>
           )}
         </div>
-        <div className="controls">
+        <div className="lfilters" role="group" aria-label="一覧の絞り込み">
+          <div className="lfseg" role="group" aria-label="院">
+            {[["all", "衆参"], ["衆", "衆議院"], ["参", "参議院"]].map(([k, l]) => (
+              <button key={k} type="button" className={filters.house === k ? "on" : ""} aria-pressed={filters.house === k}
+                onClick={() => setFilters({ ...filters, house: k })}>{l}</button>
+            ))}
+          </div>
+          <label className="lfsel"><span>会派</span>
+            <select value={filters.group} onChange={(e) => setFilters({ ...filters, group: e.target.value })}>
+              {groups.map((g) => <option key={g} value={g}>{g === "all" ? "すべて" : g}</option>)}
+            </select>
+          </label>
+          <label className="lfsel"><span>当選回数</span>
+            <select value={filters.ec || "all"} onChange={(e) => setFilters({ ...filters, ec: e.target.value })}>
+              <option value="all">すべて</option>
+              <option value="1">1回</option>
+              <option value="2">2回</option>
+              <option value="3-4">3〜4回</option>
+              <option value="5+">5回以上</option>
+            </select>
+          </label>
+          <label className="chk">
+            <input type="checkbox" checked={filters.onlyActive}
+              onChange={(e) => setFilters({ ...filters, onlyActive: e.target.checked })} />
+            発言のあった議員のみ
+          </label>
+          <label className="lfsel lfsort"><span>並び順</span>
+            <select value={`${sort.key}:${sort.dir}`}
+              onChange={(e) => { const [key, dir] = e.target.value.split(":"); setSort({ key, dir }); }}>
+              <option value="questionCount:desc">質疑の発言が多い順</option>
+              <option value="cohortPercentile:desc">同当選回数内で上位の順</option>
+              <option value="partyPercentile:desc">会派内で上位の順</option>
+              <option value="electionCount:desc">当選回数の多い順</option>
+              <option value="party:asc">会派順</option>
+              <option value="name:asc">名前順</option>
+              {!["questionCount:desc", "cohortPercentile:desc", "partyPercentile:desc", "electionCount:desc", "party:asc", "name:asc"].includes(`${sort.key}:${sort.dir}`) &&
+                <option value={`${sort.key}:${sort.dir}`}>（見出しで並べ替え中）</option>}
+            </select>
+          </label>
           {dq && (
             <span className="filtered">
               「{dq}」で絞り込み中
               <button onClick={() => onSearch("")}>解除</button>
             </span>
           )}
-          <label className="chk">
-            <input type="checkbox" checked={filters.onlyActive}
-              onChange={(e) => setFilters({ ...filters, onlyActive: e.target.checked })} />
-            発言のあった議員のみ
-          </label>
+          {(dq || filters.house !== "all" || filters.group !== "all" || (filters.ec && filters.ec !== "all") || !filters.onlyActive) && (
+            <button type="button" className="lfreset" onClick={onReset}>条件をすべて解除</button>
+          )}
         </div>
 
         {area && <AreaPanel area={area} members={period.members} onPick={onPick} onSearch={onSearch}
@@ -1647,11 +1684,18 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
                                 if (e.metaKey || e.ctrlKey || e.shiftKey) { e.stopPropagation(); return; }
                                 e.preventDefault();
                               }}>{m.name}</a>
+                            <div className="nmsub">
+                              <PartyChip g={partyOf(m)} />
+                              <span>{m.house}・{m.district}{/\d$/.test(m.district) ? "区" : ""}・当選{m.electionCount}回</span>
+                            </div>
                           </td>
                         );
-                        case "party": return <td key="party"><PartyChip g={partyOf(m)} /></td>;
-                        case "house": return <td key="house" className="dim">{m.house}</td>;
-                        case "questionCount": return <td key={c.key} className="n strong">{num(m.questionCount)}</td>;
+                        case "questionCount": return (
+                          <td key={c.key} className="n strong qcell">
+                            <span className="qbarw" aria-hidden="true"><span className="qbar" style={{ width: `${(m.questionCount / qmax) * 100}%` }} /></span>
+                            {num(m.questionCount)}
+                          </td>
+                        );
                         case "cohortPercentile": return <td key={c.key} className="b"><BandCell p={m.cohortPercentile} gov={m.govSide} /></td>;
                         case "partyPercentile": return <td key={c.key} className="b"><BandCell p={m.partyPercentile} word="会派" gov={m.govSide} /></td>;
                         default: return <td key={c.key} className="n">{num(m[c.key])}</td>;
@@ -1671,10 +1715,10 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
           <p className="note">
             「質疑の発言」は、質問・再質問など発言1つを1件と数えた数です。1回の質疑で10件を超えることも多く、
             質問に立った回数とは異なります。
-            「同回数内」は院と当選回数が同じ議員（初当選の時期ではありません）の中で、「会派内」は院と会派が同じ議員の中で、
+            「同当選回数内」は院と当選回数が同じ議員（初当選の時期ではありません）の中で、「会派内」は院と会派が同じ議員の中で、
             質疑の発言数の位置を5段階の帯で表したものです（順位ベースのため一部の突出した議員に影響されません）。
             対象が5人に満たない場合は「—」になります。
-            質疑の時間は会派ごとに配分され野党に多く割り当てられるため、同回数内の位置は与党の議員ほど低く出ます。
+            質疑の時間は会派ごとに配分され野党に多く割り当てられるため、同当選回数内の位置は与党の議員ほど低く出ます。
             会派の中での位置とあわせてご覧ください。
             {period.govSideCount != null
               ? "大臣・副大臣・政務官などとして答弁に立っている議員は、質疑に立つ機会が無いため比較の対象から外し「答弁側」と表示しています（答弁が5件以上あり、質疑より多い議員を発言記録から判定）。"
@@ -2103,12 +2147,13 @@ export default function App() {
     group: Q0.get("party") || "all",
     house: ["衆", "参"].includes(Q0.get("house")) ? Q0.get("house") : "all",
     onlyActive: Q0.get("all") !== "1",
+    ec: ["1", "2", "3-4", "5+"].includes(Q0.get("ec")) ? Q0.get("ec") : "all",
   });
   const [sort, setSort] = useState(() => {
     const [key, dir] = (Q0.get("sort") || "").split(":");
     return ALL_COLS.some((c) => c.key === key) && ["asc", "desc"].includes(dir) ? { key, dir } : { key: "questionCount", dir: "desc" };
   });
-  const resetFilters = () => { setDq(""); setFilters({ group: "all", house: "all", onlyActive: true }); };
+  const resetFilters = () => { setDq(""); setFilters({ group: "all", house: "all", onlyActive: true, ec: "all" }); };
   useEffect(() => {
     if (route.id || route.cmt != null || route.live) return;
     const q = new URLSearchParams();
@@ -2116,6 +2161,7 @@ export default function App() {
     if (filters.house !== "all") q.set("house", filters.house);
     if (filters.group !== "all") q.set("party", filters.group);
     if (!filters.onlyActive) q.set("all", "1");
+    if (filters.ec && filters.ec !== "all") q.set("ec", filters.ec);
     if (sort.key !== "questionCount" || sort.dir !== "desc") q.set("sort", `${sort.key}:${sort.dir}`);
     const qs = q.toString();
     const url = urlOf(route) + (qs ? `?${qs}` : "");
@@ -2208,6 +2254,10 @@ export default function App() {
       }
       if (filters.group !== "all" && partyOf(m) !== filters.group) return false;
       if (filters.house !== "all" && m.house !== filters.house) return false;
+      if (filters.ec && filters.ec !== "all") {
+        const n = m.electionCount;
+        if (filters.ec === "5+" ? n < 5 : filters.ec === "3-4" ? (n !== 3 && n !== 4) : n !== Number(filters.ec)) return false;
+      }
       return true;
     });
     const { key, dir } = sort;

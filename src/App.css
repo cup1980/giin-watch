@@ -954,3 +954,32 @@ thead th.n .thin { justify-content: flex-end; width: 100%; }
   .lcgrp { flex-wrap: wrap; }
   .ptab { padding: 0 11px; font-size: 13px; }
 }
+
+
+/* ════ v0.18.1 一覧の絞り込み・表の余白 ════ */
+.lfilters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 10px;
+  padding: 10px 12px; background: #fff; border: 1px solid #e3e1d9; border-radius: 10px; }
+.lfseg { display: inline-flex; border: 1px solid #c9d3d6; border-radius: 8px; padding: 2px; background: #fff; }
+.lfseg button { font: inherit; font-size: 13px; color: #26323d; background: none; border: 0; border-radius: 6px; padding: 0 12px; min-height: 32px; cursor: pointer; }
+.lfseg button.on { background: var(--accent); color: #fff; font-weight: 700; }
+.lfsel { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #3d3d46; }
+.lfsel span { font-weight: 700; color: #26323d; }
+.lfsel select { font: inherit; font-size: 13px; padding: 0 8px; min-height: 34px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.lfilters .chk { font-size: 12.5px; color: #3d3d46; display: inline-flex; align-items: center; gap: 6px; }
+.lfsort { margin-left: auto; }
+.lfreset { font: inherit; font-size: 12.5px; color: var(--accent); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 6px 2px; }
+
+/* 表：議員名の列に会派・院・選挙区・当選回数をまとめ、数値の列は中身の幅に詰める */
+.nmsub { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: #4a4a54; white-space: nowrap; }
+thead th.n, thead th.b, td.n, td.b { width: 1%; white-space: nowrap; padding-left: 18px; padding-right: 18px; }
+td.fix.nm, thead th.fix { padding-left: 16px; }
+tbody td { padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 560px) {
+  .lfsort { margin-left: 0; }
+}
+
+/* 質疑の発言の列：数値の左に横棒（表示中の議員の最大を基準） */
+td.qcell { width: auto; min-width: 310px; }
+.qbarw { display: inline-block; vertical-align: middle; width: 240px; height: 8px; margin-right: 12px; background: #eef1f1; border-radius: 4px; overflow: hidden; }
+.qbar { display: block; height: 100%; background: linear-gradient(90deg, #3f9c94, #0f766e); border-radius: 4px; }
+@media (max-width: 900px) { .qbarw { width: 90px; } td.qcell { min-width: 150px; } }
