@@ -985,7 +985,9 @@ td.qcell { width: auto; min-width: 250px; }
 @media (max-width: 900px) { .qbarw { width: 90px; } td.qcell { min-width: 150px; } }
 
 /* ── v0.18.2 PCでは議員一覧の幅を絞って、情報をまとめて見せる ── */
-.listanchor { max-width: 960px; margin-left: auto; margin-right: auto; }
+.listanchor { max-width: none; }
+/* v0.19.1 見出し・絞り込み・「注目」は全幅。表まわりだけ幅を絞る */
+.listanchor .listsec:not(.chumoku) > :not(.listhead):not(.lfilters) { max-width: 960px; margin-left: auto; margin-right: auto; }
 
 /* Wikipediaの閲覧数 */
 .pvchart { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 12px 14px 6px; }

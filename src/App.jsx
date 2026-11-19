@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.19.0";
+const VERSION = "v0.19.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1448,11 +1448,15 @@ function PopularBox({ byId, onPick }) {
   const TABS = [["よく見られている", POPULAR.top], ["急上昇", POPULAR.rising]];
   const rows = TABS[tab][1].map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
   const max = Math.max(1, ...rows.map((r) => (tab ? r.ratio : r.v7)));
+  // 集計期間（よく見られている＝直近7日、急上昇＝直近3日）
+  const back = (n) => { const t = new Date(`${POPULAR.until}T00:00:00Z`); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
+  const md = (d) => d.slice(5).replace("-", ".");
+  const span = `${fmtDot(back(tab ? 2 : 6))}〜${md(POPULAR.until)}`;
   return (
     <section className="hbox">
       <div className="hbh">
         <h2 className="hbt">いま注目されている議員</h2>
-        <span className="hbadge">{fmtDot(POPULAR.until)}まで</span>
+        <span className="hbadge">{span}（{tab ? "直近3日" : "7日間"}）</span>
       </div>
       <p className="hbsub">
         {tab ? "直近3日の閲覧数が、その前の30日の平均の何倍になったか" : "直近7日のWikipediaの閲覧数"}
@@ -1809,12 +1813,13 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
         </details>
       </section>
 
-      <section className="sec">
-        <h2>注目</h2>
+      <section className="sec listsec chumoku">
+        <div className="listhead"><h2>注目</h2></div>
         <div className="cards">
           <RankCard title="質疑の発言が多い議員"
             subtitle="質疑での発言数。1回の質疑で質問・再質問を重ねるため、質問に立った回数よりも多くなります"
             rows={topQ} onPick={onPick} render={(r) => num(r.m.questionCount)} />
+          <EcCard active={period.members.filter((m) => m.active)} onPick={onPick} />
           {topA.length > 0 && (
             <RankCard title="答弁が多い議員（政府側）"
               subtitle="大臣・副大臣・政務官などとしての答弁。質疑の比較には含めていません"
@@ -2421,8 +2426,6 @@ export default function App() {
           {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (
             <LiveBox byId={latestById} onPick={openLatestMember} onAll={openLive} />
           )}
-          <EcBox active={period.members.filter((m) => m.active)} period={period} base={baseOf(route)}
-            onPick={openMember} onFind={scrollToList} />
           {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} />}
         </div>
         <div id="list" className="listanchor">
