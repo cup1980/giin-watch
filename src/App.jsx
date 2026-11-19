@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.17.1";
+const VERSION = "v0.18.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1233,7 +1233,6 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
       <div className="ubin">
         <span className="ubl">国会での発言の記録</span>
         <div className="ubr">
-          {pmenu}
           <button type="button" className="ubbtn" aria-label="データの見方" onClick={() => onHelp("data")}>
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M10 9v5M10 6.2v.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             <span>データの見方</span>
@@ -1294,7 +1293,7 @@ const ICON = {
 };
 
 // トップの冒頭（議事堂の画像の上に、キャッチ・検索・データの範囲）
-function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, showLive }) {
+function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, showLive, onFind }) {
   const H = [["all", "すべて"], ["衆", "衆議院"], ["参", "参議院"]];
   return (
     <section className="hero2">
@@ -1323,7 +1322,9 @@ function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, sh
         </div>
         <dl className="h2stats">
           <div><span className="h2si">{ICON.people}</span><span><dt>対象議員</dt><dd>{num(count)}<small>名</small></dd></span></div>
-          <div><span className="h2si">{ICON.doc}</span><span><dt>会議録の集計</dt><dd>{fmtSpan(period)}</dd></span></div>
+          <div><span className="h2si">{ICON.doc}</span><span><dt>会議録の集計</dt><dd>
+            <button type="button" className="h2link" onClick={onFind} title="議員一覧で期間を切り替えられます">{fmtSpan(period)}</button>
+          </dd></span></div>
           {showLive && LIVE && LIVE.latest && (
             <div><span className="h2si">{ICON.cal}</span><span><dt>審議速報</dt><dd>〜{fmtDot(LIVE.latest)}</dd></span></div>
           )}
@@ -1484,9 +1485,29 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
   );
 }
 
+// 期間の切替（横並びのボタン）。isAvail が false の期間は押せない
+const PERIOD_NOTE = "2026年2月の衆議院選挙で顔ぶれが変わったため、期間をまたいだ比較はしていません。数値・順位は選んだ期間の中だけで計算しています。";
+function PeriodTabs({ periods, latest, period, asOf, onPeriod, isAvail }) {
+  return (
+    <div className="ptabs" role="tablist" aria-label="集計期間">
+      {periods.map((p) => {
+        const on = asOf ? p === latest : p === period;
+        const ok = !isAvail || isAvail(p);
+        return (
+          <button key={p.label} type="button" role="tab" aria-selected={on} disabled={!ok} aria-disabled={!ok}
+            className={`ptab ${on ? "on" : ""}`} onClick={() => { if (ok && !on) onPeriod(p); }}>
+            {periodShort(p)}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 /* ───────── 一覧 ───────── *//* ───────── 一覧 ───────── */
 
-function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onReset, onPick }) {
+function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onReset, onPick,
+  periods, latest, asOf, onPeriod, asOfList, onAsOf }) {
   const narrow = useNarrow();
   const [wide, setWide] = useState(false);       // 詳細な列も出す
   const COLS = colsOf(period).filter((c) => wide || !c.extra);
@@ -1525,6 +1546,26 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
       <section className="sec listsec">
         <div className="listhead">
           <h2>議員一覧 <span className="cpill">{num(rows.length)}名</span></h2>
+          <div className="listctl">
+            {periods.length > 1 && (
+              <div className="lcgrp">
+                <span className="lclabel">期間</span>
+                <PeriodTabs periods={periods} latest={latest} period={period} asOf={asOf} onPeriod={onPeriod} />
+                <Info label="期間の説明" text={PERIOD_NOTE} />
+              </div>
+            )}
+            {(asOfList.length > 0 || asOf) && (
+              <div className="lcgrp">
+                <label className="lclabel" htmlFor="rosterSel">議員名簿</label>
+                <select id="rosterSel" className="lcsel" value={asOf || ""} onChange={(e) => onAsOf(e.target.value || null)}>
+                  <option value="">最新{data.meta.rosterAsOf ? `（${fmtDate(data.meta.rosterAsOf)}）` : ""}</option>
+                  {asOfList.map((a) => <option key={a.asOf} value={a.asOf}>{fmtDate(a.asOf)}時点</option>)}
+                  {asOf && !asOfList.some((a) => a.asOf === asOf) && <option value={asOf}>{fmtDate(asOf)}時点</option>}
+                </select>
+                <Info label="議員名簿の説明" text="どの時点の議員名簿で一覧を表示するかを選びます。過去の時点を選ぶと、その時点で在職していた議員と、当時の会派・順位で表示します。" />
+              </div>
+            )}
+          </div>
           {narrow && (
             <label className="qsel">並び順
               <select value={`${sort.key}:${sort.dir}`}
@@ -1733,7 +1774,7 @@ function AllSittings({ m, period, cbase, onCommittee }) {
 }
 
 
-function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList }) {
+function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
   const exGov = period.govSideCount != null ? "（答弁側を除く）" : "";
@@ -1816,6 +1857,19 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           )}
         </div>
 
+        {periods.length > 1 && (() => {
+          const avail = (p) => p.members.some((x) => x.id === m.id);
+          const missing = periods.filter((p) => !avail(p));
+          return (
+            <div className="pperiod">
+              <span className="lclabel">集計期間</span>
+              <PeriodTabs periods={periods} latest={latest} period={period} asOf={asOf} onPeriod={onPeriod} isAvail={avail} />
+              {missing.length > 0
+                ? <span className="ppmiss">{missing.map(periodShort).join("・")}は在職していないため選べません</span>
+                : <span className="ppnote">数値・順位は選んだ期間の中で計算しています</span>}
+            </div>
+          );
+        })()}
         {m.govSide ? (
           <p className="psum">
             {periodShort(period)}は政府の役職（大臣・副大臣・政務官など）として<b>答弁{num(m.answerCount)}件</b>。
@@ -2196,15 +2250,15 @@ export default function App() {
     {!loading && !sel && route.cmt == null && !route.live && (
       <HomeHero count={period.members.length} dq={dq} onSearch={setDq}
         filters={filters} setFilters={setFilters} groups={groups}
-        period={period} showLive={!route.per && !route.asOf} />
+        period={period} showLive={!route.per && !route.asOf} onFind={scrollToList} />
     )}
     <div className="wrap">
       {route.asOf && (
         <div className="archbanner">
           <svg className="abicon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          <b className="abt">{fmtJDate(route.asOf)}時点のアーカイブ</b>
+          <b className="abt">{fmtJDate(route.asOf)}時点の議員名簿で表示中</b>
           <span className="abd">議員・会派・順位は当時の記録です。</span>
-          <button onClick={() => setAsOf(null)}>最新版に戻る</button>
+          <button onClick={() => setAsOf(null)}>最新の名簿に戻る</button>
         </div>
       )}
 
@@ -2240,7 +2294,8 @@ export default function App() {
         <div id="list" className="listanchor">
           <ListView period={period} meta={shown.meta} base={baseOf(route)}
             rows={rows} sort={sort} toggle={toggle} setSort={setSort} groups={groups}
-            filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onReset={resetFilters} onPick={openMember} />
+            filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onReset={resetFilters} onPick={openMember}
+            periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} asOfList={asOfList} onAsOf={setAsOf} />
         </div>
         <p className="databar">
           {ICON.doc}
@@ -2250,7 +2305,8 @@ export default function App() {
       ) : (
         <DetailView m={sel} period={period} archived={!!route.asOf} onPick={openMember}
           onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}
-          cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={goList} />
+          cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={goList}
+          periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} />
       )}
 
       <footer className="foot">
