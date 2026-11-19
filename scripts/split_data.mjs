@@ -169,6 +169,19 @@ if (existsSync(WEBTV)) {
   }
 }
 
+// 急上昇の議員に、同じ時期（集計の最終日の6日前〜）の国会での質疑・答弁を添える（審議中継の速報から）
+if (data.popular && data.live) {
+  const from = new Date(new Date(data.popular.until).getTime() - 6 * 864e5).toISOString().slice(0, 10);
+  for (const r of data.popular.rising) {
+    const ev = [];
+    for (const m of data.live.meetings) {
+      if (m.date < from) continue;
+      for (const q of m.people) if (q.id === r.id && (q.kind === "question" || q.kind === "answer")) ev.push({ date: m.date, house: m.house, meeting: m.name, kind: q.kind });
+    }
+    if (ev.length) r.events = ev.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2);
+  }
+}
+
 mkdirSync("src/data/gen", { recursive: true });
 const core = JSON.stringify(data);
 writeFileSync("src/data/gen/core.json", core);

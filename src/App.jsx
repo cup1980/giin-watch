@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.19.3";
+const VERSION = "v0.20.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1442,6 +1442,14 @@ function EcBox({ active, period, base, onPick, onFind }) {
 const POPULAR = data.popular || null;
 const PV_NOTE = "Wikipedia日本語版の記事の閲覧数（Wikimediaの公開統計、ボットを除く）による、関心の大きさの目安です。人気や評価を示すものではありません。";
 
+// Googleニュースの検索（議員名＋期間）。当サイトはニュースを取得・転載せず、検索結果を新しいタブで開くだけ
+const newsUrl = (name, from, until) => {
+  const next = new Date(`${until}T00:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);   // before: は終わりを含まない
+  const q = `"${name.replace(/\s/g, "")}" after:${from} before:${next.toISOString().slice(0, 10)}`;
+  return `https://news.google.com/search?${new URLSearchParams({ q, hl: "ja", gl: "JP", ceid: "JP:ja" })}`;
+};
+const shortMD = (d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+
 function PopularBox({ byId, onPick }) {
   const [tab, setTab] = useState(0);
   if (!POPULAR) return null;
@@ -1452,6 +1460,7 @@ function PopularBox({ byId, onPick }) {
   const back = (n) => { const t = new Date(`${POPULAR.until}T00:00:00Z`); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
   const md = (d) => d.slice(5).replace("-", ".");
   const span = `${fmtDot(back(tab ? 2 : 6))}〜${md(POPULAR.until)}`;
+  const span0 = (n) => back(n);   // ニュース検索の開始日（急上昇＝直近3日）
   return (
     <section className="hbox">
       <div className="hbh">
@@ -1481,19 +1490,29 @@ function PopularBox({ byId, onPick }) {
                     <span className="ecv">{tab ? <><b>{r.ratio}</b> 倍</> : <><b>{num(r.v7)}</b> 回</>}</span>
                   </span>
                   <span className="ecbar"><span style={{ width: `${((tab ? r.ratio : r.v7) / max) * 100}%` }} /></span>
+                  {tab === 1 && r.events && (
+                    <span className="pvev">国会：{r.events.map((e) => `${shortMD(e.date)} ${e.meeting}で${e.kind === "answer" ? "答弁" : "質疑"}`).join("、")}</span>
+                  )}
                 </span>
               </a>
+              {tab === 1 && (
+                <a className="newsbtn" href={newsUrl(r.m.name, span0(2), POPULAR.until)} target="_blank" rel="noreferrer"
+                  title={`${r.m.name}の、この期間のニュースをGoogleニュースで探す（新しいタブ）`}>ニュース ↗</a>
+              )}
             </li>
           ))}
         </ol>
       )}
-      <p className="hnote">※ Wikipediaの閲覧数による目安で、人気や評価ではありません。</p>
+      <p className="hnote">
+        ※ Wikipediaの閲覧数による目安で、人気や評価ではありません。
+        {tab === 1 && "「ニュース」はGoogleニュースの検索結果（議員名・同じ期間）を開きます。"}
+      </p>
     </section>
   );
 }
 
 // 議員ページ：日別の閲覧数（棒グラフ）
-function PvSection({ pv }) {
+function PvSection({ pv, name }) {
   const d = pv.d || [];
   const max = Math.max(1, ...d);
   const W = 600, H = 120, bw = W / Math.max(d.length, 1);
@@ -1518,7 +1537,13 @@ function PvSection({ pv }) {
           {max > 0 && <text x={Math.min(Math.max(peak * bw + bw / 2, 30), W - 30)} y="11" fontSize="11" fill="var(--muted)" textAnchor="middle">最大 {num(max)}</text>}
         </svg>
       </div>
-      <p className="note readblock">{PV_NOTE}</p>
+      <p className="note readblock">
+        {PV_NOTE}
+        閲覧数が増えた時期の出来事は、
+        <a href={newsUrl(name, (() => { const t = new Date(`${pv.until}T00:00:00Z`); t.setUTCDate(t.getUTCDate() - 6); return t.toISOString().slice(0, 10); })(), pv.until)}
+          target="_blank" rel="noreferrer">直近7日のニュース（Googleニュース）↗</a>
+        で探せます。
+      </p>
     </section>
   );
 }
@@ -2159,7 +2184,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       )}
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
-      {pr && pr.pv && <PvSection pv={pr.pv} />}
+      {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} />}
     </div>
   );
 }

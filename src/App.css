@@ -1012,3 +1012,11 @@ td.qcell { width: auto; min-width: 250px; }
   mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
 .ecl.pscroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* v0.20.0 急上昇：国会での動きと、ニュース検索へのリンク */
+.ecl.pscroll li { display: flex; align-items: center; gap: 10px; }
+.ecl.pscroll li > a:first-child { flex: 1; min-width: 0; }
+.pvev { display: block; font-size: 11.5px; color: #4a4a54; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ecl.pscroll li > a.newsbtn { display: inline-block; flex: none; font-size: 11.5px; font-weight: 600; color: var(--accent); border: 1px solid #cfe3e0; background: #f3f9f8;
+  border-radius: 999px; padding: 3px 10px; text-decoration: none; white-space: nowrap; }
+.ecl.pscroll li > a.newsbtn:hover { border-color: var(--accent); }
+
