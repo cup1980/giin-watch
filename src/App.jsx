@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.20.1";
+const VERSION = "v0.20.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -2346,12 +2346,31 @@ export default function App() {
   const openLatestMember = (m) => go({ ...EMPTY_ROUTE, id: m.id });   // 速報から開く議員は最新の期間で
   const openLive = () => go({ ...EMPTY_ROUTE, live: true });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
-  const setAsOf = (asOf) => { setFilters((f) => ({ ...f, group: "all" })); go({ asOf, per: null, id: route.id }); };
+  // 期間・名簿の時点を切り替えても、画面上の位置を保つ。
+  // 切り替え前に「議員一覧（議員ページではプロフィールの枠）」の画面上の位置を覚え、
+  // 描き直し（時点の読み込み待ちを含む）の後に同じ位置へ戻す。上の部分の高さが変わってもずれない
+  const keepRef = useRef(null);
+  const keepAnchor = () => {
+    const sel = document.getElementById("list") ? "#list" : document.querySelector(".pcard") ? ".pcard" : null;
+    if (!sel) return;
+    const el = document.querySelector(sel);
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight && el.getBoundingClientRect().bottom > 0) keepRef.current = { sel, top };
+  };
+  const setAsOf = (asOf) => { keepAnchor(); setFilters((f) => ({ ...f, group: "all" })); go({ asOf, per: null, id: route.id }); };
   // 期間の切替は別URLへの移動。議員を開いていればその議員のまま移る
   const goPeriod = (p) => {
+    keepAnchor();
     setFilters((f) => ({ ...f, group: "all" }));
     go({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt });
   };
+  useLayoutEffect(() => {
+    const k = keepRef.current;
+    if (!k || loading) return;
+    keepRef.current = null;
+    const el = document.querySelector(k.sel);
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - k.top);
+  }, [route, loading]);
 
   const groups = useMemo(
     // 会派は人数の多い順。無所属は最後に回す
