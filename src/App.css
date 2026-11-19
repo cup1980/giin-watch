@@ -993,3 +993,16 @@ td.qcell { width: auto; min-width: 250px; }
 .pvchart { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 12px 14px 6px; }
 .pvchart svg { display: block; width: 100%; height: auto; }
 
+/* v0.19.2 トップの2列を同じ幅に。注目の人の行は上下の余白を詰める */
+.homecols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ecl.compact a { padding: 6px 0; gap: 12px; }
+.ecl.compact .ecn { width: 38px; height: 30px; }
+.ecl.compact .ecm { gap: 4px; }
+.ecl.compact .ect b { font-size: 15px; }
+.ecl.compact .ecv b { font-size: 16px; }
+.hbsub b { font-weight: 700; color: var(--ink); }
+@media (max-width: 900px) { .homecols { grid-template-columns: minmax(0, 1fr); } }
+
+/* 一覧の下の「注目」：4枚を2×2に（3列だと1枚だけ次の行に余る） */
+.chumoku .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .chumoku .cards { grid-template-columns: minmax(0, 1fr); } }

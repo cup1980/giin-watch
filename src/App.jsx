@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.19.1";
+const VERSION = "v0.19.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1444,6 +1444,7 @@ const PV_NOTE = "Wikipedia日本語版の記事の閲覧数（Wikimediaの公開
 
 function PopularBox({ byId, onPick }) {
   const [tab, setTab] = useState(0);
+  const [all, setAll] = useState(false);   // 初めは5位まで。押すと10位まで
   if (!POPULAR) return null;
   const TABS = [["よく見られている", POPULAR.top], ["急上昇", POPULAR.rising]];
   const rows = TABS[tab][1].map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
@@ -1456,10 +1457,10 @@ function PopularBox({ byId, onPick }) {
     <section className="hbox">
       <div className="hbh">
         <h2 className="hbt">いま注目されている議員</h2>
-        <span className="hbadge">{span}（{tab ? "直近3日" : "7日間"}）</span>
       </div>
       <p className="hbsub">
-        {tab ? "直近3日の閲覧数が、その前の30日の平均の何倍になったか" : "直近7日のWikipediaの閲覧数"}
+        <b>{span}</b>（{tab ? "直近3日" : "7日間"}）の
+        {tab ? "Wikipediaの閲覧数が、その前の30日の平均の何倍になったか" : "Wikipediaの閲覧数"}
         <Info text={PV_NOTE} />
       </p>
       <div className="ectabs" role="tablist" aria-label="並べ方">
@@ -1470,8 +1471,8 @@ function PopularBox({ byId, onPick }) {
       {rows.length === 0 ? (
         <p className="hnote">今は目立って閲覧数が増えている議員はいません。</p>
       ) : (
-        <ol className="ecl">
-          {rows.map((r, i) => (
+        <ol className="ecl compact">
+          {(all ? rows : rows.slice(0, 5)).map((r, i) => (
             <li key={r.id}>
               <a href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}>
                 <span className="ecn">{String(i + 1).padStart(2, "0")}</span>
@@ -1485,6 +1486,11 @@ function PopularBox({ byId, onPick }) {
             </li>
           ))}
         </ol>
+      )}
+      {rows.length > 5 && (
+        <button type="button" className="hbtn" onClick={() => setAll(!all)}>
+          {all ? "5位までに戻す" : `${rows.length}位まで見る`} <span aria-hidden="true">{all ? "‹" : "›"}</span>
+        </button>
       )}
       <p className="hnote">※ Wikipediaの閲覧数による目安で、人気や評価ではありません。</p>
     </section>
