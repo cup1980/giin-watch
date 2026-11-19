@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.18.1";
+const VERSION = "v0.18.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1581,7 +1581,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
         </div>
         <div className="lfilters" role="group" aria-label="一覧の絞り込み">
           <div className="lfseg" role="group" aria-label="院">
-            {[["all", "衆参"], ["衆", "衆議院"], ["参", "参議院"]].map(([k, l]) => (
+            {[["all", "すべて"], ["衆", "衆議院"], ["参", "参議院"]].map(([k, l]) => (
               <button key={k} type="button" className={filters.house === k ? "on" : ""} aria-pressed={filters.house === k}
                 onClick={() => setFilters({ ...filters, house: k })}>{l}</button>
             ))}
@@ -1624,7 +1624,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
               <button onClick={() => onSearch("")}>解除</button>
             </span>
           )}
-          {(dq || filters.house !== "all" || filters.group !== "all" || (filters.ec && filters.ec !== "all") || !filters.onlyActive) && (
+          {(dq || filters.house !== "all" || filters.group !== "all" || (filters.ec && filters.ec !== "all") || filters.onlyActive) && (
             <button type="button" className="lfreset" onClick={onReset}>条件をすべて解除</button>
           )}
         </div>
@@ -2146,21 +2146,21 @@ export default function App() {
   const [filters, setFilters] = useState({
     group: Q0.get("party") || "all",
     house: ["衆", "参"].includes(Q0.get("house")) ? Q0.get("house") : "all",
-    onlyActive: Q0.get("all") !== "1",
+    onlyActive: Q0.get("active") === "1",
     ec: ["1", "2", "3-4", "5+"].includes(Q0.get("ec")) ? Q0.get("ec") : "all",
   });
   const [sort, setSort] = useState(() => {
     const [key, dir] = (Q0.get("sort") || "").split(":");
     return ALL_COLS.some((c) => c.key === key) && ["asc", "desc"].includes(dir) ? { key, dir } : { key: "questionCount", dir: "desc" };
   });
-  const resetFilters = () => { setDq(""); setFilters({ group: "all", house: "all", onlyActive: true, ec: "all" }); };
+  const resetFilters = () => { setDq(""); setFilters({ group: "all", house: "all", onlyActive: false, ec: "all" }); };
   useEffect(() => {
     if (route.id || route.cmt != null || route.live) return;
     const q = new URLSearchParams();
     if (dq) q.set("q", dq);
     if (filters.house !== "all") q.set("house", filters.house);
     if (filters.group !== "all") q.set("party", filters.group);
-    if (!filters.onlyActive) q.set("all", "1");
+    if (filters.onlyActive) q.set("active", "1");
     if (filters.ec && filters.ec !== "all") q.set("ec", filters.ec);
     if (sort.key !== "questionCount" || sort.dir !== "desc") q.set("sort", `${sort.key}:${sort.dir}`);
     const qs = q.toString();

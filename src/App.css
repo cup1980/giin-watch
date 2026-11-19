@@ -979,7 +979,10 @@ tbody td { padding-top: 10px; padding-bottom: 10px; }
 }
 
 /* 質疑の発言の列：数値の左に横棒（表示中の議員の最大を基準） */
-td.qcell { width: auto; min-width: 310px; }
-.qbarw { display: inline-block; vertical-align: middle; width: 240px; height: 8px; margin-right: 12px; background: #eef1f1; border-radius: 4px; overflow: hidden; }
+td.qcell { width: auto; min-width: 250px; }
+.qbarw { display: inline-block; vertical-align: middle; width: 180px; height: 8px; margin-right: 12px; background: #eef1f1; border-radius: 4px; overflow: hidden; }
 .qbar { display: block; height: 100%; background: linear-gradient(90deg, #3f9c94, #0f766e); border-radius: 4px; }
 @media (max-width: 900px) { .qbarw { width: 90px; } td.qcell { min-width: 150px; } }
+
+/* ── v0.18.2 PCでは議員一覧の幅を絞って、情報をまとめて見せる ── */
+.listanchor { max-width: 960px; margin-left: auto; margin-right: auto; }
