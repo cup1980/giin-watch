@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.20.0";
+const VERSION = "v0.20.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1497,7 +1497,12 @@ function PopularBox({ byId, onPick }) {
               </a>
               {tab === 1 && (
                 <a className="newsbtn" href={newsUrl(r.m.name, span0(2), POPULAR.until)} target="_blank" rel="noreferrer"
-                  title={`${r.m.name}の、この期間のニュースをGoogleニュースで探す（新しいタブ）`}>ニュース ↗</a>
+                  title={`${r.m.name}の、この期間のニュースを探す（Googleニュース・新しいタブ）`}
+                  aria-label={`${r.m.name}の、この期間のニュースを探す（Googleニュース・新しいタブ）`}>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                    <circle cx="7" cy="7" r="4.5" /><path d="M10.4 10.4 14 14" />
+                  </svg>
+                </a>
               )}
             </li>
           ))}
@@ -1505,7 +1510,7 @@ function PopularBox({ byId, onPick }) {
       )}
       <p className="hnote">
         ※ Wikipediaの閲覧数による目安で、人気や評価ではありません。
-        {tab === 1 && "「ニュース」はGoogleニュースの検索結果（議員名・同じ期間）を開きます。"}
+        {tab === 1 && "右端の虫めがねで、同じ期間のニュースをGoogleニュースで探せます。"}
       </p>
     </section>
   );
