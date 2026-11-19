@@ -40,6 +40,7 @@ const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUn
 const LATEST = data.periods[0];
 // 審議中継（速報）。split_data.mjs が core.json と public/live/ に書き出したものを使う
 const LIVE = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).live || null) : null;
+const POPULAR = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).popular || null) : null;
 const KIND = { question: "質疑", answer: "答弁", explain: "法案の説明" };
 const memberLive = (id) => (existsSync(`public/live/${id}.json`) ? JSON.parse(readFileSync(`public/live/${id}.json`, "utf8")) : []);
 let comCount = 0;              // 会議ページの数（全期間）
@@ -339,6 +340,7 @@ function topHtml() {
     ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
     ${mode === "latest" ? archiveLinks() : ""}
     ${(period.committees || []).length && mode !== "archive" ? `<p><a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}
+    ${mode === "latest" && POPULAR && POPULAR.top.length ? `<h2>いま注目されている議員（Wikipediaの閲覧数、${esc(POPULAR.until)}まで7日間）</h2><ol>${POPULAR.top.map((r) => { const m = LATEST.members.find((x) => x.id === r.id); return m ? `<li><a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}）${fmt(r.v7)}回</li>` : ""; }).join("")}</ol><p>Wikipedia日本語版の閲覧数による関心の目安で、人気や評価を示すものではありません。</p>` : ""}
     ${mode === "latest" && LIVE && LIVE.meetings.length ? `<h2>最近の国会の質疑（速報）</h2>${liveListHtml(LIVE.meetings, 2)}<p>${LIVE_NOTE}<a href="/shingi/">直近1か月分を見る</a></p>` : ""}
     ${PAST.length ? `<p>期間：${data.periods.map((p) => `<a href="${urlIn(p, "/")}">${esc(periodName(p))}${p === LATEST ? "（最新）" : ""}</a>`).join("／")}</p>` : ""}
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}／データ収集日 ${esc((period.collectedAt || "").slice(0, 10))}</p>

@@ -1,0 +1,52 @@
+name: pageviews
+
+# 議員のWikipedia日本語版記事の閲覧数（直近60日・日別）を取得し、src/data/pageviews.json を更新する。
+# 「いま注目されている議員」「急上昇」と、議員ページの閲覧数グラフに使う。
+# 前提: wiki-profile が済んでいること（記事名は src/data/profiles.json から取る）。
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+  schedule:
+    - cron: "13 0 * * *"   # 毎日 9:13（JST）。Wikimediaの集計は前日分まで確定している
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch pageviews
+        run: python pipeline/stage7_pageviews.py
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'schedule' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/pageviews.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: wikipedia pageviews"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done

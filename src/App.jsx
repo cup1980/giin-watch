@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.18.2";
+const VERSION = "v0.19.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1437,6 +1437,87 @@ function EcBox({ active, period, base, onPick, onFind }) {
   );
 }
 
+// ───────── Wikipediaの閲覧数 ─────────
+// 世の中の関心の大きさの目安（人気や評価ではない）。Wikimedia Pageviews API（ボットを除く閲覧）
+const POPULAR = data.popular || null;
+const PV_NOTE = "Wikipedia日本語版の記事の閲覧数（Wikimediaの公開統計、ボットを除く）による、関心の大きさの目安です。人気や評価を示すものではありません。";
+
+function PopularBox({ byId, onPick }) {
+  const [tab, setTab] = useState(0);
+  if (!POPULAR) return null;
+  const TABS = [["よく見られている", POPULAR.top], ["急上昇", POPULAR.rising]];
+  const rows = TABS[tab][1].map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
+  const max = Math.max(1, ...rows.map((r) => (tab ? r.ratio : r.v7)));
+  return (
+    <section className="hbox">
+      <div className="hbh">
+        <h2 className="hbt">いま注目されている議員</h2>
+        <span className="hbadge">{fmtDot(POPULAR.until)}まで</span>
+      </div>
+      <p className="hbsub">
+        {tab ? "直近3日の閲覧数が、その前の30日の平均の何倍になったか" : "直近7日のWikipediaの閲覧数"}
+        <Info text={PV_NOTE} />
+      </p>
+      <div className="ectabs" role="tablist" aria-label="並べ方">
+        {TABS.map(([l], i) => (
+          <button key={l} type="button" role="tab" aria-selected={tab === i} className={tab === i ? "on" : ""} onClick={() => setTab(i)}>{l}</button>
+        ))}
+      </div>
+      {rows.length === 0 ? (
+        <p className="hnote">今は目立って閲覧数が増えている議員はいません。</p>
+      ) : (
+        <ol className="ecl">
+          {rows.map((r, i) => (
+            <li key={r.id}>
+              <a href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}>
+                <span className="ecn">{String(i + 1).padStart(2, "0")}</span>
+                <span className="ecm">
+                  <span className="ect"><b>{r.m.name}</b><PartyChip g={partyOf(r.m)} />
+                    <span className="ecv">{tab ? <><b>{r.ratio}</b> 倍</> : <><b>{num(r.v7)}</b> 回</>}</span>
+                  </span>
+                  <span className="ecbar"><span style={{ width: `${((tab ? r.ratio : r.v7) / max) * 100}%` }} /></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p className="hnote">※ Wikipediaの閲覧数による目安で、人気や評価ではありません。</p>
+    </section>
+  );
+}
+
+// 議員ページ：日別の閲覧数（棒グラフ）
+function PvSection({ pv }) {
+  const d = pv.d || [];
+  const max = Math.max(1, ...d);
+  const W = 600, H = 120, bw = W / Math.max(d.length, 1);
+  const v7 = d.slice(-7).reduce((a, b) => a + b, 0);
+  const date = (i) => {
+    const t = new Date(`${pv.from}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + i);
+    return `${t.getUTCMonth() + 1}/${t.getUTCDate()}`;
+  };
+  const peak = d.indexOf(max);
+  return (
+    <section className="sec" id="sec-pv">
+      <h2>Wikipediaの閲覧数</h2>
+      <p className="lead readblock">直近7日で<b>{num(v7)}回</b>閲覧されています（{fmtDate(pv.from)}〜{fmtDate(pv.until)}の日別）。</p>
+      <div className="pvchart">
+        <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label="日別の閲覧数">
+          {d.map((v, i) => (
+            <rect key={i} x={i * bw + 1} y={H - (v / max) * H} width={Math.max(bw - 2, 1)} height={(v / max) * H}
+              fill={i >= d.length - 7 ? "var(--accent)" : "#b9d6d3"}><title>{date(i)}：{num(v)}回</title></rect>
+          ))}
+          <text x="0" y={H + 14} fontSize="11" fill="var(--muted)">{date(0)}</text>
+          <text x={W} y={H + 14} fontSize="11" fill="var(--muted)" textAnchor="end">{date(d.length - 1)}</text>
+          {max > 0 && <text x={Math.min(Math.max(peak * bw + bw / 2, 30), W - 30)} y="11" fontSize="11" fill="var(--muted)" textAnchor="middle">最大 {num(max)}</text>}
+        </svg>
+      </div>
+      <p className="note readblock">{PV_NOTE}</p>
+    </section>
+  );
+}
+
 // 「データの見方」「このサイトについて」
 function HelpDialog({ tab, setTab, rosterAsOf }) {
   const ref = useRef(null);
@@ -1846,6 +1927,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     { id: "sec-live", label: "最近の質疑・答弁", show: hasLive },
     { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
     { id: "sec-career", label: "経歴・選挙歴", show: hasCareer },
+    { id: "sec-pv", label: "閲覧数", show: !!(pr && pr.pv) },
   ].filter((x) => x.show);
   const peerMax = Math.max(...peers.map((x) => x.questionCount), 1);
   const houseFull = `${m.house}議院`;
@@ -2071,6 +2153,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       )}
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
+      {pr && pr.pv && <PvSection pv={pr.pv} />}
     </div>
   );
 }
@@ -2340,6 +2423,7 @@ export default function App() {
           )}
           <EcBox active={period.members.filter((m) => m.active)} period={period} base={baseOf(route)}
             onPick={openMember} onFind={scrollToList} />
+          {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} />}
         </div>
         <div id="list" className="listanchor">
           <ListView period={period} meta={shown.meta} base={baseOf(route)}

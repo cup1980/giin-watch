@@ -7,6 +7,8 @@
 //   public/kaigi-data/{期間ラベル}/{会議ID}.json    … 会議（委員会等）ごとの詳細。会議ページを開いたときだけ読み込む
 //   public/live/{議員ID}.json                 … 審議中継（速報）での、その議員の質疑・答弁の一覧。議員詳細で読み込む
 //   core.json の live                         … 直近31日分の審議中継（速報）。トップと /shingi/ で使う
+//   core.json の popular                      … Wikipediaの閲覧数による「よく見られている」「急上昇」（src/data/pageviews.json がある場合）
+//                                              議員ごとの日別閲覧数は public/profiles/{議員ID}.json の pv に入れる
 //
 // 目的: 抜粋（1件400字×全議員）がJSの9割を占め、初回表示が約10MBになっていたため。
 // どちらも生成物なのでコミットしない（.gitignore 済み）。元データは site_data.json のまま。
@@ -89,10 +91,31 @@ for (const p of data.periods) {
 // 経歴・選挙歴（pipeline/stage5_wiki_profile.py の出力）。議員ごとに分け、有無を一覧側に印す
 rmSync("public/profiles", { recursive: true, force: true });
 let profFiles = 0;
+// Wikipediaの閲覧数（pipeline/stage7_pageviews.py の出力）
+const PV = existsSync("src/data/pageviews.json") ? JSON.parse(readFileSync("src/data/pageviews.json", "utf8")) : null;
+if (PV) {
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const ids = new Set(data.periods[0].members.map((m) => m.id));   // 現職のみ
+  const rows = Object.entries(PV.members).filter(([id]) => ids.has(id)).map(([id, d]) => {
+    const v7 = sum(d.slice(-7));
+    const v3 = sum(d.slice(-3));
+    const base = d.length > 33 ? sum(d.slice(-33, -3)) / 30 : null;   // 直前30日の1日平均
+    return { id, v7, v3, base };
+  });
+  const top = [...rows].sort((a, b) => b.v7 - a.v7).slice(0, 10).map(({ id, v7 }) => ({ id, v7 }));
+  // 急上昇：直近3日の1日平均が、直前30日の平均の何倍か。少ない閲覧数の揺れを拾わないよう下限を設ける
+  const rising = rows.filter((r) => r.base != null && r.v3 >= 600)
+    .map((r) => ({ id: r.id, v3: r.v3, ratio: Math.round(((r.v3 / 3) / Math.max(r.base, 30)) * 10) / 10 }))
+    .filter((r) => r.ratio >= 1.5).sort((a, b) => b.ratio - a.ratio).slice(0, 10);
+  data.popular = { from: PV.meta.from, until: PV.meta.until, top, rising };
+}
+
 if (existsSync("src/data/profiles.json")) {
   const prof = JSON.parse(readFileSync("src/data/profiles.json", "utf8"));
   mkdirSync("public/profiles", { recursive: true });
-  for (const [id, pr] of Object.entries(prof.members || {})) {
+  for (const [id, pr0] of Object.entries(prof.members || {})) {
+    const pv = PV && PV.members[id];
+    const pr = pv ? { ...pr0, pv: { from: PV.meta.from, until: PV.meta.until, d: pv } } : pr0;
     writeFileSync(`public/profiles/${id}.json`, JSON.stringify(pr));
     profFiles++;
   }

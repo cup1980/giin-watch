@@ -202,3 +202,10 @@
   - 静的ページ：`/shingi/`、トップと議員ページにも速報の一覧
   - 既知の限界：衆で法案の趣旨説明だけの日は、提出者が「質疑」に見える（答弁者一覧が無いため判別できない）
   - `webtv.yml` に毎日の実行（平日・土曜 22:37 JST、直近7日分）を追加した版を `Claude outputs/` に置いた
+
+### 9-7. v0.19.0 Wikipediaの閲覧数（2026-11-19）
+- `pipeline/stage7_pageviews.py`（新規）：Wikimedia Pageviews API（ja.wikipedia、agent=user）で全議員の記事の直近60日の日別閲覧数 → `src/data/pageviews.json`。記事名は `profiles.json` の `wiki.title`
+- `pageviews.yml`（`.github/workflows/` へ）：毎日 9:13 JST に取得・コミット
+- `split_data.mjs`：core に `popular`（直近7日の上位10名、急上昇＝直近3日平均÷直前30日平均。直近3日で600回以上・1.5倍以上の上位10名）。議員ごとの日別は `public/profiles/{id}.json` の `pv`
+- 画面：トップに「いま注目されている議員」（よく見られている／急上昇のタブ）、議員ページ末尾に「Wikipediaの閲覧数」（60日の棒グラフ、直近7日を強調）。人気や評価ではなく関心の目安である旨を明記。静的トップにも上位10名
+- 参議院へのリンクの連絡はしない（利用者の判断）

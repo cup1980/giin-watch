@@ -986,3 +986,8 @@ td.qcell { width: auto; min-width: 250px; }
 
 /* ── v0.18.2 PCでは議員一覧の幅を絞って、情報をまとめて見せる ── */
 .listanchor { max-width: 960px; margin-left: auto; margin-right: auto; }
+
+/* Wikipediaの閲覧数 */
+.pvchart { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 12px 14px 6px; }
+.pvchart svg { display: block; width: 100%; height: auto; }
+
