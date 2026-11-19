@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.19.2";
+const VERSION = "v0.19.3";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1444,7 +1444,6 @@ const PV_NOTE = "Wikipedia日本語版の記事の閲覧数（Wikimediaの公開
 
 function PopularBox({ byId, onPick }) {
   const [tab, setTab] = useState(0);
-  const [all, setAll] = useState(false);   // 初めは5位まで。押すと10位まで
   if (!POPULAR) return null;
   const TABS = [["よく見られている", POPULAR.top], ["急上昇", POPULAR.rising]];
   const rows = TABS[tab][1].map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
@@ -1471,8 +1470,9 @@ function PopularBox({ byId, onPick }) {
       {rows.length === 0 ? (
         <p className="hnote">今は目立って閲覧数が増えている議員はいません。</p>
       ) : (
-        <ol className="ecl compact">
-          {(all ? rows : rows.slice(0, 5)).map((r, i) => (
+        // 5位までの高さで、6位以降は枠の中でスクロール。タブを替えたら先頭に戻る（key）
+        <ol key={tab} className="ecl compact pscroll" tabIndex={0} aria-label={`${TABS[tab][0]}の上位${rows.length}名`}>
+          {rows.map((r, i) => (
             <li key={r.id}>
               <a href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}>
                 <span className="ecn">{String(i + 1).padStart(2, "0")}</span>
@@ -1486,11 +1486,6 @@ function PopularBox({ byId, onPick }) {
             </li>
           ))}
         </ol>
-      )}
-      {rows.length > 5 && (
-        <button type="button" className="hbtn" onClick={() => setAll(!all)}>
-          {all ? "5位までに戻す" : `${rows.length}位まで見る`} <span aria-hidden="true">{all ? "‹" : "›"}</span>
-        </button>
       )}
       <p className="hnote">※ Wikipediaの閲覧数による目安で、人気や評価ではありません。</p>
     </section>
