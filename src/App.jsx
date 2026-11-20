@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.21.0";
+const VERSION = "v0.21.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1847,8 +1847,25 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
         </details>
       </section>
 
-      <section className="sec listsec chumoku">
-        <div className="listhead"><h2>注目</h2></div>
+    </>
+  );
+}
+
+// トップの「注目の議員」（質疑・当選回数別・答弁・議事進行の上位）
+function ChumokuSection({ period, onPick, listHref, onList }) {
+  const active = period.members.filter((m) => m.active);
+  const topA = active.filter((m) => m.answerCount > 0)
+    .sort((a, b) => b.answerCount - a.answerCount).slice(0, 5)
+    .map((m) => ({ m, v: m.answerCount }));
+  const topQ = [...active].sort((a, b) => b.questionCount - a.questionCount).slice(0, 5)
+    .map((m) => ({ m, v: m.questionCount }));
+  const topChair = active.filter((m) => m.procedureCount > 0)
+    .sort((a, b) => b.procedureCount - a.procedureCount).slice(0, 5)
+    .map((m) => ({ m, v: m.procedureCount }));
+  return (
+    <>
+      <section className="sec listsec chumoku homechumoku">
+        <div className="listhead"><h2 className="hbt">注目の議員</h2></div>
         <div className="cards">
           <RankCard title="質疑の発言が多い議員"
             subtitle="質疑での発言数。1回の質疑で質問・再質問を重ねるため、質問に立った回数よりも多くなります"
@@ -1866,6 +1883,9 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
           )}
         </div>
       </section>
+      <div className="homecta">
+        <a href={listHref} className="hbtn" onClick={(e) => { e.preventDefault(); onList(); }}>議員一覧を見る（{num(period.members.length)}名） <span aria-hidden="true">›</span></a>
+      </div>
     </>
   );
 }
@@ -2507,9 +2527,7 @@ export default function App() {
           )}
           {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} />}
         </div>
-        <div className="homecta">
-          <a href={listHref} className="hbtn" onClick={(e) => { e.preventDefault(); goList(); }}>議員一覧を見る（{num(period.members.length)}名） <span aria-hidden="true">›</span></a>
-        </div>
+        <ChumokuSection period={period} onPick={openMember} listHref={listHref} onList={goList} />
         <p className="databar">
           {ICON.doc}
           <span><b>データについて：</b>国会会議録検索システム（国立国会図書館）の会議録を基に集計しています。審議速報は、衆議院・参議院のインターネット審議中継の発言者一覧に基づきます。</span>

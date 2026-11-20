@@ -1038,3 +1038,11 @@ td.qcell { width: auto; min-width: 250px; }
 .listanchor .listsec:not(.chumoku) > .lpsearch:not(.listhead):not(.lfilters) { max-width: 620px; margin-left: 0; margin-right: 0; }
 .listpage { padding-top: 0; }
 .listpage > .listsec { margin-top: 4px; }
+
+/* ── v0.21.1 ── */
+/* 議員一覧のページでは表を高くし、20人ほど見えるように（1行 約65px） */
+.listpage .tscroll { max-height: 1360px; }
+/* トップの注目の議員 */
+.homechumoku { margin-top: 8px; }
+.homechumoku .listhead { margin-bottom: 12px; }
+.homechumoku + .homecta { margin-top: 18px; }
