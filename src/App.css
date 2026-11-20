@@ -1046,3 +1046,6 @@ td.qcell { width: auto; min-width: 250px; }
 .homechumoku { margin-top: 8px; }
 .homechumoku .listhead { margin-bottom: 12px; }
 .homechumoku + .homecta { margin-top: 18px; }
+
+.homechumoku .listhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.hcsub { font-size: 12.5px; color: #4a4a54; }

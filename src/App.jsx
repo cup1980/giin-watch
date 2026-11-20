@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.21.1";
+const VERSION = "v0.21.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1851,7 +1851,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
   );
 }
 
-// トップの「注目の議員」（質疑・当選回数別・答弁・議事進行の上位）
+// トップの「発言数で見る議員」（質疑・当選回数別・答弁・議事進行の上位）
 function ChumokuSection({ period, onPick, listHref, onList }) {
   const active = period.members.filter((m) => m.active);
   const topA = active.filter((m) => m.answerCount > 0)
@@ -1865,7 +1865,7 @@ function ChumokuSection({ period, onPick, listHref, onList }) {
   return (
     <>
       <section className="sec listsec chumoku homechumoku">
-        <div className="listhead"><h2 className="hbt">注目の議員</h2></div>
+        <div className="listhead"><h2 className="hbt">発言数で見る議員</h2><span className="hcsub">{fmtSpan(period)}の会議録から集計</span></div>
         <div className="cards">
           <RankCard title="質疑の発言が多い議員"
             subtitle="質疑での発言数。1回の質疑で質問・再質問を重ねるため、質問に立った回数よりも多くなります"
