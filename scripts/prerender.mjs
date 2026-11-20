@@ -369,6 +369,16 @@ function emit(outDir) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/index.html`, top);
   if (mode !== "archive") urls.push(`${ORIGIN}${base}/`);   // アーカイブはサイトマップに載せない
+  // 議員一覧（/giin/）。中身はトップと同じ議員の一覧
+  const listTitle = `国会議員一覧${asOfNote}｜質疑の発言数・当選回数・会派 | 国会ウォッチ`;
+  const listDesc = `国会議員${period.members.length}名の一覧。質疑の発言数を、当選回数が同じ議員どうし・同じ会派の議員どうしで比べられます。`;
+  const lst = tpl
+    .replace("</head>", `${metaBlock({ title: listTitle, desc: listDesc, path: `${base}/giin/`, type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${topHtml()}</div>`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(listTitle)}</title>`);
+  mkdirSync(`${outDir}/giin`, { recursive: true });
+  writeFileSync(`${outDir}/giin/index.html`, lst);
+  if (mode !== "archive") urls.push(`${ORIGIN}${base}/giin/`);
 
   let n = 0;
   for (const m of period.members) {

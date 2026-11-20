@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.20.3";
+const VERSION = "v0.21.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -107,20 +107,21 @@ function sittingsOf(m) {
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/kaigi)(?:/([^/]+))?|(/shingi))?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi))?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
-    cmt: mt[4] ? (mt[5] ? decodeURIComponent(mt[5]) : "") : null,   // ""＝会議の一覧
-    live: !!mt[6],
+    list: !!mt[4],                                                    // /giin/ ＝議員一覧
+    cmt: mt[5] ? (mt[6] ? decodeURIComponent(mt[6]) : "") : null,   // ""＝会議の一覧
+    live: !!mt[7],
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -326,11 +327,11 @@ function useExcerpts(m, period, archived) {
   const [ex, setEx] = useState(null);
   useEffect(() => {
     if (archived || !m.hasExcerpts) { setEx({}); return; }
-    setEx(null);
+    setEx((prev) => (prev && prev.__id === m.id ? prev : null));
     let alive = true;
     fetch(`/excerpts/${period.label}/${encodeURIComponent(m.id)}.json`)
       .then((r) => (r.ok ? r.json() : {}))
-      .then((d) => { if (alive) setEx(d || {}); })
+      .then((d) => { if (alive) setEx({ ...(d || {}), __id: m.id }); })
       .catch(() => { if (alive) setEx({}); });
     return () => { alive = false; };
   }, [m.id, m.hasExcerpts, period.label, archived]);
@@ -1189,7 +1190,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
     return () => document.removeEventListener("click", onDoc);
   }, []);
   const [mopen, setMopen] = useState(false);
-  const on = route.live ? "live" : route.cmt != null ? "cmt" : route.id ? "find" : "home";
+  const on = route.live ? "live" : route.cmt != null ? "cmt" : route.id || route.list ? "find" : "home";
   const cur = route.asOf ? `${periodShort(period)}・${fmtDate(route.asOf)}時点` : periodShort(period);
   const nav = (fn) => (e) => { e.preventDefault(); setMopen(false); fn(); };
   const pmenu = !route.live && (
@@ -1263,7 +1264,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
         <div id="gmenu" className={`gmenu ${mopen ? "open" : ""}`}>
         <nav className="gnav" aria-label="サイト内">
           <a href="/" className={on === "home" ? "on" : ""} onClick={nav(onHome)}>ホーム</a>
-          <a href={`${listHref}#list`} className={on === "find" ? "on" : ""} onClick={nav(onFind)}>議員を探す</a>
+          <a href={listHref} className={on === "find" ? "on" : ""} onClick={nav(onFind)}>議員一覧</a>
           {hasCommittees && <a href={`${cbase}/kaigi/`} className={on === "cmt" ? "on" : ""} onClick={nav(onCommittees)}>委員会・会議</a>}
           {LIVE && <a href="/shingi/" className={on === "live" ? "on" : ""} onClick={nav(onLive)}>審議速報</a>}
         </nav>
@@ -1340,9 +1341,9 @@ function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, sh
 }
 
 // 探し方の入口
-function HomeEntries({ onFind, onCommittees, onLive, hasCommittees, cbase }) {
+function HomeEntries({ onFind, onCommittees, onLive, hasCommittees, cbase, listHref }) {
   const items = [
-    { t: "議員を探す", d: "会派・当選回数・質疑の発言数で比べる", href: "#list", on: onFind, icon: ICON.person },
+    { t: "議員を探す", d: "会派・当選回数・質疑の発言数で比べる", href: listHref, on: onFind, icon: ICON.person },
     hasCommittees && { t: "委員会から探す", d: "衆議院・参議院の会議ごとの質疑者", href: `${cbase}/kaigi/`, on: onCommittees, icon: ICON.layers },
     LIVE && { t: "最近の質疑を見る", d: "審議中継の速報", href: "/shingi/", on: onLive, icon: ICON.signal },
   ].filter(Boolean);
@@ -1623,7 +1624,7 @@ function PeriodTabs({ periods, latest, period, asOf, onPeriod, isAvail }) {
 /* ───────── 一覧 ───────── *//* ───────── 一覧 ───────── */
 
 function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onReset, onPick,
-  periods, latest, asOf, onPeriod, asOfList, onAsOf }) {
+  periods, latest, asOf, onPeriod, asOfList, onAsOf, asPage, searchBox }) {
   const narrow = useNarrow();
   const [wide, setWide] = useState(false);       // 詳細な列も出す
   const COLS = colsOf(period).filter((c) => !c.merged && (wide || !c.extra));
@@ -1662,7 +1663,8 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
     <>
       <section className="sec listsec">
         <div className="listhead">
-          <h2>議員一覧 <span className="cpill">{num(rows.length)}名</span></h2>
+          {asPage ? <h1 className="lph1">議員一覧 <span className="cpill">{num(rows.length)}名</span></h1>
+            : <h2>議員一覧 <span className="cpill">{num(rows.length)}名</span></h2>}
           <div className="listctl">
             {periods.length > 1 && (
               <div className="lcgrp">
@@ -1695,6 +1697,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
             </label>
           )}
         </div>
+        {searchBox && <div className="lpsearch">{searchBox}</div>}
         <div className="lfilters" role="group" aria-label="一覧の絞り込み">
           <div className="lfseg" role="group" aria-label="院">
             {[["all", "すべて"], ["衆", "衆議院"], ["参", "参議院"]].map(([k, l]) => (
@@ -2028,7 +2031,10 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
               <PeriodTabs periods={periods} latest={latest} period={period} asOf={asOf} onPeriod={onPeriod} isAvail={avail} />
               {missing.length > 0
                 ? <span className="ppmiss">{missing.map(periodShort).join("・")}は在職していないため選べません</span>
-                : <span className="ppnote">数値・順位は選んだ期間の中で計算しています</span>}
+                : period !== latest && !asOf
+                  ? <span className="ppnote ppold">{periodName(period)}の記録を表示中（会派・選挙区は最新の名簿）
+                      <button type="button" onClick={() => onPeriod(latest)}>最新の期間に戻る</button></span>
+                  : <span className="ppnote">数値・順位は選んだ期間の中で計算しています</span>}
             </div>
           );
         })()}
@@ -2066,6 +2072,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       </section>
 
       {navItems.length > 1 && <PageNav items={navItems} />}
+      <div key={period.label} className="pfade">
 
       <section className="sec" id="sec-cohort">
         <h2>当選回数が同じ議員との比較</h2>
@@ -2190,6 +2197,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
       {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} />}
+      </div>
     </div>
   );
 }
@@ -2207,11 +2215,11 @@ export default function App() {
   // スクロール位置は履歴ごとに history.state.y に持ち、戻る/進むで自前で復元する
   // （ブラウザ任せだと、一覧を描き直す前の短いページで復元されて位置がずれる）
   const navRef = useRef("init");   // init＝初回表示 / push＝リンク移動 / pop＝戻る・進む
-  const go = (next, push = true) => {
+  const go = (next, push = true, extra = {}) => {
     if (push) {
       window.history.replaceState({ ...(window.history.state || {}), y: window.scrollY }, "");
       navRef.current = "push";
-      window.history.pushState({ y: 0 }, "", urlOf(next));
+      window.history.pushState({ y: 0, ...extra }, "", urlOf(next));
     } else {
       window.history.replaceState(window.history.state, "", urlOf(next));
     }
@@ -2274,7 +2282,7 @@ export default function App() {
   });
   const resetFilters = () => { setDq(""); setFilters({ group: "all", house: "all", onlyActive: false, ec: "all" }); };
   useEffect(() => {
-    if (route.id || route.cmt != null || route.live) return;
+    if (!route.list) return;
     const q = new URLSearchParams();
     if (dq) q.set("q", dq);
     if (filters.house !== "all") q.set("house", filters.house);
@@ -2291,13 +2299,13 @@ export default function App() {
   // そこに居ない議員（在職外など）の場合は一覧を出す。
   const sel = route.id ? period.members.find((x) => x.id === route.id) || null : null;
   useEffect(() => {
-    if (!loading && route.id && !sel) go({ ...route, id: null }, false);
+    if (!loading && route.id && !sel) go({ ...route, id: null, list: true }, false);
   }, [loading, route.id, sel]);
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live]);
+    if (route.id || route.cmt != null || route.live || route.list) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -2342,7 +2350,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const openMember = (m) => go({ ...route, cmt: null, live: false, id: m ? m.id : null });
+  const openMember = (m) => go({ ...route, cmt: null, live: false, list: false, id: m ? m.id : null }, true, route.list ? { back: "list" } : {});
   const openLatestMember = (m) => go({ ...EMPTY_ROUTE, id: m.id });   // 速報から開く議員は最新の期間で
   const openLive = () => go({ ...EMPTY_ROUTE, live: true });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
@@ -2357,12 +2365,12 @@ export default function App() {
     const top = el.getBoundingClientRect().top;
     if (top < window.innerHeight && el.getBoundingClientRect().bottom > 0) keepRef.current = { sel, top };
   };
-  const setAsOf = (asOf) => { keepAnchor(); setFilters((f) => ({ ...f, group: "all" })); go({ asOf, per: null, id: route.id }); };
+  const setAsOf = (asOf) => { keepAnchor(); setFilters((f) => ({ ...f, group: "all" })); go({ asOf, per: null, id: route.id, list: route.list }); };
   // 期間の切替は別URLへの移動。議員を開いていればその議員のまま移る
   const goPeriod = (p) => {
     keepAnchor();
     setFilters((f) => ({ ...f, group: "all" }));
-    go({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt });
+    go({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt, list: route.list });
   };
   useLayoutEffect(() => {
     const k = keepRef.current;
@@ -2415,16 +2423,23 @@ export default function App() {
       ? { key, dir: s.dir === "asc" ? "desc" : "asc" }
       : { key, dir: isNum ? "desc" : "asc" }));
 
-  const listHref = `${baseOf({ asOf: route.asOf, per: route.per })}/`;
-  const goList = () => { go({ ...EMPTY_ROUTE, asOf: route.asOf, per: route.per }); window.scrollTo({ top: 0 }); };
+  const listHref = `${baseOf({ asOf: route.asOf, per: route.per })}/giin/`;
+  const goList = () => { go({ ...EMPTY_ROUTE, asOf: route.asOf, per: route.per, list: true }); };
+  // パンくずの「議員一覧」：一覧から来たときは履歴を戻り、元のスクロール位置・絞り込みのまま一覧に帰る
+  const backToList = () => {
+    if (window.history.state && window.history.state.back === "list") window.history.back();
+    else goList();
+  };
+  const isHome = !sel && route.cmt == null && !route.live && !route.list;
+  // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
+  const searchFromHome = (q) => { setDq(q); goList(); };
+  const filterFromHome = (f) => { setFilters(f); goList(); };
   const [help, setHelp] = useState(null);
   const scrollToList = () => {
     const el = document.getElementById("list");
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headOffset() - 12, behavior: "smooth" });
   };
-  const onFind = () => {
-    if (route.id || route.cmt != null || route.live) { goList(); setTimeout(scrollToList, 120); } else scrollToList();
-  };
+  const onFind = () => goList();
 
   return (
     <>
@@ -2435,10 +2450,10 @@ export default function App() {
       onCommittees={() => openCommittee("")} onLive={openLive} onPeriod={goPeriod} onAsOf={setAsOf}
       onHelp={setHelp} onFind={onFind} />
     <HelpDialog tab={help} setTab={setHelp} rosterAsOf={data.meta.rosterAsOf} />
-    {!loading && !sel && route.cmt == null && !route.live && (
-      <HomeHero count={period.members.length} dq={dq} onSearch={setDq}
-        filters={filters} setFilters={setFilters} groups={groups}
-        period={period} showLive={!route.per && !route.asOf} onFind={scrollToList} />
+    {!loading && isHome && (
+      <HomeHero count={period.members.length} dq={dq} onSearch={searchFromHome}
+        filters={filters} setFilters={filterFromHome} groups={groups}
+        period={period} showLive={!route.per && !route.asOf} onFind={goList} />
     )}
     <div className="wrap">
       {route.asOf && (
@@ -2450,7 +2465,7 @@ export default function App() {
         </div>
       )}
 
-      {route.per && !route.asOf && (
+      {route.per && !route.asOf && !sel && (
         <div className="archbanner">
           <svg className="abicon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
           <b className="abt">{periodName(period)}の記録</b>
@@ -2468,18 +2483,11 @@ export default function App() {
       ) : route.cmt ? (
         <CommitteeView period={period} cid={route.cmt} base={cbase} onPick={openMember}
           onIndex={() => openCommittee("")} />
-      ) : !sel ? (
+      ) : route.list ? (
         <>
-        <HomeEntries onFind={scrollToList} onCommittees={() => openCommittee("")} onLive={openLive}
-          hasCommittees={(period.committeeIndex || []).length > 0} cbase={cbase} />
-        <div className="homecols">
-          {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (
-            <LiveBox byId={latestById} onPick={openLatestMember} onAll={openLive} />
-          )}
-          {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} />}
-        </div>
-        <div id="list" className="listanchor">
-          <ListView period={period} meta={shown.meta} base={baseOf(route)}
+        <div id="list" className="listanchor listpage">
+          <ListView period={period} meta={shown.meta} base={baseOf(route)} asPage
+            searchBox={<SearchBox value={dq} onSearch={setDq} big />}
             rows={rows} sort={sort} toggle={toggle} setSort={setSort} groups={groups}
             filters={filters} setFilters={setFilters} dq={dq} onSearch={setDq} onReset={resetFilters} onPick={openMember}
             periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} asOfList={asOfList} onAsOf={setAsOf} />
@@ -2489,10 +2497,28 @@ export default function App() {
           <span><b>データについて：</b>国会会議録検索システム（国立国会図書館）の会議録を基に集計しています。審議速報は、衆議院・参議院のインターネット審議中継の発言者一覧に基づきます。</span>
         </p>
         </>
+      ) : !sel ? (
+        <>
+        <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onLive={openLive}
+          hasCommittees={(period.committeeIndex || []).length > 0} cbase={cbase} listHref={listHref} />
+        <div className="homecols">
+          {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (
+            <LiveBox byId={latestById} onPick={openLatestMember} onAll={openLive} />
+          )}
+          {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} />}
+        </div>
+        <div className="homecta">
+          <a href={listHref} className="hbtn" onClick={(e) => { e.preventDefault(); goList(); }}>議員一覧を見る（{num(period.members.length)}名） <span aria-hidden="true">›</span></a>
+        </div>
+        <p className="databar">
+          {ICON.doc}
+          <span><b>データについて：</b>国会会議録検索システム（国立国会図書館）の会議録を基に集計しています。審議速報は、衆議院・参議院のインターネット審議中継の発言者一覧に基づきます。</span>
+        </p>
+        </>
       ) : (
         <DetailView m={sel} period={period} archived={!!route.asOf} onPick={openMember}
           onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}
-          cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={goList}
+          cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={backToList}
           periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} />
       )}
 
