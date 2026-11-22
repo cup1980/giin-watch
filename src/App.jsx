@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.22.0";
+const VERSION = "v0.23.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -56,6 +56,7 @@ const ageOf = (s) => {
 const TIP_Q = "質問・再質問など、質疑の中の発言1つを1件と数えた数です。1回の質疑で10件を超えることも多く、質問に立った回数ではありません。議員の活動全体を評価するものではありません。";
 const TIP_C = "同じ院で当選回数が同じ議員（初当選の時期ではありません）の中で、質疑の発言数がどの位置にあるかを5段階で示します。大臣など答弁側の議員は除きます。質疑の時間は会派ごとに配分されるため、与党の議員ほど低く出ます。";
 const TIP_P = "同じ院・同じ会派の議員の中で、質疑の発言数がどの位置にあるかを5段階で示します。";
+const TIP_S = "質問主意書（議員が内閣に文書で質問する制度）を提出した件数です。期間の中に始まった国会の回の分を数えます。";
 const ALL_COLS = [
   { key: "name", label: "議員", num: false },
   { key: "party", label: "会派", num: false, merged: true },
@@ -63,6 +64,7 @@ const ALL_COLS = [
   { key: "electionCount", label: "当選", num: true, merged: true, tip: "院の公式名簿による当選回数です。" },
   { key: "questionCount", label: "質疑の発言", num: true, tip: TIP_Q },
   { key: "questionSittings", label: "会議数", num: true, need: "hasSittings", extra: true, tip: "質疑に立った会議の数です。" },
+  { key: "shitsumonCount", label: "主意書", num: true, need: "hasShuisho", extra: true, tip: TIP_S },
   { key: "cohortPercentile", label: "同当選回数内", num: true, band: true, tip: TIP_C },
   { key: "partyPercentile", label: "会派内", num: true, band: true, need: "hasPartyRank", tip: TIP_P },
   { key: "answerCount", label: "答弁", num: true, extra: true, tip: "大臣・副大臣・政務官などとしての答弁の数です。" },
@@ -1579,6 +1581,7 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
             <dt>質疑の発言</dt><dd>{TIP_Q}</dd>
             <dt>同当選回数内（当選回数が同じ議員の中で）</dt><dd>{TIP_C}</dd>
             <dt>会派内</dt><dd>{TIP_P} 質疑の時間は会派ごとに配分されるため、あわせてご覧ください。</dd>
+            <dt>質問主意書</dt><dd>{TIP_S} 委員会で質疑に立つ機会が少ない議員の活動も表れます。</dd>
             <dt>答弁・議事進行</dt><dd>大臣・副大臣・政務官などとしての答弁と、委員長など議事を進める発言は、質疑の発言には含めていません。</dd>
             <dt>会議録の集計と審議速報</dt><dd>集計は国会会議録（国立国会図書館）の公開分によります。会議録は公開まで時間がかかるため、直近の会議は衆議院・参議院のインターネット審議中継の発言者一覧による速報で示しています。速報は正式な記録ではありません。</dd>
             <dt>会派・選挙区</dt><dd>最新の期間は{rosterAsOf ? `${fmtJDate(rosterAsOf)}時点の` : ""}議員名簿によります。過去の期間の会派は、会議録に記録された当時の会派（期間内の最後の発言時）です。選挙区は議員名簿によります。小選挙区の区域は公職選挙法 別表第一によります。</dd>
@@ -1627,7 +1630,8 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
   periods, latest, asOf, onPeriod, asOfList, onAsOf, asPage, searchBox }) {
   const narrow = useNarrow();
   const [wide, setWide] = useState(false);       // 詳細な列も出す
-  const COLS = colsOf(period).filter((c) => !c.merged && (wide || !c.extra));
+  // 詳細な列でも、その列で並べ替えている間は出す（並び順の根拠が見えるように）
+  const COLS = colsOf(period).filter((c) => !c.merged && (wide || !c.extra || c.key === sort.key));
   const qmax = Math.max(1, ...rows.map((r) => r.questionCount || 0));   // 発言数の棒の基準（表示中の議員の最大）
   const kuwari = useKuwari(!!dq);
   const area = useMemo(() => areaOf((dq || "").replace(/\s/g, ""), kuwari), [dq, kuwari]);
@@ -1731,9 +1735,10 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
               <option value="cohortPercentile:desc">同当選回数内で上位の順</option>
               <option value="partyPercentile:desc">会派内で上位の順</option>
               <option value="electionCount:desc">当選回数の多い順</option>
+              {period.hasShuisho && <option value="shitsumonCount:desc">質問主意書の多い順</option>}
               <option value="party:asc">会派順</option>
               <option value="name:asc">名前順</option>
-              {!["questionCount:desc", "cohortPercentile:desc", "partyPercentile:desc", "electionCount:desc", "party:asc", "name:asc"].includes(`${sort.key}:${sort.dir}`) &&
+              {!["questionCount:desc", "cohortPercentile:desc", "partyPercentile:desc", "electionCount:desc", "shitsumonCount:desc", "party:asc", "name:asc"].includes(`${sort.key}:${sort.dir}`) &&
                 <option value={`${sort.key}:${sort.dir}`}>（見出しで並べ替え中）</option>}
             </select>
           </label>
@@ -1958,6 +1963,75 @@ function AllSittings({ m, period, cbase, onCommittee }) {
 }
 
 
+// 質問主意書の一覧（public/shuisho/{議員ID}.json）。戻り値: null=読み込み中 / []=無し
+function useShuisho(m, on) {
+  const [list, setList] = useState(on ? null : []);
+  useEffect(() => {
+    if (!on) { setList([]); return; }
+    setList(null);
+    let alive = true;
+    fetch(`/shuisho/${encodeURIComponent(m.id)}.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => { if (alive) setList(Array.isArray(d) ? d : []); })
+      .catch(() => { if (alive) setList([]); });
+    return () => { alive = false; };
+  }, [m.id, on]);
+  return list;
+}
+
+const SHUISHO_MAX = 10;
+function ShuishoSection({ m, period, list }) {
+  const [all, setAll] = useState(false);
+  const ses = ((data.meta.shuisho || {}).sessions) || {};
+  const inP = new Set(period.shuishoSessions || []);
+  const rows = (list || []).filter((x) => inP.has(x.s));
+  const answered = rows.filter((x) => x.a).length;
+  const shown = all ? rows : rows.slice(0, SHUISHO_MAX);
+  const groups = [];
+  for (const x of shown) {
+    if (!groups.length || groups[groups.length - 1].s !== x.s) groups.push({ s: x.s, items: [] });
+    groups[groups.length - 1].items.push(x);
+  }
+  const span = (s) => {
+    const v = ses[String(s)] || {};
+    return v.from ? `${fmtDate(v.from)}〜${v.until ? fmtDate(v.until).slice(5) : "会期中"}` : "";
+  };
+  return (
+    <section className="sec" id="sec-shuisho">
+      <h2>質問主意書</h2>
+      {list === null ? <p className="note">読み込み中…</p> : !m.shitsumonCount ? (
+        <p className="lead readblock">この期間に提出した質問主意書はありません。</p>
+      ) : (
+        <>
+          <p className="lead readblock">この期間に<b>{num(m.shitsumonCount)}件</b>の質問主意書を提出しています（うち答弁書が出ているもの {num(answered)}件）。</p>
+          {groups.map((g) => (
+            <div key={g.s} className="shg">
+              <h3 className="shgh">第{g.s}回国会<span className="dim">{span(g.s)}</span></h3>
+              <ul className="shl">
+                {g.items.map((x) => (
+                  <li key={`${x.h}${x.s}-${x.n}`}>
+                    <a href={x.u} target="_blank" rel="noreferrer">{x.t}</a>
+                    <span className="shm">{x.h}議院 第{x.n}号・{x.a ? "答弁書あり" : "答弁書なし"}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {rows.length > SHUISHO_MAX && (
+            <button type="button" className="more" onClick={() => setAll(!all)}>
+              {all ? "最初の10件だけ表示" : `すべて表示（${num(rows.length)}件）`}
+            </button>
+          )}
+        </>
+      )}
+      <p className="note">
+        質問主意書は、議員が内閣に文書で質問する制度で、内閣は答弁書で答えます。件名と答弁書の有無は衆議院・参議院の一覧によります
+        （{fmtDate(((data.meta.shuisho || {}).collectedAt || "").slice(0, 10))}時点）。件名から各院の公式ページを開けます。
+      </p>
+    </section>
+  );
+}
+
 function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
@@ -1974,6 +2048,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const dinfo = districtInfo(m, kuwari);
   const live = useLive(m);
   const hasLive = !!(live && live.length);
+  const shuisho = useShuisho(m, !!period.hasShuisho && m.shitsumonCount > 0);
   const sittings = sittingsOf(ex);
   const showSpeeches = !archived && ((!!m.hasExcerpts && (exLoading || sittings.length > 0)) || m.sitCount > 0);
   const series = m.govSide ? m.answerMonthly : m.monthly;
@@ -1985,6 +2060,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     { id: "sec-meetings", label: "委員会・会議", show: hasMeets },
     { id: "sec-live", label: "最近の質疑・答弁", show: hasLive },
     { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
+    { id: "sec-shuisho", label: "質問主意書", show: !!period.hasShuisho },
     { id: "sec-career", label: "経歴・選挙歴", show: hasCareer },
     { id: "sec-pv", label: "閲覧数", show: !!(pr && pr.pv) },
   ].filter((x) => x.show);
@@ -2224,6 +2300,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onLatest(); }}>最新版で質疑の記録を見る</a>
         </p>
       )}
+
+      {period.hasShuisho && <ShuishoSection m={m} period={period} list={shuisho} />}
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
       {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} />}

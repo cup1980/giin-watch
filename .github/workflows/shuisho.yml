@@ -1,0 +1,58 @@
+name: shuisho
+
+# 衆議院・参議院の質問主意書の一覧（国会の回ごと）を取得し、src/data/shuisho.json を更新する。
+# 取得するのは回ごとの一覧ページだけ（1回あたり衆参で2ページ、間隔3秒）。
+# 前提: merge-roster で members_master.json がコミット済みであること。
+on:
+  workflow_dispatch:
+    inputs:
+      from_session:
+        description: "取得を始める国会の回次（217＝2025年の常会）"
+        required: false
+        default: "217"
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+  schedule:
+    - cron: "23 2 * * 0"   # 毎週日曜 11:23（JST）
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch shuisho
+        env:
+          FROM_SESSION: ${{ github.event.inputs.from_session || '217' }}
+        run: python pipeline/stage8_shuisho.py
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'schedule' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/shuisho.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: shuisho"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done

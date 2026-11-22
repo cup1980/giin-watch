@@ -42,6 +42,18 @@ const LATEST = data.periods[0];
 const LIVE = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).live || null) : null;
 const POPULAR = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).popular || null) : null;
 const KIND = { question: "質疑", answer: "答弁", explain: "法案の説明" };
+// 質問主意書（pipeline/stage8_shuisho.py の出力）。期間への振り分けは split_data.mjs と同じ（回の開始日による）
+const SHUISHO = existsSync("src/data/shuisho.json") ? JSON.parse(readFileSync("src/data/shuisho.json", "utf8")) : null;
+const NEWEST_FROM = data.periods.reduce((a, p) => (p.dateFrom > a ? p.dateFrom : a), "");
+function shuishoHtml(m) {
+  if (!SHUISHO || mode === "archive") return "";
+  const ses = SHUISHO.meta.sessions || {};
+  const inP = (s) => { const st = (ses[String(s)] || {}).from || ""; return !!st && st >= period.dateFrom && (period.dateFrom === NEWEST_FROM || st <= period.dateUntil); };
+  const rows = (SHUISHO.members[m.id] || []).filter((x) => inP(x.s));
+  if (!rows.length) return "";
+  return `<h2>質問主意書（${fmt(rows.length)}件）</h2><ul>${rows.slice(0, 10).map((x) =>
+    `<li><a href="${esc(x.u)}">${esc(x.t)}</a>（第${esc(x.s)}回国会・${esc(x.h)}議院 第${esc(x.n)}号）</li>`).join("")}</ul>`;
+}
 const memberLive = (id) => (existsSync(`public/live/${id}.json`) ? JSON.parse(readFileSync(`public/live/${id}.json`, "utf8")) : []);
 let comCount = 0;              // 会議ページの数（全期間）
 const PAST = data.periods.slice(1);
@@ -301,9 +313,10 @@ function memberHtml(m) {
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
     ${memberLiveHtml(m)}
     ${meetingsHtml(m)}
+    ${shuishoHtml(m)}
     ${careerHtml(m)}
     ${relatedHtml(m)}
-    <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本ページは公開情報を整理した非公式のものです。</p>
+    <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧${SHUISHO ? "・質問主意書" : ""}。本ページは公開情報を整理した非公式のものです。</p>
     ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。会派・順位は当時のものです。<a href="/giin/${esc(m.id)}/">最新の情報を見る</a></p>` : ""}
     ${otherPeriodsHtml(m)}
     <p><a href="${base}/">議員一覧へ</a></p>

@@ -9,6 +9,7 @@
 //   core.json の live                         … 直近31日分の審議中継（速報）。トップと /shingi/ で使う
 //   core.json の popular                      … Wikipediaの閲覧数による「よく見られている」「急上昇」（src/data/pageviews.json がある場合）
 //                                              議員ごとの日別閲覧数は public/profiles/{議員ID}.json の pv に入れる
+//   public/shuisho/{議員ID}.json              … 質問主意書の一覧（src/data/shuisho.json がある場合）。期間ごとの件数は core.json の shitsumonCount
 //
 // 目的: 抜粋（1件400字×全議員）がJSの9割を占め、初回表示が約10MBになっていたため。
 // どちらも生成物なのでコミットしない（.gitignore 済み）。元データは site_data.json のまま。
@@ -182,7 +183,33 @@ if (data.popular && data.live) {
   }
 }
 
+// ── 質問主意書（pipeline/stage8_shuisho.py の出力 src/data/shuisho.json） ──
+// 期間ごとの提出数を一覧の行に入れ（shitsumonCount）、議員ごとの一覧は public/shuisho/{議員ID}.json に分ける。
+// 期間への振り分けは国会の回の開始日による。最新の期間は、開始日がその期間以降の回をすべて含める（会期中の回も入る）。
+rmSync("public/shuisho", { recursive: true, force: true });
+let shuFiles = 0;
+if (existsSync("src/data/shuisho.json")) {
+  const SH = JSON.parse(readFileSync("src/data/shuisho.json", "utf8"));
+  const ses = SH.meta.sessions || {};
+  const newest = data.periods.reduce((a, p) => (p.dateFrom > a ? p.dateFrom : a), "");
+  const inPeriod = (p, s) => {
+    const st = (ses[String(s)] || {}).from || "";
+    return !!st && st >= p.dateFrom && (p.dateFrom === newest || st <= p.dateUntil);
+  };
+  for (const p of data.periods) {
+    p.hasShuisho = true;
+    p.shuishoSessions = Object.keys(ses).filter((s) => inPeriod(p, s)).map(Number);
+    for (const m of p.members) m.shitsumonCount = (SH.members[m.id] || []).filter((x) => inPeriod(p, x.s)).length;
+  }
+  mkdirSync("public/shuisho", { recursive: true });
+  for (const [id, list] of Object.entries(SH.members)) {
+    writeFileSync(`public/shuisho/${id}.json`, JSON.stringify(list));
+    shuFiles++;
+  }
+  data.meta.shuisho = { collectedAt: SH.meta.collectedAt, sessions: ses };
+}
+
 mkdirSync("src/data/gen", { recursive: true });
 const core = JSON.stringify(data);
 writeFileSync("src/data/gen/core.json", core);
-console.log(`split_data: core.json ${(core.length / 1024).toFixed(0)}KB（文字数換算）＋ 抜粋 ${files}ファイル ＋ 経歴 ${profFiles}ファイル ＋ 会議 ${comFiles}ファイル ＋ 審議中継 ${liveFiles}ファイル`);
+console.log(`split_data: core.json ${(core.length / 1024).toFixed(0)}KB（文字数換算）＋ 抜粋 ${files}ファイル ＋ 経歴 ${profFiles}ファイル ＋ 会議 ${comFiles}ファイル ＋ 審議中継 ${liveFiles}ファイル ＋ 質問主意書 ${shuFiles}ファイル`);
