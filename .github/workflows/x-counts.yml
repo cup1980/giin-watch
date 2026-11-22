@@ -1,0 +1,70 @@
+name: x-counts
+
+# 急上昇の議員について、X（旧Twitter）で名前を含む投稿の数（直近7日・件数のみ）を取得し、src/data/x_counts.json を更新する。
+# 費用：X API の従量課金（counts/recent は1リクエスト$0.005）。急上昇は最大10名なので1日あたり約$0.05。
+# 前提：リポジトリの Secrets に X_BEARER_TOKEN を登録すること（無い場合は何もせず終わる）。
+# 急上昇の判定は pageviews（毎日 9:13 JST）の結果を使うため、その後に動かす。
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+      ids:
+        description: "議員IDを空白区切りで指定（空なら急上昇の議員）"
+        required: false
+        default: ""
+  schedule:
+    - cron: "41 1 * * *"   # 毎日 10:41（JST）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x-counts
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch X counts
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: |
+          if [ -n "$IDS" ]; then
+            python pipeline/stage9_x_counts.py --ids $IDS
+          else
+            python pipeline/stage9_x_counts.py
+          fi
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'schedule' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f src/data/x_counts.json ] || { echo "出力なし。スキップ。"; exit 0; }
+          git add src/data/x_counts.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: x counts"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done

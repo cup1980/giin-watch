@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.23.0";
+const VERSION = "v0.24.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1453,6 +1453,22 @@ const newsUrl = (name, from, until) => {
 };
 const shortMD = (d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 
+// Xの検索（議員名、期間つきも可）。当サイトは投稿を取得・転載せず、X の検索画面を新しいタブで開くだけ。閲覧にはXへのログインが必要
+// 条件の既定はフルネーム（続けた形と空白入り）。同姓同名などで上書きした条件があればそれを使う（pipeline/x_queries.json → x.web）
+const xQuery = (name) => {
+  const p = name.split(/\s+/).filter(Boolean);
+  return p.length > 1 ? `"${p.join("")}" OR "${p.join(" ")}"` : `"${p.join("")}"`;
+};
+const xUrl = (q, from, until) => {
+  let qq = q;
+  if (from && until) {
+    const next = new Date(`${until}T00:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);   // until: は終わりを含まない
+    qq = `(${q}) since:${from} until:${next.toISOString().slice(0, 10)}`;
+  }
+  return `https://x.com/search?${new URLSearchParams({ q: qq, f: "live", src: "typed_query" })}`;
+};
+const X_NOTE = "X（旧Twitter）で、議員のフルネームを含む投稿の数です（リポストを除く。姓だけ・愛称・肩書きでの言及は数えません）。投稿の中身や賛否は見ておらず、同じ名前の別人を含むことがあります。費用の都合で、Wikipediaの閲覧数の急上昇に入った議員だけ、その時点の直近7日を取得しています。";
+
 function PopularBox({ byId, onPick }) {
   const [tab, setTab] = useState(0);
   if (!POPULAR) return null;
@@ -1496,6 +1512,9 @@ function PopularBox({ byId, onPick }) {
                   {tab === 1 && r.events && (
                     <span className="pvev">国会：{r.events.map((e) => `${shortMD(e.date)} ${e.meeting}で${e.kind === "answer" ? "答弁" : "質疑"}`).join("、")}</span>
                   )}
+                  {tab === 1 && r.x && (
+                    <span className="pvev">X：直近7日で名前を含む投稿 {num(r.x.n)}件</span>
+                  )}
                 </span>
               </a>
               {tab === 1 && (
@@ -1507,13 +1526,19 @@ function PopularBox({ byId, onPick }) {
                   </svg>
                 </a>
               )}
+              {tab === 1 && (
+                <a className="newsbtn xbtn" href={xUrl((r.x && r.x.web) || xQuery(r.m.name), span0(2), POPULAR.until)} target="_blank" rel="noreferrer"
+                  title={`${r.m.name}の、この期間のXの投稿を探す（Xの検索・新しいタブ）`}
+                  aria-label={`${r.m.name}の、この期間のXの投稿を探す（Xの検索・新しいタブ）`}>X</a>
+              )}
             </li>
           ))}
         </ol>
       )}
       <p className="hnote">
         ※ Wikipediaの閲覧数による目安で、人気や評価ではありません。
-        {tab === 1 && "右端の虫めがねで、同じ期間のニュースをGoogleニュースで探せます。"}
+        {tab === 1 && "右端の虫めがねで同じ期間のニュースを（Googleニュース）、「X」で同じ期間のXの投稿を（Xの検索、要ログイン）探せます。"}
+        {tab === 1 && rows.some((r) => r.x) && <>Xの件数は名前を含む投稿の数の目安です。<Info text={X_NOTE} /></>}
       </p>
     </section>
   );
@@ -1551,6 +1576,41 @@ function PvSection({ pv, name }) {
         <a href={newsUrl(name, (() => { const t = new Date(`${pv.until}T00:00:00Z`); t.setUTCDate(t.getUTCDate() - 6); return t.toISOString().slice(0, 10); })(), pv.until)}
           target="_blank" rel="noreferrer">直近7日のニュース（Googleニュース）↗</a>
         で探せます。
+      </p>
+    </section>
+  );
+}
+
+// 議員ページ：Xで名前を含む投稿の数（日別、急上昇に入った時期だけ）
+function XSection({ x, name }) {
+  const d = x.days || [];
+  const max = Math.max(1, ...d.map(([, v]) => v));
+  const W = 600, H = 100, bw = W / Math.max(d.length, 1);
+  const md = (k) => `${Number(k.slice(5, 7))}/${Number(k.slice(8, 10))}`;
+  return (
+    <section className="sec" id="sec-x">
+      <h2>Xでの言及</h2>
+      <p className="lead readblock">
+        {fmtDate(x.at.slice(0, 10))}に取得した直近7日で、名前を含む投稿は<b>{num(x.n)}件</b>でした。
+        <Info text={X_NOTE} />
+      </p>
+      {d.length > 0 && (
+        <div className="pvchart">
+          <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label="日別の投稿数">
+            {d.map(([k, v], i) => (
+              <rect key={k} x={i * bw + 1} y={H - (v / max) * H} width={Math.max(bw - 2, 1)} height={(v / max) * H}
+                fill="#8f8fa0"><title>{md(k)}：{num(v)}件</title></rect>
+            ))}
+            <text x="0" y={H + 14} fontSize="11" fill="var(--muted)">{md(d[0][0])}</text>
+            <text x={W} y={H + 14} fontSize="11" fill="var(--muted)" textAnchor="end">{md(d[d.length - 1][0])}</text>
+          </svg>
+        </div>
+      )}
+      <p className="note readblock">
+        {d.length > 0 && "日別は日本時間で、取得した期間に丸ごと入った日だけを示しています。間の空いた日は未取得です。"}
+        投稿そのものは
+        <a href={xUrl(x.web || xQuery(name))} target="_blank" rel="noreferrer">Xの検索（最新順）↗</a>
+        で見られます（Xへのログインが必要です）。
       </p>
     </section>
   );
@@ -1595,6 +1655,7 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
               <li>衆議院・参議院の議員一覧、インターネット審議中継</li>
               <li>公職選挙法 別表第一（e-Gov法令検索）</li>
               <li>Wikipedia日本語版・Wikidata（経歴の事実項目のみ）</li>
+              <li>X API（急上昇の議員について、名前を含む投稿の件数のみ。投稿の本文は取得・掲載していません）</li>
             </ul>
             <p className="hdh">ご注意</p>
             <p>集計の方法によって数値は変わります。誤りや古い情報を含むことがあります。正式な内容は各出典でご確認ください。</p>
@@ -2063,6 +2124,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     { id: "sec-shuisho", label: "質問主意書", show: !!period.hasShuisho },
     { id: "sec-career", label: "経歴・選挙歴", show: hasCareer },
     { id: "sec-pv", label: "閲覧数", show: !!(pr && pr.pv) },
+    { id: "sec-x", label: "Xでの言及", show: !!(pr && pr.x) },
   ].filter((x) => x.show);
   const peerMax = Math.max(...peers.map((x) => x.questionCount), 1);
   const houseFull = `${m.house}議院`;
@@ -2123,9 +2185,13 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
               <p className="parea"><span className="pareal">選挙区の区域</span>{dinfo.area}</p>
             )}
           </div>
-          {m.profileUrl && (
-            <a className="plink" href={m.profileUrl} target="_blank" rel="noreferrer">{houseFull}の公式プロフィール ↗</a>
-          )}
+          <div className="plinkcol">
+            {m.profileUrl && (
+              <a className="plink" href={m.profileUrl} target="_blank" rel="noreferrer">{houseFull}の公式プロフィール ↗</a>
+            )}
+            <a className="plink" href={xUrl((pr && pr.x && pr.x.web) || xQuery(m.name))} target="_blank" rel="noreferrer"
+              title="名前を含むXの投稿を、Xの検索で最新順に表示します（Xへのログインが必要）">Xで名前を検索 ↗</a>
+          </div>
         </div>
 
         {periods.length > 1 && (() => {
@@ -2305,6 +2371,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
       {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} />}
+      {pr && pr.x && <XSection x={pr.x} name={m.name} />}
       </div>
     </div>
   );

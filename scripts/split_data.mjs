@@ -8,6 +8,7 @@
 //   public/live/{議員ID}.json                 … 審議中継（速報）での、その議員の質疑・答弁の一覧。議員詳細で読み込む
 //   core.json の live                         … 直近31日分の審議中継（速報）。トップと /shingi/ で使う
 //   core.json の popular                      … Wikipediaの閲覧数による「よく見られている」「急上昇」（src/data/pageviews.json がある場合）
+//                                               急上昇にはXの言及数（src/data/x_counts.json）も添える
 //                                              議員ごとの日別閲覧数は public/profiles/{議員ID}.json の pv に入れる
 //   public/shuisho/{議員ID}.json              … 質問主意書の一覧（src/data/shuisho.json がある場合）。期間ごとの件数は core.json の shitsumonCount
 //
@@ -110,13 +111,24 @@ if (PV) {
     .filter((r) => r.ratio >= 1.5).sort((a, b) => b.ratio - a.ratio).slice(0, 10);
   data.popular = { from: PV.meta.from, until: PV.meta.until, top, rising };
 }
+// Xで名前を含む投稿の数（pipeline/stage9_x_counts.py の出力。急上昇に入った議員だけ取得している）
+const XC = existsSync("src/data/x_counts.json") ? JSON.parse(readFileSync("src/data/x_counts.json", "utf8")) : null;
+if (XC && data.popular) {
+  // 急上昇の集計日以降に取った件数だけを添える（古い件数を今の急上昇に並べない）
+  for (const r of data.popular.rising) {
+    const x = XC.members[r.id];
+    if (x && x.fetchedAt.slice(0, 10) >= data.popular.until) r.x = { n: x.total7, web: x.web, at: x.fetchedAt };
+  }
+}
 
 if (existsSync("src/data/profiles.json")) {
   const prof = JSON.parse(readFileSync("src/data/profiles.json", "utf8"));
   mkdirSync("public/profiles", { recursive: true });
   for (const [id, pr0] of Object.entries(prof.members || {})) {
     const pv = PV && PV.members[id];
-    const pr = pv ? { ...pr0, pv: { from: PV.meta.from, until: PV.meta.until, d: pv } } : pr0;
+    let pr = pv ? { ...pr0, pv: { from: PV.meta.from, until: PV.meta.until, d: pv } } : pr0;
+    const xc = XC && XC.members[id];
+    if (xc) pr = { ...pr, x: { at: xc.fetchedAt, n: xc.total7, web: xc.web, days: Object.entries(xc.days || {}).sort() } };
     writeFileSync(`public/profiles/${id}.json`, JSON.stringify(pr));
     profFiles++;
   }
