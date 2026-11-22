@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.21.2";
+const VERSION = "v0.22.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1581,7 +1581,7 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
             <dt>会派内</dt><dd>{TIP_P} 質疑の時間は会派ごとに配分されるため、あわせてご覧ください。</dd>
             <dt>答弁・議事進行</dt><dd>大臣・副大臣・政務官などとしての答弁と、委員長など議事を進める発言は、質疑の発言には含めていません。</dd>
             <dt>会議録の集計と審議速報</dt><dd>集計は国会会議録（国立国会図書館）の公開分によります。会議録は公開まで時間がかかるため、直近の会議は衆議院・参議院のインターネット審議中継の発言者一覧による速報で示しています。速報は正式な記録ではありません。</dd>
-            <dt>会派・選挙区</dt><dd>{rosterAsOf ? `${fmtJDate(rosterAsOf)}時点の` : ""}議員名簿によります。集計期間の当時とは所属が異なる議員がいます。小選挙区の区域は公職選挙法 別表第一によります。</dd>
+            <dt>会派・選挙区</dt><dd>最新の期間は{rosterAsOf ? `${fmtJDate(rosterAsOf)}時点の` : ""}議員名簿によります。過去の期間の会派は、会議録に記録された当時の会派（期間内の最後の発言時）です。選挙区は議員名簿によります。小選挙区の区域は公職選挙法 別表第一によります。</dd>
           </dl>
         ) : (
           <div className="hdabout">
@@ -2026,6 +2026,10 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
             <div className="pmeta">
               <PartyChip g={partyOf(m)} />
               <span>{m.groupFull || partyOf(m)}</span>
+              {m.groupSource === "speech" && (
+                <span className="dim" title="会議録に記録された、この期間の最後の発言時の会派です">
+                  （当時{m.partyNow ? `・現在は${m.partyNow}` : ""}）</span>
+              )}
               <span className="sep">｜</span>
               <span>{houseFull}・{dinfo.label}</span>
               <span className="sep">｜</span>
@@ -2033,6 +2037,12 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
               {hasCareer && ageOf(pr.birthDate) != null && <><span className="sep">｜</span><span>{ageOf(pr.birthDate)}歳</span></>}
               {m.govSide && <span className="govtag">答弁側</span>}
             </div>
+            {m.groupHistory && (
+              <p className="parea"><span className="pareal">この期間の会派</span>
+                {m.groupHistory.map((g, i) => `${g.groupFull}（${shortMD(g.from)}〜${shortMD(g.until)}）`).join(" → ")}
+                <Info label="会派の移り変わりの説明" text="会議録に記録された、発言時の会派です。日付はその会派で発言した最初と最後の日で、会派に入った日・離れた日ではありません。" />
+              </p>
+            )}
             {dinfo.area && dinfo.area !== "全国" && (
               <p className="parea"><span className="pareal">選挙区の区域</span>{dinfo.area}</p>
             )}
@@ -2052,7 +2062,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
               {missing.length > 0
                 ? <span className="ppmiss">{missing.map(periodShort).join("・")}は在職していないため選べません</span>
                 : period !== latest && !asOf
-                  ? <span className="ppnote ppold">{periodName(period)}の記録を表示中（会派・選挙区は最新の名簿）
+                  ? <span className="ppnote ppold">{periodName(period)}の記録を表示中（{period.groupFromSpeech ? "会派は当時、選挙区は最新の名簿" : "会派・選挙区は最新の名簿"}）
                       <button type="button" onClick={() => onPeriod(latest)}>最新の期間に戻る</button></span>
                   : <span className="ppnote">数値・順位は選んだ期間の中で計算しています</span>}
             </div>
@@ -2489,7 +2499,9 @@ export default function App() {
         <div className="archbanner">
           <svg className="abicon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
           <b className="abt">{periodName(period)}の記録</b>
-          <span className="abd">会派・選挙区は議員名簿（{fmtDate(data.meta.rosterAsOf)}時点）のものです。</span>
+          <span className="abd">{period.groupFromSpeech
+            ? <>会派は会議録に記録された当時のもの、選挙区は議員名簿（{fmtDate(data.meta.rosterAsOf)}時点）のものです。</>
+            : <>会派・選挙区は議員名簿（{fmtDate(data.meta.rosterAsOf)}時点）のものです。</>}</span>
           <button onClick={() => goPeriod(latest)}>最新の期間に戻る</button>
         </div>
       )}
@@ -2547,7 +2559,9 @@ export default function App() {
           {shown.meta.rosterAsOf && <> ／ 議員名簿 <span className="mono">{fmtDate(shown.meta.rosterAsOf)}</span>時点</>}
         </p>
         {shown.meta.rosterAsOf && (
-          <p>会派・選挙区は議員名簿の時点のものです。集計期間の当時とは所属が異なる議員がいます。</p>
+          <p>{period.groupFromSpeech && !route.asOf
+            ? "会派は会議録に記録された当時のもの（期間内の最後の発言時）、選挙区は議員名簿の時点のものです。"
+            : "会派・選挙区は議員名簿の時点のものです。集計期間の当時とは所属が異なる議員がいます。"}</p>
         )}
         <p>出典：{shown.meta.sources.join("／")}。本サイトは公開情報を整理した非公式のものです。</p>
         <p className="ver">{VERSION}</p>

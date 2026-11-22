@@ -34,6 +34,9 @@ stage3_collect_speech.py
 【副産物】議事進行ラベルから「誰がどの会議の委員長か」を抽出する。
   衆院名簿には委員会情報が無いため、この情報で補完できる（役職バイアス補正にも使う）。
 
+【会派の移り変わり】発言レコードの speakerGroup（発言時の会派）を議員ごとに日付順でまとめ、
+  groupHistory として出す。名簿の会派は「現在」なので、過去の期間の表示にはこちらを使う。
+
 出力 src/data/speech_stats.json:
   meta       : 集計期間・収集日時・総件数・診断値
   members    : 議員ごとの集計
@@ -254,6 +257,23 @@ def fetch_by_month(dfrom, duntil):
     return out
 
 
+def group_history(by_day):
+    """発言時の会派（speakerGroup）を、日付順に同じ会派の続く区間へまとめる。
+    同じ日に複数の会派表記があれば、その日に多い方を採る。
+    返り値: [{"group": 正式会派名, "from": 最初の発言日, "until": 最後の発言日, "count": 発言数}]
+    ※ from/until は「その会派で発言した最初と最後の日」で、所属の開始日・終了日ではない。"""
+    out = []
+    for day in sorted(by_day):
+        g, n = by_day[day].most_common(1)[0]
+        n = sum(by_day[day].values())
+        if out and out[-1]["group"] == g:
+            out[-1]["until"] = day
+            out[-1]["count"] += n
+        else:
+            out.append({"group": g, "from": day, "until": day, "count": n})
+    return out
+
+
 def main():
     if not MASTER.exists():
         sys.exit(f"議員マスタがありません: {MASTER}")
@@ -273,6 +293,7 @@ def main():
         "speechCount": 0, "questionCount": 0, "answerCount": 0, "procedureCount": 0,
         "questionChars": 0, "_meetings": Counter(), "_chair": Counter(),
         "_recent": [], "_days": set(), "_monthly": Counter(), "_amonthly": Counter(),
+        "_grp": defaultdict(Counter),   # 日付 → 発言時の会派（speakerGroup）
     } for m in master}
 
     coms = {}                # 会議ごとの集計（委員会ページ用）
@@ -333,6 +354,8 @@ def main():
         position = (r.get("speakerPosition") or "").strip()
         meeting = r.get("nameOfMeeting", "")
         s = stats[m["id"]]
+        if r.get("date"):
+            s["_grp"][r["date"]][group_api] += 1
 
         cid = com["id"]
         if is_procedure(label):
@@ -382,6 +405,7 @@ def main():
         s["meetings"] = [{"name": k[2], "house": k[1], "cid": k[0], "count": v}
                          for k, v in s.pop("_meetings").most_common()]
         s["chairOf"] = [k for k, _ in s.pop("_chair").most_common()]
+        s["groupHistory"] = group_history(s.pop("_grp"))
         recent = s.pop("_recent")
 
         # ── 会議単位にまとめる（1回の質疑＝多数の発言、を1件として見せるため） ──

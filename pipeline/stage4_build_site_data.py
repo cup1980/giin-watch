@@ -74,6 +74,17 @@ GOV_MIN_ANSWERS = 5   # これ以上の答弁があり質疑より多ければ�
 # 衆参で略称が異なる同一政党の表示名を揃える（左: 名簿の略称 → 右: 表示名）
 PARTY_ALIAS = {"民主": "国民", "みら": "みらい", "無": "無所属"}
 
+# 会議録の会派名（正式名）→ 表示名。名簿から学習できなかった会派名（過去にだけある会派など）に使う。
+# 上から順に部分一致で判定する（「自由民主党・無所属の会」を無所属にしないよう、無所属は最後）。
+GROUP_RULES = [
+    ("自由民主", "自民"), ("立憲民主", "立憲"), ("国民民主", "国民"), ("中道", "中道"),
+    ("維新", "維新"), ("公明", "公明"), ("共産", "共産"), ("れいわ", "れいわ"), ("参政", "参政"),
+    ("保守党", "保守"), ("社会民主", "社民"), ("社民", "社民"), ("沖縄の風", "沖縄"),
+    ("みらい", "みらい"), ("いのちの党", "い党"), ("有志の会", "有志"),
+    ("各派に属しない", "無所属"), ("無所属", "無所属"),
+]
+SMOOTH_MAX = 2        # 前後が同じ会派に挟まれた、この発言数以下の区間は表記ゆれとみなして均す
+
 
 
 def _hira(s):
@@ -112,10 +123,61 @@ def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def build_period(master, period, with_party=True):
-    """1期間ぶんの議員データを組み立てる。"""
+def learn_group_map(master, sp_list):
+    """会議録の会派名（正式名）→ 名簿の表示名 の対応を作る。
+    1) 参院名簿は正式会派名（groupFull）と略称を両方持つので、そのまま使う。
+    2) 最新の期間の最後の発言時の会派と、名簿の会派を突き合わせ、多数決で決める
+       （衆院名簿は略称しか持たないため。期間後に移籍した議員がいても多数決で吸収する）。
+       過去の期間は使わない（当時の会派と現在の名簿を突き合わせると、合流・移籍で誤るため）。"""
+    by_id = {m["id"]: m for m in master}
+    votes = defaultdict(Counter)
+    for m in master:
+        if m.get("groupFull"):
+            votes[m["groupFull"]][PARTY_ALIAS.get(m["group"], m["group"])] += 100
+    for sp in sp_list:
+        for s in sp["members"]:
+            h = s.get("groupHistory") or []
+            m = by_id.get(s["id"])
+            if h and m:
+                votes[h[-1]["group"]][PARTY_ALIAS.get(m["group"], m["group"])] += 1
+    out = {}
+    for raw, c in votes.items():
+        top, n = c.most_common(1)[0]
+        if n / sum(c.values()) >= 0.6:
+            out[raw] = top
+    return out
+
+
+def party_of_group(raw, gmap):
+    if raw in gmap:
+        return gmap[raw]
+    for key, short in GROUP_RULES:
+        if key in raw:
+            return short
+    return raw
+
+
+def smooth_history(h):
+    """A→B→A のうち B が短い（表記ゆれ・入力誤りとみられる）ものを均す。"""
+    h = [dict(x) for x in h]
+    i = 1
+    while i < len(h) - 1:
+        if h[i - 1]["group"] == h[i + 1]["group"] and h[i]["count"] <= SMOOTH_MAX:
+            h[i - 1]["until"] = h[i + 1]["until"]
+            h[i - 1]["count"] += h[i]["count"] + h[i + 1]["count"]
+            del h[i:i + 2]
+        else:
+            i += 1
+    return h
+
+
+def build_period(master, period, with_party=True, gmap=None, is_newest=True):
+    """1期間ぶんの議員データを組み立てる。
+    会派：最新の期間は名簿（現在）の会派。過去の期間は会議録に記録された当時の会派
+    （期間内の最後の発言時）。発言の記録が無い議員だけ名簿の会派のままにする。"""
     sp = load(DATA / period["file"])
     stats = {m["id"]: m for m in sp["members"]}
+    gmap = gmap or {}
 
     rows = []
     for m in master:
@@ -125,10 +187,21 @@ def build_period(master, period, with_party=True):
         p_ = s.get("procedureCount", 0)
         gov = a >= GOV_MIN_ANSWERS and a > q
         sittings = s.get("recentSittings")
+        hist = [{"party": party_of_group(x["group"], gmap), "groupFull": x["group"],
+                 "from": x["from"], "until": x["until"]}
+                for x in smooth_history(s.get("groupHistory") or [])]
+        party_now = PARTY_ALIAS.get(m["group"], m["group"])
+        use_hist = bool(hist) and not is_newest
         rows.append({
             "id": m["id"], "name": disp_name(m["name"], m.get("yomi", "")), "house": m["house"],
-            "group": m["group"], "groupFull": m.get("groupFull", ""),
-            "party": PARTY_ALIAS.get(m["group"], m["group"]),
+            "group": m["group"],
+            "groupFull": hist[-1]["groupFull"] if use_hist else m.get("groupFull", ""),
+            "party": hist[-1]["party"] if use_hist else party_now,
+            # 会派の出どころ：speech＝会議録（当時）、roster＝議員名簿（現在）
+            "groupSource": "speech" if use_hist else "roster",
+            **({"partyNow": party_now} if use_hist and hist[-1]["party"] != party_now else {}),
+            # 期間内に会派が変わった場合だけ移り変わりを持つ
+            **({"groupHistory": hist} if len(hist) > 1 else {}),
             "govSide": gov,
             "district": m["district"], "districtType": m["districtType"],
             "electionCount": m["electionCount"],
@@ -214,6 +287,8 @@ def build_period(master, period, with_party=True):
         "govSideCount": sum(1 for r in rows if r["govSide"]),
         "hasSittings": any(r["recentSittings"] for r in rows),
         "hasPartyRank": with_party,
+        # 過去の期間で、会派を会議録（当時）から取れたか
+        "groupFromSpeech": any(r["groupSource"] == "speech" for r in rows),
         "formerMemberCount": len(sp.get("formerMembers", [])),
         # 会議（委員会等）ごとの集計。画面では一覧だけ同梱し、詳細は会議ページを開いたときに読む
         "committees": sp.get("committees", []),
@@ -229,10 +304,18 @@ def main():
     if not periods:
         sys.exit("収集済み期間がありません。先に collect-speech を実行してください。")
 
-    # 会派内比較は最新の期間だけ。名簿は「現在の所属」なので、過去の期間に当てはめると
-    # 当時は存在しなかった会派で順位を付けることになるため。
+    # 会派内比較：最新の期間は名簿の会派で行う。過去の期間は、会議録から当時の会派が
+    # 取れた場合だけ行う（名簿＝現在の所属を当てはめると、当時は無かった会派で順位を付けてしまうため）。
     newest = max(p["dateFrom"] for p in periods)
-    built = [build_period(master, p, with_party=(p["dateFrom"] == newest)) for p in periods]
+    sps = [load(DATA / p["file"]) for p in periods]
+    gmap = learn_group_map(master, [sp for p, sp in zip(periods, sps) if p["dateFrom"] == newest])
+    has_hist = [any(s.get("groupHistory") for s in sp["members"]) for sp in sps]
+    print("会派名の対応（会議録 → 表示）:")
+    for k, v in sorted(gmap.items(), key=lambda x: x[1]):
+        print(f"    {k} → {v}")
+    built = [build_period(master, p, with_party=(p["dateFrom"] == newest or hh), gmap=gmap,
+                          is_newest=(p["dateFrom"] == newest))
+             for p, hh in zip(periods, has_hist)]
     # 新しい期間を既定表示にする
     built.sort(key=lambda x: x["dateFrom"], reverse=True)
 
