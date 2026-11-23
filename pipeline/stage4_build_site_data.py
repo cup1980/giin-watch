@@ -149,12 +149,13 @@ def learn_group_map(master, sp_list):
 
 
 def party_of_group(raw, gmap):
-    if raw in gmap:
-        return gmap[raw]
+    """会議録の会派名 → 表示名。名前で判別できるもの（GROUP_RULES）を先に当て、学習した対応は残りにだけ使う。
+    学習は「最新期間の最後の発言時の会派 × 現在の名簿」なので、期間の後に会派名が変わると
+    （例：れいわ新選組の議員が今は別の会派）、過去の会派名を今の会派に当ててしまうため。"""
     for key, short in GROUP_RULES:
         if key in raw:
             return short
-    return raw
+    return gmap.get(raw, raw)
 
 
 def smooth_history(h):
