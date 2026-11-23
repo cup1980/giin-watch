@@ -81,7 +81,9 @@ for (const p of data.periods) {
   const coms = p.committees || [];
   delete p.committees;
   p.committeeIndex = coms.map((c) => ({
-    id: c.id, house: c.house, name: c.name, sittingCount: c.sittingCount, questionCount: c.questionCount,
+    // 質疑の発言数は、現在は議員でない人（formerQuestioners）を含めた全体（会議ページの見出しと同じ範囲）
+    id: c.id, house: c.house, name: c.name, sittingCount: c.sittingCount,
+    questionCount: (c.questioners || []).reduce((a, q) => a + q.count, 0) + (c.formerQuestioners || []).reduce((a, f) => a + f.count, 0),
     questionerCount: (c.questioners || []).length + (c.formerQuestioners || []).length,
   }));
   if (!coms.length) continue;

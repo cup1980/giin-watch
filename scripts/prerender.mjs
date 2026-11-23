@@ -219,12 +219,16 @@ function meetingsHtml(m) {
   return `<h2>よく質疑に立った会議</h2><ul>${li}</ul>`;
 }
 
+// 会議の質疑の発言数・質疑した議員の数。現在は議員でない人（formerQuestioners）も含めた全体で数える
+const comQ = (c) => (c.questioners || []).reduce((a, q) => a + q.count, 0) + (c.formerQuestioners || []).reduce((a, f) => a + f.count, 0);
+const comN = (c) => (c.questioners || []).length + (c.formerQuestioners || []).length;
+
 function committeeIndexHtml(coms) {
   const sec = ["衆", "参", "両院"].map((h) => {
     const xs = coms.filter((c) => c.house === h);
     if (!xs.length) return "";
     return `<h2>${HOUSE_NAME[h]}</h2><ul>${xs.map((c) =>
-      `<li><a href="${base}/kaigi/${esc(c.id)}/">${esc(c.name)}</a>（開催${fmt(c.sittingCount)}回・質疑の発言${fmt(c.questionCount)}件・質疑した議員${fmt((c.questioners || []).length)}名）</li>`).join("")}</ul>`;
+      `<li><a href="${base}/kaigi/${esc(c.id)}/">${esc(c.name)}</a>（開催${fmt(c.sittingCount)}回・質疑の発言${fmt(comQ(c))}件・質疑した議員${fmt(comN(c))}名）</li>`).join("")}</ul>`;
   }).join("\n");
   return `
   <article>
@@ -245,7 +249,7 @@ function committeeHtml(c) {
   return `
   <article>
     <h1>${esc(comTitle(c))}で質疑した議員${esc(asOfNote)}</h1>
-    <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}：会議の開催${fmt(c.sittingCount)}回、議員の質疑の発言${fmt(c.questionCount)}件、質疑した議員${fmt((c.questioners || []).length)}名。</p>
+    <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}：会議の開催${fmt(c.sittingCount)}回、議員の質疑の発言${fmt(comQ(c))}件、質疑した議員${fmt(comN(c))}名。</p>
     ${qs ? `<h2>質疑した議員（発言の多い順）</h2><ul>${qs}</ul>` : ""}
     ${sits ? `<h2>開催ごとの発言者（新しい順）</h2><ul>${sits}</ul>` : ""}
     <p>出典：国会会議録検索システム（国立国会図書館）。本ページは公開情報を整理した非公式のものです。</p>
@@ -269,7 +273,7 @@ function emitCommittees(outDir) {
   for (const c of coms) {
     const path = `${base}/kaigi/${c.id}/`;
     const top = (c.questioners || []).slice(0, 3).map((q) => (period.members.find((m) => m.id === q.id) || {}).name).filter(Boolean);
-    const desc = `${comTitle(c)}（${period.dateFrom}〜${period.dateUntil}）：開催${c.sittingCount}回、質疑した議員${(c.questioners || []).length}名。` +
+    const desc = `${comTitle(c)}（${period.dateFrom}〜${period.dateUntil}）：開催${c.sittingCount}回、質疑した議員${comN(c)}名。` +
       (top.length ? `${top.join("・")}ほか。` : "");
     mkdirSync(`${outDir}/kaigi/${c.id}`, { recursive: true });
     writeFileSync(`${outDir}/kaigi/${c.id}/index.html`,
@@ -306,7 +310,7 @@ function memberHtml(m) {
     ${m.realName ? `<p>本名：${esc(m.realName)}（${esc(m.house)}議院の公表による）</p>` : ""}
     <p>選挙区：${esc(m.district)}（${esc(m.districtType)}）／当選${esc(m.electionCount)}回${m.firstElected ? `・初当選${esc(m.firstElected)}年` : ""}</p>
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(period.dateUntil)}：
-       質疑の発言${fmt(m.questionCount)}件${m.questionSittings != null ? `（${fmt(m.questionSittings)}回の会議）` : ""}、答弁${fmt(m.answerCount)}件、議事進行${fmt(m.procedureCount)}件。
+       質疑の発言${fmt(m.questionCount)}件${m.questionSittings != null ? `（${fmt(m.questionSittings)}回の会議）` : ""}、答弁${fmt(m.answerCount)}件、議事進行${fmt(m.procedureCount)}件${m.formalCount > 0 ? `、委員長報告や趣旨説明など${fmt(m.formalCount)}件` : ""}。
        ${m.govSide ? "この期間は政府の役職として答弁に立っているため、質疑数の比較の対象外。" : ""}
        ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>

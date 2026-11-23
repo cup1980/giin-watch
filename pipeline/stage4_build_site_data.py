@@ -158,6 +158,14 @@ def party_of_group(raw, gmap):
     return gmap.get(raw, raw)
 
 
+def committees_with_party(coms, gmap):
+    """名簿外（元議員等）の質疑者に、会派の表示名（party）を付ける。会派別の集計を名簿の議員と同じ名前で数えるため"""
+    for c in coms:
+        for f in c.get("formerQuestioners", []):
+            f["party"] = party_of_group(f.get("group", ""), gmap) if f.get("group") else "不明"
+    return coms
+
+
 def smooth_history(h):
     """A→B→A のうち B が短い（表記ゆれ・入力誤りとみられる）ものを均す。"""
     h = [dict(x) for x in h]
@@ -211,7 +219,11 @@ def build_period(master, period, with_party=True, gmap=None, is_newest=True):
             "profileUrl": m.get("profileUrl", ""),
             # 院が公開している本名（通称と異なる場合のみ。現状は参議院の名簿だけが持つ）
             **({"realName": disp_name(m["realName"])} if m.get("realName") else {}),
+            # 検索用の読み（ひらがな・空白なし）。院の公式名簿の読み
+            **({"yomi": re.sub(r"[\s\u3000]+", "", m["yomi"])} if m.get("yomi") else {}),
             "questionCount": q, "answerCount": a, "procedureCount": p_,
+            # 委員長報告・趣旨説明・提出者の答弁・動議（質疑に数えない。再収集前のデータでは 0）
+            "formalCount": s.get("formalCount", 0),
             "questionChars": s.get("questionChars", 0),
             "meetings": s.get("meetings", []),
             "chairOf": s.get("chairOf", []),
@@ -259,6 +271,8 @@ def build_period(master, period, with_party=True, gmap=None, is_newest=True):
             x["cohortScore"] = pctl * 2 - 100   # -100〜+100
             x["cohortMedian"] = round(med, 1)
             x["cohortSize"] = n
+            # 順位：同じ件数は同じ順位（自分より多い人数＋1）。次の順位はその人数ぶん飛ぶ
+            x["cohortRank"] = 1 + sum(1 for v in vals if v > x["questionCount"])
 
     # ── 同じ院・同じ会派の中での順位（質疑時間の配分差に左右されない見方） ──
     parties = defaultdict(list)
@@ -292,7 +306,7 @@ def build_period(master, period, with_party=True, gmap=None, is_newest=True):
         "groupFromSpeech": any(r["groupSource"] == "speech" for r in rows),
         "formerMemberCount": len(sp.get("formerMembers", [])),
         # 会議（委員会等）ごとの集計。画面では一覧だけ同梱し、詳細は会議ページを開いたときに読む
-        "committees": sp.get("committees", []),
+        "committees": committees_with_party(sp.get("committees", []), gmap or {}),
         "cohorts": cohort_meta,
         "members": rows,
     }

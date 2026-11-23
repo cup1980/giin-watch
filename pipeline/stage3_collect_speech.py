@@ -26,6 +26,9 @@ stage3_collect_speech.py
     - 答弁     : speakerPosition あり（大臣・副大臣・政務官）
     - 質疑     : 上記以外（平場の議員）
   ※議事進行を質疑に含めると、委員長を務める議員の質疑数だけ不当に膨らむため必ず分離する。
+    - 委員長報告など : 本会議での委員長報告・趣旨説明・提出者の答弁、短い動議。
+                       ラベルは平場の議員と同じ「○○○君」で speakerPosition も空のため、本文で判定する（is_formal）。
+                       質疑には数えず formalCount に分ける。
 
 【発言明細】議員ごとに直近10件の質疑を「400字抜粋＋公式リンク」で保持する。
   全文は保存しない（容量と権利面の配慮。全文は公式リンク先で読む）。
@@ -45,6 +48,7 @@ stage3_collect_speech.py
       questionCount  : 質疑数 ★中核指標
       answerCount    : 答弁数（政府側）
       procedureCount : 議事進行の発言数（参考値・質疑には含めない）
+      formalCount    : 委員長報告・趣旨説明・提出者の答弁・動議の発言数（質疑には含めない）
       questionChars  : 質疑の総文字数
       meetings       : 会議別の質疑数（全会議。[{name, house, cid, count}]。house は開催院、cid は会議ID）
       chairOf        : 議事進行役を務めた会議名のリスト
@@ -58,6 +62,7 @@ stage3_collect_speech.py
 
   committees : 会議（委員会等）ごとの集計。会議ID（cid）は「開催院の略号-会議名のハッシュ8桁」で期間をまたいで同じ
       id, house(衆/参/両院), name, sittingCount, questionCount, questionChars,
+      questionCount / monthly は名簿外（元議員等）の質疑も含む。名簿の議員だけの件数は rosterQuestionCount
       questioners [{id, count, sittings}] / formerQuestioners [{name, group, count}]
       answerers [{id, count}] / chairs [{id, count}] / monthly {"2026-03": n}
       sittings   : 期間内の全会議 [{issueID, date, issue, url, questioners:[{id|name, count}], answerers:[id]}]
@@ -199,6 +204,37 @@ def is_procedure(label):
     return core.endswith(PROC_SUFFIX)
 
 
+# 質疑以外の定型の発言（formal）：最初の1文の結びで判定する。ラベルは平場の議員と同じ「○○○君」、
+# speakerPosition も空のため、本文で見るしかない。2025年4〜6月の本会議307件で確認すると146件が該当した
+# （委員会では916件中1件＝附帯決議の趣旨説明のみ）。
+_END = "(申し上げます|いたします|します)$"
+FORMAL_FIRST = [
+    # 委員長報告：「…委員会における審査の経過と結果を御報告申し上げます」「…調査会の調査報告につきまして、その概要を御報告申し上げます」
+    re.compile("(経過|結果|概要|状況)[^。]{0,20}御?報告を?" + _END),
+    # 中間報告：「…特別委員会の調査の中間報告を申し上げます」
+    re.compile("中間報告を申し上げます$"),
+    # 趣旨説明：「…法律案につきまして、提案の趣旨を御説明申し上げます」
+    re.compile("(趣旨|提案理由)[^。]{0,25}御?説明を?" + _END),
+    # 年次報告：「…年次報告書を取りまとめ、議長に提出をいたしました」
+    re.compile("報告書[^。]*提出(を)?いたしました$"),
+    # 提出者（発議者）の答弁：「…についてお尋ねをいただきました」
+    re.compile("(お尋ね|御質問|御質疑|質問)を?いただきました$"),
+]
+# 短い動議：「委員長の選任は、主宰者の指名に一任することの動議を提出いたします」など
+MOTION_RE = re.compile(r"動議を提出(いた|し)")
+MOTION_MAX_CHARS = 200
+
+
+def is_formal(body):
+    """委員長報告・趣旨説明・提出者の答弁・動議か。最初の1文の結びで見る
+    （質疑の途中でこうした語に触れる発言を拾わないため）。"""
+    t = PREFIX_RE.sub("", (body or "").strip(), count=1)
+    first = re.sub(r"[\s　]+", "", t.split("。", 1)[0])
+    if any(r.search(first) for r in FORMAL_FIRST):
+        return True
+    return len(t) <= MOTION_MAX_CHARS and bool(MOTION_RE.search(t))
+
+
 def fetch_page(dfrom, duntil, start, retries=3):
     """1ページ取得。通信エラーは指数バックオフで再試行する（長時間実行の保険）。"""
     params = {"from": dfrom.isoformat(), "until": duntil.isoformat(),
@@ -290,7 +326,7 @@ def main():
     stats = {m["id"]: {
         "id": m["id"], "name": m["name"], "house": m["house"], "group": m["group"],
         "electionCount": m["electionCount"],
-        "speechCount": 0, "questionCount": 0, "answerCount": 0, "procedureCount": 0,
+        "speechCount": 0, "questionCount": 0, "answerCount": 0, "procedureCount": 0, "formalCount": 0,
         "questionChars": 0, "_meetings": Counter(), "_chair": Counter(),
         "_recent": [], "_days": set(), "_monthly": Counter(), "_amonthly": Counter(),
         "_grp": defaultdict(Counter),   # 日付 → 発言時の会派（speakerGroup）
@@ -301,7 +337,7 @@ def main():
     def com_of(r):
         cid, short, name = committee_key(r)
         c = coms.setdefault(cid, {"id": cid, "house": short, "name": name,
-                                  "_q": Counter(), "_qsit": defaultdict(set), "_fq": Counter(), "_fgroup": {},
+                                  "_q": Counter(), "_qsit": defaultdict(set), "_fq": Counter(), "_fqsit": defaultdict(set), "_fgroup": {},
                                   "_a": Counter(), "_chair": Counter(), "_monthly": Counter(),
                                   "questionChars": 0, "_sits": {}})
         iid = r.get("issueID") or f"{r.get('date')}|{name}"
@@ -330,15 +366,23 @@ def main():
             diag["名簿外（元議員等）"] += 1
             unmatched[key] += 1
             f = former.setdefault(key, {"name": raw, "group": group_api, "count": 0,
-                                        "questionCount": 0, "procedureCount": 0})
+                                        "questionCount": 0, "procedureCount": 0, "formalCount": 0})
             f["count"] += 1
             body_ = r.get("speech") or ""
             if is_procedure(speech_label(body_)):
                 f["procedureCount"] += 1
-            elif not (r.get("speakerPosition") or "").strip():
+            elif (r.get("speakerPosition") or "").strip():
+                pass
+            elif is_formal(body_):
+                f["formalCount"] += 1
+                diag["委員長報告など"] += 1
+            else:
                 f["questionCount"] += 1
                 com["_fq"][raw] += 1
+                com["_fqsit"][raw].add(sit["issueID"])
                 com["_fgroup"][raw] = group_api
+                com["_monthly"][(r.get("date") or "")[:7]] += 1
+                com["questionChars"] += len(body_)
                 sit["_q"]["name:" + raw] += 1
             continue
         if len(cands) == 1:
@@ -370,6 +414,9 @@ def main():
             s["speechCount"] += 1
             s["_amonthly"][(r.get("date") or "")[:7]] += 1
             diag["答弁"] += 1
+        elif is_formal(body):
+            s["formalCount"] += 1
+            diag["委員長報告など"] += 1
         else:
             s["questionCount"] += 1
             s["speechCount"] += 1
@@ -453,9 +500,12 @@ def main():
         qsit = c.pop("_qsit")
         fgroup = c.pop("_fgroup")
         c["sittingCount"] = len(sits)
-        c["questionCount"] = sum(c["_q"].values())
+        fqsit = c.pop("_fqsit")
+        # 質疑の発言数は名簿外（元議員等）を含めた全体。会派別・月別・質疑した議員の数と範囲をそろえる
+        c["rosterQuestionCount"] = sum(c["_q"].values())
+        c["questionCount"] = c["rosterQuestionCount"] + sum(c["_fq"].values())
         c["questioners"] = [{"id": k, "count": v, "sittings": len(qsit[k])} for k, v in c.pop("_q").most_common()]
-        c["formerQuestioners"] = [{"name": k, "group": fgroup.get(k, ""), "count": v}
+        c["formerQuestioners"] = [{"name": k, "group": fgroup.get(k, ""), "count": v, "sittings": len(fqsit[k])}
                                   for k, v in c.pop("_fq").most_common()]
         c["answerers"] = [{"id": k, "count": v} for k, v in c.pop("_a").most_common()]
         c["chairs"] = [{"id": k, "count": v} for k, v in c.pop("_chair").most_common()]

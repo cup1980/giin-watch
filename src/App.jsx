@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.24.1";
+const VERSION = "v0.25.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -151,7 +151,9 @@ function bandOf(p, word = "同期") {
 
 // パーセンタイルは「自分より下が何%か」なので、上位◯%に直すときは100から引く。
 // 最上位は0%になってしまうため順位で言い換える。
+// 同じ件数は同じ順位（自分より多い人数＋1）。cohortRank が無い古いデータはパーセンタイルから戻す
 function cohortRankOf(m) {
+  if (m.cohortRank != null) return m.cohortRank;
   return Math.max(1, Math.round(((100 - m.cohortPercentile) / 100) * (m.cohortSize - 1)) + 1);
 }
 function rankPhrase(m) {
@@ -257,7 +259,7 @@ function SearchBox({ value, onSearch, big }) {
   return (
     <span className={`searchbox ${big ? "big" : ""}`}>
       <input className="search" type="search" aria-label="議員名・選挙区で探す"
-        placeholder={big ? "議員名・選挙区を入力" : "議員名・選挙区で絞り込み"}
+        placeholder={big ? "議員名・選挙区・市区町村名を入力" : "議員名・選挙区・市区町村名で絞り込み"}
         value={text}
         onChange={(e) => {
           setText(e.target.value);
@@ -686,10 +688,14 @@ function CommitteeView({ period, cid, base, onPick, onIndex }) {
     if (!m) return <span>{label || id}</span>;
     return <a href={`${base}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a>;
   };
-  // 会派別の質疑の発言数（名簿外の元議員は当時の会派名で数える）
+  // 会派別の質疑の発言数。現在は議員でない人（落選・引退など）も、発言当時の会派で同じ会派に数える
+  const fparty = (f) => f.party || f.group || "不明";
   const share = new Map();
   for (const q of c.questioners || []) { const m = byId.get(q.id); const k = m ? partyOf(m) : "不明"; share.set(k, (share.get(k) || 0) + q.count); }
-  for (const f of c.formerQuestioners || []) { const k = `${f.group || "不明"}（名簿外）`; share.set(k, (share.get(k) || 0) + f.count); }
+  for (const f of c.formerQuestioners || []) { const k = fparty(f); share.set(k, (share.get(k) || 0) + f.count); }
+  const formers = c.formerQuestioners || [];
+  // 質疑の発言の総数：見出し・会派別・質疑した議員の数をすべて同じ範囲（現在は議員でない人を含む）でそろえる
+  const qTotal = (c.questioners || []).reduce((a, q) => a + q.count, 0) + formers.reduce((a, f) => a + f.count, 0);
   const shareList = [...share.entries()].sort((a, b) => b[1] - a[1]);
   const total = shareList.reduce((a, [, v]) => a + v, 0) || 1;
   const sits = allSits ? c.sittings : c.sittings.slice(0, 15);
@@ -700,7 +706,7 @@ function CommitteeView({ period, cid, base, onPick, onIndex }) {
       {back}
       {head}
       <div className="stats">
-        {[["会議の開催", `${num(c.sittingCount)}回`], ["質疑の発言", `${num(c.questionCount)}件`],
+        {[["会議の開催", `${num(c.sittingCount)}回`], ["質疑の発言", `${num(qTotal)}件`],
           ["質疑した議員", `${num((c.questioners || []).length + (c.formerQuestioners || []).length)}名`],
           ["答弁した議員", `${num((c.answerers || []).length)}名`]].map(([l, v]) => (
           <div key={l} className="stat"><div className="sl">{l}</div><div className="sv">{v}</div></div>
@@ -708,7 +714,8 @@ function CommitteeView({ period, cid, base, onPick, onIndex }) {
       </div>
       <p className="note readblock">
         質疑の発言数は、議員（大臣・副大臣などとしての答弁と、委員長などの議事進行を除く）の発言を1つ1件として数えたものです。
-        政府参考人や参考人の発言は含みません。
+        政府参考人や参考人の発言は含みません。委員長報告・趣旨説明・動議も質疑には数えていません。
+        {formers.length > 0 && ` 集計には、この期間に発言し、現在は議員でない人（落選・引退など）${formers.length}名の${num(formers.reduce((a, f) => a + f.count, 0))}件を含みます。`}
       </p>
 
       {shareList.length > 0 && (
@@ -747,8 +754,8 @@ function CommitteeView({ period, cid, base, onPick, onIndex }) {
             })}
             {(c.formerQuestioners || []).map((f) => (
               <div key={`f-${f.name}`} className="crow qrow">
-                <span className="n mono dim">—</span><span>{f.name}</span><span className="dim">{f.group}（名簿外）</span>
-                <span className="n mono">{num(f.count)}</span><span className="n mono">—</span>
+                <span className="n mono dim">—</span><span>{f.name}</span><span className="dim" title={f.group}>{fparty(f)}・現在は議員でない</span>
+                <span className="n mono">{num(f.count)}</span><span className="n mono">{f.sittings != null ? num(f.sittings) : "—"}</span>
               </div>
             ))}
           </div>
@@ -969,8 +976,8 @@ function EmptyHelp({ dq, onSearch, onReset, kuwari }) {
     <div className="emptyhelp">
       <p className="ehhead">{dq ? `「${dq}」に当てはまる議員はいません。` : "条件に当てはまる議員はいません。"}</p>
       <ul>
-        <li>議員名は、姓だけや名前の一部でも探せます（例：上野）。</li>
-        <li>{kuwari ? "選挙区は都道府県名・市区町村名で探せます（例：神奈川、横浜、鎌倉）。郡部の町村は郡の名前で探してください（例：三浦郡）。" : "選挙区は都道府県名で探せます（例：神奈川）。市区町村名には、まだ対応していません。"}</li>
+        <li>議員名は、姓だけや名前の一部、ひらがなの読み、院が公表している本名でも探せます（例：上野、まきやま）。</li>
+        <li>{kuwari ? "選挙区は都道府県名・区の番号・市区町村名で探せます（例：神奈川、神奈川3区、横浜、鎌倉）。郡部の町村は郡の名前で探してください（例：三浦郡）。" : "選挙区は都道府県名で探せます（例：神奈川）。市区町村名には、まだ対応していません。"}</li>
         <li>衆議院の比例代表の議員は、ブロック名で探せます（例：南関東）。</li>
         <li>「発言のあった議員のみ」を外すと、この期間に発言のない議員も表示します。</li>
       </ul>
@@ -988,6 +995,56 @@ const PREF_LIST = ["北海道", "青森", "岩手", "宮城", "秋田", "山形"
   "東京", "神奈川", "新潟", "富山", "石川", "福井", "山梨", "長野", "岐阜", "静岡", "愛知", "三重", "滋賀", "京都",
   "大阪", "兵庫", "奈良", "和歌山", "鳥取", "島根", "岡山", "広島", "山口", "徳島", "香川", "愛媛", "高知", "福岡",
   "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄"];
+// ── 検索語の正規化 ──
+// 全角英数→半角（NFKC）、空白除去、よく使う旧字体→新字体（検索語と議員名の両方に同じ処理をかける）
+const KYUJI = { 惠: "恵", 髙: "高", 﨑: "崎", 嵜: "崎", 邊: "辺", 邉: "辺", 澤: "沢", 濱: "浜", 齊: "斉", 齋: "斎", 櫻: "桜",
+  廣: "広", 國: "国", 眞: "真", 德: "徳", 冨: "富", 藏: "蔵", 龍: "竜", 瀨: "瀬", 曾: "曽", 槇: "槙", 圓: "円", 實: "実" };
+const normQ = (s) => String(s || "").normalize("NFKC").replace(/\s/g, "").replace(/./gu, (c) => KYUJI[c] || c);
+// 読みとの照合用：カタカナ→ひらがな
+const toHira = (s) => s.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const prefSuffix = (p) => (p === "北海道" ? "" : p === "東京" ? "都" : p === "大阪" || p === "京都" ? "府" : "県");
+const KANSUJI = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+const kanToNum = (t) => {
+  if (/^\d+$/.test(t)) return Number(t);
+  const m = t.match(/^([二三四五六七八九]?)(十?)([一二三四五六七八九]?)$/);
+  if (!m || !t) return null;
+  return (m[2] ? (m[1] ? KANSUJI[m[1]] : 1) * 10 : m[1] ? KANSUJI[m[1]] : 0) + (m[3] ? KANSUJI[m[3]] : 0) || null;
+};
+// 「神奈川3」「神奈川3区」「神奈川県第3区」「神奈川県第三区」→ {pref:"神奈川", no:3}
+// 「神奈川」「神奈川県」「神奈川県選挙区」→ {pref:"神奈川", no:null}。それ以外は null
+function parseDistrictQ(k) {
+  const p = PREF_LIST.find((x) => k.startsWith(x));
+  if (!p) return null;
+  let r = k.slice(p.length);
+  const suf = prefSuffix(p);
+  if (suf && r.startsWith(suf)) r = r.slice(1);
+  if (r === "" || r === "選挙区") return { pref: p, no: null };
+  const mm = r.match(/^第?([0-9]+|[一二三四五六七八九十]+)(区|選挙区)?$/);
+  if (mm) { const no = kanToNum(mm[1]); return no ? { pref: p, no } : null; }
+  return null;
+}
+// 議員が検索語に当てはまるか。k＝正規化した検索語、dk＝選挙区としての読み取り、area＝地名から割り出した選挙区（areaOf）
+// 地名（area）は、議員名に当てはまる人がいないときだけ使う（「上野」で上野原市の選挙区の議員が混ざらないように）
+const nameMatches = (m, k) => normQ(m.name).includes(k) || (m.realName && normQ(m.realName).includes(k))
+  || (m.yomi && k.length >= 2 && m.yomi.includes(toHira(k)));
+function memberMatches(m, k, dk, area) {
+  if (!k) return true;
+  if (nameMatches(m, k)) return true;
+  if (dk) {
+    if (dk.no != null) return m.house === "衆" && m.districtType === "小選挙区" && m.district === `${dk.pref}${dk.no}`;
+    if (m.house === "衆" && m.districtType === "小選挙区") return new RegExp(`^${dk.pref}\\d+$`).test(m.district);
+    if (m.house === "参" && m.districtType === "選挙区") return String(m.district).split("・").includes(dk.pref);
+    // 比例代表の「東京」「北海道」ブロックは都道府県名と同じ名前
+    return m.house === "衆" && m.district === dk.pref;
+  }
+  if (normQ(m.district).includes(k)) return true;
+  if (area && !area.byPref) {
+    if (m.house === "衆" && m.districtType === "小選挙区") return area.dists.some((d) => m.district === `${d.pref}${d.no}`);
+    if (m.house === "参" && m.districtType === "選挙区" && area.pref) return String(m.district).split("・").includes(area.pref);
+  }
+  return false;
+}
+
 // 衆議院の比例代表ブロック
 const BLOCKS = {
   北海道: ["北海道"], 東北: ["青森", "岩手", "宮城", "秋田", "山形", "福島"], 北関東: ["茨城", "栃木", "群馬", "埼玉"],
@@ -1000,14 +1057,21 @@ const blockOf = (p) => Object.keys(BLOCKS).find((b) => BLOCKS[b].includes(p));
 const prefOfQuery = (k) => PREF_LIST.find((p) => k === p || (p !== "北海道" && k === `${p}${p === "東京" ? "都" : p === "大阪" || p === "京都" ? "府" : "県"}`));
 
 // 区割り（pipeline/stage7_kuwari.py → public/kuwari.json）。無ければ都道府県の単位だけで動く
+// 読み込みは1回だけ。複数の部品が同時に使っても、全員に結果が届くよう Promise を共有する
 let KUWARI_CACHE;
+let KUWARI_PROMISE;
 function useKuwari(on) {
   const [k, setK] = useState(KUWARI_CACHE || null);
   useEffect(() => {
-    if (!on || KUWARI_CACHE !== undefined) return;
-    KUWARI_CACHE = null;
-    fetch("/kuwari.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((d) => { KUWARI_CACHE = d && d.districts ? d : null; setK(KUWARI_CACHE); });
+    if (!on) return;
+    if (KUWARI_CACHE !== undefined) { setK(KUWARI_CACHE); return; }
+    if (!KUWARI_PROMISE) {
+      KUWARI_PROMISE = fetch("/kuwari.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        .then((d) => { KUWARI_CACHE = d && d.districts ? d : null; return KUWARI_CACHE; });
+    }
+    let live = true;
+    KUWARI_PROMISE.then((d) => { if (live) setK(d); });
+    return () => { live = false; };
   }, [on]);
   return k;
 }
@@ -1064,7 +1128,7 @@ function AreaPanel({ area, members, onPick, onSearch, setFilters, filters, base 
   return (
     <section className="areapanel" aria-label="地域の選挙区">
       <h3 className="aptitle">{area.title}</h3>
-      <div className="apgrid">
+      {filters.house !== "参" && <div className="apgrid">
         {shown.map((d) => {
           const ms = shu(d.pref, d.no);
           return (
@@ -1087,8 +1151,8 @@ function AreaPanel({ area, members, onPick, onSearch, setFilters, filters, base 
             </div>
           );
         })}
-      </div>
-      {dists.length > shown.length && <p className="note">ほか{dists.length - shown.length}の選挙区があります。地名をもう少し詳しく入れてください。</p>}
+      </div>}
+      {filters.house !== "参" && dists.length > shown.length && <p className="note">ほか{dists.length - shown.length}の選挙区があります。地名をもう少し詳しく入れてください。</p>}
       {prefs.map((p) => {
         const blk = blockOf(p);
         const nBlk = members.filter((m) => m.house === "衆" && m.districtType === "比例" && m.district === blk).length;
@@ -1698,7 +1762,14 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
   const COLS = colsOf(period).filter((c) => !c.merged && (wide || !c.extra || c.key === sort.key));
   const qmax = Math.max(1, ...rows.map((r) => r.questionCount || 0));   // 発言数の棒の基準（表示中の議員の最大）
   const kuwari = useKuwari(!!dq);
-  const area = useMemo(() => areaOf((dq || "").replace(/\s/g, ""), kuwari), [dq, kuwari]);
+  const area = useMemo(() => {
+    const k = normQ(dq);
+    const d = parseDistrictQ(k);
+    // 「神奈川3区」のように選挙区を直接指定したときは地域パネルを出さない（一覧にその議員が出る）
+    return d && d.no != null ? null : areaOf(d ? d.pref : k, kuwari);
+  }, [dq, kuwari]);
+  // 一覧が地名から割り出した選挙区の議員になっているか（議員名に当てはまる人がいないとき）
+  const byArea = !!area && !area.byPref && !period.members.some((m) => nameMatches(m, normQ(dq)));
   const active = period.members.filter((m) => m.active);
   const topA = active.filter((m) => m.answerCount > 0)
     .sort((a, b) => b.answerCount - a.answerCount).slice(0, 5)
@@ -1731,8 +1802,11 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
     <>
       <section className="sec listsec">
         <div className="listhead">
-          {asPage ? <h1 className="lph1">議員一覧 <span className="cpill">{num(rows.length)}名</span></h1>
-            : <h2>議員一覧 <span className="cpill">{num(rows.length)}名</span></h2>}
+          {(() => {
+            const t = byArea ? `${dq.trim()}の選挙区の議員` : "議員一覧";
+            const c = <>{t} <span className="cpill">{num(rows.length)}名</span></>;
+            return asPage ? <h1 className="lph1">{c}</h1> : <h2>{c}</h2>;
+          })()}
           <div className="listctl">
             {periods.length > 1 && (
               <div className="lcgrp">
@@ -1819,7 +1893,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
 
         {area && <AreaPanel area={area} members={period.members} onPick={onPick} onSearch={onSearch}
           setFilters={setFilters} filters={filters} base={base} />}
-        {rows.length === 0 && area ? <p className="note">議員名・選挙区名に「{dq}」を含む議員はいません。上の選挙区から議員を選べます。</p>
+        {rows.length === 0 && area ? <p className="note">条件に当てはまる議員はいません。上の選挙区から議員を選べます。</p>
         : rows.length === 0 ? <EmptyHelp dq={dq} onSearch={onSearch} onReset={onReset} kuwari={kuwari} />
         : narrow ? <MemberCards rows={rows} base={base} onPick={onPick} /> : <>
         <div className="tabletools">
@@ -2103,7 +2177,10 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const cohort = period.cohorts.find((c) => c.house === m.house && c.electionCount === m.electionCount);
   const peers = period.members
     .filter((x) => x.active && !x.govSide && x.house === m.house && x.electionCount === m.electionCount)
-    .sort((a, b) => b.questionCount - a.questionCount);
+    .sort((a, b) => b.questionCount - a.questionCount || a.name.localeCompare(b.name, "ja"));
+  // 同じ件数は同じ順位
+  const peerRank = (p) => 1 + peers.filter((x) => x.questionCount > p.questionCount).length;
+  const peerTied = (p) => peers.filter((x) => x.questionCount === p.questionCount).length > 1;
   const ex = useExcerpts(m, period, archived);
   const exLoading = ex === null;
   const pr = useProfile(m);
@@ -2131,7 +2208,13 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   ].filter((x) => x.show);
   const peerMax = Math.max(...peers.map((x) => x.questionCount), 1);
   const houseFull = `${m.house}議院`;
-  const cr = !m.govSide && m.cohortPercentile != null ? cohortRankOf(m) : null;
+  const cr = !m.govSide && m.cohortPercentile != null ? (peers.some((x) => x.id === m.id) ? peerRank(m) : cohortRankOf(m)) : null;
+  const crTie = cr != null && peerTied(m);
+  const crTxt = cr == null ? "" : `${crTie ? "同率" : ""}${cr}`;
+  // 会派内の順位も、同じ件数の議員がいれば「同率」と書く
+  const prTie = m.partyRank != null && period.members.filter((x) => x.active && !x.govSide && x.house === m.house
+    && partyOf(x) === partyOf(m) && x.questionCount === m.questionCount).length > 1;
+  const prTxt = m.partyRank == null ? "" : `${prTie ? "同率" : ""}${m.partyRank}`;
   const top = cr ? Math.max(1, Math.round((cr / m.cohortSize) * 100)) : null;
 
   // 同期の一覧は、上位3名と本人の前後2名だけ。間は「⋮」で省く
@@ -2146,8 +2229,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     ["議事進行", m.procedureCount, "件", null],
   ] : [
     ["質疑の発言", m.questionCount, "件", m.cohortMedian != null ? `同じ当選回数の中央値 ${num(m.cohortMedian)}件` : null],
-    cr ? [`当選回数が同じ議員（${m.house}・${m.electionCount}回）での順位`, cr, `位 / ${m.cohortSize}名`, cr === 1 ? "最多" : `上位${top}%`] : null,
-    m.partyRank != null ? [`会派（${partyOf(m)}・${m.house}）での順位`, m.partyRank, `位 / ${m.partySize}名`, `会派の中央値 ${num(m.partyMedian)}件`] : null,
+    cr ? [`当選回数が同じ議員（${m.house}・${m.electionCount}回）での順位`, crTxt, `位 / ${m.cohortSize}名`, cr === 1 ? (crTie ? "同率で最多" : "最多") : `上位${top}%`] : null,
+    m.partyRank != null ? [`会派（${partyOf(m)}・${m.house}）での順位`, prTxt, `位 / ${m.partySize}名`, `会派の中央値 ${num(m.partyMedian)}件`] : null,
     m.questionDays != null
       ? ["質疑に立った日", m.questionDays, "日", m.questionSittings != null ? `会議${num(m.questionSittings)}回・${num(m.questionChars)}字` : null]
       : ["質疑の文字数", m.questionChars, "字", null],
@@ -2222,8 +2305,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           <p className="psum">
             {periodShort(period)}の質疑の発言は<b>{num(m.questionCount)}件</b>。
             同じ{houseFull}・当選{m.electionCount}回の議員{m.cohortSize}名{exGov}の中では
-            <b>{cr === 1 ? "最も多く" : `${cr}番目（上位${top}%）`}</b>
-            {m.partyRank != null && <>、{m.groupFull || partyOf(m)}（{houseFull}{m.partySize}名）の中では<b>{m.partyRank}番目</b></>}
+            <b>{cr === 1 ? (crTie ? "最も多く（同率）" : "最も多く") : `${crTxt}番目（上位${top}%）`}</b>
+            {m.partyRank != null && <>、{m.groupFull || partyOf(m)}（{houseFull}{m.partySize}名）の中では<b>{prTxt}番目</b></>}
             です。
           </p>
         ) : (
@@ -2234,14 +2317,14 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           {kpis.map(([l, v, u, sub]) => (
             <div key={l} className="kpi">
               <div className="kl">{l}</div>
-              <div className="kv">{num(v)}<span className="ku"> {u}</span></div>
+              <div className="kv">{typeof v === "string" ? v : num(v)}<span className="ku"> {u}</span></div>
               {sub && <div className="ks">{sub}</div>}
             </div>
           ))}
         </div>
         <p className="note">
           質疑の発言数は、質問・再質問など発言1つを1件と数えたものです（質問に立った回数ではありません）。
-          {!m.govSide && (m.answerCount > 0 || m.procedureCount > 0) && ` ほかに答弁${num(m.answerCount)}件・議事進行${num(m.procedureCount)}件があります。`}
+          {!m.govSide && (m.answerCount > 0 || m.procedureCount > 0 || m.formalCount > 0) && ` ほかに答弁${num(m.answerCount)}件・議事進行${num(m.procedureCount)}件${m.formalCount > 0 ? `・委員長報告や趣旨説明など${num(m.formalCount)}件` : ""}があります（質疑には数えていません）。`}
           {m.chairOf.length > 0 && ` この期間、${m.chairOf.slice(0, 3).join("・")}で議事進行役（委員長等）を務めています。`}
         </p>
       </section>
@@ -2274,7 +2357,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
                     {gap && <div className="pgap" aria-hidden="true">⋮</div>}
                     <div className={`peer ${p.id === m.id ? "self" : ""}`}
                       onClick={() => p.id !== m.id && onPick(p)}>
-                      <span className="prank">{i + 1}位</span>
+                      <span className="prank" title={peerTied(p) ? `同率${peerRank(p)}位` : undefined}>{peerTied(p) ? "同" : ""}{peerRank(p)}位</span>
                       <span className="pname">{p.name}</span>
                       <PartyChip g={partyOf(p)} />
                       <span className="ptrack">
@@ -2569,13 +2652,15 @@ export default function App() {
     [period]
   );
 
+  // 検索語：正規化した語・選挙区としての読み取り・地名から割り出した選挙区
+  const qKuwari = useKuwari(!!dq);
+  const qk = useMemo(() => normQ(dq), [dq]);
+  const qd = useMemo(() => parseDistrictQ(qk), [qk]);
+  const qArea = useMemo(() => (qd || period.members.some((m) => nameMatches(m, qk)) ? null : areaOf(qk, qKuwari)), [qk, qd, qKuwari, period]);
   const rows = useMemo(() => {
     const r = period.members.filter((m) => {
       if (filters.onlyActive && !m.active) return false;
-      if (dq) {
-        const k = dq.replace(/\s/g, "");
-        if (!m.name.replace(/\s/g, "").includes(k) && !(m.district || "").includes(k)) return false;
-      }
+      if (dq && !memberMatches(m, qk, qd, qArea)) return false;
       if (filters.group !== "all" && partyOf(m) !== filters.group) return false;
       if (filters.house !== "all" && m.house !== filters.house) return false;
       if (filters.ec && filters.ec !== "all") {
@@ -2594,7 +2679,7 @@ export default function App() {
       if (av > bv) return dir === "asc" ? 1 : -1;
       return 0;
     });
-  }, [period, dq, filters, sort]);
+  }, [period, dq, qk, qd, qArea, filters, sort]);
 
   const toggle = (key, isNum) =>
     setSort((s) => (s.key === key
