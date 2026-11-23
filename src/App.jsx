@@ -19,7 +19,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.24.0";
+const VERSION = "v0.24.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1469,11 +1469,15 @@ const xUrl = (q, from, until) => {
 };
 const X_NOTE = "X（旧Twitter）で、議員のフルネームを含む投稿の数です（リポストを除く。姓だけ・愛称・肩書きでの言及は数えません）。投稿の中身や賛否は見ておらず、同じ名前の別人を含むことがあります。費用の都合で、Wikipediaの閲覧数の急上昇に入った議員だけ、その時点の直近7日を取得しています。";
 
+const RISE_NOTE = `${PV_NOTE} 右端の虫めがねで同じ期間のニュース（Googleニュース）を、「X」で同じ期間のXの投稿（Xの検索。閲覧にはログインが必要）を探せます。${X_NOTE}`;
+
 function PopularBox({ byId, onPick }) {
-  const [tab, setTab] = useState(0);
+  // 急上昇を先に出す（該当者がいない日は「よく見られている」から）。tab: 1=急上昇、0=よく見られている
+  const [ti, setTi] = useState(() => (POPULAR && POPULAR.rising.length ? 0 : 1));
   if (!POPULAR) return null;
-  const TABS = [["よく見られている", POPULAR.top], ["急上昇", POPULAR.rising]];
-  const rows = TABS[tab][1].map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
+  const TABS = [["急上昇", POPULAR.rising], ["よく見られている", POPULAR.top]];
+  const tab = ti === 0 ? 1 : 0;
+  const rows = TABS[ti][1].map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
   const max = Math.max(1, ...rows.map((r) => (tab ? r.ratio : r.v7)));
   // 集計期間（よく見られている＝直近7日、急上昇＝直近3日）
   const back = (n) => { const t = new Date(`${POPULAR.until}T00:00:00Z`); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
@@ -1486,20 +1490,19 @@ function PopularBox({ byId, onPick }) {
         <h2 className="hbt">いま注目されている議員</h2>
       </div>
       <p className="hbsub">
-        <b>{span}</b>（{tab ? "直近3日" : "7日間"}）の
-        {tab ? "Wikipediaの閲覧数が、その前の30日の平均の何倍になったか" : "Wikipediaの閲覧数"}
+        <b>{span}</b>{tab ? "のWikipedia閲覧数が、前30日平均の何倍か" : "（7日間）のWikipedia閲覧数"}
         <Info text={PV_NOTE} />
       </p>
       <div className="ectabs" role="tablist" aria-label="並べ方">
         {TABS.map(([l], i) => (
-          <button key={l} type="button" role="tab" aria-selected={tab === i} className={tab === i ? "on" : ""} onClick={() => setTab(i)}>{l}</button>
+          <button key={l} type="button" role="tab" aria-selected={ti === i} className={ti === i ? "on" : ""} onClick={() => setTi(i)}>{l}</button>
         ))}
       </div>
       {rows.length === 0 ? (
         <p className="hnote">今は目立って閲覧数が増えている議員はいません。</p>
       ) : (
         // 5位までの高さで、6位以降は枠の中でスクロール。タブを替えたら先頭に戻る（key）
-        <ol key={tab} className="ecl compact pscroll" tabIndex={0} aria-label={`${TABS[tab][0]}の上位${rows.length}名`}>
+        <ol key={tab} className="ecl compact pscroll" tabIndex={0} aria-label={`${TABS[ti][0]}の上位${rows.length}名`}>
           {rows.map((r, i) => (
             <li key={r.id}>
               <a href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}>
@@ -1536,9 +1539,9 @@ function PopularBox({ byId, onPick }) {
         </ol>
       )}
       <p className="hnote">
-        ※ Wikipediaの閲覧数による目安で、人気や評価ではありません。
-        {tab === 1 && "右端の虫めがねで同じ期間のニュースを（Googleニュース）、「X」で同じ期間のXの投稿を（Xの検索、要ログイン）探せます。"}
-        {tab === 1 && rows.some((r) => r.x) && <>Xの件数は名前を含む投稿の数の目安です。<Info text={X_NOTE} /></>}
+        {tab === 1
+          ? <>※ 関心の目安で、評価ではありません。虫めがね＝ニュース、X＝Xの投稿を検索。<Info text={RISE_NOTE} /></>
+          : "※ Wikipediaの閲覧数による目安で、人気や評価ではありません。"}
       </p>
     </section>
   );
