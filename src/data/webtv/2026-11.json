@@ -7843,6 +7843,30 @@
     }
    ],
    "answerers": []
+  },
+  {
+   "key": "san-9346",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-24",
+   "name": "内閣委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9346",
+   "agenda": [],
+   "speakers": [],
+   "answerers": []
+  },
+  {
+   "key": "san-9347",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-24",
+   "name": "法務委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9347",
+   "agenda": [],
+   "speakers": [],
+   "answerers": []
   }
  ]
 }
