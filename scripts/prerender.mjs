@@ -329,7 +329,7 @@ function memberHtml(m) {
 
 // ── トップページ：description と canonical を注入 ──
 const topDesc =
-  `国会議員${period.members.length}名の質疑・答弁を国会会議録から自動集計し、当選回数の近い議員どうし・同じ会派の議員どうしで比較できる非公式データベース。`;
+  `国会議員${period.members.length}名の質疑・答弁を国会会議録から自動集計し、当選回数の近い議員どうし・同じ会派の議員どうしで比較できるデータベース。`;
 
 // 保存済みの時点アーカイブ（無ければ空）
 const ARCH_INDEX = "src/data/archive/index.json";
