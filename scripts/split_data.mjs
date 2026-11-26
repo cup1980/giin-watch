@@ -11,6 +11,8 @@
 //                                               急上昇にはXの言及数（src/data/x_counts.json）も添える
 //                                              議員ごとの日別閲覧数は public/profiles/{議員ID}.json の pv に入れる
 //   public/shuisho/{議員ID}.json              … 質問主意書の一覧（src/data/shuisho.json がある場合）。期間ごとの件数は core.json の shitsumonCount
+//   public/votes/{議員ID}.json                … 参議院本会議の賛否（src/data/votes_sangiin.json がある場合）。期間ごとの件数は voteCount / voteDiff
+//   public/theme-data/{期間ラベル}/{テーマ}.json … 政策テーマごとの質疑者・開催一覧（src/themes.js の対応表で会議をまとめる）
 //
 // 目的: 抜粋（1件400字×全議員）がJSの9割を占め、初回表示が約10MBになっていたため。
 // どちらも生成物なのでコミットしない（.gitignore 済み）。元データは site_data.json のまま。
@@ -77,8 +79,10 @@ if (existsSync("src/data/kuwari.json")) {
 // 会議（委員会等）。一覧に要る数値だけ core に残し、詳細（会議ごとの発言者・開催一覧）は別ファイルへ
 rmSync("public/kaigi-data", { recursive: true, force: true });
 let comFiles = 0;
+const committeesOf = new Map();   // 期間ラベル → 会議の詳細（政策テーマの集計で使う）
 for (const p of data.periods) {
   const coms = p.committees || [];
+  committeesOf.set(p.label, coms);
   delete p.committees;
   p.committeeIndex = coms.map((c) => ({
     // 質疑の発言数は、現在は議員でない人（formerQuestioners）を含めた全体（会議ページの見出しと同じ範囲）
@@ -223,7 +227,98 @@ if (existsSync("src/data/shuisho.json")) {
   data.meta.shuisho = { collectedAt: SH.meta.collectedAt, sessions: ses };
 }
 
+// ── 参議院本会議の賛否（pipeline/stage10_votes_sangiin.py の出力 src/data/votes_sangiin.json） ──
+// 議員ごとの一覧を public/votes/{議員ID}.json に分け、期間ごとの件数を一覧の行に入れる（voteCount / voteDiff）。
+// 「会派の多数と異なる」：その投票で、同じ会派の賛成・反対の多い方と逆に投じたもの。
+// 会派の賛否が同数のとき、会派の投票が1人のとき、「各派に属しない議員」は判定しない。
+rmSync("public/votes", { recursive: true, force: true });
+let voteFiles = 0;
+if (existsSync("src/data/votes_sangiin.json")) {
+  const VT = JSON.parse(readFileSync("src/data/votes_sangiin.json", "utf8"));
+  const byVote = new Map(VT.votes.map((v) => [v.id, v]));
+  const majority = (v, g) => {
+    const c = (v.groups || {})[g];
+    if (!c || g === "各派に属しない議員" || c.y + c.n < 2 || c.y === c.n) return null;
+    return c.y > c.n ? "y" : "n";
+  };
+  const perMember = new Map();
+  for (const [id, rec] of Object.entries(VT.members)) {
+    const rows = Object.entries(rec).map(([vid, [mark, g]]) => {
+      const v = byVote.get(vid);
+      if (!v) return null;
+      const maj = majority(v, g);
+      const c = (v.groups || {})[g] || { y: 0, n: 0, x: 0 };
+      return { id: vid, d: v.d, t: v.t, u: v.u, yes: v.yes, no: v.no, v: mark, g, gy: c.y, gn: c.n,
+        diff: !!maj && (mark === "y" || mark === "n") && mark !== maj };
+    }).filter(Boolean).sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id));
+    perMember.set(id, rows);
+  }
+  const newest = data.periods.reduce((a, p) => (p.dateFrom > a ? p.dateFrom : a), "");
+  const inP = (p, d) => d >= p.dateFrom && (p.dateFrom === newest || d <= p.dateUntil);
+  for (const p of data.periods) {
+    const n = VT.votes.filter((v) => inP(p, v.d)).length;
+    p.hasVotes = n > 0;
+    p.voteTotal = n;
+    for (const m of p.members) {
+      if (m.house !== "参") continue;
+      const rows = (perMember.get(m.id) || []).filter((r) => inP(p, r.d));
+      m.voteCount = rows.filter((r) => r.v !== "x").length;
+      m.voteDiff = rows.filter((r) => r.diff).length;
+    }
+  }
+  mkdirSync("public/votes", { recursive: true });
+  for (const [id, rows] of perMember) { writeFileSync(`public/votes/${id}.json`, JSON.stringify(rows)); voteFiles++; }
+  data.meta.votes = { collectedAt: VT.meta.collectedAt, total: VT.votes.length };
+}
+
+// ── 政策テーマ（src/themes.js の対応表で、委員会・会議をテーマにまとめる） ──
+//   core.json の periods[].themeIndex … テーマごとの会議・開催回数・質疑の発言数
+//   public/theme-data/{期間ラベル}/{テーマ}.json … 質疑した議員（発言の多い順）・開催ごとの質疑者（新しい順）・月別
+rmSync("public/theme-data", { recursive: true, force: true });
+let themeFiles = 0;
+{
+  const { THEMES } = await import("../src/themes.js");
+  for (const p of data.periods) {
+    const coms = committeesOf.get(p.label) || [];
+    if (!coms.length) continue;
+    p.themeIndex = [];
+    const dir = `public/theme-data/${p.label}`;
+    mkdirSync(dir, { recursive: true });
+    for (const t of THEMES) {
+      const cs = coms.filter((c) => t.re.test(c.name));
+      if (!cs.length) continue;
+      const q = new Map();
+      const monthly = {};
+      let qTotal = 0;
+      for (const c of cs) {
+        for (const x of c.questioners || []) {
+          const cur = q.get(x.id) || { id: x.id, count: 0, sittings: 0 };
+          cur.count += x.count; cur.sittings += x.sittings || 0;
+          q.set(x.id, cur);
+          qTotal += x.count;
+        }
+        for (const f of c.formerQuestioners || []) qTotal += f.count;
+        for (const [mo, n] of Object.entries(c.monthly || {})) monthly[mo] = (monthly[mo] || 0) + n;
+      }
+      const sittings = cs.flatMap((c) => (c.sittings || []).map((s) => ({
+        date: s.date, cid: c.id, house: c.house, name: c.name, issue: s.issue || "", url: s.url || "",
+        questioners: (s.questioners || []).map((x) => (typeof x === "string" ? { id: x } : x)),
+      }))).filter((s) => s.questioners.length).sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
+      const questioners = [...q.values()].sort((a, b) => b.count - a.count);
+      p.themeIndex.push({
+        slug: t.slug, name: t.name, desc: t.desc,
+        committees: cs.map((c) => ({ id: c.id, house: c.house, name: c.name })),
+        sittingCount: cs.reduce((a, c) => a + (c.sittingCount || 0), 0),
+        questionCount: qTotal, questionerCount: questioners.length,
+        top: questioners.slice(0, 3).map((x) => x.id),
+      });
+      writeFileSync(`${dir}/${t.slug}.json`, JSON.stringify({ slug: t.slug, questioners, sittings: sittings.slice(0, 60), monthly }));
+      themeFiles++;
+    }
+  }
+}
+
 mkdirSync("src/data/gen", { recursive: true });
 const core = JSON.stringify(data);
 writeFileSync("src/data/gen/core.json", core);
-console.log(`split_data: core.json ${(core.length / 1024).toFixed(0)}KB（文字数換算）＋ 抜粋 ${files}ファイル ＋ 経歴 ${profFiles}ファイル ＋ 会議 ${comFiles}ファイル ＋ 審議中継 ${liveFiles}ファイル ＋ 質問主意書 ${shuFiles}ファイル`);
+console.log(`split_data: core.json ${(core.length / 1024).toFixed(0)}KB（文字数換算）＋ 抜粋 ${files}ファイル ＋ 経歴 ${profFiles}ファイル ＋ 会議 ${comFiles}ファイル ＋ 審議中継 ${liveFiles}ファイル ＋ 質問主意書 ${shuFiles}ファイル ＋ 賛否 ${voteFiles}ファイル ＋ テーマ ${themeFiles}ファイル`);

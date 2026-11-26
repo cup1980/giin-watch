@@ -795,7 +795,7 @@ thead th.n .thin { justify-content: flex-end; width: 100%; }
 .h2stats .infobtn { margin-left: 10px; }
 
 /* 入口カード */
-.hentries { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 4px 0 26px; }
+.hentries { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 4px 0 26px; }
 .hentry { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #dfe3e2; border-radius: 12px;
   padding: 18px 20px; text-decoration: none; color: var(--ink); box-shadow: 0 2px 8px rgba(20,40,40,.05); transition: border-color .15s, box-shadow .15s; }
 .hentry:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(15,118,110,.12); }
@@ -1064,3 +1064,38 @@ td.qcell { width: auto; min-width: 250px; }
 .shl li { padding: 9px 2px; border-bottom: 1px solid var(--line); line-height: 1.6; }
 .shl li a { font-size: 14px; }
 .shm { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+/* ── 会議録のキーワード検索 ── */
+.ssform { display: flex; gap: 8px; flex-wrap: wrap; }
+.ssform .search { flex: 1 1 260px; }
+.searchbtn:disabled { opacity: .6; cursor: wait; }
+.sslist { list-style: none; margin: 10px 0 0; padding: 0; }
+.sslist li { padding: 12px 0; border-top: 1px solid var(--line); }
+.sshead { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.sstext { margin: 6px 0 4px; font-size: 14px; line-height: 1.8; }
+.sstext mark { background: #fde68a; color: inherit; padding: 0 1px; border-radius: 2px; }
+
+/* ── 政策テーマ ── */
+.tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.tcard { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid #dfe3e2; border-radius: 12px;
+  background: #fff; color: inherit; text-decoration: none; }
+.tcard:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(15,118,110,.12); }
+.tcard b { font-size: 15.5px; color: var(--accent); }
+.tdesc { font-size: 13px; color: var(--muted); }
+.tnum { font-size: 12px; color: var(--muted); }
+.ttop { font-size: 12.5px; }
+a.chip { text-decoration: none; }
+a.chip:hover { color: var(--accent); }
+.top0 { margin-top: 0; }
+
+/* ── 本会議の賛否 ── */
+.vlist { list-style: none; margin: 10px 0 0; padding: 0; }
+.vlist li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+.vlist li.vdiff { background: #fff8eb; }
+.vmark { flex: 0 0 auto; min-width: 4.5em; text-align: center; font-size: 12px; font-weight: 700; padding: 3px 6px; border-radius: 5px; }
+.v-y { background: #e6f2ef; color: #0f766e; }
+.v-n { background: #fbe9e5; color: #b0382a; }
+.v-x { background: #f0efe9; color: var(--muted); font-weight: 400; }
+.vbody { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+.vmeta { font-size: 12px; color: var(--muted); }
+.vtag { margin-left: 8px; color: #b45309; }
