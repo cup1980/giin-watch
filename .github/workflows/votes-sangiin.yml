@@ -14,6 +14,10 @@ on:
         description: "true でリポジトリにコミット（false は確認のみ）"
         required: false
         default: "false"
+      debug:
+        description: "true で一覧ページのリンクを表示（形式の確認用）"
+        required: false
+        default: "false"
       refresh:
         description: "true で取得済みの投票も取り直す"
         required: false
@@ -44,6 +48,7 @@ jobs:
         env:
           FROM_SESSION: ${{ github.event.inputs.from_session || '217' }}
           REFRESH: ${{ github.event.inputs.refresh == 'true' && '1' || '' }}
+          DEBUG_INDEX: ${{ github.event.inputs.debug == 'true' && '1' || '' }}
         run: python pipeline/stage10_votes_sangiin.py
 
       - name: Commit (if requested)

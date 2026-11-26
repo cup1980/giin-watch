@@ -192,6 +192,11 @@ def main():
             continue
         misses = 0
         links = parse_index(html, s, url)
+        if not links and os.environ.get("DEBUG_INDEX"):
+            hrefs = sorted(set(re.findall(r'href=["\']([^"\']+)["\']', html, re.I)))
+            print(f"  [debug] {len(html)}文字・href {len(hrefs)}件: {hrefs[:60]}")
+            print("  [debug] 本文の先頭: " + re.sub(r"\s+", " ", BeautifulSoup(html, "html.parser").get_text(" "))[:600])
+            break
         n_new = 0
         for vid, u in links:
             if vid in cache:
