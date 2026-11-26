@@ -107,7 +107,8 @@ def lines_of(html):
 def parse_index(html, s, base):
     """一覧 → [(投票id, URL)]（ページ内の出現順、重複なし）"""
     seen, out = set(), []
-    for m in re.finditer(r'href="([^"]*?(\d{3})-(\d{4})-v(\d{3})\.htm)"', html):
+    # 属性は HREF="…" や href='…' の形もある。PDF（記名投票の一部）は対象外
+    for m in re.finditer(r'href\s*=\s*["\']([^"\']*?(\d{3})-(\d{4})-v(\d{3})\.htm)["\']', html, re.I):
         href, ss = m.group(1), int(m.group(2))
         if ss != s:
             continue
@@ -209,6 +210,9 @@ def main():
             p = parse_vote(page)
             if not p["rows"]:
                 print(f"  {vid}: 議員別の賛否を読み取れませんでした（形式の変更？） {u}")
+                if os.environ.get("DEBUG_INDEX"):
+                    print("  [debug] " + " | ".join(lines_of(page)[:120])[:3000])
+                    sys.exit(1)
                 continue
             grouped = {}
             for g, mark, nm in p.pop("rows"):
