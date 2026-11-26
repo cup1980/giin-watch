@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import data from "./data/gen/core.json";
 import archiveIndex from "./data/archive/index.json";
 import "./App.css";
+import { THEMES, THEME_NOTE } from "./themes.js";
 
 // 時点アーカイブ（過去の画面用データ）。選ばれたときだけ読み込む。
 const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
@@ -19,7 +20,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.25.0";
+const VERSION = "v0.26.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -109,21 +110,22 @@ function sittingsOf(m) {
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi))?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?)?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
     list: !!mt[4],                                                    // /giin/ ＝議員一覧
     cmt: mt[5] ? (mt[6] ? decodeURIComponent(mt[6]) : "") : null,   // ""＝会議の一覧
     live: !!mt[7],
+    theme: mt[8] ? (mt[9] ? decodeURIComponent(mt[9]) : "") : null,  // ""＝テーマの一覧
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -530,6 +532,7 @@ function LiveView({ byId, onPick }) {
       <p className="note readblock">
         {fmtDate(LIVE.from)}〜{fmtDate(LIVE.latest)}に開かれた会議と、質疑・答弁に立った議員です。{LIVE_NOTE}
         持ち時間は衆議院のみで、答弁の時間を含みます。参議院は映像の区切りが休憩をまたぐため時間を出していません。
+        <a href="/feed/shingi.xml" target="_blank" rel="noreferrer">RSSで受け取る</a>（新しい会議が届きます）。
       </p>
       <div className="livefilter">
         <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
@@ -1247,7 +1250,7 @@ function MemberCards({ rows, base, onPick }) {
 
 // 期間・時点の切替は、ヘッダー右の1つのメニューにまとめる
 function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, listHref, cbase, hasCommittees,
-  onHome, onList, onCommittees, onLive, onPeriod, onAsOf, onHelp, onFind, isTop }) {
+  onHome, onList, onCommittees, onLive, onPeriod, onAsOf, onHelp, onFind, onThemes, isTop }) {
   const ref = useRef(null);
   const close = () => { if (ref.current) ref.current.open = false; };
   useEffect(() => {
@@ -1256,7 +1259,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
     return () => document.removeEventListener("click", onDoc);
   }, []);
   const [mopen, setMopen] = useState(false);
-  const on = route.live ? "live" : route.cmt != null ? "cmt" : route.id || route.list ? "find" : "home";
+  const on = route.live ? "live" : route.cmt != null ? "cmt" : route.theme != null ? "theme" : route.id || route.list ? "find" : "home";
   const cur = route.asOf ? `${periodShort(period)}・${fmtDate(route.asOf)}時点` : periodShort(period);
   const nav = (fn) => (e) => { e.preventDefault(); setMopen(false); fn(); };
   const pmenu = !route.live && (
@@ -1266,7 +1269,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
         <p className="pmhead">期間</p>
         {periods.map((p) => {
           const onp = route.asOf ? p === latest : p === period;
-          const href = urlOf({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt });
+          const href = urlOf({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt, theme: route.theme });
           return (
             <a key={p.label} href={href} className={`pmitem ${onp ? "on" : ""}`}
               onClick={(e) => { e.preventDefault(); close(); setMopen(false); onPeriod(p); }}>
@@ -1331,6 +1334,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
         <nav className="gnav" aria-label="サイト内">
           <a href="/" className={on === "home" ? "on" : ""} onClick={nav(onHome)}>ホーム</a>
           <a href={listHref} className={on === "find" ? "on" : ""} onClick={nav(onFind)}>議員一覧</a>
+          {hasCommittees && <a href={`${cbase}/theme/`} className={on === "theme" ? "on" : ""} onClick={nav(onThemes)}>テーマ・発言検索</a>}
           {hasCommittees && <a href={`${cbase}/kaigi/`} className={on === "cmt" ? "on" : ""} onClick={nav(onCommittees)}>委員会・会議</a>}
           {LIVE && <a href="/shingi/" className={on === "live" ? "on" : ""} onClick={nav(onLive)}>審議速報</a>}
         </nav>
@@ -1407,9 +1411,10 @@ function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, sh
 }
 
 // 探し方の入口
-function HomeEntries({ onFind, onCommittees, onLive, hasCommittees, cbase, listHref }) {
+function HomeEntries({ onFind, onCommittees, onLive, onThemes, hasCommittees, cbase, listHref }) {
   const items = [
     { t: "議員を探す", d: "会派・当選回数・質疑の発言数で比べる", href: listHref, on: onFind, icon: ICON.person },
+    hasCommittees && { t: "テーマ・発言から探す", d: "政策分野ごとの質疑者と、会議録の発言検索", href: `${cbase}/theme/`, on: onThemes, icon: ICON.doc },
     hasCommittees && { t: "委員会から探す", d: "衆議院・参議院の会議ごとの質疑者", href: `${cbase}/kaigi/`, on: onCommittees, icon: ICON.layers },
     LIVE && { t: "最近の質疑を見る", d: "審議中継の速報", href: "/shingi/", on: onLive, icon: ICON.signal },
   ].filter(Boolean);
@@ -2190,6 +2195,10 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const live = useLive(m);
   const hasLive = !!(live && live.length);
   const shuisho = useShuisho(m, !!period.hasShuisho && m.shitsumonCount > 0);
+  const showVotes = m.house === "参" && !!period.hasVotes;
+  const votes = useVotes(m, showVotes);
+  const inLatest = data.periods[0].members.some((x) => x.id === m.id);
+  const speakerKeys = [m.name, m.realName].filter(Boolean).map(nameKeyOf).join(" ");
   const sittings = sittingsOf(ex);
   const showSpeeches = !archived && ((!!m.hasExcerpts && (exLoading || sittings.length > 0)) || m.sitCount > 0);
   const series = m.govSide ? m.answerMonthly : m.monthly;
@@ -2201,7 +2210,9 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     { id: "sec-meetings", label: "委員会・会議", show: hasMeets },
     { id: "sec-live", label: "最近の質疑・答弁", show: hasLive },
     { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
+    { id: "sec-search", label: "発言を検索", show: !archived },
     { id: "sec-shuisho", label: "質問主意書", show: !!period.hasShuisho },
+    { id: "sec-votes", label: "本会議の賛否", show: showVotes },
     { id: "sec-career", label: "経歴・選挙歴", show: hasCareer },
     { id: "sec-pv", label: "閲覧数", show: !!(pr && pr.pv) },
     { id: "sec-x", label: "Xでの言及", show: !!(pr && pr.x) },
@@ -2277,6 +2288,10 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
             )}
             <a className="plink" href={xUrl((pr && pr.x && pr.x.web) || xQuery(m.name))} target="_blank" rel="noreferrer"
               title="名前を含むXの投稿を、Xの検索で最新順に表示します（Xへのログインが必要）">Xで名前を検索 ↗</a>
+            {!archived && inLatest && (
+              <a className="plink" href={`/feed/giin/${m.id}.xml`} target="_blank" rel="noreferrer"
+                title="質疑・答弁に立った会議（審議中継の速報・会議録）と質問主意書を、RSSリーダーで受け取れます">更新をRSSで受け取る</a>
+            )}
           </div>
         </div>
 
@@ -2453,13 +2468,356 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
         </p>
       )}
 
+      {!archived && (
+        <section className="sec" id="sec-search">
+          <h2>発言をキーワードで探す</h2>
+          <SpeechSearch speakers={speakerKeys} from={period.dateFrom}
+            until={period.dateFrom === data.periods[0].dateFrom ? null : period.dateUntil}
+            placeholder="例：物価、子育て、防衛（空白で区切ると両方を含む発言）"
+            intro={`${m.name}議員の、選んだ期間（${fmtDate(period.dateFrom)}〜）の国会での発言から、語を含むものを探します。`} />
+        </section>
+      )}
+
       {period.hasShuisho && <ShuishoSection m={m} period={period} list={shuisho} />}
+      {showVotes && <VotesSection m={m} period={period} rows={votes} />}
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
       {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} />}
       {pr && pr.x && <XSection x={pr.x} name={m.name} />}
       </div>
     </div>
+  );
+}
+
+/* ───────── 会議録のキーワード検索 ─────────
+   国会会議録検索システムの検索用API（発言単位）を、利用者のブラウザから検索ボタン1回につき1回だけ呼ぶ。
+   当サイトは発言を保存・転載せず、該当箇所の前後だけを表示して会議録の原文へリンクする。
+   ブラウザから接続できない場合は、会議録検索システムへの案内を出す。 */
+const KOKKAI_API = "https://kokkai.ndl.go.jp/api/speech";
+const KOKKAI_MAX = 30;
+const nameKeyOf = (s) => String(s || "").normalize("NFKC").replace(/\s+/g, "");
+function snippetOf(text, words, len = 120) {
+  const t = String(text || "").replace(/\s+/g, " ").replace(/^○\S+\s*/, "");
+  const hit = words.map((w) => t.indexOf(w)).filter((i) => i >= 0).sort((a, b) => a - b)[0] ?? 0;
+  const st = Math.max(0, hit - Math.floor(len / 3));
+  const body = t.slice(st, st + len);
+  return { pre: st > 0 ? "…" : "", body, post: st + len < t.length ? "…" : "" };
+}
+function Mark({ text, words }) {
+  const ws = words.filter(Boolean);
+  if (!ws.length) return text;
+  const re = new RegExp(`(${ws.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
+  return String(text).split(re).map((x, i) => (ws.includes(x) ? <mark key={i}>{x}</mark> : x));
+}
+// speakers：発言者名（空白区切りでOR）。from/until：開会日の範囲。memberByKey：氏名（空白なし）→議員
+function SpeechSearch({ speakers, from, until, memberByKey, base, onPick, placeholder, intro }) {
+  const [kw, setKw] = useState("");
+  const [st, setSt] = useState(null);   // null / {loading} / {error, kw} / {kw, n, rows}
+  const run = (e) => {
+    e.preventDefault();
+    const k = kw.trim().replace(/\s+/g, " ");
+    if (!k || (st && st.loading)) return;
+    setSt({ loading: true, kw: k });
+    const q = new URLSearchParams({ any: k, maximumRecords: String(KOKKAI_MAX), recordPacking: "json" });
+    if (speakers) q.set("speaker", speakers);
+    if (from) q.set("from", from);
+    if (until) q.set("until", until);
+    fetch(`${KOKKAI_API}?${q}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d) => {
+        const rows = (d.speechRecord || []).map((x) => ({
+          id: x.speechID, date: x.date, house: x.nameOfHouse, meeting: x.nameOfMeeting, issue: x.issue,
+          speaker: x.speaker, group: x.speakerGroup, pos: x.speakerPosition, speech: x.speech, url: x.speechURL,
+        })).sort((a, b) => b.date.localeCompare(a.date));
+        setSt({ kw: k, n: Number(d.numberOfRecords) || 0, rows });
+      })
+      .catch(() => setSt({ error: true, kw: k }));
+  };
+  const words = st && st.kw ? st.kw.split(" ") : [];
+  return (
+    <div className="ssearch">
+      {intro && <p className="lead readblock">{intro}</p>}
+      <form className="ssform" onSubmit={run}>
+        <input className="search" type="search" value={kw} onChange={(e) => setKw(e.target.value)}
+          aria-label="発言に含まれる語" placeholder={placeholder || "例：物価 賃上げ（空白で区切ると両方を含む発言）"} />
+        <button className="searchbtn" type="submit" disabled={!!(st && st.loading)}>{st && st.loading ? "検索中…" : "会議録を検索"}</button>
+      </form>
+      {st && st.error && (
+        <p className="note readblock">
+          会議録検索システムに接続できませんでした。時間をおいて試すか、
+          <a href="https://kokkai.ndl.go.jp/" target="_blank" rel="noreferrer">国会会議録検索システム ↗</a>で直接お探しください。
+        </p>
+      )}
+      {st && st.rows && (
+        <>
+          <p className="note readblock">
+            「{st.kw}」を含む発言 {num(st.n)}件{st.n > st.rows.length ? `（新しいものから${st.rows.length}件を表示）` : ""}。
+          </p>
+          <ul className="sslist">
+            {st.rows.map((r) => {
+              const sn = snippetOf(r.speech, words);
+              const m = memberByKey && memberByKey.get(nameKeyOf(r.speaker));
+              return (
+                <li key={r.id}>
+                  <div className="sshead">
+                    <span className="mono">{fmtDate(r.date)}</span>
+                    <span>{r.house} {r.meeting}{r.issue ? ` ${r.issue}` : ""}</span>
+                    {!speakers && (m
+                      ? <a href={`${base}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a>
+                      : <span className="dim">{r.speaker}{r.pos ? `（${r.pos}）` : ""}</span>)}
+                  </div>
+                  <p className="sstext">{sn.pre}<Mark text={sn.body} words={words} />{sn.post}</p>
+                  <a className="sitlink" href={r.url} target="_blank" rel="noreferrer">会議録で全文を読む ↗</a>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      <p className="note">
+        国会会議録検索システム（国立国会図書館）の検索用APIで、検索ボタンを押したときに1回だけ検索します。
+        会議録は会議の数週間後に公開されるため、直近の会議は含まれません。表示は発言の一部で、全文は会議録でご覧ください。
+      </p>
+    </div>
+  );
+}
+
+/* ───────── 政策テーマ ───────── */
+function useThemeData(period, slug, exists) {
+  const [d, setD] = useState(null);
+  useEffect(() => {
+    if (!exists) { setD({}); return; }
+    setD(null);
+    let alive = true;
+    fetch(`/theme-data/${period.label}/${encodeURIComponent(slug)}.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((x) => { if (alive) setD(x || {}); })
+      .catch(() => { if (alive) setD({}); });
+    return () => { alive = false; };
+  }, [period.label, slug, exists]);
+  return d;
+}
+
+function ThemeIndex({ period, base, onOpen, onPick }) {
+  const ts = period.themeIndex || [];
+  const byId = useMemo(() => new Map(period.members.map((m) => [m.id, m])), [period]);
+  const byKey = useMemo(() => {
+    const mp = new Map();
+    for (const m of data.periods[0].members) { mp.set(nameKeyOf(m.name), m); if (m.realName) mp.set(nameKeyOf(m.realName), m); }
+    return mp;
+  }, []);
+  return (
+    <div className="detail">
+      <h1 className="ptitle">政策テーマ・キーワードから探す</h1>
+      <section className="sec" id="sec-kw">
+        <h2>発言をキーワードで探す</h2>
+        <SpeechSearch from={period.dateFrom} until={period === data.periods[0] ? null : period.dateUntil}
+          memberByKey={byKey} base="" onPick={onPick}
+          intro={`集計期間（${fmtDate(period.dateFrom)}〜${period === data.periods[0] ? "" : fmtDate(period.dateUntil)}）の国会会議録から、語を含む発言を探します。`} />
+      </section>
+      <section className="sec">
+        <h2>政策テーマから探す</h2>
+        <p className="note readblock top0">{THEME_NOTE}</p>
+        {ts.length === 0 ? <p className="note">この期間の会議のデータはまだありません。</p> : (
+          <div className="tcards">
+            {ts.map((t) => (
+              <a key={t.slug} className="tcard" href={`${base}/theme/${t.slug}/`} onClick={(e) => { e.preventDefault(); onOpen(t.slug); }}>
+                <b>{t.name}</b>
+                <span className="tdesc">{t.desc}</span>
+                <span className="tnum mono">会議{num(t.committees.length)}・開催{num(t.sittingCount)}回・質疑した議員{num(t.questionerCount)}名</span>
+                {t.top.length > 0 && <span className="ttop">質疑の多い議員：{t.top.map((id) => (byId.get(id) || {}).name).filter(Boolean).join("、")}</span>}
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function ThemeView({ period, slug, base, onPick, onIndex, onCommittee }) {
+  const info = (period.themeIndex || []).find((x) => x.slug === slug);
+  const t = useThemeData(period, slug, !!info);
+  const byId = useMemo(() => new Map(period.members.map((m) => [m.id, m])), [period]);
+  const [allQ, setAllQ] = useState(false);
+  const [allS, setAllS] = useState(false);
+  const back = <button className="back" onClick={onIndex}>← テーマの一覧へ</button>;
+  if (!info) return <div className="detail">{back}<p className="note">選択中の期間には、このテーマの会議の記録がありません。</p></div>;
+  const head = (
+    <div className="dhead">
+      <h1>{info.name}</h1>
+      <span className="chip">{fmtDate(period.dateFrom)}〜{fmtDate(period.dateUntil)}</span>
+    </div>
+  );
+  if (!t || !t.slug) return <div className="detail">{back}{head}<p className="note">{t ? "データを読み込めませんでした。" : "読み込み中…"}</p></div>;
+  const mlink = (id, name) => {
+    const m = byId.get(id);
+    return m ? <a href={`${base}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a> : <span>{name || id}</span>;
+  };
+  const share = new Map();
+  for (const q of t.questioners) { const m = byId.get(q.id); const k = m ? partyOf(m) : "不明"; share.set(k, (share.get(k) || 0) + q.count); }
+  const shareList = [...share.entries()].sort((a, b) => b[1] - a[1]);
+  const total = shareList.reduce((a, [, v]) => a + v, 0) || 1;
+  const qs = allQ ? t.questioners : t.questioners.slice(0, 20);
+  const sits = allS ? t.sittings : t.sittings.slice(0, 15);
+  return (
+    <div className="detail">
+      {back}
+      {head}
+      <p className="lead readblock">{info.desc}</p>
+      <div className="stats">
+        {[["会議", `${num(info.committees.length)}`], ["開催", `${num(info.sittingCount)}回`],
+          ["質疑の発言", `${num(info.questionCount)}件`], ["質疑した議員", `${num(info.questionerCount)}名`]].map(([l, v]) => (
+          <div key={l} className="stat"><div className="sl">{l}</div><div className="sv">{v}</div></div>
+        ))}
+      </div>
+      <p className="note readblock">{THEME_NOTE}</p>
+
+      <section className="sec">
+        <h2>このテーマの会議</h2>
+        <div className="chips">
+          {info.committees.map((c) => (
+            <a key={c.id} className="chip" href={`${base}/kaigi/${c.id}/`} onClick={(e) => { e.preventDefault(); onCommittee(c.id); }}>{comTitle(c)}</a>
+          ))}
+        </div>
+      </section>
+
+      {shareList.length > 0 && (
+        <section className="sec">
+          <h2>会派ごとの質疑の発言</h2>
+          <div className="sharebar">
+            {shareList.map(([k, v]) => <span key={k} title={`${k} ${v}件`} style={{ width: `${(v / total) * 100}%`, background: rgba(k, 0.55) }} />)}
+          </div>
+          <div className="sharelist">
+            {shareList.map(([k, v]) => <span key={k}><i style={{ background: rgba(k, 0.55) }} />{k} <b className="mono">{num(v)}</b>件（{Math.round((v / total) * 100)}%）</span>)}
+          </div>
+          <p className="note readblock">質疑の時間は会派の議席数などに応じて配分されるため、割合は会派の活発さをそのまま表すものではありません。</p>
+        </section>
+      )}
+
+      <section className="sec">
+        <h2>このテーマで質疑した議員</h2>
+        <div className="ctable">
+          <div className="crow chead qrow"><span className="n">#</span><span>議員</span><span>会派</span><span className="n">発言</span><span className="n">会議</span></div>
+          {qs.map((q, i) => {
+            const m = byId.get(q.id);
+            return (
+              <div key={q.id} className="crow qrow">
+                <span className="n mono dim">{i + 1}</span><span>{mlink(q.id)}</span>
+                <span className="dim">{m ? `${partyOf(m)}・${m.house}` : ""}</span>
+                <span className="n mono">{num(q.count)}</span><span className="n mono">{num(q.sittings)}</span>
+              </div>
+            );
+          })}
+        </div>
+        {t.questioners.length > 20 && !allQ && <button className="more" onClick={() => setAllQ(true)}>すべて表示（{t.questioners.length}名）</button>}
+      </section>
+
+      {t.monthly && Object.keys(t.monthly).length > 0 && (
+        <section className="sec">
+          <h2>月別の質疑の発言</h2>
+          <Monthly months={monthsOf(period)} series={t.monthly} label="質疑の発言数" />
+        </section>
+      )}
+
+      {t.sittings.length > 0 && (
+        <section className="sec">
+          <h2>最近の会議と質疑者</h2>
+          <div className="sits">
+            {sits.map((g, i) => (
+              <div key={`${g.cid}-${g.date}-${g.issue}-${i}`} className="sit">
+                <div className="sithead">
+                  <span className="mono">{fmtDate(g.date)}</span>
+                  <a href={`${base}/kaigi/${g.cid}/`} onClick={(e) => { e.preventDefault(); onCommittee(g.cid); }}>{comTitle(g)}</a>
+                  {g.issue && <span className="dim">{g.issue}</span>}
+                  {g.url && <a className="sitlink" href={g.url} target="_blank" rel="noreferrer">会議録 ↗</a>}
+                </div>
+                <div className="sitq">質疑：{g.questioners.map((q, k) => (
+                  <span key={k} className="sitwho">{q.id ? mlink(q.id, q.name) : q.name}{q.count != null && <span className="dim mono">（{q.count}）</span>}</span>
+                ))}</div>
+              </div>
+            ))}
+          </div>
+          {t.sittings.length > 15 && !allS && <button className="more" onClick={() => setAllS(true)}>もっと表示（{t.sittings.length}回）</button>}
+        </section>
+      )}
+    </div>
+  );
+}
+
+/* ───────── 参議院本会議の賛否 ───────── */
+function useVotes(m, on) {
+  const [rows, setRows] = useState(on ? null : []);
+  useEffect(() => {
+    if (!on) { setRows([]); return; }
+    setRows(null);
+    let alive = true;
+    fetch(`/votes/${encodeURIComponent(m.id)}.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => { if (alive) setRows(Array.isArray(d) ? d : []); })
+      .catch(() => { if (alive) setRows([]); });
+    return () => { alive = false; };
+  }, [m.id, on]);
+  return rows;
+}
+const VOTE_LABEL = { y: "賛成", n: "反対", x: "投票なし" };
+const VOTE_MAX = 12;
+function VotesSection({ m, period, rows }) {
+  const [onlyDiff, setOnlyDiff] = useState(false);
+  const [all, setAll] = useState(false);
+  const isNewest = period.dateFrom === data.periods[0].dateFrom;
+  const inP = (d) => d >= period.dateFrom && (isNewest || d <= period.dateUntil);
+  const list = (rows || []).filter((r) => inP(r.d));
+  const cnt = { y: 0, n: 0, x: 0 };
+  for (const r of list) cnt[r.v] = (cnt[r.v] || 0) + 1;
+  const diffs = list.filter((r) => r.diff);
+  const view = onlyDiff ? diffs : list;
+  const shown = all ? view : view.slice(0, VOTE_MAX);
+  return (
+    <section className="sec" id="sec-votes">
+      <h2>本会議での賛否（参議院）</h2>
+      {rows === null ? <p className="note">読み込み中…</p> : !list.length ? (
+        <p className="lead readblock">この期間の本会議の記名投票に、この議員の記録はありません。</p>
+      ) : (
+        <>
+          <p className="lead readblock">
+            この期間の本会議の記名投票 {num(list.length)}件で、賛成 <b>{num(cnt.y)}</b>・反対 <b>{num(cnt.n)}</b>・投票なし {num(cnt.x)}。
+            {diffs.length > 0 ? <>会派の多数と異なる投票が <b>{num(diffs.length)}件</b>あります。</> : "会派の多数と異なる投票はありません。"}
+          </p>
+          {diffs.length > 0 && (
+            <div className="qfilters">
+              <button type="button" className={`qbtn ${!onlyDiff ? "on" : ""}`} aria-pressed={!onlyDiff} onClick={() => setOnlyDiff(false)}>すべて</button>
+              <button type="button" className={`qbtn ${onlyDiff ? "on" : ""}`} aria-pressed={onlyDiff} onClick={() => setOnlyDiff(true)}>会派と異なる投票（{diffs.length}）</button>
+            </div>
+          )}
+          <ul className="vlist">
+            {shown.map((r) => (
+              <li key={r.id} className={r.diff ? "vdiff" : ""}>
+                <span className={`vmark v-${r.v}`}>{VOTE_LABEL[r.v]}</span>
+                <span className="vbody">
+                  <a href={r.u} target="_blank" rel="noreferrer">{r.t || r.id}</a>
+                  <span className="vmeta">
+                    <span className="mono">{fmtDate(r.d)}</span>
+                    ・全体 賛成{r.yes}／反対{r.no}
+                    ・{r.g} 賛成{r.gy}／反対{r.gn}
+                    {r.diff && <b className="vtag">会派の多数と異なる</b>}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          {view.length > VOTE_MAX && (
+            <button type="button" className="more" onClick={() => setAll(!all)}>{all ? `最初の${VOTE_MAX}件だけ表示` : `すべて表示（${num(view.length)}件）`}</button>
+          )}
+        </>
+      )}
+      <p className="note">
+        参議院の本会議の押しボタン式投票の結果（参議院「本会議投票結果」）によります（{fmtDate(((data.meta.votes || {}).collectedAt || "").slice(0, 10))}時点）。
+        「投票なし」は議長・欠席などで投票の記録がないものです。「会派の多数と異なる」は、同じ会派の賛成・反対の多い方と逆に投じたもので、
+        会派の賛否が同数のとき・会派で1人だけのとき・無所属（各派に属しない議員）は判定していません。会派名は投票時のものです。
+        衆議院は起立・異議なしによる採決が多く、議員ごとの賛否が公表されないため掲載していません。
+      </p>
+    </section>
   );
 }
 
@@ -2519,14 +2877,15 @@ export default function App() {
     if (!route.per) return;
     if (route.asOf || !pastPeriods.some((p) => periodSlug(p) === route.per)) go({ ...route, per: null }, false);
   }, [route.per, route.asOf]);
-  const asOfList = route.per || route.cmt != null ? [] : ARCHIVES.filter((a) => archiveFits(a, latest));
+  const asOfList = route.per || route.cmt != null || route.theme != null ? [] : ARCHIVES.filter((a) => archiveFits(a, latest));
   // 会議ページはアーカイブには無いので、時点を外して開き直す
-  useEffect(() => { if (route.asOf && route.cmt != null) go({ ...route, asOf: null }, false); }, [route.asOf, route.cmt]);
+  useEffect(() => { if (route.asOf && (route.cmt != null || route.theme != null)) go({ ...route, asOf: null }, false); }, [route.asOf, route.cmt, route.theme]);
   // 速報のページは最新の期間だけ
   useEffect(() => { if (route.live && (route.asOf || route.per)) go({ ...EMPTY_ROUTE, live: true }, false); }, [route.live, route.asOf, route.per]);
   const latestById = useMemo(() => new Map(data.periods[0].members.map((m) => [m.id, m])), []);
   const cbase = baseOf({ per: route.per });
   const comInfo = route.cmt ? (period.committeeIndex || []).find((x) => x.id === route.cmt) : null;
+  const themeInfo = route.theme ? (period.themeIndex || []).find((x) => x.slug === route.theme) : null;
 
   // 検索条件はURLのクエリと対応させ、共有・ブックマークできるようにする
   const Q0 = useMemo(() => new URLSearchParams(window.location.search), []);
@@ -2565,8 +2924,8 @@ export default function App() {
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live || route.list) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live, route.list]);
+    if (route.id || route.cmt != null || route.live || route.list || route.theme != null) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list, route.theme]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -2600,9 +2959,11 @@ export default function App() {
       ? `${sel.name}（${partyOf(sel)}・${sel.house}議院）の国会質疑・発言記録${tail} | 国会ウォッチ`
       : comInfo ? `${comTitle(comInfo)}で質疑した議員${tail} | 国会ウォッチ`
       : route.cmt === "" ? `委員会・会議から探す${tail} | 国会ウォッチ`
+      : themeInfo ? `${themeInfo.name}の国会質疑${tail} | 国会ウォッチ`
+      : route.theme === "" ? `政策テーマ・キーワードから探す${tail} | 国会ウォッチ`
       : route.live ? "最近の国会の質疑（審議中継の速報） | 国会ウォッチ"
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, route.asOf, route.per, route.cmt, route.live]);
+  }, [sel, comInfo, themeInfo, route.asOf, route.per, route.cmt, route.live, route.theme]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -2611,10 +2972,11 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const openMember = (m) => go({ ...route, cmt: null, live: false, list: false, id: m ? m.id : null }, true, route.list ? { back: "list" } : {});
+  const openMember = (m) => go({ ...route, cmt: null, live: false, list: false, theme: null, id: m ? m.id : null }, true, route.list ? { back: "list" } : {});
   const openLatestMember = (m) => go({ ...EMPTY_ROUTE, id: m.id });   // 速報から開く議員は最新の期間で
   const openLive = () => go({ ...EMPTY_ROUTE, live: true });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
+  const openTheme = (slug) => go({ asOf: null, per: route.per, id: null, cmt: null, theme: slug });
   // 期間・名簿の時点を切り替えても、画面上の位置を保つ。
   // 切り替え前に「議員一覧（議員ページではプロフィールの枠）」の画面上の位置を覚え、
   // 描き直し（時点の読み込み待ちを含む）の後に同じ位置へ戻す。上の部分の高さが変わってもずれない
@@ -2631,7 +2993,7 @@ export default function App() {
   const goPeriod = (p) => {
     keepAnchor();
     setFilters((f) => ({ ...f, group: "all" }));
-    go({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt, list: route.list });
+    go({ asOf: null, per: p === latest ? null : periodSlug(p), id: route.id, cmt: route.cmt, list: route.list, theme: route.theme });
   };
   useLayoutEffect(() => {
     const k = keepRef.current;
@@ -2693,7 +3055,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -2710,7 +3072,7 @@ export default function App() {
       rosterAsOf={data.meta.rosterAsOf} listHref={listHref} cbase={cbase}
       hasCommittees={(period.committeeIndex || []).length > 0}
       onHome={() => { go(EMPTY_ROUTE); window.scrollTo({ top: 0 }); }} onList={goList}
-      onCommittees={() => openCommittee("")} onLive={openLive} onPeriod={goPeriod} onAsOf={setAsOf}
+      onCommittees={() => openCommittee("")} onThemes={() => openTheme("")} onLive={openLive} onPeriod={goPeriod} onAsOf={setAsOf}
       onHelp={setHelp} onFind={onFind} />
     <HelpDialog tab={help} setTab={setHelp} rosterAsOf={data.meta.rosterAsOf} />
     {!loading && isHome && (
@@ -2743,6 +3105,11 @@ export default function App() {
         <p className="note">読み込み中…</p>
       ) : route.live ? (
         <LiveView byId={latestById} onPick={openLatestMember} />
+      ) : route.theme === "" ? (
+        <ThemeIndex period={period} base={cbase} onOpen={openTheme} onPick={openMember} />
+      ) : route.theme ? (
+        <ThemeView period={period} slug={route.theme} base={cbase} onPick={openMember}
+          onIndex={() => openTheme("")} onCommittee={openCommittee} />
       ) : route.cmt === "" ? (
         <CommitteeIndex period={period} base={cbase} onOpen={openCommittee} />
       ) : route.cmt ? (
@@ -2764,7 +3131,7 @@ export default function App() {
         </>
       ) : !sel ? (
         <>
-        <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onLive={openLive}
+        <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onLive={openLive} onThemes={() => openTheme("")}
           hasCommittees={(period.committeeIndex || []).length > 0} cbase={cbase} listHref={listHref} />
         <div className="homecols">
           {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (

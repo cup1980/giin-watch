@@ -233,3 +233,12 @@
   - 議員ページに「質問主意書」の節を設けた。
   - 一覧に「主意書」列（詳細な列）と「質問主意書の多い順」を加えた。詳細な列でも、並べ替えている列は表示する。
 - 静的ページ：議員ページに件名を最大10件載せる。
+
+### 9-10. v0.26.0 OGP画像・RSS・政策テーマ・発言検索・参院の賛否（2026-11-26）
+類似サイト（国会議員マップ・国会議員白書・TheyWorkForYou等）との比較で不足していた要素を追加。
+- **OGP画像**：`scripts/og_images.mjs`（新規、build の最後に実行）。議員ごとのカード画像 `dist/og/{id}.png`（1200×630）と共通の `dist/og/default.png`。`@resvg/resvg-js` と `@expo-google-fonts/noto-sans-jp`（devDependencies）。prerender の `og:image`、`twitter:card` は `summary_large_image` に変更。生成に約40秒（並行数 `OG_PARALLEL`、既定4）
+- **RSS**：`scripts/feeds.mjs`（新規）。`/feed/shingi.xml`（審議中継の速報）、`/feed/giin/{id}.xml`（議員ごと：速報・会議録での質疑・質問主意書）。議員ページに「更新をRSSで受け取る」、速報ページにリンク。静的ページの head に `<link rel="alternate">`
+- **政策テーマ**：対応表 `src/themes.js`（会議名の正規表現で11テーマ。本会議・議運・懲罰は対象外）。`split_data.mjs` が `periods[].themeIndex` と `public/theme-data/{期間}/{テーマ}.json` を作る。画面 `/theme/`・`/theme/{slug}/`（最新・過去の期間。アーカイブは無し）、静的ページも生成。ヘッダーに「テーマ・発言検索」
+- **発言のキーワード検索**：`SpeechSearch`。国会会議録APIを利用者のブラウザから検索ボタン1回につき1回呼ぶ（議員ページは speaker 指定、テーマ一覧ページは全発言者）。**ブラウザからの接続（CORS）は未確認**。つながらない場合は会議録検索システムへの案内を出す
+- **参議院本会議の賛否**：`pipeline/stage10_votes_sangiin.py`（新規）→ `src/data/votes_sangiin.json`。一覧 `touhyoulist/{回次}/vote_ind.htm` → 各投票ページ。取得済みの投票は取り直さない。ワークフロー `votes-sangiin.yml`（毎週土曜12:41 JST、手動実行は commit=false が既定）。**作業環境から参議院サイトに接続できず、実ページでの読み取りは未確認**（初回は手動実行・commit=false でログを確認すること）
+  - `split_data.mjs`：`public/votes/{id}.json`、行に `voteCount` / `voteDiff`（会派の多数と異なる投票）。議員ページ（参のみ）に「本会議での賛否」

@@ -1,0 +1,63 @@
+name: votes-sangiin
+
+# 参議院の本会議の投票結果（議員ごとの賛否）を取得し、src/data/votes_sangiin.json を更新する。
+# 回ごとの一覧ページと、まだ取得していない投票のページだけを取る（間隔3秒）。初回は数百件で30分ほどかかる。
+# 前提: merge-roster で members_master.json がコミット済みであること。
+on:
+  workflow_dispatch:
+    inputs:
+      from_session:
+        description: "取得を始める国会の回次（217＝2025年の常会）"
+        required: false
+        default: "217"
+      commit:
+        description: "true でリポジトリにコミット（false は確認のみ）"
+        required: false
+        default: "false"
+      refresh:
+        description: "true で取得済みの投票も取り直す"
+        required: false
+        default: "false"
+  schedule:
+    - cron: "41 3 * * 6"   # 毎週土曜 12:41（JST）
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch votes
+        env:
+          FROM_SESSION: ${{ github.event.inputs.from_session || '217' }}
+          REFRESH: ${{ github.event.inputs.refresh == 'true' && '1' || '' }}
+        run: python pipeline/stage10_votes_sangiin.py
+
+      - name: Commit (if requested)
+        if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'schedule' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/votes_sangiin.json
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットをスキップ。"
+            exit 0
+          fi
+          git commit -m "data: votes (sangiin)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            echo "push retry $i"; sleep 5
+          done
