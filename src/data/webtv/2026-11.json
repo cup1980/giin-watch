@@ -8965,11 +8965,7 @@
    "name": "外交防衛委員会",
    "minutes": 160,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9350",
-   "agenda": [
-    "政府参考人の出席要求に関する件",
-    "参考人の出席要求に関する件",
-    "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件（閣条第１号）"
-   ],
+   "agenda": [],
    "speakers": [
     {
      "name": "三浦信祐",
@@ -9045,11 +9041,7 @@
    "name": "経済産業委員会",
    "minutes": 246,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9351",
-   "agenda": [
-    "政府参考人の出席要求に関する件",
-    "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案（閣法第１１号）",
-    "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案（閣法第１２号）"
-   ],
+   "agenda": [],
    "speakers": [
     {
      "name": "川合孝典",
@@ -9512,6 +9504,68 @@
      "start": "11:35",
      "minutes": 5,
      "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56549&time=6904.5"
+    }
+   ],
+   "answerers": []
+  },
+  {
+   "key": "san-9352",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-11-27",
+   "name": "本会議",
+   "minutes": 99,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9352",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "id": "san-7003005",
+     "offset": 1920.71
+    },
+    {
+     "name": "石橋通宏",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010007",
+     "offset": 1965.01
+    },
+    {
+     "name": "古賀友一郎",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7013021",
+     "offset": 3329.79
+    },
+    {
+     "name": "鬼木誠",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022009",
+     "offset": 3857.39
+    },
+    {
+     "name": "芳賀道也",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019032",
+     "offset": 4563.99
+    },
+    {
+     "name": "下野六太",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7019021",
+     "offset": 5216.96
+    },
+    {
+     "name": "宮出千慧",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025056",
+     "offset": 5876.41
     }
    ],
    "answerers": []
