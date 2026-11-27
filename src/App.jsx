@@ -21,7 +21,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.27.0";
+const VERSION = "v0.28.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1545,16 +1545,35 @@ const RISE_NOTE = `${PV_NOTE} 右端の虫めがねで同じ期間のニュー�
 function PopularBox({ byId, onPick }) {
   // 急上昇を先に出す（該当者がいない日は「よく見られている」から）。tab: 1=急上昇、0=よく見られている
   const [ti, setTi] = useState(() => (POPULAR && POPULAR.rising.length ? 0 : 1));
+  const H = POPULAR && POPULAR.hist;
+  const last = H ? H.days.length - 1 : 0;
+  const [di, setDi] = useState(last);          // 表示する日（推移の何日目か。既定は最新）
+  const [view, setView] = useState("list");     // list=順位表 / trend=順位の推移
   if (!POPULAR) return null;
   const TABS = [["急上昇", POPULAR.rising], ["よく見られている", POPULAR.top]];
   const tab = ti === 0 ? 1 : 0;
-  const rows = TABS[ti][1].map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
+  const key = tab ? "rising" : "top";
+  const isLatest = !H || di === last;
+  const until = H ? H.days[di] : POPULAR.until;
+  // 最新の日は国会の動き・Xの件数つき。過去の日は推移データ（ID・値）から作る
+  const src = isLatest ? TABS[ti][1] : H[key][di].map(([id, v]) => (tab ? { id, ratio: v } : { id, v7: v }));
+  const rows = src.map((r) => ({ ...r, m: byId.get(r.id) })).filter((r) => r.m);
   const max = Math.max(1, ...rows.map((r) => (tab ? r.ratio : r.v7)));
-  // 集計期間（よく見られている＝直近7日、急上昇＝直近3日）
-  const back = (n) => { const t = new Date(`${POPULAR.until}T00:00:00Z`); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
+  // 前日の順位（前日比の表示用）
+  const prev = H && di > 0 ? new Map(H[key][di - 1].map(([id], i) => [id, i + 1])) : null;
+  const move = (id, rank) => {
+    if (!prev) return null;
+    const p0 = prev.get(id);
+    if (!p0) return { c: "new", t: "NEW", l: "前日は圏外" };
+    if (p0 === rank) return { c: "same", t: "→", l: "前日と同じ順位" };
+    return p0 > rank ? { c: "up", t: `↑${p0 - rank}`, l: `前日${p0}位から上昇` } : { c: "down", t: `↓${rank - p0}`, l: `前日${p0}位から下降` };
+  };
+  // 集計期間（よく見られている＝7日間、急上昇＝直近3日）
+  const back = (n) => { const t = new Date(`${until}T00:00:00Z`); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
   const md = (d) => d.slice(5).replace("-", ".");
-  const span = `${fmtDot(back(tab ? 2 : 6))}〜${md(POPULAR.until)}`;
+  const span = `${fmtDot(back(tab ? 2 : 6))}〜${md(until)}`;
   const span0 = (n) => back(n);   // ニュース検索の開始日（急上昇＝直近3日）
+  const dayLabel = (d) => `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`;
   return (
     <section className="hbox">
       <div className="hbh">
@@ -1568,18 +1587,37 @@ function PopularBox({ byId, onPick }) {
         {TABS.map(([l], i) => (
           <button key={l} type="button" role="tab" aria-selected={ti === i} className={ti === i ? "on" : ""} onClick={() => setTi(i)}>{l}</button>
         ))}
+        {H && (
+          <span className="pvview" role="group" aria-label="表示">
+            <button type="button" aria-pressed={view === "list"} className={view === "list" ? "on" : ""} onClick={() => setView("list")}>順位</button>
+            <button type="button" aria-pressed={view === "trend"} className={view === "trend" ? "on" : ""} onClick={() => setView("trend")}>推移</button>
+          </span>
+        )}
       </div>
-      {rows.length === 0 ? (
-        <p className="hnote">今は目立って閲覧数が増えている議員はいません。</p>
+      {H && (
+        <div className="pvday">
+          <button type="button" disabled={di === 0} onClick={() => setDi(di - 1)} aria-label="前の日">‹</button>
+          <span aria-live="polite">{dayLabel(until)}時点{isLatest ? "（最新）" : ""}</span>
+          <button type="button" disabled={isLatest} onClick={() => setDi(di + 1)} aria-label="次の日">›</button>
+          {!isLatest && <button type="button" className="pvlatest" onClick={() => setDi(last)}>最新へ</button>}
+        </div>
+      )}
+      {view === "trend" && H ? (
+        <PvTrend H={H} k={key} di={di} setDi={setDi} byId={byId} onPick={onPick} />
+      ) : rows.length === 0 ? (
+        <p className="hnote">{isLatest ? "今は目立って閲覧数が増えている議員はいません。" : "この日は目立って閲覧数が増えた議員はいません。"}</p>
       ) : (
-        // 5位までの高さで、6位以降は枠の中でスクロール。タブを替えたら先頭に戻る（key）
-        <ol key={tab} className="ecl compact pscroll" tabIndex={0} aria-label={`${TABS[ti][0]}の上位${rows.length}名`}>
-          {rows.map((r, i) => (
+        // 5位までの高さで、6位以降は枠の中でスクロール。タブ・日を替えたら先頭に戻る（key）
+        <ol key={`${tab}-${di}`} className="ecl compact pscroll" tabIndex={0} aria-label={`${TABS[ti][0]}の上位${rows.length}名`}>
+          {rows.map((r, i) => {
+            const mv = move(r.id, i + 1);
+            return (
             <li key={r.id}>
               <a href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}>
                 <span className="ecn">{String(i + 1).padStart(2, "0")}</span>
                 <span className="ecm">
                   <span className="ect"><b>{r.m.name}</b><PartyChip g={partyOf(r.m)} />
+                    {mv && <span className={`pvmv ${mv.c}`} title={mv.l} aria-label={mv.l}>{mv.t}</span>}
                     <span className="ecv">{tab ? <><b>{r.ratio}</b> 倍</> : <><b>{num(r.v7)}</b> 回</>}</span>
                   </span>
                   <span className="ecbar"><span style={{ width: `${((tab ? r.ratio : r.v7) / max) * 100}%` }} /></span>
@@ -1592,7 +1630,7 @@ function PopularBox({ byId, onPick }) {
                 </span>
               </a>
               {tab === 1 && (
-                <a className="newsbtn" href={newsUrl(r.m.name, span0(2), POPULAR.until)} target="_blank" rel="noreferrer"
+                <a className="newsbtn" href={newsUrl(r.m.name, span0(2), until)} target="_blank" rel="noreferrer"
                   title={`${r.m.name}の、この期間のニュースを探す（Googleニュース・新しいタブ）`}
                   aria-label={`${r.m.name}の、この期間のニュースを探す（Googleニュース・新しいタブ）`}>
                   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -1601,20 +1639,61 @@ function PopularBox({ byId, onPick }) {
                 </a>
               )}
               {tab === 1 && (
-                <a className="newsbtn xbtn" href={xUrl((r.x && r.x.web) || xQuery(r.m.name), span0(2), POPULAR.until)} target="_blank" rel="noreferrer"
+                <a className="newsbtn xbtn" href={xUrl((r.x && r.x.web) || xQuery(r.m.name), span0(2), until)} target="_blank" rel="noreferrer"
                   title={`${r.m.name}の、この期間のXの投稿を探す（Xの検索・新しいタブ）`}
                   aria-label={`${r.m.name}の、この期間のXの投稿を探す（Xの検索・新しいタブ）`}>X</a>
               )}
             </li>
-          ))}
+            );
+          })}
         </ol>
       )}
       <p className="hnote">
-        {tab === 1
-          ? <>※ 関心の目安で、評価ではありません。虫めがね＝ニュース、X＝Xの投稿を検索。<Info text={RISE_NOTE} /></>
-          : "※ Wikipediaの閲覧数による目安で、人気や評価ではありません。"}
+        {view === "trend"
+          ? <>※ 数字は各日の順位（上位10位まで）。日付を押すとその日の順位表に切り替わります。<Info text={PV_NOTE} /></>
+          : tab === 1
+            ? <>※ 関心の目安で、評価ではありません。虫めがね＝ニュース、X＝Xの投稿を検索。<Info text={RISE_NOTE} /></>
+            : "※ Wikipediaの閲覧数による目安で、人気や評価ではありません。"}
       </p>
     </section>
+  );
+}
+
+// 注目の議員：順位の推移（行＝選んだ日の上位10名、列＝日付、セル＝その日の順位）
+// 色は順位の高さを表す単色の濃淡（1位が最も濃い）。数字も入れるので色だけには頼らない
+function PvTrend({ H, k, di, setDi, byId, onPick }) {
+  const n = H.days.length;
+  const ranks = H[k].map((list) => new Map(list.map(([id], i) => [id, i + 1])));
+  const ids = H[k][di].map(([id]) => id).filter((id) => byId.get(id));
+  const shade = (r) => `color-mix(in srgb, var(--accent) ${Math.round(100 - (r - 1) * 8)}%, #fff)`;   // 1位100%〜10位28%
+  const head = (d) => String(Number(d.slice(8, 10)));   // 日だけ（月は上の「○月○日時点」とセルの説明で分かる）
+  if (!ids.length) return <p className="hnote">この日は目立って閲覧数が増えた議員はいません。</p>;
+  return (
+    <div className="pvtrend pscroll" tabIndex={0} role="table" aria-label="順位の推移" style={{ "--n": n }}>
+      <div className="pvtr pvth" role="row">
+        <span role="columnheader" className="pvtn">議員</span>
+        {H.days.map((d, i) => (
+          <button key={d} type="button" role="columnheader" className={`pvtd${i === di ? " sel" : ""}`} onClick={() => setDi(i)}
+            title={`${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日の順位表を見る`}>{head(d)}</button>
+        ))}
+      </div>
+      {ids.map((id) => {
+        const m = byId.get(id);
+        return (
+          <div key={id} className="pvtr" role="row">
+            <a role="rowheader" className="pvtn" href={`/giin/${id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a>
+            {H.days.map((d, i) => {
+              const r = ranks[i].get(id);
+              return (
+                <span key={d} role="cell" className={`pvtc${i === di ? " sel" : ""}${r ? "" : " out"}`}
+                  style={r ? { background: shade(r), color: r <= 5 ? "#fff" : "var(--ink)" } : undefined}
+                  title={`${m.name}　${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}：${r ? `${r}位` : "圏外"}`}>{r || ""}</span>
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

@@ -104,18 +104,35 @@ const PV = existsSync("src/data/pageviews.json") ? JSON.parse(readFileSync("src/
 if (PV) {
   const sum = (a) => a.reduce((x, y) => x + y, 0);
   const ids = new Set(data.periods[0].members.map((m) => m.id));   // 現職のみ
-  const rows = Object.entries(PV.members).filter(([id]) => ids.has(id)).map(([id, d]) => {
-    const v7 = sum(d.slice(-7));
-    const v3 = sum(d.slice(-3));
-    const base = d.length > 33 ? sum(d.slice(-33, -3)) / 30 : null;   // 直前30日の1日平均
-    return { id, v7, v3, base };
-  });
-  const top = [...rows].sort((a, b) => b.v7 - a.v7).slice(0, 10).map(({ id, v7 }) => ({ id, v7 }));
-  // 急上昇：直近3日の1日平均が、直前30日の平均の何倍か。少ない閲覧数の揺れを拾わないよう下限を設ける
-  const rising = rows.filter((r) => r.base != null && r.v3 >= 600)
-    .map((r) => ({ id: r.id, v3: r.v3, ratio: Math.round(((r.v3 / 3) / Math.max(r.base, 30)) * 10) / 10 }))
-    .filter((r) => r.ratio >= 1.5).sort((a, b) => b.ratio - a.ratio).slice(0, 10);
-  data.popular = { from: PV.meta.from, until: PV.meta.until, top, rising };
+  const series = Object.entries(PV.members).filter(([id]) => ids.has(id));
+  // end 日目（1始まり、PV.meta.from からの日数）までの閲覧数で、よく見られている・急上昇の上位10名を求める
+  const rankAt = (end) => {
+    const rows = series.map(([id, d0]) => {
+      const d = d0.slice(0, end);
+      const v7 = sum(d.slice(-7));
+      const v3 = sum(d.slice(-3));
+      const base = d.length > 33 ? sum(d.slice(-33, -3)) / 30 : null;   // 直前30日の1日平均
+      return { id, v7, v3, base };
+    });
+    const top = [...rows].sort((a, b) => b.v7 - a.v7).slice(0, 10).map(({ id, v7 }) => ({ id, v7 }));
+    // 急上昇：直近3日の1日平均が、直前30日の平均の何倍か。少ない閲覧数の揺れを拾わないよう下限を設ける
+    const rising = rows.filter((r) => r.base != null && r.v3 >= 600)
+      .map((r) => ({ id: r.id, v3: r.v3, ratio: Math.round(((r.v3 / 3) / Math.max(r.base, 30)) * 10) / 10 }))
+      .filter((r) => r.ratio >= 1.5).sort((a, b) => b.ratio - a.ratio).slice(0, 10);
+    return { top, rising };
+  };
+  const { top, rising } = rankAt(PV.meta.days);
+  // 順位の推移：直近14日について、日ごとの上位10名（急上昇の計算に33日分が要るので、さかのぼれる日数に上限あり）
+  const HIST = Math.min(14, PV.meta.days - 33);
+  const hist = { days: [], top: [], rising: [] };
+  for (let end = PV.meta.days - HIST + 1; end <= PV.meta.days; end++) {
+    const t = new Date(`${PV.meta.from}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + end - 1);
+    const r = rankAt(end);
+    hist.days.push(t.toISOString().slice(0, 10));
+    hist.top.push(r.top.map((x) => [x.id, x.v7]));
+    hist.rising.push(r.rising.map((x) => [x.id, x.ratio]));
+  }
+  data.popular = { from: PV.meta.from, until: PV.meta.until, top, rising, hist: HIST > 1 ? hist : null };
 }
 // Xで名前を含む投稿の数（pipeline/stage9_x_counts.py の出力。急上昇に入った議員だけ取得している）
 const XC = existsSync("src/data/x_counts.json") ? JSON.parse(readFileSync("src/data/x_counts.json", "utf8")) : null;
