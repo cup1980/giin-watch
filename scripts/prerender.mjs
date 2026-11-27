@@ -17,6 +17,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { THEME_NOTE } from "../src/themes.js";
+import { NEWS } from "../src/news.js";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
 // 独自ドメイン取得後は、Vercelの環境変数 SITE_ORIGIN を設定するか、ここを変更する。
@@ -433,6 +434,20 @@ function archiveLinks() {
 }
 
 // トップにも本文を入れる（Reactが起動するまでの表示と、クローラ向けの全議員リンク）
+// お知らせ（src/news.js）。/news/ は最新のときだけ作る
+const newsLi = (x) => `<li>${esc(x.date)} ${x.href ? `<a href="${esc(x.href)}">${esc(x.text)}</a>` : esc(x.text)}</li>`;
+function emitNews() {
+  if (mode !== "latest" || !NEWS.length) return;
+  const title = "お知らせ | 国会ウォッチ";
+  const html = tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc: "国会ウォッチの機能の追加・変更のお知らせ。", path: "/news/", type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root"><article><h1>お知らせ</h1><p>機能の追加や大きな変更をお知らせします。データの定期更新はお知らせしていません。</p><ul>${NEWS.map(newsLi).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`);
+  mkdirSync("dist/news", { recursive: true });
+  writeFileSync("dist/news/index.html", html);
+  urls.push(`${ORIGIN}/news/`);
+}
+
 function topHtml() {
   const rows = [...period.members]
     .sort((a, b) => b.questionCount - a.questionCount)
@@ -444,6 +459,7 @@ function topHtml() {
     <p>${esc(mode === "latest" ? topDesc : `国会議員${period.members.length}名の質疑・答弁の記録。`)}</p>
     ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/">最新の一覧を見る</a></p>` : ""}
     ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
+    ${mode === "latest" && NEWS.length ? `<h2>お知らせ</h2><ul>${NEWS.slice(0, 3).map(newsLi).join("")}</ul><p><a href="/news/">お知らせの一覧</a></p>` : ""}
     ${mode === "latest" ? archiveLinks() : ""}
     ${(period.committees || []).length && mode !== "archive" ? `<p><a href="${base}/theme/">政策テーマ・キーワードから探す</a>／<a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}
     ${mode === "latest" && POPULAR && POPULAR.top.length ? `<h2>いま注目されている議員（Wikipediaの閲覧数、${esc(POPULAR.until)}まで7日間）</h2><ol>${POPULAR.top.map((r) => { const m = LATEST.members.find((x) => x.id === r.id); return m ? `<li><a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}）${fmt(r.v7)}回</li>` : ""; }).join("")}</ol><p>Wikipedia日本語版の閲覧数による関心の目安で、人気や評価を示すものではありません。</p>` : ""}
@@ -515,6 +531,7 @@ function emit(outDir) {
 // ── 最新 ──
 let count = emit("dist");
 const liveCount = emitLive();
+emitNews();
 
 // ── 過去の期間（/{期間}/ の別URL） ──
 let perCount = 0;

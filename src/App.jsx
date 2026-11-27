@@ -6,6 +6,7 @@ import data from "./data/gen/core.json";
 import archiveIndex from "./data/archive/index.json";
 import "./App.css";
 import { THEMES, THEME_NOTE } from "./themes.js";
+import { NEWS } from "./news.js";
 
 // 時点アーカイブ（過去の画面用データ）。選ばれたときだけ読み込む。
 const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
@@ -20,7 +21,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.26.0";
+const VERSION = "v0.27.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -110,11 +111,11 @@ function sittingsOf(m) {
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?)?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news))?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
@@ -122,10 +123,11 @@ function parsePath() {
     cmt: mt[5] ? (mt[6] ? decodeURIComponent(mt[6]) : "") : null,   // ""＝会議の一覧
     live: !!mt[7],
     theme: mt[8] ? (mt[9] ? decodeURIComponent(mt[9]) : "") : null,  // ""＝テーマの一覧
+    news: !!mt[10],                                                   // /news/ ＝お知らせ一覧
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -2821,6 +2823,44 @@ function VotesSection({ m, period, rows }) {
   );
 }
 
+/* ───────── お知らせ（src/news.js） ───────── */
+const NEWS_TOP = 3;
+function NewsList({ items, onLink }) {
+  return (
+    <ul className="newslist">
+      {items.map((x, i) => (
+        <li key={`${x.date}-${i}`}>
+          <time className="mono" dateTime={x.date}>{fmtDate(x.date)}</time>
+          {x.href
+            ? <a href={x.href} onClick={(e) => { e.preventDefault(); onLink(x.href); }}>{x.text}</a>
+            : <span>{x.text}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+function HomeNews({ onLink, onAll }) {
+  if (!NEWS.length) return null;
+  return (
+    <section className="homenews" aria-label="お知らせ">
+      <div className="hnhead">
+        <h2>お知らせ</h2>
+        {NEWS.length > NEWS_TOP && <a href="/news/" onClick={(e) => { e.preventDefault(); onAll(); }}>一覧へ</a>}
+      </div>
+      <NewsList items={NEWS.slice(0, NEWS_TOP)} onLink={onLink} />
+    </section>
+  );
+}
+function NewsPage({ onLink }) {
+  return (
+    <div className="detail">
+      <h1 className="ptitle">お知らせ</h1>
+      <p className="lead readblock">機能の追加や大きな変更をお知らせします。データは毎日・毎週自動で更新しているため、更新ごとのお知らせはしていません。</p>
+      <NewsList items={NEWS} onLink={onLink} />
+    </div>
+  );
+}
+
 /* ───────── 本体 ───────── */
 
 export default function App() {
@@ -2843,6 +2883,13 @@ export default function App() {
       window.history.replaceState(window.history.state, "", urlOf(next));
     }
     setRoute(next);
+  };
+  // サイト内のパス（お知らせのリンクなど）へ移動する
+  const goPath = (path) => {
+    window.history.replaceState({ ...(window.history.state || {}), y: window.scrollY }, "");
+    navRef.current = "push";
+    window.history.pushState({ y: 0 }, "", path);
+    setRoute(parsePath());
   };
 
   // 起動時：ブラウザの自動復元を止め、器（.boot）を外す。離脱時に位置を保存しておく
@@ -2924,8 +2971,8 @@ export default function App() {
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live || route.list || route.theme != null) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live, route.list, route.theme]);
+    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -2962,8 +3009,9 @@ export default function App() {
       : themeInfo ? `${themeInfo.name}の国会質疑${tail} | 国会ウォッチ`
       : route.theme === "" ? `政策テーマ・キーワードから探す${tail} | 国会ウォッチ`
       : route.live ? "最近の国会の質疑（審議中継の速報） | 国会ウォッチ"
+      : route.news ? "お知らせ | 国会ウォッチ"
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, themeInfo, route.asOf, route.per, route.cmt, route.live, route.theme]);
+  }, [sel, comInfo, themeInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -2975,6 +3023,7 @@ export default function App() {
   const openMember = (m) => go({ ...route, cmt: null, live: false, list: false, theme: null, id: m ? m.id : null }, true, route.list ? { back: "list" } : {});
   const openLatestMember = (m) => go({ ...EMPTY_ROUTE, id: m.id });   // 速報から開く議員は最新の期間で
   const openLive = () => go({ ...EMPTY_ROUTE, live: true });
+  const openNews = () => go({ ...EMPTY_ROUTE, news: true });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
   const openTheme = (slug) => go({ asOf: null, per: route.per, id: null, cmt: null, theme: slug });
   // 期間・名簿の時点を切り替えても、画面上の位置を保つ。
@@ -3055,7 +3104,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -3105,6 +3154,8 @@ export default function App() {
         <p className="note">読み込み中…</p>
       ) : route.live ? (
         <LiveView byId={latestById} onPick={openLatestMember} />
+      ) : route.news ? (
+        <NewsPage onLink={goPath} />
       ) : route.theme === "" ? (
         <ThemeIndex period={period} base={cbase} onOpen={openTheme} onPick={openMember} />
       ) : route.theme ? (
@@ -3133,6 +3184,7 @@ export default function App() {
         <>
         <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onLive={openLive} onThemes={() => openTheme("")}
           hasCommittees={(period.committeeIndex || []).length > 0} cbase={cbase} listHref={listHref} />
+        {!route.per && !route.asOf && <HomeNews onLink={goPath} onAll={openNews} />}
         <div className="homecols">
           {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (
             <LiveBox byId={latestById} onPick={openLatestMember} onAll={openLive} />
