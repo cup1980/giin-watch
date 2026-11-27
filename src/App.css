@@ -1137,3 +1137,27 @@ a.pvtn:hover { color: var(--accent); text-decoration: underline; }
 .pvtc.out { background: #f2f3f3; }
 .pvtc.sel { box-shadow: 0 0 0 1.5px var(--ink) inset; }
 .pvtc.out.sel { box-shadow: 0 0 0 1.5px #c9ccd0 inset; }
+
+/* ════ v0.28.1 いま注目されている議員：情報を絞って、2つのタブで同じ高さに ════ */
+.pvbox .hbh .pvview { display: inline-flex; border: 1px solid #c9d3d6; border-radius: 8px; overflow: hidden; }
+.pvbox .hbh .pvview button { width: 34px; height: 30px; border: 0; background: #fff; color: #26323d; display: grid; place-items: center; padding: 0; cursor: pointer; }
+.pvbox .hbh .pvview button + button { border-left: 1px solid #c9d3d6; }
+.pvbox .hbh .pvview button.on { background: var(--accent); color: #fff; }
+.pvctl { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.pvctl .ectabs { margin: 0; }
+.pvbox .pvday { margin: 0 0 0 auto; gap: 2px; }
+.pvbox .pvday > span { min-width: 3.4em; font-weight: 700; color: #26323d; font-size: 13px; }
+.pvbox .pvday button { width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--accent); font-size: 12px; }
+.pvbox .pvday button:hover:not(:disabled) { background: var(--accent-soft); }
+.pvbox .pvday button:disabled { color: #c9c6bb; opacity: 1; }
+.pvcap { display: flex; align-items: center; gap: 6px; margin: 10px 0 6px; }
+.pvcap .infobtn { margin-left: 0; }
+/* 行：1段目＝順位・氏名・会派・変化・アイコン……数値、2段目＝横棒（全幅） */
+.ecl.pvlist li { gap: 12px; padding: 6px 0; cursor: pointer; }
+.ecl.pvlist li:hover .pvname b { color: var(--accent); }
+.ecl.pvlist .ecm { flex: 1; min-width: 0; }
+.ecl.pvlist li a.pvname, .ecl.pvlist li a.pvic { display: inline-flex; align-items: center; gap: 0; padding: 0; flex: none; }
+.ecl.pvlist li a.pvname { min-width: 0; }
+.pvicons { display: inline-flex; gap: 1px; margin-left: 2px; }
+.ecl.pvlist li a.pvic { width: 22px; height: 22px; justify-content: center; border-radius: 5px; color: #8a9196; }
+.ecl.pvlist li a.pvic:hover, .ecl.pvlist li a.pvic:focus-visible { color: var(--accent); background: var(--accent-soft); }
