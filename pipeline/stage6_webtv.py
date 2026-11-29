@@ -232,14 +232,6 @@ def san_meeting(sid, roster):
     if "やり直して" in html or "開会日" not in html:
         return None
     save_raw(f"san-{sid}", html)
-    if sid in (9350, 9352, 9349):   # 試験：HTMLの形を確認する
-        i = html.find("会議の経過")
-        print(f"=== RAW san-{sid} 会議の経過 at {i}, len {len(html)}, count {html.count('会議の経過')}")
-        for k in [m.start() for m in __import__('re').finditer("会議の経過", html)]:
-            print(repr(html[max(0, k - 300):k + 2500]))
-        j = html.find("発言者一覧")
-        print(f"=== 発言者一覧 at {j}")
-        print(repr(html[max(0, j - 600):j + 300]))
     dd = lambda k: (re.search(rf"<dt>{k}</dt>\s*<dd>(.*?)</dd>", html, re.S) or [None, ""])[1].strip()  # noqa: E731
     d = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", dd("開会日"))
     item = re.search(r'<ul class="item">(.*?)</ul>', html, re.S)
@@ -264,19 +256,12 @@ def san_meeting(sid, roster):
 
 
 def san_keika(html):
-    """「会議の経過」の欄の文章（行ごと）。取れなければ空"""
-    try:
-        i = html.rfind("会議の経過")
-        if i < 0:
-            return []
-        seg = html[i:i + 30000]
-        for stop in ("発言者一覧", "<footer", "</main>"):
-            j = seg.find(stop, 10)
-            if j > 0:
-                seg = seg[:j]
-        return text_lines(seg)[1:80]
-    except Exception:  # noqa: BLE001
-        return []
+    """「会議の経過」の欄の文章。折り返しの改行・字下げの空白を除いて1つの文字列にする。無ければ空"""
+    m = re.search(r"<h3>\s*会議の経過\s*</h3>\s*<span>(.*?)</span>", html, re.S)
+    if not m:
+        return ""
+    t = re.sub(r"<[^>]+>", "", m[1]).replace("&nbsp;", "").replace("&amp;", "&")
+    return re.sub(r"[\s\u3000]+", "", unicodedata.normalize("NFKC", t))
 
 
 def san_collect(dfrom, duntil, start_sid, roster):
@@ -306,6 +291,8 @@ def san_collect(dfrom, duntil, start_sid, roster):
                 miss += 1
             sid -= 1
     inrange = [m for m in got.values() if m["date"] and dfrom.isoformat() <= m["date"] <= duntil.isoformat()]
+    for m in sorted(inrange, key=lambda x: x["key"]):   # 試験：会議の経過の形を確認する
+        print(f"KEIKA {m['key']} {m['date']} {m['name']} | {m['keika']}")
     return inrange, last_valid
 
 
