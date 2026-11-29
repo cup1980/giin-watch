@@ -7,6 +7,7 @@ import archiveIndex from "./data/archive/index.json";
 import "./App.css";
 import { THEMES, THEME_NOTE } from "./themes.js";
 import { NEWS } from "./news.js";
+import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
 
 // 時点アーカイブ（過去の画面用データ）。選ばれたときだけ読み込む。
 const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
@@ -21,7 +22,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.28.1";
+const VERSION = "v0.29.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -46,6 +47,12 @@ const fmtDate = (s) => (s ? s.replaceAll("-", "/") : "");
 const fmtJDate = (s) => {
   const [y, m, d] = (s || "").split("-").map(Number);
   return !y ? "" : d ? `${y}年${m}月${d}日` : m ? `${y}年${m}月` : `${y}年`;
+};
+// 日付の範囲（同じ年なら後ろの年を省く）："2026年1月23日〜11月27日"
+const fmtJSpan = (a, b) => {
+  if (!a) return "";
+  if (!b || a === b) return fmtJDate(a);
+  return `${fmtJDate(a)}〜${a.slice(0, 4) === b.slice(0, 4) ? fmtJDate(b).replace(/^\d+年/, "") : fmtJDate(b)}`;
 };
 const ageOf = (s) => {
   const [y, m, d] = (s || "").split("-").map(Number);
@@ -445,7 +452,6 @@ function CareerSection({ pr, dinfo, houseFull }) {
 // 当日〜翌日に載る審議中継の発言者一覧から作る。正式な記録は会議録（公開まで数週間〜数か月かかる）。
 const LIVE = data.live || null;
 const LIVE_NOTE = "衆議院・参議院のインターネット審議中継の発言者一覧による速報です。正式な記録は会議録です。";
-const KIND_LABEL = { question: "質疑", answer: "答弁", explain: "法案の説明" };
 const dowOf = (d) => "日月火水木金土"[new Date(`${d}T00:00:00Z`).getUTCDay()];
 const fmtMD = (d) => { const [, m, dd] = d.split("-").map(Number); return `${m}月${dd}日（${dowOf(d)}）`; };
 
@@ -464,33 +470,28 @@ function LiveList({ meetings, days, byId, base, onPick }) {
         <div key={d} className="liveday">
           <h3 className="livedate">{fmtMD(d)}</h3>
           {meetings.filter((m) => m.date === d).map((m) => {
-            const qs = m.people.filter((q) => q.kind === "question");
-            const others = m.people.filter((q) => q.kind !== "question");
+            const groups = groupPeople(m.people);
             return (
               <div key={m.key} className="livemeet">
                 <div className="livehead">
                   <span className="chip">{m.house}</span>
                   <b>{m.name}</b>
-                  {m.minutes != null && <span className="dim mono">{Math.floor(m.minutes / 60) ? `${Math.floor(m.minutes / 60)}時間` : ""}{m.minutes % 60}分</span>}
+                  {m.minutes != null && <span className="dim mono">{fmtMin(m.minutes)}</span>}
                   <a className="sitlink" href={m.url} target="_blank" rel="noreferrer">中継映像 ↗</a>
                 </div>
-                {m.agenda && m.agenda.length > 0 && <div className="liveagenda dim">{m.agenda.join("／")}</div>}
-                {qs.length > 0 ? (
-                  <div className="sitq">質疑：{qs.map((q) => {
-                    const mm = byId.get(q.id);
-                    return (
-                      <span key={q.id} className="sitwho">{who(q)}
-                        <span className="dim">（{mm ? partyOf(mm) : q.label}{q.min != null ? `・${q.min}分` : ""}）</span>
-                      </span>
-                    );
-                  })}</div>
-                ) : <div className="sitq dim">議員の質疑はありません</div>}
-                {others.length > 0 && (
-                  <div className="sita dim">{["explain", "answer"].map((k) => {
-                    const xs = others.filter((q) => q.kind === k);
-                    return xs.length ? <span key={k} className="livegrp">{KIND_LABEL[k]}：{xs.map((q) => <span key={q.id} className="sitwho">{who(q)}</span>)}</span> : null;
-                  })}</div>
-                )}
+                {m.agenda && m.agenda.length > 0 && <div className="liveagenda">{m.agenda.map(shortAgenda).join("／")}</div>}
+                {groups.length ? groups.map(([k, xs]) => (
+                  <div key={k} className={MEMBER_KINDS.has(k) ? "sitq" : "sita dim"}>
+                    <span className="livegrp">{KIND_LABEL[k]}：{xs.map((q) => {
+                      const mm = byId.get(q.id);
+                      return (
+                        <span key={q.id} className="sitwho">{who(q)}
+                          {MEMBER_KINDS.has(k) && <span className="dim">（{mm ? partyOf(mm) : q.label}{q.min != null ? `・${q.min}分` : ""}）</span>}
+                        </span>
+                      );
+                    })}</span>
+                  </div>
+                )) : <div className="sitq dim">議員の発言はありません（委員長・議長の進行のみ）</div>}
               </div>
             );
           })}
@@ -532,7 +533,8 @@ function LiveView({ byId, onPick }) {
     <div className="detail">
       <h1 className="ptitle">最近の国会の質疑 <span className="dim livebadge">速報</span></h1>
       <p className="note readblock">
-        {fmtDate(LIVE.from)}〜{fmtDate(LIVE.latest)}に開かれた会議と、質疑・答弁に立った議員です。{LIVE_NOTE}
+        {fmtDate(LIVE.from)}〜{fmtDate(LIVE.latest)}に開かれた会議と、質疑・討論などで発言した議員です。{LIVE_NOTE}
+        「質疑」「趣旨説明」「討論」は、議題と参議院の会議の経過から確かめられたものだけに付け、本会議や審査会の討議など確かめられないものは「発言」としています。
         持ち時間は衆議院のみで、答弁の時間を含みます。参議院は映像の区切りが休憩をまたぐため時間を出していません。
         <a href="/feed/shingi.xml" target="_blank" rel="noreferrer">RSSで受け取る</a>（新しい会議が届きます）。
       </p>
@@ -1433,37 +1435,38 @@ function HomeEntries({ onFind, onCommittees, onLive, onThemes, hasCommittees, cb
   );
 }
 
-// 最近の国会の質疑（速報）：新しい会議から4件
+// 最近の国会（速報）：新しい会議から4件。1行目は議題の要約、2行目は日付・院・会議名・時間
 function LiveBox({ byId, onPick, onAll }) {
   const ms = LIVE.meetings.slice(0, 4);
   return (
     <section className="hbox">
       <div className="hbh">
-        <h2 className="hbt">最近の国会の質疑</h2>
+        <h2 className="hbt">最近の国会</h2>
         <span className="hbadge">速報 / {fmtDot(LIVE.latest)}</span>
       </div>
       <ul className="lvl">
         {ms.map((x) => {
-          const qs = x.people.filter((q) => q.kind === "question");
+          const groups = groupPeople(x.people).filter(([k]) => MEMBER_KINDS.has(k) || k === "report");
+          const [k0, xs] = groups[0] || [];
           return (
             <li key={x.key} className="lvi">
-              <div className="lvt">
-                <span className="htag2">{x.house === "衆" ? "衆議院" : "参議院"}</span>
-                <b>{x.name}</b>
-                <span className="lvd">{fmtMD(x.date)}</span>
+              <div className="lvt"><b className="lvh">{x.headline || x.name}</b></div>
+              <div className="lvm">
+                {fmtMD(x.date)}・{x.house}{x.headline ? ` ${x.name}` : ""}{x.minutes != null ? `・${fmtMin(x.minutes)}` : ""}
               </div>
               <div className="lvb">
                 <span className="lvq">
-                  {qs.length ? (
-                    <>質疑：{qs.slice(0, 3).map((q, i) => {
+                  {xs ? (
+                    <>{KIND_LABEL[k0]}：{xs.slice(0, 3).map((q, i) => {
                       const mm = byId.get(q.id);
                       return (
                         <span key={q.id}>{i ? "・" : ""}{mm
                           ? <a href={`/giin/${mm.id}/`} onClick={(e) => { e.preventDefault(); onPick(mm); }}>{mm.name}</a>
                           : q.name}</span>
                       );
-                    })}{qs.length > 3 ? <span className="dim"> ほか{qs.length - 3}名</span> : null}</>
-                  ) : <span className="dim">議員の質疑はありません</span>}
+                    })}{xs.length > 3 ? <span className="dim"> ほか{xs.length - 3}名</span> : null}
+                    {groups.length > 1 && <span className="dim">　{groups.slice(1).map(([k, ys]) => `${KIND_LABEL[k]}${ys.length}名`).join("・")}</span>}</>
+                  ) : <span className="dim">{x.headline ? "委員長の発言のみ" : "議員の発言はありません"}</span>}
                 </span>
                 {x.url && <a className="lvv" href={x.url} target="_blank" rel="noreferrer">{ICON.play}中継映像を見る ↗</a>}
               </div>
@@ -1577,7 +1580,7 @@ function PopularBox({ byId, onPick }) {
   const sd = (d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
   // 急上昇の行に、マウスを重ねると出す補足（国会での動き・Xの件数）
   const extra = (r) => [
-    r.events && `国会：${r.events.map((e) => `${shortMD(e.date)} ${e.meeting}で${e.kind === "answer" ? "答弁" : "質疑"}`).join("、")}`,
+    r.events && `国会：${r.events.map((e) => `${shortMD(e.date)} ${e.meeting}で${KIND_LABEL[e.kind] || "発言"}`).join("、")}`,
     r.x && `X：直近7日で名前を含む投稿 ${num(r.x.n)}件`,
   ].filter(Boolean).join("\n");
   return (
@@ -1800,7 +1803,7 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
             <dt>会派内</dt><dd>{TIP_P} 質疑の時間は会派ごとに配分されるため、あわせてご覧ください。</dd>
             <dt>質問主意書</dt><dd>{TIP_S} 委員会で質疑に立つ機会が少ない議員の活動も表れます。</dd>
             <dt>答弁・議事進行</dt><dd>大臣・副大臣・政務官などとしての答弁と、委員長など議事を進める発言は、質疑の発言には含めていません。</dd>
-            <dt>会議録の集計と審議速報</dt><dd>集計は国会会議録（国立国会図書館）の公開分によります。会議録は公開まで時間がかかるため、直近の会議は衆議院・参議院のインターネット審議中継の発言者一覧による速報で示しています。速報は正式な記録ではありません。</dd>
+            <dt>会議録の集計と審議速報</dt><dd>集計は国会会議録（国立国会図書館）の公開分によります。会議録は公開まで時間がかかるため、直近の会議は衆議院・参議院のインターネット審議中継の発言者一覧による速報で示しています。速報は正式な記録ではありません。速報での発言の種類（質疑・趣旨説明・討論など）は、議題と参議院の「会議の経過」から確かめられたものだけに付け、確かめられないものは「発言」としています。</dd>
             <dt>会派・選挙区</dt><dd>最新の期間は{rosterAsOf ? `${fmtJDate(rosterAsOf)}時点の` : ""}議員名簿によります。過去の期間の会派は、会議録に記録された当時の会派（期間内の最後の発言時）です。選挙区は議員名簿によります。小選挙区の区域は公職選挙法 別表第一によります。</dd>
           </dl>
         ) : (
@@ -2224,14 +2227,20 @@ function ShuishoSection({ m, period, list }) {
     const v = ses[String(s)] || {};
     return v.from ? `${fmtDate(v.from)}〜${v.until ? fmtDate(v.until).slice(5) : "会期中"}` : "";
   };
+  // 数えている国会の回と期間（「この期間」がどこまでかを件数に添える）
+  const sesList = [...(period.shuishoSessions || [])].sort((a, b) => a - b);
+  const s0 = sesList[0], s1 = sesList[sesList.length - 1];
+  const v0 = ses[String(s0)] || {}, v1 = ses[String(s1)] || {};
+  const scope = !sesList.length ? "この期間"
+    : `第${s0}${s1 !== s0 ? `〜${s1}` : ""}回国会（${v1.until ? fmtJSpan(v0.from, v1.until) : `${fmtJDate(v0.from)}〜会期中`}）`;
   return (
     <section className="sec" id="sec-shuisho">
       <h2>質問主意書</h2>
       {list === null ? <p className="note">読み込み中…</p> : !m.shitsumonCount ? (
-        <p className="lead readblock">この期間に提出した質問主意書はありません。</p>
+        <p className="lead readblock">{scope}に提出した質問主意書はありません。</p>
       ) : (
         <>
-          <p className="lead readblock">この期間に<b>{num(m.shitsumonCount)}件</b>の質問主意書を提出しています（うち答弁書が出ているもの {num(answered)}件）。</p>
+          <p className="lead readblock">{scope}に<b>{num(m.shitsumonCount)}件</b>の質問主意書を提出しています（うち答弁書が出ているもの {num(answered)}件）。</p>
           {groups.map((g) => (
             <div key={g.s} className="shg">
               <h3 className="shgh">第{g.s}回国会<span className="dim">{span(g.s)}</span></h3>
@@ -2423,7 +2432,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           ))}
         </div>
         <p className="note">
-          質疑の発言数は、質問・再質問など発言1つを1件と数えたものです（質問に立った回数ではありません）。
+          質疑の発言数は{fmtJSpan(period.dateFrom, period.dateUntil)}の会議録から、質問・再質問など発言1つを1件と数えたものです（質問に立った回数ではありません）。
           {!m.govSide && (m.answerCount > 0 || m.procedureCount > 0 || m.formalCount > 0) && ` ほかに答弁${num(m.answerCount)}件・議事進行${num(m.procedureCount)}件${m.formalCount > 0 ? `・委員長報告や趣旨説明など${num(m.formalCount)}件` : ""}があります（質疑には数えていません）。`}
           {m.chairOf.length > 0 && ` この期間、${m.chairOf.slice(0, 3).join("・")}で議事進行役（委員長等）を務めています。`}
         </p>
@@ -2438,8 +2447,11 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           <p className="note">答弁側のため、当選回数別の比較は表示していません。</p>
         ) : m.cohortPercentile == null ? (
           <p className="note">
-            {houseFull}・当選{m.electionCount}回の議員{exGov}は{cohort ? cohort.size : 0}名で、
-            5名に満たないため比較を表示していません。
+            {!m.active
+              ? `${periodShort(period)}の会議録に${m.name}議員の発言の記録が見つからないため、比較の対象に含めていません（同じ${houseFull}・当選${m.electionCount}回の議員${exGov}は${cohort ? cohort.size : 0}名）。`
+              : m.electionCount == null
+                ? "当選回数が名簿に無いため、比較を表示していません。"
+                : `${houseFull}・当選${m.electionCount}回の議員${exGov}は${cohort ? cohort.size : 0}名で、5名に満たないため比較を表示していません。`}
           </p>
         ) : (
           <>
@@ -2595,29 +2607,55 @@ function Mark({ text, words }) {
   return String(text).split(re).map((x, i) => (ws.includes(x) ? <mark key={i}>{x}</mark> : x));
 }
 // speakers：発言者名（空白区切りでOR）。from/until：開会日の範囲。memberByKey：氏名（空白なし）→議員
+// 検索語はURLの ?kw= に入れ、共有・ブックマークしたURLを開くとその語で検索する（検索は1回だけ）。
+// 「次の30件」は startRecord で続きを1回ずつ取得する。
+const kwOfUrl = () => (typeof window === "undefined" ? "" : (new URLSearchParams(window.location.search).get("kw") || "").trim().replace(/\s+/g, " "));
 function SpeechSearch({ speakers, from, until, memberByKey, base, onPick, placeholder, intro }) {
-  const [kw, setKw] = useState("");
-  const [st, setSt] = useState(null);   // null / {loading} / {error, kw} / {kw, n, rows}
-  const run = (e) => {
-    e.preventDefault();
-    const k = kw.trim().replace(/\s+/g, " ");
-    if (!k || (st && st.loading)) return;
-    setSt({ loading: true, kw: k });
+  const [kw, setKw] = useState(kwOfUrl);
+  const [st, setSt] = useState(null);   // null / {loading} / {error, kw} / {kw, n, rows, next}
+  const fetchPage = (k, start) => {
     const q = new URLSearchParams({ any: k, maximumRecords: String(KOKKAI_MAX), recordPacking: "json" });
+    if (start > 1) q.set("startRecord", String(start));
     if (speakers) q.set("speaker", speakers);
     if (from) q.set("from", from);
     if (until) q.set("until", until);
-    fetch(`${KOKKAI_API}?${q}`)
+    return fetch(`${KOKKAI_API}?${q}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d) => {
-        const rows = (d.speechRecord || []).map((x) => ({
+      .then((d) => ({
+        n: Number(d.numberOfRecords) || 0,
+        next: Number(d.nextRecordPosition) || null,
+        rows: (d.speechRecord || []).map((x) => ({
           id: x.speechID, date: x.date, house: x.nameOfHouse, meeting: x.nameOfMeeting, issue: x.issue,
           speaker: x.speaker, group: x.speakerGroup, pos: x.speakerPosition, speech: x.speech, url: x.speechURL,
-        })).sort((a, b) => b.date.localeCompare(a.date));
-        setSt({ kw: k, n: Number(d.numberOfRecords) || 0, rows });
-      })
-      .catch(() => setSt({ error: true, kw: k }));
+        })).sort((a, b) => b.date.localeCompare(a.date)),
+      }));
   };
+  const search = (k) => {
+    setSt({ loading: true, kw: k });
+    // 検索語をURLに残す（他の条件やページ内の位置はそのまま）
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("kw", k);
+      window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+    } catch { /* 古いブラウザでは保存しない */ }
+    fetchPage(k, 1).then((r) => setSt({ kw: k, ...r })).catch(() => setSt({ error: true, kw: k }));
+  };
+  const run = (e) => {
+    e.preventDefault();
+    const k = kw.trim().replace(/\s+/g, " ");
+    if (!k || (st && (st.loading || st.more))) return;
+    search(k);
+  };
+  const more = () => {
+    if (!st || !st.next || st.more) return;
+    const cur = st;
+    setSt({ ...cur, more: true });
+    fetchPage(cur.kw, cur.next)
+      .then((r) => setSt({ ...cur, n: r.n, next: r.next, rows: [...cur.rows, ...r.rows.filter((x) => !cur.rows.some((y) => y.id === x.id))] }))
+      .catch(() => setSt({ ...cur, moreError: true }));
+  };
+  // URLに検索語があれば、開いたときに1回だけ検索する
+  useEffect(() => { const k = kwOfUrl(); if (k) search(k); }, []);
   const words = st && st.kw ? st.kw.split(" ") : [];
   return (
     <div className="ssearch">
@@ -2636,7 +2674,7 @@ function SpeechSearch({ speakers, from, until, memberByKey, base, onPick, placeh
       {st && st.rows && (
         <>
           <p className="note readblock">
-            「{st.kw}」を含む発言 {num(st.n)}件{st.n > st.rows.length ? `（新しいものから${st.rows.length}件を表示）` : ""}。
+            「{st.kw}」を含む発言 {num(st.n)}件{st.n > st.rows.length ? `（新しいものから${num(st.rows.length)}件を表示）` : ""}。
           </p>
           <ul className="sslist">
             {st.rows.map((r) => {
@@ -2657,10 +2695,17 @@ function SpeechSearch({ speakers, from, until, memberByKey, base, onPick, placeh
               );
             })}
           </ul>
+          {st.next && st.rows.length < st.n && (
+            <button type="button" className="more" onClick={more} disabled={!!st.more}>
+              {st.more ? "読み込み中…" : `次の${Math.min(KOKKAI_MAX, st.n - st.rows.length)}件（${num(st.rows.length)} / ${num(st.n)}件を表示中）`}
+            </button>
+          )}
+          {st.moreError && <p className="note">続きを読み込めませんでした。時間をおいてお試しください。</p>}
         </>
       )}
       <p className="note">
-        国会会議録検索システム（国立国会図書館）の検索用APIで、検索ボタンを押したときに1回だけ検索します。
+        国会会議録検索システム（国立国会図書館）の検索用APIで、検索ボタンを押したとき（「次の30件」は押すたび）に1回だけ検索します。
+        検索した語はページのURLに入るので、そのまま共有できます。
         会議録は会議の数週間後に公開されるため、直近の会議は含まれません。表示は発言の一部で、全文は会議録でご覧ください。
       </p>
     </div>
@@ -2856,19 +2901,28 @@ function VotesSection({ m, period, rows }) {
   const cnt = { y: 0, n: 0, x: 0 };
   for (const r of list) cnt[r.v] = (cnt[r.v] || 0) + 1;
   const diffs = list.filter((r) => r.diff);
+  // 件数の範囲を明記する。最新の期間は会議録の集計（dateUntil まで）より新しい投票も含む
+  const vNew = list.length ? list[0].d : null, vOld = list.length ? list[list.length - 1].d : null;
+  const vScope = vOld ? fmtJSpan(vOld, vNew) : `${periodShort(period)}${isNewest ? "以降" : ""}`;
+  const beyond = isNewest && vNew && vNew > period.dateUntil;
   const view = onlyDiff ? diffs : list;
   const shown = all ? view : view.slice(0, VOTE_MAX);
   return (
     <section className="sec" id="sec-votes">
       <h2>本会議での賛否（参議院）</h2>
       {rows === null ? <p className="note">読み込み中…</p> : !list.length ? (
-        <p className="lead readblock">この期間の本会議の記名投票に、この議員の記録はありません。</p>
+        <p className="lead readblock">{vScope}の本会議の記名投票に、この議員の記録はありません。</p>
       ) : (
         <>
           <p className="lead readblock">
-            この期間の本会議の記名投票 {num(list.length)}件で、賛成 <b>{num(cnt.y)}</b>・反対 <b>{num(cnt.n)}</b>・投票なし {num(cnt.x)}。
+            {vScope}の本会議の記名投票 {num(list.length)}件で、賛成 <b>{num(cnt.y)}</b>・反対 <b>{num(cnt.n)}</b>・投票なし {num(cnt.x)}。
             {diffs.length > 0 ? <>会派の多数と異なる投票が <b>{num(diffs.length)}件</b>あります。</> : "会派の多数と異なる投票はありません。"}
           </p>
+          {beyond && (
+            <p className="note readblock top0">
+              質疑の発言数（会議録の集計）は{fmtJDate(period.dateUntil)}までですが、賛否は{fmtJDate(vNew)}の投票まで載せています。
+            </p>
+          )}
           {diffs.length > 0 && (
             <div className="qfilters">
               <button type="button" className={`qbtn ${!onlyDiff ? "on" : ""}`} aria-pressed={!onlyDiff} onClick={() => setOnlyDiff(false)}>すべて</button>

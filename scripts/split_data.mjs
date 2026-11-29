@@ -160,8 +160,7 @@ if (existsSync("src/data/profiles.json")) {
 }
 
 // ── 審議中継（速報。pipeline/stage6_webtv.py の出力 src/data/webtv/*.json） ──
-// 発言者を会議ごと・議員ごとにまとめる。参議院は同じ議員が複数回並ぶので1枠にまとめる。
-// 答弁者（大臣・法案提出者）にも名前がある議員が質疑者側にも出る場合は、法案の説明とみなす。
+// 発言者を会議ごと・議員ごとにまとめる。役割（質疑・趣旨説明・討論・発言など）の決め方は src/live.js を参照。
 rmSync("public/live", { recursive: true, force: true });
 let liveFiles = 0;
 const WEBTV = "src/data/webtv";
@@ -170,24 +169,9 @@ if (existsSync(WEBTV)) {
     .flatMap((f) => JSON.parse(readFileSync(`${WEBTV}/${f}`, "utf8")).meetings || [])
     .filter((m) => m.date)
     .sort((a, b) => (b.date + b.key).localeCompare(a.date + a.key));
-  const compact = (m) => {
-    const ans = new Set((m.answerers || []).map((a) => a.id).filter(Boolean));
-    const qs = new Map();
-    for (const s of m.speakers || []) {
-      if (!s.id || (s.kind !== "question" && s.kind !== "answer")) continue;
-      const kind = s.kind === "question" && ans.has(s.id) ? "explain" : s.kind;
-      const k = `${s.id}|${kind}`;
-      const cur = qs.get(k) || { id: s.id, name: s.name, label: s.label, kind, min: null, start: s.start || null, url: s.url || null };
-      if (s.minutes != null) cur.min = (cur.min || 0) + s.minutes;
-      qs.set(k, cur);
-    }
-    const answerers = (m.answerers || []).filter((a) => a.id && ![...qs.values()].some((q) => q.id === a.id))
-      .map((a) => ({ id: a.id, name: a.name, label: a.label, kind: "answer" }));
-    return { key: m.key, house: m.house, date: m.date, name: m.name, minutes: m.minutes, url: m.url,
-      agenda: (m.agenda || []).filter((x) => !/(出席要求|出頭要求|補欠選任|理事の)/.test(x)).slice(0, 3),
-      people: [...qs.values(), ...answerers] };
-  };
-  const all = meetings.map(compact);
+  // 会議ごとのまとめ（発言者の役割・議題の見出し）は src/live.js の compactMeeting
+  const { compactMeeting } = await import("../src/live.js");
+  const all = meetings.map(compactMeeting);
   const latest = all.length ? all[0].date : null;
   if (latest) {
     const from = new Date(new Date(latest).getTime() - 30 * 864e5).toISOString().slice(0, 10);
@@ -212,7 +196,7 @@ if (data.popular && data.live) {
     const ev = [];
     for (const m of data.live.meetings) {
       if (m.date < from) continue;
-      for (const q of m.people) if (q.id === r.id && (q.kind === "question" || q.kind === "answer")) ev.push({ date: m.date, house: m.house, meeting: m.name, kind: q.kind });
+      for (const q of m.people) if (q.id === r.id && q.kind !== "report") ev.push({ date: m.date, house: m.house, meeting: m.name, kind: q.kind });
     }
     if (ev.length) r.events = ev.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2);
   }

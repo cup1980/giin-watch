@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { THEME_NOTE } from "../src/themes.js";
 import { NEWS } from "../src/news.js";
+import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
 // 独自ドメイン取得後は、Vercelの環境変数 SITE_ORIGIN を設定するか、ここを変更する。
@@ -43,7 +44,7 @@ const LATEST = data.periods[0];
 // 審議中継（速報）。split_data.mjs が core.json と public/live/ に書き出したものを使う
 const LIVE = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).live || null) : null;
 const POPULAR = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).popular || null) : null;
-const KIND = { question: "質疑", answer: "答弁", explain: "法案の説明" };
+const KIND = KIND_LABEL;
 // 質問主意書（pipeline/stage8_shuisho.py の出力）。期間への振り分けは split_data.mjs と同じ（回の開始日による）
 const SHUISHO = existsSync("src/data/shuisho.json") ? JSON.parse(readFileSync("src/data/shuisho.json", "utf8")) : null;
 const NEWEST_FROM = data.periods.reduce((a, p) => (p.dateFrom > a ? p.dateFrom : a), "");
@@ -203,8 +204,9 @@ function liveListHtml(meetings, days) {
   const dates = [...new Set(meetings.map((m) => m.date))].slice(0, days || undefined);
   const who = (q) => { const m = byId.get(q.id); return m ? `<a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>` : esc(q.name); };
   return dates.map((d) => `<h3>${esc(d)}</h3><ul>${meetings.filter((m) => m.date === d).map((m) => {
-    const qs = m.people.filter((q) => q.kind === "question").map((q) => `${who(q)}${q.min != null ? `（${q.min}分）` : ""}`).join("、");
-    return `<li>${esc(m.house)}議院 ${esc(m.name)}：${qs ? `質疑 ${qs}` : "議員の質疑なし"}（<a href="${esc(m.url)}">中継映像</a>）</li>`;
+    const ppl = groupPeople(m.people).map(([k, xs]) => `${KIND_LABEL[k]} ${xs.map((q) => `${who(q)}${q.min != null ? `（${q.min}分）` : ""}`).join("、")}`).join("／");
+    const ag = (m.agenda || []).length ? `（${esc(m.agenda.map(shortAgenda).join("／"))}）` : "";
+    return `<li>${esc(m.house)}議院 ${esc(m.name)}${ag}：${ppl || "議員の発言なし"}（<a href="${esc(m.url)}">中継映像</a>）</li>`;
   }).join("")}</ul>`).join("\n");
 }
 const LIVE_NOTE = "衆議院・参議院のインターネット審議中継の発言者一覧による速報です。正式な記録は会議録です。";

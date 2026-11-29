@@ -13,7 +13,9 @@ stage6_webtv.py — 審議中継（衆・参）の発言者一覧から「その
       → 説明・質疑者等（発言順）：氏名(会派または役職)・開始時刻・所要時間、答弁者等（大臣等）
   参議院インターネット審議中継
     会議のページ       https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=N
-      → 開会日・会議名・審議時間・案件・発言者一覧（氏名(会派または役職)と映像上の位置）
+      → 開会日・会議名・審議時間・案件・会議の経過・発言者一覧（氏名(会派または役職)と映像上の位置）
+         会議の経過（議事経過の要約文）は、議題と発言者の役割（趣旨説明・質疑・討論）を読むために保存する。
+         読み取りは src/live.js（ビルド時）で行い、文章そのものは画面に出さない。
     会議の番号（sid）は概ね連番なので、前回の続きから順に確認する（state.json に記録）。
     参議院は休憩をはさむと映像上の位置の差が持ち時間にならないため、所要時間は出さない。
 
@@ -240,7 +242,17 @@ def san_meeting(sid, roster):
         "date": f"{d[1]}-{int(d[2]):02d}-{int(d[3]):02d}" if d else None,
         "name": dd("会議名") or None, "minutes": minutes_of(dd("審議時間")),
         "url": url, "agenda": agenda, "speakers": speakers, "answerers": answerers,
+        "keika": san_keika(html),
     }
+
+
+def san_keika(html):
+    """「会議の経過」の欄の文章。折り返しの改行・字下げの空白を除いて1つの文字列にする。無ければ空"""
+    m = re.search(r"<h3>\s*会議の経過\s*</h3>\s*<span>(.*?)</span>", html, re.S)
+    if not m:
+        return ""
+    t = re.sub(r"<[^>]+>", "", m[1]).replace("&nbsp;", "").replace("&amp;", "&")
+    return re.sub(r"[\s\u3000]+", "", unicodedata.normalize("NFKC", t))
 
 
 def san_collect(dfrom, duntil, start_sid, roster):

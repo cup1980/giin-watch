@@ -9,13 +9,14 @@
 // 実行: node scripts/feeds.mjs  （package.json の build に組み込み済み）
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "../src/live.js";
 
 const ORIGIN = (process.env.SITE_ORIGIN || "https://pl.giin-watch.com").replace(/\/$/, "");
 const core = JSON.parse(readFileSync("src/data/gen/core.json", "utf8"));
 const LATEST = core.periods[0];
 const LIVE = core.live || null;
 const SHUISHO = existsSync("src/data/shuisho.json") ? JSON.parse(readFileSync("src/data/shuisho.json", "utf8")) : null;
-const KIND = { question: "質疑", answer: "答弁", explain: "法案の説明" };
+const KIND = KIND_LABEL;
 const HOUSE = { 衆: "衆議院", 参: "参議院" };
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -51,13 +52,14 @@ const byId = new Map(LATEST.members.map((m) => [m.id, m]));
 const nameOf = (q) => (byId.get(q.id) || {}).name || q.name;
 if (LIVE && LIVE.meetings.length) {
   const items = LIVE.meetings.map((m) => {
-    const qs = m.people.filter((q) => q.kind === "question");
+    const groups = groupPeople(m.people);
+    const mem = groups.filter(([k]) => MEMBER_KINDS.has(k));
     return {
       date: m.date,
-      title: `${md(m.date)} ${HOUSE[m.house] || m.house} ${m.name}：${qs.length ? `質疑 ${qs.map(nameOf).join("、")}` : "議員の質疑なし"}`,
+      title: `${md(m.date)} ${HOUSE[m.house] || m.house} ${m.name}${m.headline ? `「${m.headline}」` : ""}：${mem.length ? mem.map(([k, xs]) => `${KIND[k]} ${xs.map(nameOf).join("、")}`).join("／") : "議員の発言なし"}`,
       link: m.url, guid: `live-${m.key}`,
-      desc: `${m.date} ${HOUSE[m.house] || m.house} ${m.name}${(m.agenda || []).length ? `（${m.agenda.join("／")}）` : ""}。` +
-        (qs.length ? `質疑：${qs.map((q) => `${nameOf(q)}${q.min != null ? `（${q.min}分）` : ""}`).join("、")}。` : "") +
+      desc: `${m.date} ${HOUSE[m.house] || m.house} ${m.name}${(m.agenda || []).length ? `（${m.agenda.map(shortAgenda).join("／")}）` : ""}。` +
+        groups.map(([k, xs]) => `${KIND[k]}：${xs.map((q) => `${nameOf(q)}${q.min != null ? `（${q.min}分）` : ""}`).join("、")}。`).join("") +
         "審議中継の発言者一覧による速報です。正式な記録は会議録です。",
     };
   });
