@@ -44,6 +44,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MASTER = ROOT / "src" / "data" / "members_master.json"
 OUT_DIR = ROOT / "src" / "data" / "webtv"
 STATE = OUT_DIR / "state.json"
+RAW_DIR = OUT_DIR / "_raw"   # 取得したページの写し（確認用。.gitignore 済みで、Actions の成果物にだけ入る）
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 SHU_BASE = "https://www.shugiintv.go.jp/jp/index.php"
@@ -153,6 +154,14 @@ def text_lines(html):
     return [x.strip(" \t　") for x in t.split("\n") if x.strip(" \t　")]
 
 
+def save_raw(key, html):
+    try:
+        RAW_DIR.mkdir(parents=True, exist_ok=True)
+        (RAW_DIR / f"{key}.html").write_text(html, encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 # ───────── 衆議院 ─────────
 
 def shu_day(day, roster):
@@ -177,6 +186,7 @@ ANS_RE = re.compile(r"<TD[^>]*colspan=\"3\"[^>]*>(?P<who>[^<]+)</TD>", re.I)
 def shu_meeting(did, roster):
     url = f"{SHU_BASE}?ex=VL&deli_id={did}"
     html = get(SHU_BASE, {"ex": "VL", "deli_id": did, "media_type": ""}, encoding="euc_jp")
+    save_raw(f"shu-{did}", html)
     lines = text_lines(html)
     joined = "\n".join(lines)
     d = re.search(r"開会日\s*\n?：?\s*\n?(\d{4})年(\d{1,2})月(\d{1,2})日", joined)
@@ -221,6 +231,7 @@ def san_meeting(sid, roster):
     html = get(SAN_DETAIL, {"sid": sid}, encoding="utf-8")
     if "やり直して" in html or "開会日" not in html:
         return None
+    save_raw(f"san-{sid}", html)
     dd = lambda k: (re.search(rf"<dt>{k}</dt>\s*<dd>(.*?)</dd>", html, re.S) or [None, ""])[1].strip()  # noqa: E731
     d = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", dd("開会日"))
     item = re.search(r'<ul class="item">(.*?)</ul>', html, re.S)
@@ -240,7 +251,24 @@ def san_meeting(sid, roster):
         "date": f"{d[1]}-{int(d[2]):02d}-{int(d[3]):02d}" if d else None,
         "name": dd("会議名") or None, "minutes": minutes_of(dd("審議時間")),
         "url": url, "agenda": agenda, "speakers": speakers, "answerers": answerers,
+        "keika": san_keika(html),
     }
+
+
+def san_keika(html):
+    """「会議の経過」の欄の文章（行ごと）。取れなければ空"""
+    try:
+        i = html.rfind("会議の経過")
+        if i < 0:
+            return []
+        seg = html[i:i + 30000]
+        for stop in ("発言者一覧", "<footer", "</main>"):
+            j = seg.find(stop, 10)
+            if j > 0:
+                seg = seg[:j]
+        return text_lines(seg)[1:80]
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def san_collect(dfrom, duntil, start_sid, roster):
