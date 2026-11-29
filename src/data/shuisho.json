@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collectedAt": "2026-11-22T14:56:29+00:00",
+  "collectedAt": "2026-11-29T10:41:26+00:00",
   "fromSession": 217,
   "sessions": {
    "217": {
@@ -36,12 +36,12 @@
    "222": {
     "from": "2026-10-05",
     "until": "",
-    "衆": 26,
-    "参": 37
+    "衆": 29,
+    "参": 40
    }
   },
-  "total": 1173,
-  "matched": 462,
+  "total": 1179,
+  "matched": 468,
   "unmatched": [
    {
     "name": "参・浜田 聡君",
@@ -658,7 +658,7 @@
     "s": 222,
     "n": 25,
     "t": "サイバー攻撃による不正売買に伴う連鎖的な取引及び信用取引の損失処理及び被害者救済に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222025.htm"
    },
    {
@@ -666,7 +666,7 @@
     "s": 222,
     "n": 24,
     "t": "証券取引所が定める約定取消し制度の法的根拠及びサイバー攻撃による不正注文への同制度の適用に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222024.htm"
    },
    {
@@ -674,7 +674,7 @@
     "s": 222,
     "n": 23,
     "t": "サイバー攻撃による不正売買が証券市場全体に及ぼす影響と投資家保護に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222023.htm"
    },
    {
@@ -682,7 +682,7 @@
     "s": 222,
     "n": 21,
     "t": "個人ＢＳＤ報告書に係る調査についての小泉防衛大臣の発言及び公益通報への対応に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222021.htm"
    },
    {
@@ -690,7 +690,7 @@
     "s": 222,
     "n": 20,
     "t": "公的給付におけるステーブルコイン等の活用等に係る問題点に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222020.htm"
    },
    {
@@ -2752,6 +2752,14 @@
    {
     "h": "衆",
     "s": 222,
+    "n": 29,
+    "t": "原子力発電所の法的性格に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222029.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
     "n": 26,
     "t": "財政法第四条及び地方財政法第五条に関する質問主意書",
     "a": false,
@@ -3130,7 +3138,7 @@
     "s": 222,
     "n": 22,
     "t": "奨学金債務免除の必要性に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222022.htm"
    },
    {
@@ -3625,6 +3633,30 @@
   "san-7025027": [
    {
     "h": "参",
+    "s": 222,
+    "n": 40,
+    "t": "日米地位協定に基づく米軍人等の入国管理及び基地外居住者の把握に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222040.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 39,
+    "t": "「キーン・ソード二七」における伊江島での演習の実施内容等に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222039.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 38,
+    "t": "米軍の航空機騒音規制措置の履行状況及び伊江島における夜間飛行と騒音対策に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222038.htm"
+   },
+   {
+    "h": "参",
     "s": 221,
     "n": 56,
     "t": "昭和百年記念式典に関する質問主意書",
@@ -3776,7 +3808,7 @@
     "s": 222,
     "n": 22,
     "t": "再任用教員の処遇に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222022.htm"
    },
    {
@@ -3930,6 +3962,14 @@
    {
     "h": "衆",
     "s": 222,
+    "n": 27,
+    "t": "ＴＨＥ ＰＡＲＬＩＡＭＥＮＴＡＲＹ ＣＯＮＦＥＲＥＮＣＥ〝ＰＡＲＬＩＡＭＥＮＴＡＲＩＡＮＳ ＦＯＲ ＴＨＥ ＴＰＮＷ〟に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222027.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
     "n": 21,
     "t": "核兵器禁止条約第一回再検討会議国会議員会合に関する質問主意書",
     "a": true,
@@ -4030,9 +4070,17 @@
    {
     "h": "衆",
     "s": 222,
+    "n": 28,
+    "t": "妊娠中の休養に係る所得保障及びこども誰でも通園制度の拡充に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222028.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
     "n": 24,
     "t": "裸麦の生産費上昇を踏まえた交付金の見直しに関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222024.htm"
    },
    {
@@ -4040,7 +4088,7 @@
     "s": 222,
     "n": 23,
     "t": "叙位叙勲及び褒章の発表時期並びに官民の公平な評価に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222023.htm"
    },
    {
