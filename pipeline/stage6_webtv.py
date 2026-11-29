@@ -232,6 +232,14 @@ def san_meeting(sid, roster):
     if "やり直して" in html or "開会日" not in html:
         return None
     save_raw(f"san-{sid}", html)
+    if sid in (9350, 9352, 9349):   # 試験：HTMLの形を確認する
+        i = html.find("会議の経過")
+        print(f"=== RAW san-{sid} 会議の経過 at {i}, len {len(html)}, count {html.count('会議の経過')}")
+        for k in [m.start() for m in __import__('re').finditer("会議の経過", html)]:
+            print(repr(html[max(0, k - 300):k + 2500]))
+        j = html.find("発言者一覧")
+        print(f"=== 発言者一覧 at {j}")
+        print(repr(html[max(0, j - 600):j + 300]))
     dd = lambda k: (re.search(rf"<dt>{k}</dt>\s*<dd>(.*?)</dd>", html, re.S) or [None, ""])[1].strip()  # noqa: E731
     d = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", dd("開会日"))
     item = re.search(r'<ul class="item">(.*?)</ul>', html, re.S)
