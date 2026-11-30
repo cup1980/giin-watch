@@ -1173,3 +1173,34 @@ a.pvtn:hover { color: var(--accent); text-decoration: underline; }
 .wtext { line-break: strict; overflow-wrap: anywhere; }
 .wsrc { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-left: 8px; font-size: 12.5px; }
 @media (max-width: 560px) { .wadai li { flex-direction: column; gap: 0; } .wsrc { display: flex; margin-left: 0; } }
+
+/* 読みもの（/kiji/）。記事ページは枠ごと読みやすい幅にそろえる（本文だけを狭くしない） */
+.detail.kiji { max-width: 760px; margin-left: auto; margin-right: auto; }
+.kcrumb { margin: 0; font-size: 13px; }
+.kdate { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+.kbody { font-size: 16px; line-height: 1.9; }
+.kbody > p { margin: 0 0 14px; line-break: strict; overflow-wrap: anywhere; }
+.kbody > h2 { font-size: 19px; margin: 30px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.5; }
+.kbody > ol { margin: 0 0 16px; padding-left: 1.6em; }
+.kbody > ol li { margin: 4px 0; }
+.kbody .note { font-size: 13px; margin-top: 24px; }
+.kspeech { margin: 18px 0 22px; padding: 16px 18px; background: #fff; border: 1px solid #e3e1d9; border-radius: 12px; }
+.kshead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font-size: 15px; }
+.ksmeta { flex-basis: 100%; font-size: 12.5px; color: #5f5f69; }
+.kssum { margin: 10px 0 0; padding-left: 1.3em; font-size: 14.5px; line-height: 1.75; }
+.ksbtns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; font-size: 13.5px; }
+.ksbtns .more { margin: 0; }
+.ksbtns a { display: inline-flex; align-items: center; gap: 4px; }
+.kstext { margin: 12px 0 0; padding: 12px 14px; background: #fbfaf7; border-left: 3px solid #d6d3c8; font-size: 14px; line-height: 1.85; white-space: pre-wrap; max-height: 28em; overflow: auto; }
+.kstext cite { display: block; margin-top: 8px; font-size: 12px; font-style: normal; color: var(--muted); }
+.klinks { margin: 0 0 12px; padding-left: 1.3em; font-size: 15px; }
+.klinks li { margin: 4px 0; }
+.kfoot { margin-top: 28px; font-size: 14px; }
+.kijilist { list-style: none; margin: 8px 0 0; padding: 0; }
+.kijilist li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+.kijilist li:first-child { border-top: 0; }
+.kijilist b { font-size: 15.5px; }
+.kdesc { font-size: 13.5px; color: #4a4a54; line-height: 1.65; }
+.kijilist time { font-size: 12.5px; color: var(--muted); }
+.homekiji { margin-bottom: 14px; }
+.kijistrip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 0 0; padding: 10px 14px; background: #fff; border: 1px solid #dfe3e2; border-radius: 12px; font-size: 14px; }

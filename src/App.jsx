@@ -8,6 +8,7 @@ import "./App.css";
 import { THEMES, THEME_NOTE } from "./themes.js";
 import { NEWS } from "./news.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
+import { KIJI, speechUrl } from "./kiji.js";
 
 // 時点アーカイブ（過去の画面用データ）。選ばれたときだけ読み込む。
 const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
@@ -22,7 +23,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.30.0";
+const VERSION = "v0.31.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -118,11 +119,11 @@ function sittingsOf(m) {
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news))?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?)?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
@@ -131,10 +132,11 @@ function parsePath() {
     live: !!mt[7],
     theme: mt[8] ? (mt[9] ? decodeURIComponent(mt[9]) : "") : null,  // ""＝テーマの一覧
     news: !!mt[10],                                                   // /news/ ＝お知らせ一覧
+    kiji: mt[11] ? (mt[12] ? decodeURIComponent(mt[12]) : "") : null,  // /kiji/ ＝読みもの（""＝一覧）
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -2272,7 +2274,7 @@ function ShuishoSection({ m, period, list }) {
   );
 }
 
-function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod }) {
+function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
   const exGov = period.govSideCount != null ? "（答弁側を除く）" : "";
@@ -2442,6 +2444,15 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           {m.chairOf.length > 0 && ` この期間、${m.chairOf.slice(0, 3).join("・")}で議事進行役（委員長等）を務めています。`}
         </p>
       </section>
+
+      {!archived && KIJI.some((k) => k.members.includes(m.id)) && (
+        <p className="kijistrip">
+          <span className="chip">読みもの</span>
+          {KIJI.filter((k) => k.members.includes(m.id)).slice(0, 3).map((k) => (
+            <a key={k.slug} href={`/kiji/${k.slug}/`} onClick={(e) => { e.preventDefault(); onKiji(k.slug); }}>{k.title}</a>
+          ))}
+        </p>
+      )}
 
       {navItems.length > 1 && <PageNav items={navItems} />}
       <div key={period.label} className="pfade">
@@ -3030,6 +3041,115 @@ function WadaiSection({ items, name }) {
   );
 }
 
+/* ───────── 読みもの（/kiji/） ───────── */
+
+// 段落の中身：文字列とリンク（{t, href}）。サイト内のパスはページ内で移る
+function Inline({ parts, onLink }) {
+  return parts.map((x, i) => typeof x === "string" ? <span key={i}>{x}</span>
+    : /^https?:/.test(x.href)
+      ? <a key={i} href={x.href} target="_blank" rel="noreferrer">{x.t} ↗</a>
+      : <a key={i} href={x.href} onClick={(e) => { e.preventDefault(); onLink(x.href); }}>{x.t}</a>);
+}
+// 会議録の発言1つ。要点はサイトの要約。原文はボタンを押したときに国会会議録検索システムのAPIから1回だけ読み込む
+function KijiSpeech({ s, byId, onLink }) {
+  const [st, setSt] = useState(null);   // null / {loading} / {error} / {text}
+  const mm = byId.get(s.id);
+  const load = () => {
+    if (st && !st.error) { setSt(null); return; }
+    setSt({ loading: true });
+    const q = new URLSearchParams({ issueID: s.issue, speechNumber: String(s.no), recordPacking: "json" });
+    fetch(`${KOKKAI_API}?${q}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d) => {
+        const x = (d.speechRecord || [])[0];
+        setSt(x ? { text: x.speech.replace(/^○\S+\s+/, "") } : { error: true });
+      })
+      .catch(() => setSt({ error: true }));
+  };
+  return (
+    <figure className="kspeech">
+      <figcaption className="kshead">
+        <span className="chip">{s.role}</span>
+        {mm ? <a href={`/giin/${mm.id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${mm.id}/`); }}><b>{mm.name}</b></a> : <b>{s.id}</b>}
+        {mm && <span className="dim">（{partyOf(mm)}・{mm.house}議院）</span>}
+        <span className="ksmeta">{fmtJDate(s.date)}・{s.house} {s.meeting}</span>
+      </figcaption>
+      <ul className="kssum">{s.sum.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      <div className="ksbtns">
+        <button type="button" className="more" onClick={load} aria-expanded={!!(st && st.text)}>
+          {st && st.loading ? "読み込み中…" : st && st.text ? "原文を閉じる" : "原文を読む"}
+        </button>
+        <a href={speechUrl(s)} target="_blank" rel="noreferrer">国会会議録で開く ↗</a>
+        {s.video && <a href={s.video} target="_blank" rel="noreferrer">{ICON.play}中継映像 ↗</a>}
+      </div>
+      {st && st.error && <p className="note">原文を読み込めませんでした。「国会会議録で開く」からご覧ください。</p>}
+      {st && st.text && <blockquote className="kstext">{st.text}<cite>国会会議録（{fmtJDate(s.date)} {s.house} {s.meeting}）</cite></blockquote>}
+    </figure>
+  );
+}
+function KijiView({ slug, byId, onLink, onIndex }) {
+  const k = KIJI.find((x) => x.slug === slug);
+  if (!k) {
+    return (
+      <div className="detail kiji">
+        <p className="note">記事が見つかりません。</p>
+        <p><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みものの一覧へ</a></p>
+      </div>
+    );
+  }
+  return (
+    <article className="detail kiji">
+      <p className="kcrumb"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みもの</a></p>
+      <h1 className="ptitle">{k.title}</h1>
+      <p className="kdate"><time dateTime={k.date}>{fmtJDate(k.date)}</time>{k.updated && <>（更新 <time dateTime={k.updated}>{fmtJDate(k.updated)}</time>）</>}</p>
+      <div className="kbody">
+        {k.blocks.map((b, i) => b.h ? <h2 key={i}>{b.h}</h2>
+          : b.p ? <p key={i}><Inline parts={b.p} onLink={onLink} /></p>
+          : b.ol ? <ol key={i}>{b.ol.map((x, j) => <li key={j}>{x}</li>)}</ol>
+          : b.speech ? <KijiSpeech key={i} s={b.speech} byId={byId} onLink={onLink} />
+          : b.links ? <ul key={i} className="klinks">{b.links.map((x, j) => <li key={j}><Inline parts={[x]} onLink={onLink} /></li>)}</ul>
+          : b.note ? <p key={i} className="note">{b.note}</p>
+          : null)}
+      </div>
+      <p className="kfoot"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みものの一覧へ</a></p>
+    </article>
+  );
+}
+function KijiList({ items, onOpen }) {
+  return (
+    <ul className="kijilist">
+      {items.map((k) => (
+        <li key={k.slug}>
+          <a href={`/kiji/${k.slug}/`} onClick={(e) => { e.preventDefault(); onOpen(k.slug); }}><b>{k.title}</b></a>
+          <span className="kdesc">{k.desc}</span>
+          <time className="mono" dateTime={k.date}>{fmtDate(k.date)}</time>
+        </li>
+      ))}
+    </ul>
+  );
+}
+function KijiIndex({ onOpen }) {
+  return (
+    <div className="detail kiji">
+      <h1 className="ptitle">読みもの</h1>
+      <p className="lead">国会の質疑を1つの話題で読み解きます。議員の質問と大臣の答弁を並べ、原文は国会会議録で確かめられます。</p>
+      <KijiList items={KIJI} onOpen={onOpen} />
+    </div>
+  );
+}
+function HomeKiji({ onOpen }) {
+  if (!KIJI.length) return null;
+  return (
+    <section className="homenews homekiji" aria-label="読みもの">
+      <div className="hnhead">
+        <h2>読みもの</h2>
+        {KIJI.length > 2 && <a href="/kiji/" onClick={(e) => { e.preventDefault(); onOpen(""); }}>一覧へ</a>}
+      </div>
+      <KijiList items={KIJI.slice(0, 2)} onOpen={onOpen} />
+    </section>
+  );
+}
+
 /* ───────── 本体 ───────── */
 
 export default function App() {
@@ -3102,6 +3222,7 @@ export default function App() {
   const cbase = baseOf({ per: route.per });
   const comInfo = route.cmt ? (period.committeeIndex || []).find((x) => x.id === route.cmt) : null;
   const themeInfo = route.theme ? (period.themeIndex || []).find((x) => x.slug === route.theme) : null;
+  const kijiInfo = route.kiji ? KIJI.find((x) => x.slug === route.kiji) : null;
 
   // 検索条件はURLのクエリと対応させ、共有・ブックマークできるようにする
   const Q0 = useMemo(() => new URLSearchParams(window.location.search), []);
@@ -3140,8 +3261,8 @@ export default function App() {
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news]);
+    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -3179,8 +3300,10 @@ export default function App() {
       : route.theme === "" ? `政策テーマ・キーワードから探す${tail} | 国会ウォッチ`
       : route.live ? "最近の国会の質疑（審議中継の速報） | 国会ウォッチ"
       : route.news ? "お知らせ | 国会ウォッチ"
+      : kijiInfo ? `${kijiInfo.title} | 国会ウォッチ`
+      : route.kiji === "" ? "読みもの | 国会ウォッチ"
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, themeInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news]);
+  }, [sel, comInfo, themeInfo, kijiInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -3193,6 +3316,7 @@ export default function App() {
   const openLatestMember = (m) => go({ ...EMPTY_ROUTE, id: m.id });   // 速報から開く議員は最新の期間で
   const openLive = () => go({ ...EMPTY_ROUTE, live: true });
   const openNews = () => go({ ...EMPTY_ROUTE, news: true });
+  const openKiji = (slug) => go({ ...EMPTY_ROUTE, kiji: slug || "" });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
   const openTheme = (slug) => go({ asOf: null, per: route.per, id: null, cmt: null, theme: slug });
   // 期間・名簿の時点を切り替えても、画面上の位置を保つ。
@@ -3273,7 +3397,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -3325,6 +3449,10 @@ export default function App() {
         <LiveView byId={latestById} onPick={openLatestMember} />
       ) : route.news ? (
         <NewsPage onLink={goPath} />
+      ) : route.kiji === "" ? (
+        <KijiIndex onOpen={openKiji} />
+      ) : route.kiji ? (
+        <KijiView slug={route.kiji} byId={latestById} onLink={goPath} onIndex={() => openKiji("")} />
       ) : route.theme === "" ? (
         <ThemeIndex period={period} base={cbase} onOpen={openTheme} onPick={openMember} />
       ) : route.theme ? (
@@ -3353,6 +3481,7 @@ export default function App() {
         <>
         <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onLive={openLive} onThemes={() => openTheme("")}
           hasCommittees={(period.committeeIndex || []).length > 0} cbase={cbase} listHref={listHref} />
+        {!route.per && !route.asOf && <HomeKiji onOpen={openKiji} />}
         {!route.per && !route.asOf && <HomeNews onLink={goPath} onAll={openNews} />}
         <div className="homecols">
           {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (
@@ -3370,7 +3499,7 @@ export default function App() {
         <DetailView m={sel} period={period} archived={!!route.asOf} onPick={openMember}
           onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}
           cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={backToList}
-          periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} />
+          periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} onKiji={openKiji} />
       )}
 
       <footer className="foot">
