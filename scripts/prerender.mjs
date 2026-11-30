@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { THEME_NOTE } from "../src/themes.js";
 import { NEWS } from "../src/news.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
+import { KIJI, speechUrl } from "../src/kiji.js";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
 // 独自ドメイン取得後は、Vercelの環境変数 SITE_ORIGIN を設定するか、ここを変更する。
@@ -450,6 +451,48 @@ function emitNews() {
   urls.push(`${ORIGIN}/news/`);
 }
 
+// 読みもの（src/kiji.js）。/kiji/ と /kiji/{slug}/ は最新のときだけ作る
+const kijiLi = (k) => `<li><a href="/kiji/${esc(k.slug)}/">${esc(k.title)}</a>（${esc(k.date)}）${esc(k.desc)}</li>`;
+const inlineHtml = (parts) => parts.map((x) => typeof x === "string" ? esc(x) : `<a href="${esc(x.href)}">${esc(x.t)}</a>`).join("");
+function kijiBody(k) {
+  const memberName = (id) => { const m = LATEST.members.find((x) => x.id === id); return m ? `${m.name}（${partyOf(m)}・${m.house}議院）` : id; };
+  return k.blocks.map((b) => b.h ? `<h2>${esc(b.h)}</h2>`
+    : b.p ? `<p>${inlineHtml(b.p)}</p>`
+    : b.ol ? `<ol>${b.ol.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`
+    : b.speech ? `<figure><figcaption>${esc(b.speech.role)}：<a href="/giin/${esc(b.speech.id)}/">${esc(memberName(b.speech.id))}</a> ${esc(jdate(b.speech.date))} ${esc(b.speech.house)} ${esc(b.speech.meeting)}</figcaption><ul>${b.speech.sum.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p><a href="${esc(speechUrl(b.speech))}">国会会議録で原文を読む</a>${b.speech.video ? `／<a href="${esc(b.speech.video)}">中継映像</a>` : ""}</p></figure>`
+    : b.links ? `<ul>${b.links.map((x) => `<li>${inlineHtml([x])}</li>`).join("")}</ul>`
+    : b.note ? `<p>${esc(b.note)}</p>` : "").join("\n");
+}
+function emitKiji() {
+  if (mode !== "latest" || !KIJI.length) return;
+  const title = "読みもの | 国会ウォッチ";
+  const desc = "国会の質疑を1つの話題で読み解く記事。議員の質問と大臣の答弁を並べ、原文は国会会議録で確かめられます。";
+  mkdirSync("dist/kiji", { recursive: true });
+  writeFileSync("dist/kiji/index.html", tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc, path: "/kiji/", type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root"><article><h1>読みもの</h1><p>${esc(desc)}</p><ul>${KIJI.map(kijiLi).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`));
+  urls.push(`${ORIGIN}/kiji/`);
+  for (const k of KIJI) {
+    const path = `/kiji/${k.slug}/`;
+    const t = `${k.title} | 国会ウォッチ`;
+    const jsonld = {
+      "@context": "https://schema.org", "@type": "Article", headline: k.title, description: k.desc,
+      datePublished: k.date, dateModified: k.updated || k.date, inLanguage: "ja",
+      mainEntityOfPage: `${ORIGIN}${path}`,
+      author: { "@type": "Organization", name: "国会ウォッチ", url: `${ORIGIN}/` },
+      publisher: { "@type": "Organization", name: "国会ウォッチ", url: `${ORIGIN}/` },
+      about: k.members.map((id) => { const m = LATEST.members.find((x) => x.id === id); return m ? { "@type": "Person", name: m.name.replace(" ", ""), url: `${ORIGIN}/giin/${id}/` } : null; }).filter(Boolean),
+    };
+    mkdirSync(`dist${path}`, { recursive: true });
+    writeFileSync(`dist${path}index.html`, tpl
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`)
+      .replace("</head>", `${metaBlock({ title: t, desc: k.desc, path, type: "article", jsonld })}\n</head>`)
+      .replace('<div id="root"></div>', `<div id="root"><article><p><a href="/kiji/">読みもの</a></p><h1>${esc(k.title)}</h1><p>${esc(jdate(k.date))}</p>${kijiBody(k)}<p><a href="/kiji/">読みものの一覧へ</a></p></article></div>`));
+    urls.push(`${ORIGIN}${path}`);
+  }
+}
+
 function topHtml() {
   const rows = [...period.members]
     .sort((a, b) => b.questionCount - a.questionCount)
@@ -461,6 +504,7 @@ function topHtml() {
     <p>${esc(mode === "latest" ? topDesc : `国会議員${period.members.length}名の質疑・答弁の記録。`)}</p>
     ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/">最新の一覧を見る</a></p>` : ""}
     ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
+    ${mode === "latest" && KIJI.length ? `<h2>読みもの</h2><ul>${KIJI.slice(0, 3).map(kijiLi).join("")}</ul><p><a href="/kiji/">読みものの一覧</a></p>` : ""}
     ${mode === "latest" && NEWS.length ? `<h2>お知らせ</h2><ul>${NEWS.slice(0, 3).map(newsLi).join("")}</ul><p><a href="/news/">お知らせの一覧</a></p>` : ""}
     ${mode === "latest" ? archiveLinks() : ""}
     ${(period.committees || []).length && mode !== "archive" ? `<p><a href="${base}/theme/">政策テーマ・キーワードから探す</a>／<a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}
@@ -534,6 +578,7 @@ function emit(outDir) {
 let count = emit("dist");
 const liveCount = emitLive();
 emitNews();
+emitKiji();
 
 // ── 過去の期間（/{期間}/ の別URL） ──
 let perCount = 0;
