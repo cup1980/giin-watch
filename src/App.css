@@ -1163,3 +1163,13 @@ a.pvtn:hover { color: var(--accent); text-decoration: underline; }
 .pvicons { display: inline-flex; gap: 1px; margin-left: 2px; }
 .ecl.pvlist li a.pvic { width: 22px; height: 22px; justify-content: center; border-radius: 5px; color: #8a9196; }
 .ecl.pvlist li a.pvic:hover, .ecl.pvlist li a.pvic:focus-visible { color: var(--accent); background: var(--accent-soft); }
+
+/* 最近の話題（報道から） */
+.h2note { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.wadai { list-style: none; margin: 4px 0 8px; padding: 0; }
+.wadai li { display: flex; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.75; }
+.wadai li:first-child { border-top: 0; }
+.wadai time { flex: 0 0 auto; color: var(--muted); font-size: 13px; padding-top: 2px; }
+.wtext { line-break: strict; overflow-wrap: anywhere; }
+.wsrc { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-left: 8px; font-size: 12.5px; }
+@media (max-width: 560px) { .wadai li { flex-direction: column; gap: 0; } .wsrc { display: flex; margin-left: 0; } }

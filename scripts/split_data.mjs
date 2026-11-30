@@ -144,6 +144,22 @@ if (XC && data.popular) {
   }
 }
 
+// 最近の話題（報道から）。pipeline/wadai.py が取り込んだ、Claude の定期タスクによる報道の要約
+const WADAI = existsSync("src/data/wadai.json") ? JSON.parse(readFileSync("src/data/wadai.json", "utf8")) : null;
+const wadaiOf = (id) => {
+  const xs = (WADAI && WADAI.members[id]) || [];
+  const cut = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  return xs.filter((x) => x.date >= cut).slice(0, 5);
+};
+if (WADAI && data.popular) {
+  // 急上昇の議員には、直近7日の話題を1件添える（トップでマウスを重ねたときの説明）
+  const from7 = new Date(new Date(data.popular.until).getTime() - 6 * 864e5).toISOString().slice(0, 10);
+  for (const r of data.popular.rising) {
+    const w = wadaiOf(r.id).find((x) => x.date >= from7);
+    if (w) r.wadai = { date: w.date, text: w.text };
+  }
+}
+
 if (existsSync("src/data/profiles.json")) {
   const prof = JSON.parse(readFileSync("src/data/profiles.json", "utf8"));
   mkdirSync("public/profiles", { recursive: true });
@@ -152,6 +168,8 @@ if (existsSync("src/data/profiles.json")) {
     let pr = pv ? { ...pr0, pv: { from: PV.meta.from, until: PV.meta.until, d: pv } } : pr0;
     const xc = XC && XC.members[id];
     if (xc) pr = { ...pr, x: { at: xc.fetchedAt, n: xc.total7, web: xc.web, days: Object.entries(xc.days || {}).sort() } };
+    const wd = wadaiOf(id);
+    if (wd.length) pr = { ...pr, wadai: wd };
     writeFileSync(`public/profiles/${id}.json`, JSON.stringify(pr));
     profFiles++;
   }

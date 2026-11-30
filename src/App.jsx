@@ -22,7 +22,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.29.0";
+const VERSION = "v0.30.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1582,6 +1582,7 @@ function PopularBox({ byId, onPick }) {
   const extra = (r) => [
     r.events && `国会：${r.events.map((e) => `${shortMD(e.date)} ${e.meeting}で${KIND_LABEL[e.kind] || "発言"}`).join("、")}`,
     r.x && `X：直近7日で名前を含む投稿 ${num(r.x.n)}件`,
+    r.wadai && `話題（${shortMD(r.wadai.date)}）：${r.wadai.text}`,
   ].filter(Boolean).join("\n");
   return (
     <section className="hbox pvbox">
@@ -1804,6 +1805,8 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
             <dt>質問主意書</dt><dd>{TIP_S} 委員会で質疑に立つ機会が少ない議員の活動も表れます。</dd>
             <dt>答弁・議事進行</dt><dd>大臣・副大臣・政務官などとしての答弁と、委員長など議事を進める発言は、質疑の発言には含めていません。</dd>
             <dt>会議録の集計と審議速報</dt><dd>集計は国会会議録（国立国会図書館）の公開分によります。会議録は公開まで時間がかかるため、直近の会議は衆議院・参議院のインターネット審議中継の発言者一覧による速報で示しています。速報は正式な記録ではありません。速報での発言の種類（質疑・趣旨説明・討論など）は、議題と参議院の「会議の経過」から確かめられたものだけに付け、確かめられないものは「発言」としています。</dd>
+          <dt>最近の話題（報道から）</dt>
+          <dd>新聞社・通信社・放送局・公的機関の報道や発表をもとに、議員ごとの話題を国会ウォッチが自動で1〜2文に要約し、出典へのリンクを付けています。記事の見出しや本文は載せていません。全議員を週に1回、Wikipediaの閲覧数が急に増えた議員は毎日調べています。</dd>
             <dt>会派・選挙区</dt><dd>最新の期間は{rosterAsOf ? `${fmtJDate(rosterAsOf)}時点の` : ""}議員名簿によります。過去の期間の会派は、会議録に記録された当時の会派（期間内の最後の発言時）です。選挙区は議員名簿によります。小選挙区の区域は公職選挙法 別表第一によります。</dd>
           </dl>
         ) : (
@@ -2298,7 +2301,9 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const series = m.govSide ? m.answerMonthly : m.monthly;
   const hasMonthly = series && Object.keys(series).length > 0;
   const hasMeets = m.meetings.length > 0 || m.committees.length > 0;
+  const hasWadai = !archived && !!(pr && pr.wadai && pr.wadai.length);
   const navItems = [
+    { id: "sec-wadai", label: "最近の話題", show: hasWadai },
     { id: "sec-cohort", label: "当選回数別の比較", show: true },
     { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
     { id: "sec-meetings", label: "委員会・会議", show: hasMeets },
@@ -2440,6 +2445,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
 
       {navItems.length > 1 && <PageNav items={navItems} />}
       <div key={period.label} className="pfade">
+
+      {hasWadai && <WadaiSection items={pr.wadai} name={m.name} />}
 
       <section className="sec" id="sec-cohort">
         <h2>当選回数が同じ議員との比較</h2>
@@ -2995,6 +3002,31 @@ function NewsPage({ onLink }) {
       <p className="lead readblock">機能の追加や大きな変更をお知らせします。データは毎日・毎週自動で更新しているため、更新ごとのお知らせはしていません。</p>
       <NewsList items={NEWS} onLink={onLink} />
     </div>
+  );
+}
+
+/* ───────── 最近の話題（報道から） ───────── */
+// pipeline/wadai.py が取り込んだ、Claude の定期タスクによる報道の要約。見出し・本文は載せず、要約と出典へのリンクだけ
+const WADAI_NOTE = "新聞社・通信社・放送局などの報道をもとに国会ウォッチが自動で要約しています。内容は各報道でご確認ください。全議員を週に1回、閲覧数が急に増えた議員は毎日調べています。";
+const newsSearchUrl = (name) => `https://news.google.com/search?${new URLSearchParams({ q: `"${name.replace(/\s/g, "")}"`, hl: "ja", gl: "JP", ceid: "JP:ja" })}`;
+function WadaiSection({ items, name }) {
+  return (
+    <section className="sec" id="sec-wadai">
+      <h2>最近の話題<span className="h2note">（報道から）</span><Info text={WADAI_NOTE} /></h2>
+      <ul className="wadai">
+        {items.map((x, i) => (
+          <li key={i}>
+            <time className="mono" dateTime={x.date}>{fmtDate(x.date)}</time>
+            <span className="wtext">{x.text}
+              <span className="wsrc">{x.sources.map((s, j) => (
+                <a key={j} href={s.url} target="_blank" rel="noreferrer nofollow">{s.name} ↗</a>
+              ))}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="note">{WADAI_NOTE} <a href={newsSearchUrl(name)} target="_blank" rel="noreferrer">ほかのニュースを探す（Googleニュース）↗</a></p>
+    </section>
   );
 }
 

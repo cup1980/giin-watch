@@ -57,6 +57,15 @@ function shuishoHtml(m) {
   return `<h2>質問主意書（${fmt(rows.length)}件）</h2><ul>${rows.slice(0, 10).map((x) =>
     `<li><a href="${esc(x.u)}">${esc(x.t)}</a>（第${esc(x.s)}回国会・${esc(x.h)}議院 第${esc(x.n)}号）</li>`).join("")}</ul>`;
 }
+// 最近の話題（報道から）。src/data/wadai.json（pipeline/wadai.py）。最新のページだけに載せる
+const WADAI = existsSync("src/data/wadai.json") ? JSON.parse(readFileSync("src/data/wadai.json", "utf8")) : null;
+function wadaiHtml(m) {
+  if (!WADAI || mode !== "latest") return "";
+  const cut = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  const xs = (WADAI.members[m.id] || []).filter((x) => x.date >= cut).slice(0, 5);
+  if (!xs.length) return "";
+  return `<h2>最近の話題（報道から）</h2><ul>${xs.map((x) => `<li>${esc(x.date)} ${esc(x.text)}（${x.sources.map((s) => `<a href="${esc(s.url)}" rel="nofollow">${esc(s.name)}</a>`).join("、")}）</li>`).join("")}</ul><p>報道をもとに国会ウォッチが自動で要約したものです。内容は各報道でご確認ください。</p>`;
+}
 // 参議院本会議の賛否（split_data.mjs が public/votes/ に書き出したもの）
 const VOTE_LABEL = { y: "賛成", n: "反対", x: "投票なし" };
 function votesHtml(m) {
@@ -405,6 +414,7 @@ function memberHtml(m) {
        ${m.govSide ? "この期間は政府の役職として答弁に立っているため、質疑数の比較の対象外。" : ""}
        ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
+    ${wadaiHtml(m)}
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
     ${memberLiveHtml(m)}
     ${meetingsHtml(m)}
