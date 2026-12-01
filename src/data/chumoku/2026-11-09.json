@@ -1,0 +1,240 @@
+{
+ "week": "2026-11-09",
+ "until": "2026-11-15",
+ "items": [
+  {
+   "id": "shu-106",
+   "from": "2026-11-06",
+   "until": "2026-11-18",
+   "peak": "2026-11-10",
+   "views": 21724,
+   "base": 241,
+   "ratio": 90.3,
+   "events": []
+  },
+  {
+   "id": "shu-367",
+   "from": "2026-11-06",
+   "until": "2026-11-10",
+   "peak": "2026-11-09",
+   "views": 6780,
+   "base": 171,
+   "ratio": 39.6,
+   "events": []
+  },
+  {
+   "id": "san-7025012",
+   "from": "2026-11-12",
+   "until": "2026-11-15",
+   "peak": "2026-11-13",
+   "views": 4906,
+   "base": 679,
+   "ratio": 7.2,
+   "events": [
+    {
+     "date": "2026-11-12",
+     "type": "kokkai",
+     "text": "参 環境委員会で質疑（公害健康被害の補償等に関する法律の改正案）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9326"
+    }
+   ]
+  },
+  {
+   "id": "san-7007017",
+   "from": "2026-11-13",
+   "until": "2026-11-13",
+   "peak": "2026-11-13",
+   "views": 4840,
+   "base": 71,
+   "ratio": 68.2,
+   "events": [
+    {
+     "date": "2026-11-13",
+     "type": "kokkai",
+     "text": "参 消費税・支援金法案に関する特別委員会で質疑（租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法案）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9329"
+    }
+   ]
+  },
+  {
+   "id": "shu-016",
+   "from": "2026-11-12",
+   "until": "2026-11-12",
+   "peak": "2026-11-12",
+   "views": 4811,
+   "base": 76,
+   "ratio": 63.7,
+   "events": [
+    {
+     "date": "2026-11-12",
+     "type": "kokkai",
+     "text": "衆 憲法審査会で発言（「9条及び自衛隊の位置づけ」に関する集中的な討議）",
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56521&time=2165.2"
+    },
+    {
+     "date": "2026-11-11",
+     "type": "kokkai",
+     "text": "衆 厚生労働委員会で質疑（厚生労働関係の基本施策について）",
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56518&time=7974.9"
+    }
+   ]
+  },
+  {
+   "id": "shu-033",
+   "from": "2026-11-09",
+   "until": "2026-11-09",
+   "peak": "2026-11-09",
+   "views": 4720,
+   "base": 812,
+   "ratio": 5.8,
+   "events": []
+  },
+  {
+   "id": "san-7025005",
+   "from": "2026-11-15",
+   "until": "2026-11-15",
+   "peak": "2026-11-15",
+   "views": 4693,
+   "base": 662,
+   "ratio": 7.1,
+   "events": []
+  },
+  {
+   "id": "shu-138",
+   "from": "2026-11-15",
+   "until": "2026-11-15",
+   "peak": "2026-11-15",
+   "views": 4581,
+   "base": 333,
+   "ratio": 13.8,
+   "events": []
+  },
+  {
+   "id": "san-7019042",
+   "from": "2026-11-13",
+   "until": "2026-11-13",
+   "peak": "2026-11-13",
+   "views": 3815,
+   "base": 62,
+   "ratio": 61.5,
+   "events": [
+    {
+     "date": "2026-11-13",
+     "type": "kokkai",
+     "text": "参 消費税・支援金法案に関する特別委員会で質疑（租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法案）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9329"
+    }
+   ]
+  },
+  {
+   "id": "shu-213",
+   "from": "2026-11-09",
+   "until": "2026-11-09",
+   "peak": "2026-11-09",
+   "views": 2876,
+   "base": 281,
+   "ratio": 10.2,
+   "events": []
+  },
+  {
+   "id": "shu-382",
+   "from": "2026-11-10",
+   "until": "2026-11-10",
+   "peak": "2026-11-10",
+   "views": 2650,
+   "base": 265,
+   "ratio": 10,
+   "events": []
+  },
+  {
+   "id": "shu-337",
+   "from": "2026-11-10",
+   "until": "2026-11-10",
+   "peak": "2026-11-10",
+   "views": 2479,
+   "base": 141,
+   "ratio": 17.6,
+   "events": []
+  },
+  {
+   "id": "san-7016010",
+   "from": "2026-11-09",
+   "until": "2026-11-11",
+   "peak": "2026-11-11",
+   "views": 2454,
+   "base": 462,
+   "ratio": 5.3,
+   "events": []
+  },
+  {
+   "id": "shu-422",
+   "from": "2026-11-11",
+   "until": "2026-11-11",
+   "peak": "2026-11-11",
+   "views": 2043,
+   "base": 172,
+   "ratio": 11.9,
+   "events": []
+  },
+  {
+   "id": "san-7010007",
+   "from": "2026-11-13",
+   "until": "2026-11-13",
+   "peak": "2026-11-13",
+   "views": 1717,
+   "base": 27,
+   "ratio": 63.6,
+   "events": [
+    {
+     "date": "2026-11-13",
+     "type": "kokkai",
+     "text": "参 消費税・支援金法案に関する特別委員会で質疑（租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法案）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9329"
+    },
+    {
+     "date": "2026-11-12",
+     "type": "kokkai",
+     "text": "参 厚生労働委員会で質疑（特定B型肝炎ウイルス感染者給付金等の支給に関する特別措置法の改正案）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9324"
+    }
+   ]
+  },
+  {
+   "id": "shu-215",
+   "from": "2026-11-12",
+   "until": "2026-11-12",
+   "peak": "2026-11-12",
+   "views": 1671,
+   "base": 293,
+   "ratio": 5.7,
+   "events": []
+  },
+  {
+   "id": "san-7016042",
+   "from": "2026-11-13",
+   "until": "2026-11-13",
+   "peak": "2026-11-13",
+   "views": 1658,
+   "base": 333,
+   "ratio": 5,
+   "events": [
+    {
+     "date": "2026-11-12",
+     "type": "kokkai",
+     "text": "参 外交防衛委員会で質疑（防衛省の職員の給与等に関する法律の改正案）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9323"
+    }
+   ]
+  },
+  {
+   "id": "shu-181",
+   "from": "2026-11-13",
+   "until": "2026-11-13",
+   "peak": "2026-11-13",
+   "views": 1500,
+   "base": 50,
+   "ratio": 30,
+   "events": []
+  }
+ ]
+}
