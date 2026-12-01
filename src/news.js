@@ -3,6 +3,7 @@
 // src/App.jsx（トップ・/news/）と scripts/prerender.mjs（静的ページ）の両方から読む。
 
 export const NEWS = [
+  { date: "2026-12-01", text: "閲覧数が急に増えた議員と、その時期の出来事をまとめた「今週の注目議員」を始めました", href: "/chumoku/" },
   { date: "2026-11-30", text: "読みものを始めました。第1回は「学校給食費は誰が集める？ 国会で問われた「公会計化」」です", href: "/kiji/kyushokuhi-kokaikeika/" },
   { date: "2026-11-30", text: "審議速報に議題を表示し、趣旨説明や討論を「質疑」と分けて示すようにしました", href: "/shingi/" },
   { date: "2026-11-30", text: "発言検索の語がURLに残るようにし、続きの30件も読めるようにしました", href: "/theme/" },

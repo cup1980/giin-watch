@@ -23,7 +23,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.31.0";
+const VERSION = "v0.32.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -119,11 +119,11 @@ function sittingsOf(m) {
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?)?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?)?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
@@ -133,10 +133,11 @@ function parsePath() {
     theme: mt[8] ? (mt[9] ? decodeURIComponent(mt[9]) : "") : null,  // ""＝テーマの一覧
     news: !!mt[10],                                                   // /news/ ＝お知らせ一覧
     kiji: mt[11] ? (mt[12] ? decodeURIComponent(mt[12]) : "") : null,  // /kiji/ ＝読みもの（""＝一覧）
+    chumoku: mt[13] ? (mt[14] || "") : null,                         // /chumoku/{週の月曜}/ ＝今週の注目議員
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -1519,6 +1520,28 @@ function EcBox({ active, period, base, onPick, onFind }) {
 // ───────── Wikipediaの閲覧数 ─────────
 // 世の中の関心の大きさの目安（人気や評価ではない）。Wikimedia Pageviews API（ボットを除く閲覧）
 const POPULAR = data.popular || null;
+const CHUMOKU = data.chumoku || null;   // 今週の注目議員（scripts/attention.mjs）
+const ATT_NOTE = "閲覧数がふだん（その日より前の30日の中央値）の4倍以上かつ1,500回以上になった日が続く期間を「閲覧数が増えた時期」としています。出来事は、その期間（前日から）にあった報道の要約・参議院本会議の議案・国会での発言から自動で選んだもので、閲覧数が増えた理由を断定するものではありません。";
+const dayOf = (from, i) => { const t = new Date(`${from}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + i); return t.toISOString().slice(0, 10); };
+// 出来事の一覧（議員ページ・今週の注目議員で共用）
+const EV_LABEL = { report: "報道", vote: "本会議", kokkai: "国会" };
+function EventList({ events }) {
+  if (!events || !events.length) return <p className="note top0">この時期の出来事は、まだ見つかっていません。</p>;
+  return (
+    <ul className="evlist">
+      {events.map((e, i) => (
+        <li key={i}>
+          <span className={`evtag ev-${e.type}`}>{EV_LABEL[e.type]}</span>
+          <time className="mono">{shortMD(e.date)}</time>
+          <span className="evtext">{e.text}
+            {e.src ? e.src.map((s, j) => <a key={j} className="evsrc" href={s.url} target="_blank" rel="noreferrer nofollow">{s.name} ↗</a>)
+              : e.url ? <a className="evsrc" href={e.url} target="_blank" rel="noreferrer">{e.type === "vote" ? "投票結果" : "中継映像"} ↗</a> : null}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 const PV_NOTE = "Wikipedia日本語版の記事の閲覧数（Wikimediaの公開統計、ボットを除く）による、関心の大きさの目安です。人気や評価を示すものではありません。";
 
 // Googleニュースの検索（議員名＋期間）。当サイトはニュースを取得・転載せず、検索結果を新しいタブで開くだけ
@@ -1547,7 +1570,7 @@ const X_NOTE = "X（旧Twitter）で、議員のフルネームを含む投稿�
 
 const RISE_NOTE = `${PV_NOTE} 名前の横の新聞のアイコンで同じ期間のニュース（Googleニュース）を、Xのアイコンで同じ期間のXの投稿（Xの検索。閲覧にはログインが必要）を探せます。${X_NOTE}`;
 
-function PopularBox({ byId, onPick }) {
+function PopularBox({ byId, onPick, onChumoku }) {
   // 急上昇を先に出す（該当者がいない日は「よく見られている」から）。tab: 1=急上昇、0=よく見られている
   const [ti, setTi] = useState(() => (POPULAR && POPULAR.rising.length ? 0 : 1));
   const H = POPULAR && POPULAR.hist;
@@ -1585,6 +1608,7 @@ function PopularBox({ byId, onPick }) {
     r.events && `国会：${r.events.map((e) => `${shortMD(e.date)} ${e.meeting}で${KIND_LABEL[e.kind] || "発言"}`).join("、")}`,
     r.x && `X：直近7日で名前を含む投稿 ${num(r.x.n)}件`,
     r.wadai && `話題（${shortMD(r.wadai.date)}）：${r.wadai.text}`,
+    !r.wadai && r.reason && `この時期の出来事（${shortMD(r.reason.date)}）：${r.reason.text}`,
   ].filter(Boolean).join("\n");
   return (
     <section className="hbox pvbox">
@@ -1665,6 +1689,11 @@ function PopularBox({ byId, onPick }) {
           ? <>※ 数字は各日の順位（上位10位まで）。日付を押すとその日の順位表に切り替わります。</>
           : "※ 閲覧数による目安で、評価ではありません。"}
       </p>
+      {CHUMOKU && CHUMOKU.weeks.length > 0 && (
+        <a href={`/chumoku/${CHUMOKU.weeks[0].week}/`} className="hbtn" onClick={(e) => { e.preventDefault(); onChumoku(CHUMOKU.weeks[0].week); }}>
+          今週の注目議員と、その時期の出来事 <span aria-hidden="true">›</span>
+        </a>
+      )}
     </section>
   );
 }
@@ -1708,8 +1737,10 @@ function PvTrend({ H, k, di, setDi, byId, onPick }) {
 }
 
 // 議員ページ：日別の閲覧数（棒グラフ）
-function PvSection({ pv, name }) {
+function PvSection({ pv, name, spikes, onLink }) {
   const d = pv.d || [];
+  const sp = spikes || [];
+  const inSpike = (i) => { const k = dayOf(pv.from, i); return sp.some((s) => k >= s.from && k <= s.until); };
   const max = Math.max(1, ...d);
   const W = 600, H = 120, bw = W / Math.max(d.length, 1);
   const v7 = d.slice(-7).reduce((a, b) => a + b, 0);
@@ -1726,13 +1757,27 @@ function PvSection({ pv, name }) {
         <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label="日別の閲覧数">
           {d.map((v, i) => (
             <rect key={i} x={i * bw + 1} y={H - (v / max) * H} width={Math.max(bw - 2, 1)} height={(v / max) * H}
-              fill={i >= d.length - 7 ? "var(--accent)" : "#b9d6d3"}><title>{date(i)}：{num(v)}回</title></rect>
+              fill={inSpike(i) ? "#c8743a" : i >= d.length - 7 ? "var(--accent)" : "#b9d6d3"}><title>{date(i)}：{num(v)}回{inSpike(i) ? "（閲覧数が増えた時期）" : ""}</title></rect>
           ))}
           <text x="0" y={H + 14} fontSize="11" fill="var(--muted)">{date(0)}</text>
           <text x={W} y={H + 14} fontSize="11" fill="var(--muted)" textAnchor="end">{date(d.length - 1)}</text>
           {max > 0 && <text x={Math.min(Math.max(peak * bw + bw / 2, 30), W - 30)} y="11" fontSize="11" fill="var(--muted)" textAnchor="middle">最大 {num(max)}</text>}
         </svg>
       </div>
+      {sp.length > 0 && (
+        <div className="spikes">
+          <h3>閲覧数が増えた時期<Info text={ATT_NOTE} /></h3>
+          {sp.map((s) => (
+            <div key={s.from} className="spike">
+              <p className="spikehead">
+                <b>{s.from === s.until ? fmtJDate(s.from) : fmtJSpan(s.from, s.until)}</b>
+                <span className="dim">　最大 {shortMD(s.peak)} {num(s.views)}回（ふだんの{s.ratio}倍）</span>
+              </p>
+              <EventList events={s.events} />
+            </div>
+          ))}
+        </div>
+      )}
       <p className="note readblock">
         {PV_NOTE}
         閲覧数が増えた時期の出来事は、
@@ -1807,6 +1852,8 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
             <dt>質問主意書</dt><dd>{TIP_S} 委員会で質疑に立つ機会が少ない議員の活動も表れます。</dd>
             <dt>答弁・議事進行</dt><dd>大臣・副大臣・政務官などとしての答弁と、委員長など議事を進める発言は、質疑の発言には含めていません。</dd>
             <dt>会議録の集計と審議速報</dt><dd>集計は国会会議録（国立国会図書館）の公開分によります。会議録は公開まで時間がかかるため、直近の会議は衆議院・参議院のインターネット審議中継の発言者一覧による速報で示しています。速報は正式な記録ではありません。速報での発言の種類（質疑・趣旨説明・討論など）は、議題と参議院の「会議の経過」から確かめられたものだけに付け、確かめられないものは「発言」としています。</dd>
+          <dt>閲覧数が増えた時期と今週の注目議員</dt>
+          <dd>Wikipediaの閲覧数がふだん（その日より前の30日の中央値）の4倍以上かつ1,500回以上になった日が続く期間を「閲覧数が増えた時期」とし、その期間にあった報道の要約・参議院本会議の議案・国会での発言を自動で並べています。閲覧数が増えた理由を断定するものではありません。週ごとのまとめは「今週の注目議員」で見られます。</dd>
           <dt>最近の話題（報道から）</dt>
           <dd>新聞社・通信社・放送局・公的機関の報道や発表をもとに、議員ごとの話題を国会ウォッチが自動で1〜2文に要約し、出典へのリンクを付けています。記事の見出しや本文は載せていません。全議員を週に1回、Wikipediaの閲覧数が急に増えた議員は毎日調べています。</dd>
             <dt>会派・選挙区</dt><dd>最新の期間は{rosterAsOf ? `${fmtJDate(rosterAsOf)}時点の` : ""}議員名簿によります。過去の期間の会派は、会議録に記録された当時の会派（期間内の最後の発言時）です。選挙区は議員名簿によります。小選挙区の区域は公職選挙法 別表第一によります。</dd>
@@ -2597,7 +2644,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       {showVotes && <VotesSection m={m} period={period} rows={votes} />}
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
-      {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} />}
+      {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} spikes={pr.spikes} />}
       {pr && pr.x && <XSection x={pr.x} name={m.name} />}
       </div>
     </div>
@@ -3041,6 +3088,55 @@ function WadaiSection({ items, name }) {
   );
 }
 
+/* ───────── 今週の注目議員（/chumoku/） ───────── */
+// 閲覧数の山（scripts/spikes.mjs）と、その時期の出来事（scripts/attention.mjs）。週ごとの JSON を読み込む
+function ChumokuView({ week, byId, onPick, onWeek }) {
+  const [w, setW] = useState(null);
+  useEffect(() => {
+    if (!week) { setW({}); return; }
+    setW(null);
+    let alive = true;
+    fetch(`/chumoku/${encodeURIComponent(week)}.json`).then((r) => (r.ok ? r.json() : {})).then((d) => { if (alive) setW(d || {}); }).catch(() => { if (alive) setW({}); });
+    return () => { alive = false; };
+  }, [week]);
+  const weeks = (CHUMOKU && CHUMOKU.weeks) || [];
+  const i = weeks.findIndex((x) => x.week === week);
+  const newer = i > 0 ? weeks[i - 1] : null, older = i >= 0 && i < weeks.length - 1 ? weeks[i + 1] : null;
+  const span = week ? fmtJSpan(week, dayOf(week, 6)) : "";
+  const isCurrent = CHUMOKU && week && dayOf(week, 6) > CHUMOKU.until;
+  return (
+    <div className="detail kiji chumoku">
+      <h1 className="ptitle">今週の注目議員</h1>
+      <div className="wknav">
+        {older ? <a href={`/chumoku/${older.week}/`} onClick={(e) => { e.preventDefault(); onWeek(older.week); }}>◀ 前の週</a> : <span />}
+        <b>{span}{isCurrent ? `（${shortMD(CHUMOKU.until)}まで）` : ""}</b>
+        {newer ? <a href={`/chumoku/${newer.week}/`} onClick={(e) => { e.preventDefault(); onWeek(newer.week); }}>次の週 ▶</a> : <span />}
+      </div>
+      <p className="lead">Wikipediaの閲覧数が急に増えた議員と、その時期にあった出来事です。<Info text={`${ATT_NOTE} ${PV_NOTE}`} /></p>
+      {!w ? <p className="note">読み込み中…</p>
+        : !w.items || !w.items.length ? <p className="note">この週に閲覧数が大きく増えた議員はいません。</p>
+        : (
+          <ol className="chlist">
+            {w.items.map((x, k) => {
+              const m = byId.get(x.id);
+              return (
+                <li key={x.id + x.peak}>
+                  <div className="chhead">
+                    <span className="chrank mono">{String(k + 1).padStart(2, "0")}</span>
+                    {m ? <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}><b>{m.name}</b></a> : <b>{x.id}</b>}
+                    {m && <PartyChip g={partyOf(m)} />}
+                    <span className="dim chstat">最大 {shortMD(x.peak)} {num(x.views)}回（ふだんの{x.ratio}倍）</span>
+                  </div>
+                  <EventList events={x.events} />
+                </li>
+              );
+            })}
+          </ol>
+        )}
+    </div>
+  );
+}
+
 /* ───────── 読みもの（/kiji/） ───────── */
 
 // 段落の中身：文字列とリンク（{t, href}）。サイト内のパスはページ内で移る
@@ -3261,8 +3357,8 @@ export default function App() {
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji]);
+    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null || route.chumoku != null) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji, route.chumoku]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -3302,8 +3398,9 @@ export default function App() {
       : route.news ? "お知らせ | 国会ウォッチ"
       : kijiInfo ? `${kijiInfo.title} | 国会ウォッチ`
       : route.kiji === "" ? "読みもの | 国会ウォッチ"
+      : route.chumoku != null ? `今週の注目議員${route.chumoku ? `（${fmtJSpan(route.chumoku, dayOf(route.chumoku, 6))}）` : ""} | 国会ウォッチ`
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, themeInfo, kijiInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji]);
+  }, [sel, comInfo, themeInfo, kijiInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -3317,6 +3414,7 @@ export default function App() {
   const openLive = () => go({ ...EMPTY_ROUTE, live: true });
   const openNews = () => go({ ...EMPTY_ROUTE, news: true });
   const openKiji = (slug) => go({ ...EMPTY_ROUTE, kiji: slug || "" });
+  const openChumoku = (week) => go({ ...EMPTY_ROUTE, chumoku: week || "" });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
   const openTheme = (slug) => go({ asOf: null, per: route.per, id: null, cmt: null, theme: slug });
   // 期間・名簿の時点を切り替えても、画面上の位置を保つ。
@@ -3397,7 +3495,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -3449,6 +3547,8 @@ export default function App() {
         <LiveView byId={latestById} onPick={openLatestMember} />
       ) : route.news ? (
         <NewsPage onLink={goPath} />
+      ) : route.chumoku != null ? (
+        <ChumokuView week={route.chumoku || (CHUMOKU && CHUMOKU.weeks[0] && CHUMOKU.weeks[0].week)} byId={latestById} onPick={openLatestMember} onWeek={openChumoku} />
       ) : route.kiji === "" ? (
         <KijiIndex onOpen={openKiji} />
       ) : route.kiji ? (
@@ -3487,7 +3587,7 @@ export default function App() {
           {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (
             <LiveBox byId={latestById} onPick={openLatestMember} onAll={openLive} />
           )}
-          {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} />}
+          {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} onChumoku={openChumoku} />}
         </div>
         <ChumokuSection period={period} onPick={openMember} listHref={listHref} onList={goList} />
         <p className="databar">

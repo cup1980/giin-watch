@@ -1204,3 +1204,23 @@ a.pvtn:hover { color: var(--accent); text-decoration: underline; }
 .kijilist time { font-size: 12.5px; color: var(--muted); }
 .homekiji { margin-bottom: 14px; }
 .kijistrip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 0 0; padding: 10px 14px; background: #fff; border: 1px solid #dfe3e2; border-radius: 12px; font-size: 14px; }
+
+/* 閲覧数が増えた時期・今週の注目議員 */
+.spikes { margin-top: 14px; }
+.spikes h3 { font-size: 15px; margin: 0 0 6px; display: flex; align-items: center; gap: 4px; }
+.spike { padding: 8px 0; border-top: 1px solid var(--line); }
+.spikehead { margin: 0 0 4px; font-size: 14px; }
+.evlist { list-style: none; margin: 0; padding: 0; }
+.evlist li { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; font-size: 14px; line-height: 1.7; }
+.evtag { flex: 0 0 auto; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #eef1f0; color: #3d4a48; }
+.evtag.ev-report { background: #fbeee4; color: #8a4a1c; }
+.evtag.ev-vote { background: #e8eefb; color: #2c4a8a; }
+.evlist time { flex: 0 0 auto; font-size: 12.5px; color: var(--muted); }
+.evtext { line-break: strict; overflow-wrap: anywhere; }
+.evsrc { margin-left: 8px; font-size: 12.5px; }
+.wknav { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 10px; font-size: 14px; }
+.chlist { list-style: none; margin: 8px 0 0; padding: 0; }
+.chlist > li { padding: 12px 0; border-top: 1px solid var(--line); }
+.chhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; font-size: 15.5px; }
+.chrank { color: var(--muted); font-size: 13px; }
+.chstat { font-size: 13px; }

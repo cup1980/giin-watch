@@ -3,7 +3,11 @@
 wadai.py — 議員ごとの「最近の話題（報道から）」の対象選びと取り込み
 
 報道の要約は Claude の定期タスク（毎日）が書く。このスクリプトはその前後を受け持つ。
-  1) targets : 今日調べる議員を選ぶ（全議員を7日で一巡＋急上昇の議員は毎日）
+  1) targets : 今日調べる議員を選ぶ
+                 山   … Wikipediaの閲覧数の山が直近3日にかかる議員（scripts/attention.mjs）。山の期間・自前の出来事・
+                        Wikipedia記事のその時期の編集（src/data/wiki_hints.json）を手がかりとして添える
+                 急上昇 … トップの「急上昇」の議員
+                 巡回 … 全議員を名簿順に7日で一巡（軽い確認）
   2) merge   : 定期タスクが書いた結果（JSON）を検査して src/data/wadai.json に取り込む
 
 使い方
@@ -21,12 +25,13 @@ merge の入力（定期タスクが書く）
    "members": {"議員ID": [{"date", "text", "sources": [...], "added"}]}}   # 新しい順。1人10件・180日まで
 
 検査（通らない項目は取り込まず理由を表示する）
-  - 議員IDが名簿にある／日付が14日以内で未来でない
+  - 議員IDが名簿にある／日付が21日以内で未来でない
   - 要約は20〜140字・改行なし・見出しのような「」だけの文でない
   - 出典は1〜3件。https で、報道機関・公的機関のドメイン（下の一覧）に限る
   - 同じ議員で同じ出典URLの話題は重ねない
 """
 import argparse
+import subprocess
 import datetime
 import json
 import pathlib
@@ -41,7 +46,7 @@ OUT = ROOT / "src" / "data" / "wadai.json"
 JST = datetime.timezone(datetime.timedelta(hours=9))
 KEEP = 10
 KEEP_DAYS = 180
-MAX_AGE = 14
+MAX_AGE = 21
 
 # 出典にしてよいドメイン（末尾一致）。新聞社・通信社・放送局・公的機関・政党
 ALLOW = [
@@ -105,24 +110,51 @@ def rising(master_ids):
         return []
 
 
+def recent_spikes():
+    try:
+        r = subprocess.run(["node", "scripts/attention.mjs", "--recent", "3"], cwd=ROOT, capture_output=True, text=True, check=True)
+        return json.loads(r.stdout).get("members", {})
+    except Exception as e:  # noqa: BLE001
+        print(f"山の取得に失敗: {e}", file=sys.stderr)
+        return {}
+
+
 def cmd_targets(a):
     day = datetime.date.fromisoformat(a.date) if a.date else today_jst()
     ms = load_master()
     out = load_out()
     ids = {m["id"] for m in ms}
     hot = rising(ids)
+    spikes = recent_spikes()
+    hints = {}
+    hp = ROOT / "src" / "data" / "wiki_hints.json"
+    if hp.exists():
+        hints = json.loads(hp.read_text(encoding="utf-8")).get("members", {})
     wd = day.weekday()   # 月=0 … 日=6
     rows = []
     for i, m in enumerate(ms):
-        why = "急上昇" if m["id"] in hot else ("今日の巡回" if i % 7 == wd else None)
+        sp = spikes.get(m["id"])
+        # 山があっても、その期間の報道の要約がすでにあれば調べない
+        if sp and any(e["type"] == "report" for x in sp for e in x["events"]):
+            sp = None
+        why = "山" if sp else "急上昇" if m["id"] in hot else ("巡回" if i % 7 == wd else None)
         if not why:
             continue
-        rows.append({
+        row = {
             "id": m["id"], "name": m["name"].replace("\u3000", " "), "house": m["house"], "group": m.get("group"),
             "district": m.get("district"), "why": why, "lastChecked": out["checked"].get(m["id"]),
             "recent": [{"date": x["date"], "text": x["text"]} for x in out["members"].get(m["id"], [])[:3]],
-        })
-    rows.sort(key=lambda r: (r["why"] != "急上昇", r["id"]))
+        }
+        if sp:
+            x = max(sp, key=lambda e: e["views"])
+            row["spike"] = {"from": x["from"], "until": x["until"], "peak": x["peak"], "views": x["views"], "ratio": x["ratio"],
+                            "events": [{"date": e["date"], "text": e["text"]} for e in x["events"]]}
+            h = hints.get(m["id"])
+            if h:
+                row["wikiHint"] = {"edits": h["edits"], "comments": h["comments"][:8], "added": h["added"][:500]}
+        rows.append(row)
+    order = {"山": 0, "急上昇": 1, "巡回": 2}
+    rows.sort(key=lambda r: (order[r["why"]], -(r.get("spike") or {}).get("views", 0), r["id"]))
     json.dump({"date": day.isoformat(), "count": len(rows), "members": rows}, sys.stdout, ensure_ascii=False, indent=1)
     print()
 

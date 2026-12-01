@@ -35,12 +35,22 @@ jobs:
       - name: Fetch pageviews
         run: python pipeline/stage7_pageviews.py
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # 閲覧数の山（直近3日）について、Wikipedia記事のその時期の編集を調べる（理由を探す手がかり。サイトには載せない）
+      - name: Wikipedia edits on spikes
+        continue-on-error: true
+        run: python pipeline/stage7b_wiki_edits.py
+
       - name: Commit (if requested)
         if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'schedule' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/data/pageviews.json
+          [ -f src/data/wiki_hints.json ] && git add src/data/wiki_hints.json
           if git diff --cached --quiet; then
             echo "差分なし。コミットをスキップ。"
             exit 0

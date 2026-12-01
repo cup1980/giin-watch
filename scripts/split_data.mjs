@@ -160,6 +160,22 @@ if (WADAI && data.popular) {
   }
 }
 
+// 注目の理由：閲覧数の山とその時期の出来事（scripts/attention.mjs）
+const ATT = PV ? (await import("./attention.mjs")).buildAttention() : null;
+rmSync("public/chumoku", { recursive: true, force: true });
+if (ATT) {
+  // 急上昇の議員には、直近3日にかかる山の出来事を1件添える（トップでマウスを重ねたときの説明）
+  const cut = new Date(new Date(`${ATT.until}T00:00:00Z`).getTime() - 2 * 864e5).toISOString().slice(0, 10);
+  if (data.popular) for (const r of data.popular.rising) {
+    const s = (ATT.byMember[r.id] || []).find((x) => x.until >= cut);
+    if (s && s.events.length) r.reason = { date: s.events[0].date, text: s.events[0].text };
+  }
+  // 今週の注目議員（/chumoku/）
+  mkdirSync("public/chumoku", { recursive: true });
+  for (const w of ATT.weeks) writeFileSync(`public/chumoku/${w.week}.json`, JSON.stringify(w));
+  data.chumoku = { until: ATT.until, rule: ATT.rule, weeks: ATT.weeks.map((w) => ({ week: w.week, until: w.until, n: w.items.length, top: w.items.slice(0, 3).map((x) => x.id) })) };
+}
+
 if (existsSync("src/data/profiles.json")) {
   const prof = JSON.parse(readFileSync("src/data/profiles.json", "utf8"));
   mkdirSync("public/profiles", { recursive: true });
@@ -170,6 +186,7 @@ if (existsSync("src/data/profiles.json")) {
     if (xc) pr = { ...pr, x: { at: xc.fetchedAt, n: xc.total7, web: xc.web, days: Object.entries(xc.days || {}).sort() } };
     const wd = wadaiOf(id);
     if (wd.length) pr = { ...pr, wadai: wd };
+    if (ATT && ATT.byMember[id]) pr = { ...pr, spikes: ATT.byMember[id] };
     writeFileSync(`public/profiles/${id}.json`, JSON.stringify(pr));
     profFiles++;
   }

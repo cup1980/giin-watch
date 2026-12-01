@@ -15,7 +15,7 @@
 //
 // 実行: node scripts/prerender.mjs  （package.json の build に組み込み済みの想定）
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { THEME_NOTE } from "../src/themes.js";
 import { NEWS } from "../src/news.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
@@ -60,6 +60,15 @@ function shuishoHtml(m) {
 }
 // 最近の話題（報道から）。src/data/wadai.json（pipeline/wadai.py）。最新のページだけに載せる
 const WADAI = existsSync("src/data/wadai.json") ? JSON.parse(readFileSync("src/data/wadai.json", "utf8")) : null;
+// 閲覧数が増えた時期と、その時期の出来事（split_data.mjs が public/profiles/ と public/chumoku/ に書き出したもの）
+const evHtml = (e) => `<li>${esc(e.date)} ${esc(e.text)}${e.src ? `（${e.src.map((s) => `<a href="${esc(s.url)}" rel="nofollow">${esc(s.name)}</a>`).join("、")}）` : e.url ? `（<a href="${esc(e.url)}">${e.type === "vote" ? "投票結果" : "中継映像"}</a>）` : ""}</li>`;
+function spikesHtml(m) {
+  if (mode !== "latest") return "";
+  const f = `public/profiles/${m.id}.json`;
+  const sp = existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")).spikes || []) : [];
+  if (!sp.length) return "";
+  return `<h2>Wikipediaの閲覧数が増えた時期</h2><ul>${sp.map((s) => `<li>${esc(s.from)}〜${esc(s.until)}（最大 ${esc(s.peak)} ${s.views.toLocaleString("ja-JP")}回、ふだんの${s.ratio}倍）${s.events.length ? `<ul>${s.events.map(evHtml).join("")}</ul>` : ""}</li>`).join("")}</ul>`;
+}
 function wadaiHtml(m) {
   if (!WADAI || mode !== "latest") return "";
   const cut = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
@@ -416,6 +425,7 @@ function memberHtml(m) {
        ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
     ${wadaiHtml(m)}
+    ${spikesHtml(m)}
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
     ${memberLiveHtml(m)}
     ${meetingsHtml(m)}
@@ -473,6 +483,38 @@ function kijiBody(k) {
     : b.links ? `<ul>${b.links.map((x) => `<li>${inlineHtml([x])}</li>`).join("")}</ul>`
     : b.note ? `<p>${esc(b.note)}</p>` : "").join("\n");
 }
+// 今週の注目議員（/chumoku/）。最新のときだけ作る
+function emitChumoku() {
+  if (mode !== "latest" || !existsSync("public/chumoku")) return;
+  const weeks = readdirSync("public/chumoku").filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(`public/chumoku/${f}`, "utf8"))).sort((a, b) => b.week.localeCompare(a.week));
+  if (!weeks.length) return;
+  const byId = new Map(LATEST.members.map((m) => [m.id, m]));
+  const page = (w) => {
+    const span = `${jdate(w.week)}〜${jdate(w.until)}`;
+    const title = `今週の注目議員（${span}）| 国会ウォッチ`;
+    const desc = `${span}にWikipediaの閲覧数が急に増えた国会議員と、その時期の報道・国会での発言・本会議の議案。${w.items.slice(0, 3).map((x) => byId.get(x.id)?.name).filter(Boolean).join("・")}など${w.items.length}名。`;
+    const body = `<article><h1>今週の注目議員（${esc(span)}）</h1><p>${esc(desc)}</p><ol>${w.items.map((x) => { const m = byId.get(x.id); return `<li>${m ? `<a href="/giin/${esc(x.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}・${esc(m.house)}議院）` : esc(x.id)} 最大 ${esc(x.peak)} ${x.views.toLocaleString("ja-JP")}回（ふだんの${x.ratio}倍）${x.events.length ? `<ul>${x.events.map(evHtml).join("")}</ul>` : ""}</li>`; }).join("")}</ol><p>閲覧数が増えた理由を断定するものではありません。出来事は報道の要約・参議院本会議の議案・国会での発言から自動で選んでいます。</p><p><a href="/chumoku/">ほかの週</a></p></article>`;
+    return { title, desc, body };
+  };
+  for (const w of weeks) {
+    const path = `/chumoku/${w.week}/`;
+    const { title, desc, body } = page(w);
+    mkdirSync(`dist${path}`, { recursive: true });
+    writeFileSync(`dist${path}index.html`, tpl
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+      .replace("</head>", `${metaBlock({ title, desc, path, type: "article" })}\n</head>`)
+      .replace('<div id="root"></div>', `<div id="root">${body}</div>`));
+    urls.push(`${ORIGIN}${path}`);
+  }
+  const { title, desc, body } = page(weeks[0]);
+  mkdirSync("dist/chumoku", { recursive: true });
+  writeFileSync("dist/chumoku/index.html", tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>今週の注目議員 | 国会ウォッチ</title>`)
+    .replace("</head>", `${metaBlock({ title: "今週の注目議員 | 国会ウォッチ", desc, path: "/chumoku/", type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}<ul>${weeks.map((w) => `<li><a href="/chumoku/${esc(w.week)}/">${esc(jdate(w.week))}〜${esc(jdate(w.until))}（${w.items.length}名）</a></li>`).join("")}</ul></div>`));
+  urls.push(`${ORIGIN}/chumoku/`);
+}
+
 function emitKiji() {
   if (mode !== "latest" || !KIJI.length) return;
   const title = "読みもの | 国会ウォッチ";
@@ -589,6 +631,7 @@ let count = emit("dist");
 const liveCount = emitLive();
 emitNews();
 emitKiji();
+emitChumoku();
 
 // ── 過去の期間（/{期間}/ の別URL） ──
 let perCount = 0;
