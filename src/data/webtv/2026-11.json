@@ -9618,6 +9618,257 @@
    ],
    "answerers": [],
    "keika": "〇議事経過今二十七日の本会議の議事経過は、次のとおりである。開会午前十時一分日程第一文部科学大臣関芳弘君問責決議案(石橋通宏君外八名発議)(委員会審査省略要求)右の議案は、発議者要求のとおり委員会審査を省略して議題とすることに決し、石橋通宏君から趣旨説明があって、討論の後、本院規則第百三十八条に基づく要求により、記名投票をもって採決の結果、賛成一二〇、反対一二四にて否決された。散会午前十一時三十三分"
+  },
+  {
+   "key": "shu-56550",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-30",
+   "name": "政治改革特別委員会",
+   "minutes": 107,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550",
+   "agenda": [
+    "現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案（222国会衆3）"
+   ],
+   "speakers": [
+    {
+     "name": "井上英孝",
+     "label": "政治改革特別委員長",
+     "kind": "chair",
+     "id": "shu-055",
+     "start": "15:40",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=1197.6"
+    },
+    {
+     "name": "中野洋昌",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-297",
+     "start": "15:40",
+     "minutes": 21,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=1234.5"
+    },
+    {
+     "name": "石川勝",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-030",
+     "start": "16:01",
+     "minutes": 20,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=2469.2"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "16:21",
+     "minutes": 22,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=3679.4"
+    },
+    {
+     "name": "塩川鉄也",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-196",
+     "start": "16:43",
+     "minutes": 23,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=4973.9"
+    },
+    {
+     "name": "井上英孝",
+     "label": "政治改革特別委員長",
+     "kind": "chair",
+     "id": "shu-055",
+     "start": "17:31",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=7896.0"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "17:32",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=7907.8"
+    },
+    {
+     "name": "中野洋昌",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-297",
+     "start": "17:33",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=8017.1"
+    },
+    {
+     "name": "石川勝",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-030",
+     "start": "17:36",
+     "minutes": 3,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=8196.6"
+    },
+    {
+     "name": "峰島侑也",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-399",
+     "start": "17:39",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=8367.5"
+    },
+    {
+     "name": "塩川鉄也",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "shu-196",
+     "start": "17:41",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56550&time=8504.2"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "鈴木馨祐",
+     "label": "自由民主党・無所属の会",
+     "id": "shu-212"
+    },
+    {
+     "name": "飯泉嘉門",
+     "label": "国民民主党・無所属クラブ",
+     "id": "shu-022"
+    },
+    {
+     "name": "加藤勝信",
+     "label": "自由民主党・無所属の会",
+     "id": "shu-116"
+    },
+    {
+     "name": "勝目康",
+     "label": "自由民主党・無所属の会",
+     "id": "shu-113"
+    },
+    {
+     "name": "長谷川淳二",
+     "label": "自由民主党・無所属の会",
+     "id": "shu-332"
+    },
+    {
+     "name": "金村龍那",
+     "label": "日本維新の会",
+     "id": "shu-125"
+    },
+    {
+     "name": "井上信治",
+     "label": "自由民主党・無所属の会",
+     "id": "shu-053"
+    }
+   ]
+  },
+  {
+   "key": "shu-56551",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-11-30",
+   "name": "沖縄北方特別委員会",
+   "minutes": 20,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551",
+   "agenda": [
+    "大臣、副大臣及び大臣政務官の発言"
+   ],
+   "speakers": [
+    {
+     "name": "丹羽秀樹",
+     "label": "沖縄北方特別委員長",
+     "kind": "chair",
+     "id": "shu-318",
+     "start": "13:00",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=1199.7"
+    },
+    {
+     "name": "葉梨康弘",
+     "label": "国家公安委員会委員長 領土問題担当 ＣＢＲＮＥテロ対策担当 内閣府特命担当大臣（沖縄及び北方対策 消費者及び食品安全 アイヌ施策）",
+     "kind": "answer",
+     "id": "shu-335",
+     "start": "13:00",
+     "minutes": 8,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=1201.9"
+    },
+    {
+     "name": "茂木敏充",
+     "label": "外務大臣",
+     "kind": "answer",
+     "id": "shu-417",
+     "start": "13:08",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=1690.5"
+    },
+    {
+     "name": "今井絵理子",
+     "label": "内閣府副大臣",
+     "kind": "answer",
+     "start": "13:13",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=1961.2"
+    },
+    {
+     "name": "堀井巌",
+     "label": "外務副大臣",
+     "kind": "answer",
+     "start": "13:13",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=2008.8"
+    },
+    {
+     "name": "中曽根康隆",
+     "label": "外務副大臣",
+     "kind": "answer",
+     "id": "shu-286",
+     "start": "13:14",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=2036.7"
+    },
+    {
+     "name": "坂本竜太郎",
+     "label": "内閣府大臣政務官兼復興大臣政務官",
+     "kind": "answer",
+     "id": "shu-190",
+     "start": "13:14",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=2064.5"
+    },
+    {
+     "name": "生稲晃子",
+     "label": "外務大臣政務官",
+     "kind": "answer",
+     "start": "13:15",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=2097.6"
+    },
+    {
+     "name": "藤井一博",
+     "label": "外務大臣政務官",
+     "kind": "answer",
+     "start": "13:15",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=2136.0"
+    },
+    {
+     "name": "大空幸星",
+     "label": "外務大臣政務官",
+     "kind": "answer",
+     "id": "shu-086",
+     "start": "13:16",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56551&time=2167.3"
+    }
+   ],
+   "answerers": []
   }
  ]
 }

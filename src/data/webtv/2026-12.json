@@ -1,0 +1,176 @@
+{
+ "meetings": [
+  {
+   "key": "san-9354",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-01",
+   "name": "内閣委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9354",
+   "agenda": [],
+   "speakers": [],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9355",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-01",
+   "name": "外交防衛委員会",
+   "minutes": 132,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9355",
+   "agenda": [
+    "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件（閣条第１号）",
+    "政府参考人の出席要求に関する件",
+    "外交、防衛等に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "三浦信祐",
+     "label": "外交防衛委員長",
+     "kind": "chair",
+     "id": "san-7016036",
+     "offset": 1854.06
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 1890.91
+    },
+    {
+     "name": "広田一",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7004050",
+     "offset": 2098.72
+    },
+    {
+     "name": "山田吉彦",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025060",
+     "offset": 4218.69
+    },
+    {
+     "name": "平木大作",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7013046",
+     "offset": 5611.44
+    },
+    {
+     "name": "山中泉",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025061",
+     "offset": 6887.81
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 7804.4
+    },
+    {
+     "name": "ラサール石井",
+     "label": "社会民主党",
+     "kind": "question",
+     "id": "san-7025006",
+     "offset": 8729.57
+    }
+   ],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9356",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-01",
+   "name": "経済産業委員会",
+   "minutes": 11,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9356",
+   "agenda": [
+    "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案（閣法第１１号）",
+    "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案（閣法第１２号）"
+   ],
+   "speakers": [
+    {
+     "name": "川合孝典",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "san-7007022",
+     "offset": 1848.8
+    },
+    {
+     "name": "森本真治",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7013054",
+     "offset": 1947.26
+    }
+   ],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9357",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-01",
+   "name": "国土交通委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9357",
+   "agenda": [],
+   "speakers": [],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "shu-56553",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-12-01",
+   "name": "文部科学委員会",
+   "minutes": 12,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56553",
+   "agenda": [
+    "理事の補欠選任",
+    "スポーツ競技不正対策の推進に関する法律案起草の件",
+    "スポーツ競技不正対策の推進に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "鈴木憲和",
+     "label": "文部科学委員長",
+     "kind": "chair",
+     "id": "shu-217",
+     "start": "10:00",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56553&time=1198.1"
+    },
+    {
+     "name": "山崎正恭",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-431",
+     "start": "10:05",
+     "minutes": 4,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56553&time=1529.2"
+    }
+   ],
+   "answerers": [
+    {
+     "name": "関芳弘",
+     "label": "文部科学大臣",
+     "id": "shu-224"
+    }
+   ]
+  }
+ ]
+}
