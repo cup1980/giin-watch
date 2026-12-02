@@ -57,7 +57,7 @@ ALLOW = [
     "kyodonews.jp", "nordot.app", "jiji.com", "asahi.com", "mainichi.jp", "yomiuri.co.jp", "nikkei.com",
     "sankei.com", "tokyo-np.co.jp", "47news.jp",
     # 放送局
-    "nhk.or.jp", "news.web.nhk", "news.tbs.co.jp", "newsdig.tbs.co.jp", "news.ntv.co.jp", "fnn.jp",
+    "nhk.or.jp", "web.nhk", "news.tbs.co.jp", "newsdig.tbs.co.jp", "news.ntv.co.jp", "fnn.jp",
     "news.tv-asahi.co.jp", "tv-asahi.co.jp", "txbiz.tv-tokyo.co.jp", "tv-tokyo.co.jp", "mbs.jp", "ktv.jp",
     "ytv.co.jp", "abc-tv.co.jp", "tokai-tv.com", "ctv.co.jp", "nagoyatv.com", "rkb.jp", "hbc.co.jp", "stv.jp",
     # 地方紙・ブロック紙
