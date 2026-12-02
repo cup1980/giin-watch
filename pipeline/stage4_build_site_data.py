@@ -235,6 +235,8 @@ def build_period(master, period, with_party=True, gmap=None, is_newest=True):
             "questionSittings": s.get("questionSittings"),
             "monthly": s.get("monthly"),
             "answerMonthly": s.get("answerMonthly"),
+            # 特徴的な言葉 [[語, その語を含む質疑の発言数], ...]（pipeline/terms.py。古い収集データには無い）
+            "terms": s.get("terms") or [],
             # その期間に一切の記録が無い＝在職していなかった可能性が高い
             "active": (q + a + p_) > 0,
             # 未収集の指標（後のステージで埋める）
@@ -298,6 +300,7 @@ def build_period(master, period, with_party=True, gmap=None, is_newest=True):
         "sessions": period.get("sessions", []),
         "totalRecords": period.get("totalRecords", 0),
         "collectedAt": period.get("collectedAt", ""),
+        "lastDate": period.get("lastDate", ""),   # 集計に入った質疑の最も新しい日
         "activeCount": sum(1 for r in rows if r["active"]),
         "govSideCount": sum(1 for r in rows if r["govSide"]),
         "hasSittings": any(r["recentSittings"] for r in rows),

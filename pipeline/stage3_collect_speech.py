@@ -333,6 +333,11 @@ def main():
     } for m in master}
 
     coms = {}                # 会議ごとの集計（委員会ページ用）
+    # 議員ごとの特徴的な言葉（pipeline/terms.py。質疑の発言だけから数える）
+    from terms import TermCounter
+    tc = TermCounter(names=[m["name"] for m in master] + [m.get("realName") or "" for m in master],
+                     extra_stop={m.get("group") or "" for m in master})
+    last_date = ""
 
     def com_of(r):
         cid, short, name = committee_key(r)
@@ -421,6 +426,8 @@ def main():
             s["questionCount"] += 1
             s["speechCount"] += 1
             s["questionChars"] += len(body)
+            tc.add(m["id"], body)
+            last_date = max(last_date, r.get("date") or "")
             s["_meetings"][(cid, com["house"], meeting)] += 1
             com["_q"][m["id"]] += 1
             com["_qsit"][m["id"]].add(sit["issueID"])
@@ -452,6 +459,7 @@ def main():
         s["meetings"] = [{"name": k[2], "house": k[1], "cid": k[0], "count": v}
                          for k, v in s.pop("_meetings").most_common()]
         s["chairOf"] = [k for k, _ in s.pop("_chair").most_common()]
+        s["terms"] = tc.top(s["id"])
         s["groupHistory"] = group_history(s.pop("_grp"))
         recent = s.pop("_recent")
 
@@ -530,6 +538,7 @@ def main():
         "sessions": {str(k): v for k, v in sorted(sessions.items(), key=lambda x: str(x[0]))},
         "collectedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "totalRecords": len(recs), "source": SOURCE,
+        "lastDate": last_date,   # 集計に入った質疑の最も新しい日（会議録は公開まで数週間かかる）
         "diagnostics": dict(diag),
     }
     out_path.write_text(json.dumps({
@@ -551,8 +560,16 @@ def main():
     entry = {"label": label, "file": f"speech/{out_path.name}",
              "dateFrom": meta["dateFrom"], "dateUntil": meta["dateUntil"],
              "sessions": list(meta["sessions"].keys()),
-             "totalRecords": meta["totalRecords"], "collectedAt": meta["collectedAt"]}
-    idx["periods"] = [p for p in idx.get("periods", []) if p.get("label") != label] + [entry]
+             "totalRecords": meta["totalRecords"], "collectedAt": meta["collectedAt"], "lastDate": meta["lastDate"]}
+    # 同じ開始日の期間は置き換える（その年の集計を月ごとに伸ばしていくため。古いファイルは消す）
+    for p in idx.get("periods", []):
+        if p.get("dateFrom") == entry["dateFrom"] and p.get("label") != label:
+            old = INDEX.parent / p["file"]
+            if old.exists():
+                old.unlink()
+                print(f"同じ開始日の古い集計を削除: {old.name}")
+    idx["periods"] = [p for p in idx.get("periods", [])
+                      if p.get("label") != label and p.get("dateFrom") != entry["dateFrom"]] + [entry]
     idx["periods"].sort(key=lambda p: p["dateFrom"])
     INDEX.write_text(json.dumps(idx, ensure_ascii=False, indent=2), encoding="utf-8")
 

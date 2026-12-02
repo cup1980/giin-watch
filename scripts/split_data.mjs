@@ -21,7 +21,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
 
-const EXCERPT_KEYS = ["recentQuestions", "recentSittings"];
+const EXCERPT_KEYS = ["terms", "recentQuestions", "recentSittings"];
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
 
 rmSync("public/excerpts", { recursive: true, force: true });

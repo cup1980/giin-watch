@@ -3,17 +3,22 @@ name: collect-speech
 # 国会会議録から期間内の全発言を取得し、議員マスタに紐づけて集計する。
 # 前提: merge-roster で members_master.json がコミット済みであること。
 # 期間が長いと時間がかかるため、まず1〜2か月で試してから通年に広げるのが安全。
+#
+# 毎月3日に、その年の1月1日から当日までを集め直す（同じ開始日の古い集計は置き換わる）。
+# 1月3日の回は前年の1月1日〜12月31日を集め、前年を確定させる。集め終わったら build-site-data を続けて動かす。
 on:
+  schedule:
+    - cron: "17 19 2 * *"   # 毎月3日 4:17（JST）
   workflow_dispatch:
     inputs:
       date_from:
-        description: "収集開始日 (YYYY-MM-DD)"
+        description: "収集開始日 (YYYY-MM-DD)。空ならその年の1月1日"
         required: false
-        default: "2026-01-01"
+        default: ""
       date_until:
-        description: "収集終了日 (YYYY-MM-DD)"
+        description: "収集終了日 (YYYY-MM-DD)。空なら今日（1月3日以前は前年の12月31日）"
         required: false
-        default: "2026-06-30"
+        default: ""
       commit:
         description: "true でリポジトリにコミット（false は確認のみ）"
         required: false
@@ -21,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   collect:
@@ -38,10 +44,23 @@ jobs:
       - name: Install deps
         run: pip install -r pipeline/requirements.txt
 
+      - name: Decide period
+        id: period
+        run: |
+          F="${{ github.event.inputs.date_from }}"; U="${{ github.event.inputs.date_until }}"
+          # 日本時間の日付で決める。月初の数日は前年分を確定させる
+          T=$(TZ=Asia/Tokyo date +%F); Y=${T:0:4}; MD=${T:5:5}
+          if [ -z "$U" ]; then
+            if [[ "$MD" < "01-04" ]]; then U="$((Y-1))-12-31"; else U="$T"; fi
+          fi
+          [ -z "$F" ] && F="${U:0:4}-01-01"
+          echo "from=$F" >> "$GITHUB_OUTPUT"; echo "until=$U" >> "$GITHUB_OUTPUT"
+          echo "収集期間: $F 〜 $U"
+
       - name: Collect speeches
         env:
-          DATE_FROM: ${{ github.event.inputs.date_from }}
-          DATE_UNTIL: ${{ github.event.inputs.date_until }}
+          DATE_FROM: ${{ steps.period.outputs.from }}
+          DATE_UNTIL: ${{ steps.period.outputs.until }}
         run: python pipeline/stage3_collect_speech.py
 
       - name: Quick validation
@@ -86,7 +105,7 @@ jobs:
             src/data/speech_index.json
 
       - name: Commit (if requested)
-        if: ${{ github.event.inputs.commit == 'true' }}
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.commit == 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -95,8 +114,14 @@ jobs:
             echo "差分なし。コミットをスキップ。"
             exit 0
           fi
-          git commit -m "data: collect speech stats (${{ github.event.inputs.date_from }}〜${{ github.event.inputs.date_until }})"
+          git commit -m "data: collect speech stats (${{ steps.period.outputs.from }}〜${{ steps.period.outputs.until }})"
           for i in 1 2 3 4 5; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
             echo "push retry $i"; sleep 5
           done
+
+      - name: Build site data
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.commit == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-site-data.yml --ref "${GITHUB_REF_NAME}" -f commit=true
