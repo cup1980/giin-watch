@@ -7,6 +7,7 @@ import archiveIndex from "./data/archive/index.json";
 import "./App.css";
 import { THEMES, THEME_NOTE } from "./themes.js";
 import { NEWS } from "./news.js";
+import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
 import { KIJI, speechUrl } from "./kiji.js";
 
@@ -23,7 +24,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.32.1";
+const VERSION = "v0.33.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -119,11 +120,11 @@ function sittingsOf(m) {
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null, ken: null };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?)?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?|(/ken)(?:/([a-z]+))?)?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
@@ -134,21 +135,26 @@ function parsePath() {
     news: !!mt[10],                                                   // /news/ ＝お知らせ一覧
     kiji: mt[11] ? (mt[12] ? decodeURIComponent(mt[12]) : "") : null,  // /kiji/ ＝読みもの（""＝一覧）
     chumoku: mt[13] ? (mt[14] || "") : null,                         // /chumoku/{週の月曜}/ ＝今週の注目議員
+    ken: mt[15] ? (mt[16] || "") : null,                             // /ken/{都道府県}/ ＝都道府県の議員（""＝一覧）
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : r.ken != null ? (r.ken ? `/ken/${r.ken}/` : "/ken/") : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
+// その年の1月1日から毎月伸ばしている集計（collect-speech の毎月実行）。終わりは集計に入った最後の日
+const isRollingYear = (p) => /-01-01$/.test(p.dateFrom) && !/-12-31$/.test(p.dateUntil) && p.dateFrom.slice(0, 4) === p.dateUntil.slice(0, 4);
+const untilJ = (p) => { const [, mm, dd] = (p.lastDate || p.dateUntil).split("-").map(Number); return `${mm}月${dd}日`; };
 const periodShort = (p) => {
+  if (isRollingYear(p)) return `${p.dateFrom.slice(0, 4)}年（${untilJ(p)}まで）`;
   const [y1, m1] = p.dateFrom.split("-").map(Number);
   const [y2, m2] = p.dateUntil.split("-").map(Number);
   if (y1 === y2) return m1 === 1 && m2 === 12 ? `${y1}年` : `${y1}年${m1}〜${m2}月`;
   return `${y1}年${m1}月〜${y2}年${m2}月`;
 };
 const fmtMin = (n) => `${Math.floor(n / 60) ? `${Math.floor(n / 60)}時間` : ""}${n % 60}分`;
-const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)
+const periodName = (p) => ((/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)) || isRollingYear(p)
   ? `${p.dateFrom.slice(0, 4)}年` : `${fmtDate(p.dateFrom)}〜${fmtDate(p.dateUntil)}`);
 
 // 同期内の位置を5段階の帯にする。順位ベースなので突出値に影響されない。
@@ -1137,7 +1143,11 @@ function AreaPanel({ area, members, onPick, onSearch, setFilters, filters, base 
   const pick = (m) => (e) => { e.preventDefault(); onPick(m); };
   return (
     <section className="areapanel" aria-label="地域の選挙区">
-      <h3 className="aptitle">{area.title}</h3>
+      <h3 className="aptitle">{area.title}
+        {prefs.map(prefByName).filter(Boolean).map((p) => (
+          <a key={p.slug} className="kenlink" href={`/ken/${p.slug}/`}>{prefLong(p.name)}の議員をまとめて見る</a>
+        ))}
+      </h3>
       {filters.house !== "参" && <div className="apgrid">
         {shown.map((d) => {
           const ms = shu(d.pref, d.no);
@@ -1401,13 +1411,13 @@ function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, sh
         <dl className="h2stats">
           <div><span className="h2si">{ICON.people}</span><span><dt>対象議員</dt><dd>{num(count)}<small>名</small></dd></span></div>
           <div><span className="h2si">{ICON.doc}</span><span><dt>会議録の集計</dt><dd>
-            <button type="button" className="h2link" onClick={onFind} title="議員一覧で期間を切り替えられます">{fmtSpan(period)}</button>
+            <button type="button" className="h2link" onClick={onFind} title="議員一覧で期間を切り替えられます">{isRollingYear(period) ? `〜${fmtDot(period.lastDate || period.dateUntil)}` : fmtSpan(period)}</button>
           </dd></span></div>
           {showLive && LIVE && LIVE.latest && (
             <div><span className="h2si">{ICON.cal}</span><span><dt>審議速報</dt><dd>〜{fmtDot(LIVE.latest)}</dd></span></div>
           )}
           <Info label="データの範囲の説明" text={
-            `会議録の集計：国会会議録（国立国会図書館）から発言を集計した範囲です（${fmtJDate(period.dateFrom)}〜${fmtJDate(period.dateUntil)}、データ取得日 ${fmtJDate((period.collectedAt || "").slice(0, 10))}）。会議録は公開まで時間がかかるため、速報より前までになります。` +
+            `会議録の集計：国会会議録（国立国会図書館）から発言を集計した範囲です（${fmtJDate(period.dateFrom)}〜${fmtJDate(period.lastDate || period.dateUntil)}、データ取得日 ${fmtJDate((period.collectedAt || "").slice(0, 10))}）。会議録は公開まで時間がかかるため、速報より前までになります。` +
             (showLive && LIVE ? `　審議速報：衆議院・参議院のインターネット審議中継の発言者一覧から取り込んだもので、正式な記録ではありません（${fmtJDate(LIVE.from)}〜${fmtJDate(LIVE.latest)}）。` : "") +
             (data.meta.rosterAsOf ? `　会派・選挙区：${fmtJDate(data.meta.rosterAsOf)}時点の議員名簿によります。` : "")
           } />
@@ -2334,6 +2344,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const peerTied = (p) => peers.filter((x) => x.questionCount === p.questionCount).length > 1;
   const ex = useExcerpts(m, period, archived);
   const exLoading = ex === null;
+  const terms = (ex && ex.terms) || [];
+  const [kwReq, setKwReq] = useState(null);   // 「よく取り上げる言葉」から発言検索を動かす
   const pr = useProfile(m);
   const hasCareer = !!(pr && pr.wiki);
   const kuwari = useKuwari(m.house === "衆" && m.districtType === "小選挙区");
@@ -2356,6 +2368,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     { id: "sec-cohort", label: "当選回数別の比較", show: true },
     { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
     { id: "sec-meetings", label: "委員会・会議", show: hasMeets },
+    { id: "sec-terms", label: "よく取り上げる言葉", show: terms.length > 0 },
     { id: "sec-live", label: "最近の質疑・答弁", show: hasLive },
     { id: "sec-speeches", label: "質疑の記録", show: showSpeeches },
     { id: "sec-search", label: "発言を検索", show: !archived },
@@ -2427,7 +2440,15 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
               </p>
             )}
             {dinfo.area && dinfo.area !== "全国" && (
-              <p className="parea"><span className="pareal">選挙区の区域</span>{dinfo.area}</p>
+              <p className="parea"><span className="pareal">選挙区の区域</span>{dinfo.area}
+                {!archived && (() => {
+                  const ps = m.house === "衆" && m.districtType === "小選挙区" ? [String(m.district).replace(/\d+$/, "")]
+                    : m.house === "参" && m.districtType === "選挙区" ? String(m.district).split("・") : [];
+                  return ps.map(prefByName).filter(Boolean).map((p) => (
+                    <a key={p.slug} className="kenlink" href={`/ken/${p.slug}/`}>{prefLong(p.name)}の国会議員</a>
+                  ));
+                })()}
+              </p>
             )}
           </div>
           <div className="plinkcol">
@@ -2604,6 +2625,25 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
         </div>
       )}
 
+      {terms.length > 0 && (
+        <section className="sec" id="sec-terms">
+          <h2>よく取り上げる言葉</h2>
+          <p className="note top0 readblock">
+            {periodShort(period)}の質疑の発言から、この議員が他の議員に比べてよく使う言葉を計算で取り出しました。数字はその言葉を含む発言の数です。押すとその言葉で発言を検索します。
+            <Info text="発言の中の漢字2文字以上・カタカナ3文字以上などの語を数え、多くの議員が使う語（「大臣」「必要」など）は軽く、この議員に特有の語は重く扱う方法（TF-IDF）で並べています。肩書き・数字・議員の名前・会派名は除いています。AIによる要約ではありません。" />
+          </p>
+          <div className="terms">
+            {terms.map(([w, n]) => (
+              <button key={w} type="button" className="term" onClick={() => {
+                setKwReq({ kw: w, t: Date.now() });
+                const el = document.getElementById("sec-search");
+                if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
+              }}>{w}<span className="mono">{n}</span></button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {hasLive && <MemberLive rows={live} />}
 
       {showSpeeches && (
@@ -2633,7 +2673,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       {!archived && (
         <section className="sec" id="sec-search">
           <h2>発言をキーワードで探す</h2>
-          <SpeechSearch speakers={speakerKeys} from={period.dateFrom}
+          <SpeechSearch speakers={speakerKeys} from={period.dateFrom} request={kwReq}
             until={period.dateFrom === data.periods[0].dateFrom ? null : period.dateUntil}
             placeholder="例：物価、子育て、防衛（空白で区切ると両方を含む発言）"
             intro={`${m.name}議員の、選んだ期間（${fmtDate(period.dateFrom)}〜）の国会での発言から、語を含むものを探します。`} />
@@ -2675,7 +2715,7 @@ function Mark({ text, words }) {
 // 検索語はURLの ?kw= に入れ、共有・ブックマークしたURLを開くとその語で検索する（検索は1回だけ）。
 // 「次の30件」は startRecord で続きを1回ずつ取得する。
 const kwOfUrl = () => (typeof window === "undefined" ? "" : (new URLSearchParams(window.location.search).get("kw") || "").trim().replace(/\s+/g, " "));
-function SpeechSearch({ speakers, from, until, memberByKey, base, onPick, placeholder, intro }) {
+function SpeechSearch({ speakers, from, until, memberByKey, base, onPick, placeholder, intro, request }) {
   const [kw, setKw] = useState(kwOfUrl);
   const [st, setSt] = useState(null);   // null / {loading} / {error, kw} / {kw, n, rows, next}
   const fetchPage = (k, start) => {
@@ -2721,6 +2761,8 @@ function SpeechSearch({ speakers, from, until, memberByKey, base, onPick, placeh
   };
   // URLに検索語があれば、開いたときに1回だけ検索する
   useEffect(() => { const k = kwOfUrl(); if (k) search(k); }, []);
+  // ほかの部品（よく取り上げる言葉）から検索語を受け取ったとき
+  useEffect(() => { if (request && request.kw) { setKw(request.kw); search(request.kw); } }, [request]);
   const words = st && st.kw ? st.kw.split(" ") : [];
   return (
     <div className="ssearch">
@@ -3246,6 +3288,121 @@ function HomeKiji({ onOpen }) {
   );
 }
 
+/* ───────── 都道府県のページ（/ken/ と /ken/{slug}/）。最新の名簿だけ ───────── */
+function KenIndex({ onOpen }) {
+  const ms = data.periods[0].members;
+  const blocks = [["北海道・東北", 0, 7], ["関東", 7, 14], ["北陸・中部", 14, 23], ["近畿", 23, 30], ["中国・四国", 30, 39], ["九州・沖縄", 39, 47]];
+  return (
+    <div className="detail">
+      <h1 className="ptitle">都道府県から探す</h1>
+      <p className="lead readblock">都道府県を選ぶと、その都道府県の小選挙区・参議院の選挙区から選ばれた議員と、比例代表ブロックの議員をまとめて見られます。</p>
+      {blocks.map(([label, a, b]) => (
+        <section key={label} className="sec">
+          <h2>{label}</h2>
+          <div className="kengrid">
+            {PREFS.slice(a, b).map((p) => {
+              const r = membersOfPref(ms, p.name);
+              return (
+                <a key={p.slug} className="kencell" href={`/ken/${p.slug}/`} onClick={(e) => { e.preventDefault(); onOpen(p.slug); }}>
+                  <b>{prefLong(p.name)}</b>
+                  <span className="dim mono">{r.smd.length + r.san.length}名</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function KenRows({ list, onPick, labelOf }) {
+  return (
+    <div className="ctable">
+      <div className="crow chead kenrow"><span>選挙区</span><span>議員</span><span>会派</span><span className="n">当選</span><span className="n">質疑の発言</span></div>
+      {list.map((m) => {
+        const b = m.govSide ? null : bandOf(m.cohortPercentile);
+        return (
+          <div key={m.id} className="crow kenrow">
+            <span className="dim">{labelOf(m)}</span>
+            <span><a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a></span>
+            <span><PartyChip g={partyOf(m)} /></span>
+            <span className="n mono">{m.electionCount}回</span>
+            <span className="n">
+              {m.govSide ? <span className="dim">答弁側</span> : <><span className="mono">{num(m.questionCount)}</span>件{b && <span className="kenband" style={{ color: b.tone }}>{b.label}</span>}</>}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function KenView({ slug, onPick, onIndex, onLive }) {
+  const p = prefBySlug(slug);
+  const period = data.periods[0];
+  const back = <button className="back" onClick={onIndex}>← 都道府県の一覧へ</button>;
+  if (!p) return <div className="detail">{back}<p className="note">都道府県が見つかりません。</p></div>;
+  const { smd, san, pr, block } = membersOfPref(period.members, p.name);
+  const local = [...smd, ...san];
+  const parties = new Map();
+  for (const m of local) parties.set(partyOf(m), (parties.get(partyOf(m)) || 0) + 1);
+  const ids = new Set([...local, ...pr].map((m) => m.id));
+  const recent = LIVE ? LIVE.meetings.filter((g) => g.people.some((q) => ids.has(q.id) && MEMBER_KINDS.has(q.kind))).slice(0, 12) : [];
+  const byId = new Map(period.members.map((m) => [m.id, m]));
+  const name = prefLong(p.name);
+  const sanLabel = (m) => (String(m.district).includes("・") ? `${m.district}（合区）` : "選挙区");
+  return (
+    <div className="detail">
+      {back}
+      <h1 className="ptitle">{name}の国会議員</h1>
+      <p className="lead readblock">
+        {name}の小選挙区から選ばれた衆議院議員{smd.length}名と、選挙区から選ばれた参議院議員{san.length}名です。
+        あわせて、{name}を含む比例代表{block}ブロックの衆議院議員{pr.length}名も載せています。
+        質疑の発言数は{periodShort(period)}の会議録から数えたもので、「上位」などは当選回数が同じ議員の中での位置です。
+      </p>
+      {parties.size > 0 && (
+        <div className="chips">
+          {[...parties.entries()].sort((a, b) => b[1] - a[1]).map(([g, n]) => <span key={g} className="chip"><PartyChip g={g} /> {n}名</span>)}
+        </div>
+      )}
+      <section className="sec">
+        <h2>衆議院 小選挙区（{smd.length}区）</h2>
+        <KenRows list={smd} onPick={onPick} labelOf={(m) => `${m.district.slice(p.name.length)}区`} />
+      </section>
+      <section className="sec">
+        <h2>参議院 選挙区（{san.length}名）</h2>
+        <KenRows list={san} onPick={onPick} labelOf={sanLabel} />
+        <p className="note">参議院の比例代表は全国が1つの単位のため、都道府県ごとには分けていません。</p>
+      </section>
+      {recent.length > 0 && (
+        <section className="sec">
+          <h2>最近の国会での発言（審議中継の速報）</h2>
+          <ul className="kenlive">
+            {recent.map((g) => (
+              <li key={g.key}>
+                <span className="mono dim">{shortMD(g.date)}</span>
+                <span>{g.house}議院 {g.name}</span>
+                <span>{g.people.filter((q) => ids.has(q.id) && MEMBER_KINDS.has(q.kind)).map((q) => {
+                  const m = byId.get(q.id);
+                  return <span key={q.id + q.kind} className="kenwho">{m ? <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a> : q.name}<span className="dim">（{KIND_LABEL[q.kind] || q.kind}）</span></span>;
+                })}</span>
+              </li>
+            ))}
+          </ul>
+          <button className="more" onClick={onLive}>直近1か月の速報へ</button>
+        </section>
+      )}
+      <section className="sec">
+        <h2>衆議院 比例代表 {block}ブロック（{pr.length}名）</h2>
+        <p className="note readblock top0">比例代表はブロック全体（{(BLOCKS[block] || []).map(prefLong).join("・")}）から選ばれるため、{name}以外を地盤とする議員も含みます。</p>
+        <KenRows list={pr} onPick={onPick} labelOf={() => "比例"} />
+      </section>
+      <p className="note">会派・選挙区は{fmtJDate(data.meta.rosterAsOf || "")}時点の議員名簿によります。</p>
+    </div>
+  );
+}
+
 /* ───────── 本体 ───────── */
 
 export default function App() {
@@ -3314,6 +3471,8 @@ export default function App() {
   useEffect(() => { if (route.asOf && (route.cmt != null || route.theme != null)) go({ ...route, asOf: null }, false); }, [route.asOf, route.cmt, route.theme]);
   // 速報のページは最新の期間だけ
   useEffect(() => { if (route.live && (route.asOf || route.per)) go({ ...EMPTY_ROUTE, live: true }, false); }, [route.live, route.asOf, route.per]);
+  // 都道府県のページも最新の名簿だけ
+  useEffect(() => { if (route.ken != null && (route.asOf || route.per)) go({ ...EMPTY_ROUTE, ken: route.ken }, false); }, [route.ken, route.asOf, route.per]);
   const latestById = useMemo(() => new Map(data.periods[0].members.map((m) => [m.id, m])), []);
   const cbase = baseOf({ per: route.per });
   const comInfo = route.cmt ? (period.committeeIndex || []).find((x) => x.id === route.cmt) : null;
@@ -3357,8 +3516,8 @@ export default function App() {
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null || route.chumoku != null) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji, route.chumoku]);
+    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null || route.chumoku != null || route.ken != null) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji, route.chumoku, route.ken]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -3398,9 +3557,11 @@ export default function App() {
       : route.news ? "お知らせ | 国会ウォッチ"
       : kijiInfo ? `${kijiInfo.title} | 国会ウォッチ`
       : route.kiji === "" ? "読みもの | 国会ウォッチ"
+      : route.ken ? `${prefBySlug(route.ken) ? prefLong(prefBySlug(route.ken).name) : ""}の国会議員（小選挙区・選挙区・比例） | 国会ウォッチ`
+      : route.ken === "" ? "都道府県から探す | 国会ウォッチ"
       : route.chumoku != null ? `今週の注目議員${route.chumoku ? `（${fmtJSpan(route.chumoku, dayOf(route.chumoku, 6))}）` : ""} | 国会ウォッチ`
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, themeInfo, kijiInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku]);
+  }, [sel, comInfo, themeInfo, kijiInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku, route.ken]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -3415,6 +3576,7 @@ export default function App() {
   const openNews = () => go({ ...EMPTY_ROUTE, news: true });
   const openKiji = (slug) => go({ ...EMPTY_ROUTE, kiji: slug || "" });
   const openChumoku = (week) => go({ ...EMPTY_ROUTE, chumoku: week || "" });
+  const openKen = (slug) => go({ ...EMPTY_ROUTE, ken: slug || "" });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
   const openTheme = (slug) => go({ asOf: null, per: route.per, id: null, cmt: null, theme: slug });
   // 期間・名簿の時点を切り替えても、画面上の位置を保つ。
@@ -3495,7 +3657,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null && route.ken == null;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -3547,6 +3709,10 @@ export default function App() {
         <LiveView byId={latestById} onPick={openLatestMember} />
       ) : route.news ? (
         <NewsPage onLink={goPath} />
+      ) : route.ken === "" ? (
+        <KenIndex onOpen={openKen} />
+      ) : route.ken ? (
+        <KenView slug={route.ken} onPick={openLatestMember} onIndex={() => openKen("")} onLive={openLive} />
       ) : route.chumoku != null ? (
         <ChumokuView week={route.chumoku || (CHUMOKU && CHUMOKU.weeks[0] && CHUMOKU.weeks[0].week)} byId={latestById} onPick={openLatestMember} onWeek={openChumoku} />
       ) : route.kiji === "" ? (
@@ -3603,12 +3769,12 @@ export default function App() {
       )}
 
       <footer className="foot">
-        <p>
-          集計期間 <span className="mono">{fmtDate(period.dateFrom)}〜{fmtDate(period.dateUntil)}</span>
+        {!(route.live || route.news || route.kiji != null || route.chumoku != null) && <p>
+          集計期間 <span className="mono">{fmtDate(period.dateFrom)}〜{fmtDate(period.lastDate || period.dateUntil)}</span>
           ／ データ収集日 <span className="mono">{fmtDate((period.collectedAt || "").slice(0, 10))}</span>
           {shown.meta.rosterAsOf && <> ／ 議員名簿 <span className="mono">{fmtDate(shown.meta.rosterAsOf)}</span>時点</>}
-        </p>
-        {shown.meta.rosterAsOf && (
+        </p>}
+        {shown.meta.rosterAsOf && !(route.live || route.news || route.kiji != null || route.chumoku != null) && (
           <p>{period.groupFromSpeech && !route.asOf
             ? "会派は会議録に記録された当時のもの（期間内の最後の発言時）、選挙区は議員名簿の時点のものです。"
             : "会派・選挙区は議員名簿の時点のものです。集計期間の当時とは所属が異なる議員がいます。"}</p>

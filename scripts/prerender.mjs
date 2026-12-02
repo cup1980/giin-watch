@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { THEME_NOTE } from "../src/themes.js";
 import { NEWS } from "../src/news.js";
+import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
 
@@ -39,7 +40,8 @@ let mode = "latest";           // latest＝最新の期間 / period＝過去の�
 
 // 期間のURL上の名前と表示名（App.jsx と同じ規則）
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
-const periodName = (p) => (/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)
+const isRollingYear = (p) => /-01-01$/.test(p.dateFrom) && !/-12-31$/.test(p.dateUntil) && p.dateFrom.slice(0, 4) === p.dateUntil.slice(0, 4);
+const periodName = (p) => ((/-01-01$/.test(p.dateFrom) && /-12-31$/.test(p.dateUntil)) || isRollingYear(p)
   ? `${p.dateFrom.slice(0, 4)}年` : `${p.dateFrom.replaceAll("-", "/")}〜${p.dateUntil.replaceAll("-", "/")}`);
 const LATEST = data.periods[0];
 // 審議中継（速報）。split_data.mjs が core.json と public/live/ に書き出したものを使う
@@ -429,8 +431,10 @@ function memberHtml(m) {
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
     ${memberLiveHtml(m)}
     ${meetingsHtml(m)}
+    ${termsHtml(m)}
     ${shuishoHtml(m)}
     ${votesHtml(m)}
+    ${mode !== "archive" ? kenLinkHtml(m) : ""}
     ${careerHtml(m)}
     ${relatedHtml(m)}
     <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧${SHUISHO ? "・質問主意書" : ""}。本ページは公開情報を整理した非公式のものです。</p>
@@ -459,6 +463,55 @@ function archiveLinks() {
 // トップにも本文を入れる（Reactが起動するまでの表示と、クローラ向けの全議員リンク）
 // お知らせ（src/news.js）。/news/ は最新のときだけ作る
 const newsLi = (x) => `<li>${esc(x.date)} ${x.href ? `<a href="${esc(x.href)}">${esc(x.text)}</a>` : esc(x.text)}</li>`;
+// よく取り上げる言葉（pipeline/terms.py → site_data の terms）
+function termsHtml(m) {
+  if (!m.terms || !m.terms.length) return "";
+  return `<h2>よく取り上げる言葉</h2><p>${m.terms.map(([w, n]) => `${esc(w)}（${n}）`).join("、")}</p>
+    <p>質疑の発言から、他の議員に比べてよく使う言葉を計算で取り出したものです（括弧内はその言葉を含む発言の数）。</p>`;
+}
+// 議員ページから都道府県のページへ
+function kenLinkHtml(m) {
+  const ps = m.house === "衆" && m.districtType === "小選挙区" ? [String(m.district).replace(/\d+$/, "")]
+    : m.house === "参" && m.districtType === "選挙区" ? String(m.district).split("・") : [];
+  const ls = ps.map(prefByName).filter(Boolean);
+  return ls.length ? `<p>${ls.map((p) => `<a href="/ken/${p.slug}/">${esc(prefLong(p.name))}の国会議員</a>`).join("／")}</p>` : "";
+}
+
+// 都道府県のページ（/ken/・/ken/{slug}/）。最新のときだけ作る
+function emitKen() {
+  if (mode !== "latest") return 0;
+  const page = (title, desc, path, body) => tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc, path, type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  const row = (m, label) => `<li>${esc(label)}：<a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}・当選${m.electionCount}回）${m.govSide ? "答弁側" : `質疑の発言${fmt(m.questionCount)}件`}</li>`;
+  mkdirSync("dist/ken", { recursive: true });
+  const idx = `<article><h1>都道府県から探す</h1><p>都道府県ごとに、小選挙区・参議院の選挙区から選ばれた議員と比例代表ブロックの議員をまとめています。</p>
+    <ul>${PREFS.map((p) => { const r = membersOfPref(LATEST.members, p.name); return `<li><a href="/ken/${p.slug}/">${esc(prefLong(p.name))}の国会議員</a>（${r.smd.length + r.san.length}名）</li>`; }).join("")}</ul></article>`;
+  writeFileSync("dist/ken/index.html", page("都道府県から探す | 国会ウォッチ", "47都道府県ごとの国会議員（衆議院の小選挙区・参議院の選挙区・比例代表ブロック）の一覧。", "/ken/", idx));
+  urls.push(`${ORIGIN}/ken/`);
+  for (const p of PREFS) {
+    const { smd, san, pr, block } = membersOfPref(LATEST.members, p.name);
+    const name = prefLong(p.name);
+    const top = [...smd, ...san].filter((m) => !m.govSide).sort((a, b) => b.questionCount - a.questionCount).slice(0, 3).map((m) => m.name);
+    const body = `<article>
+    <h1>${esc(name)}の国会議員</h1>
+    <p>${esc(name)}の小選挙区から選ばれた衆議院議員${smd.length}名、選挙区から選ばれた参議院議員${san.length}名と、比例代表${esc(block)}ブロックの衆議院議員${pr.length}名。質疑の発言数は${esc(LATEST.dateFrom)}〜${esc(LATEST.lastDate || LATEST.dateUntil)}の国会会議録から数えたものです。</p>
+    <h2>衆議院 小選挙区</h2><ul>${smd.map((m) => row(m, `${m.district.slice(p.name.length)}区`)).join("")}</ul>
+    <h2>参議院 選挙区</h2><ul>${san.map((m) => row(m, String(m.district).includes("・") ? `${m.district}（合区）` : "選挙区")).join("")}</ul>
+    <h2>衆議院 比例代表 ${esc(block)}ブロック</h2><p>ブロック全体（${(PR_BLOCKS[block] || []).map(prefLong).join("・")}）から選ばれた議員です。</p><ul>${pr.map((m) => row(m, "比例")).join("")}</ul>
+    <p>会派・選挙区は議員名簿の時点のものです。出典：衆議院・参議院 議員一覧／国会会議録検索システム（国立国会図書館）。</p>
+    <p><a href="/ken/">都道府県の一覧へ</a>／<a href="/">トップへ</a></p>
+  </article>`;
+    mkdirSync(`dist/ken/${p.slug}`, { recursive: true });
+    writeFileSync(`dist/ken/${p.slug}/index.html`, page(`${name}の国会議員（小選挙区・選挙区・比例） | 国会ウォッチ`,
+      `${name}選出の国会議員${smd.length + san.length}名（衆議院 小選挙区${smd.length}・参議院 選挙区${san.length}）と比例${block}ブロックの議員の一覧。国会での質疑の発言数つき。${top.length ? `${top.join("・")}ほか。` : ""}`.slice(0, 120),
+      `/ken/${p.slug}/`, body));
+    urls.push(`${ORIGIN}/ken/${p.slug}/`);
+  }
+  return PREFS.length;
+}
+
 function emitNews() {
   if (mode !== "latest" || !NEWS.length) return;
   const title = "お知らせ | 国会ウォッチ";
@@ -630,6 +683,7 @@ function emit(outDir) {
 let count = emit("dist");
 const liveCount = emitLive();
 emitNews();
+emitKen();
 emitKiji();
 emitChumoku();
 
