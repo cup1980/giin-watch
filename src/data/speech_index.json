@@ -15,17 +15,19 @@
       "collectedAt": "2026-11-22T16:00:51+00:00"
     },
     {
-      "label": "2026-01-01_2026-07-31",
-      "file": "speech/speech_2026-01-01_2026-07-31.json",
+      "label": "2026-01-01_2026-12-02",
+      "file": "speech/speech_2026-01-01_2026-12-02.json",
       "dateFrom": "2026-01-01",
-      "dateUntil": "2026-07-31",
+      "dateUntil": "2026-12-02",
       "sessions": [
         "219",
         "220",
-        "221"
+        "221",
+        "222"
       ],
-      "totalRecords": 78286,
-      "collectedAt": "2026-11-23T02:21:01+00:00"
+      "totalRecords": 88679,
+      "collectedAt": "2026-12-02T12:57:59+00:00",
+      "lastDate": "2026-11-19"
     }
   ]
 }
