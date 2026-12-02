@@ -2489,9 +2489,10 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           <p className="psum">
             {periodShort(period)}の質疑の発言は<b>{num(m.questionCount)}件</b>。
             同じ{houseFull}・当選{m.electionCount}回の議員{m.cohortSize}名{exGov}の中では
-            <b>{cr === 1 ? (crTie ? "最も多く（同率）" : "最も多く") : `${crTxt}番目（上位${top}%）`}</b>
-            {m.partyRank != null && <>、{m.groupFull || partyOf(m)}（{houseFull}{m.partySize}名）の中では<b>{prTxt}番目</b></>}
-            です。
+            {m.partyRank != null ? <>
+              <b>{cr === 1 ? (crTie ? "最も多く（同率）" : "最も多く") : `${crTxt}番目（上位${top}%）`}</b>
+              、{m.groupFull || partyOf(m)}（{houseFull}{m.partySize}名）の中では<b>{prTxt}番目</b>です。
+            </> : <b>{cr === 1 ? (crTie ? "最も多い（同率）" : "最も多い") : `${crTxt}番目（上位${top}%）`}</b>}{m.partyRank == null && "です。"}
           </p>
         ) : (
           <p className="psum">{periodShort(period)}の質疑の発言は<b>{num(m.questionCount)}件</b>です。</p>
