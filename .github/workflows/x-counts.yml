@@ -3,7 +3,7 @@ name: x-counts
 # 急上昇の議員と閲覧数に山があった議員について、X（旧Twitter）で名前を含む投稿の数（直近7日・件数のみ）を取得し、src/data/x_counts.json を更新する。
 # 費用：X API の従量課金（counts/recent は1リクエスト$0.005）。最大20名なので1日あたり約$0.1。
 # 前提：リポジトリの Secrets に X_BEARER_TOKEN を登録すること（無い場合は何もせず終わる）。
-# 急上昇の判定は pageviews（毎日 9:13 JST）の結果を使うため、その後に動かす。
+# 急上昇・山の判定は pageviews の結果を使うため、pageviews が終わったら動かす（GitHub の定時実行は数時間遅れることがあるため、時刻ではなく完了で続ける）。
 on:
   workflow_dispatch:
     inputs:
@@ -15,8 +15,9 @@ on:
         description: "議員IDを空白区切りで指定（空なら急上昇・山の議員）"
         required: false
         default: ""
-  schedule:
-    - cron: "41 1 * * *"   # 毎日 10:41（JST）
+  workflow_run:
+    workflows: [pageviews]
+    types: [completed]
 
 permissions:
   contents: write
@@ -57,7 +58,7 @@ jobs:
           fi
 
       - name: Commit (if requested)
-        if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'schedule' }}
+        if: ${{ github.event.inputs.commit == 'true' || github.event_name == 'workflow_run' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -13,7 +13,10 @@ on:
         default: "collect"
   schedule:
     - cron: "23 22,8 * * *"   # 毎日 7:23・17:23（JST）。夜の定期タスク（19:43）の前に揃える
-    - cron: "23 2 * * *"      # 毎日 11:23（JST）。閲覧数（9:13）とXの件数（10:41）の後。朝のお知らせ（Issue）も出す
+  # 閲覧数（pageviews）→ Xの件数（x-counts）が終わったら、集め直して朝のお知らせ（Issue）を出す
+  workflow_run:
+    workflows: [x-counts]
+    types: [completed]
 
 permissions:
   contents: write
@@ -54,7 +57,7 @@ jobs:
           python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json
 
       - name: Push to leads branch
-        if: ${{ github.event_name == 'schedule' || github.event.inputs.mode == 'collect' || github.event.inputs.mode == 'fresh' || github.event.inputs.mode == 'issue' }}
+        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.mode == 'collect' || github.event.inputs.mode == 'fresh' || github.event.inputs.mode == 'issue' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -68,13 +71,13 @@ jobs:
           echo "leads ブランチを更新しました"
 
       - uses: actions/setup-node@v4
-        if: ${{ github.event.schedule == '23 2 * * *' || github.event.inputs.mode == 'issue' }}
+        if: ${{ github.event_name == 'workflow_run' || github.event.inputs.mode == 'issue' }}
         with:
           node-version: "20"
 
-      # 朝のお知らせ：直近2日にかかる閲覧数の山と手がかりを Issue にする（前日の分は閉じる）。山が無ければ出さない
+      # お知らせ：直近2日にかかる閲覧数の山と手がかりを Issue にする（前日の分は閉じる）。山が無ければ出さない
       - name: Morning notice
-        if: ${{ github.event.schedule == '23 2 * * *' || github.event.inputs.mode == 'issue' }}
+        if: ${{ github.event_name == 'workflow_run' || github.event.inputs.mode == 'issue' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
