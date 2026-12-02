@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "collect（集めて leads ブランチに置く）／ fresh（前回分を捨てて collect）／ issue（collect＋朝のお知らせ）／ dry（集めるだけ）／ probe（取得先の確認）"
+        description: "collect（集めて leads ブランチに置く）／ fresh（前回分を捨てて collect）／ backfill（YouTube を8日分さかのぼって collect）／ issue（collect＋朝のお知らせ）／ dry（集めるだけ）／ probe（取得先の確認）"
         required: false
         default: "collect"
   schedule:
@@ -54,10 +54,14 @@ jobs:
         run: |
           git fetch -q origin leads --depth=1 && git show FETCH_HEAD:leads.json > /tmp/old.json || echo '{}' > /tmp/old.json
           [ "$MODE" = "fresh" ] && echo '{}' > /tmp/old.json
-          python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json
+          if [ "$MODE" = "backfill" ]; then
+            python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json --hours 192 --pages 25
+          else
+            python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json
+          fi
 
       - name: Push to leads branch
-        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.mode == 'collect' || github.event.inputs.mode == 'fresh' || github.event.inputs.mode == 'issue' }}
+        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.mode == 'collect' || github.event.inputs.mode == 'fresh' || github.event.inputs.mode == 'backfill' || github.event.inputs.mode == 'issue' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

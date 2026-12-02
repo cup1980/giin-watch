@@ -308,7 +308,7 @@ def yt(path, key, **params):
     return r.json()
 
 
-def collect_youtube(channels, pats, key, since, verbose=False):
+def collect_youtube(channels, pats, key, since, verbose=False, pages=3):
     items, used = [], 0
     for ch in channels:
         try:
@@ -326,7 +326,7 @@ def collect_youtube(channels, pats, key, since, verbose=False):
                 if verbose:
                     print(f"  {ch['handle']} → {it['id']} {it['snippet']['title']}")
             token, n = None, 0
-            for _ in range(ch.get("pages", 3)):
+            for _ in range(ch.get("pages", pages)):
                 p = {"part": "snippet", "playlistId": uploads, "maxResults": 50}
                 if token:
                     p["pageToken"] = token
@@ -551,6 +551,7 @@ def main():
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--issue", help="leads.json を読み、朝のお知らせの本文（Markdown）を出力する")
     ap.add_argument("--hours", type=int, default=36, help="YouTube・RSSで見る新着の範囲（時間）")
+    ap.add_argument("--pages", type=int, default=3, help="YouTube の1チャンネルあたりに読む新着一覧のページ数（1ページ50本・1単位）")
     a = ap.parse_args()
     src = json.loads(SOURCES.read_text(encoding="utf-8"))
     key = os.environ.get("YOUTUBE_API_KEY", "").strip()
@@ -579,7 +580,7 @@ def main():
     y_items, used = [], 0
     if key:
         print("YouTube:")
-        y_items, used = collect_youtube(src["youtube"], pats, key, since)
+        y_items, used = collect_youtube(src["youtube"], pats, key, since, pages=a.pages)
         print(f"  名前の出た動画 {len(y_items)}件（API {used}単位）")
     else:
         print("YouTube: YOUTUBE_API_KEY が無いのでスキップ")
