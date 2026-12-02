@@ -35,7 +35,12 @@ STOP = set("""
 努力 取組 取り組み 推進 実現 実施 強化 充実 改善 支援 確保 整備 制度 仕組み 法律 法案 改正 条文 規定 予算 措置 対策 施策 政策
 質疑者 御礼 感謝 失礼 恐縮 了解 承知 前提 当然 非常 本当 大変 相当 十分 一定 最大限 全く 少し 中身 話 声 点 等
 政府参考人 参考人 委員 委員長 理事 会派 与党 野党 立場 責任 判断 決定 表明 発言 言及 答え 回答 報告 資料 配付資料 お手元
+ページ 理事会 招集 本法案 法改正 修正案 附帯決議 委員各位 衆議院 参議院 質問時間 持ち時間 通告 質問通告 本会議 閣法 議員立法
+現場 環境 変化 安心 実感 地域 社会 経済 国家 世界 国際 全国 地方 年度 今年 昨年 来年 毎年 事実 本当 皆様方 委員会質疑
+新選組 中道改革連合 改革連合 無所属 自由民主 立憲民主 国民民主 日本維新 チームみらい 社会民主 日本共産
 """.split())
+# 送り仮名の前で切れた語（「国家及び」→「国家及」、「御理解頂く」→「御理解頂」）
+FRAG_END = tuple("及並申伺含踏伴於沿基頂") + ("頑張",)
 
 
 def terms_of(body: str):
@@ -45,7 +50,7 @@ def terms_of(body: str):
     for w in TERM_RE.findall(t):
         if len(w) < 2 or w in STOP:
             continue
-        if NUM_UNIT_RE.search(w) or ERA_RE.match(w) or TITLE_RE.search(w):
+        if NUM_UNIT_RE.search(w) or ERA_RE.match(w) or TITLE_RE.search(w) or w.endswith(FRAG_END):
             continue
         out.add(w)
     return out
@@ -61,20 +66,22 @@ class TermCounter:
             self.names.update(p for p in parts if len(p) >= 2)
         self.names.update(w for w in extra_stop if w)   # 会派の略称など
         self.tf = defaultdict(Counter)   # 議員ID → 語 → その語を含む発言の数
+        self.ndoc = Counter()             # 議員ID → 質疑の発言の数
 
     def add(self, mid, body):
+        self.ndoc[mid] += 1
         ws = terms_of(body) - self.names
         if ws:
             self.tf[mid].update(ws)
 
-    def top(self, mid, n=15, min_count=3):
+    def top(self, mid, n=15, min_count=3, min_docs=30):
         if not hasattr(self, "_df"):
             self._df = Counter()
             for c in self.tf.values():
                 self._df.update(w for w, k in c.items() if k >= 2)   # 2回以上使った議員の数
             self._n = max(len(self.tf), 1)
         c = self.tf.get(mid)
-        if not c:
+        if not c or self.ndoc[mid] < min_docs:   # 発言が少ないと一般的な語ばかりになるので出さない
             return []
         scored = []
         for w, k in c.items():
