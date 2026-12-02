@@ -23,7 +23,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.32.0";
+const VERSION = "v0.32.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1566,7 +1566,7 @@ const xUrl = (q, from, until) => {
   }
   return `https://x.com/search?${new URLSearchParams({ q: qq, f: "live", src: "typed_query" })}`;
 };
-const X_NOTE = "X（旧Twitter）で、議員のフルネームを含む投稿の数です（リポストを除く。姓だけ・愛称・肩書きでの言及は数えません）。投稿の中身や賛否は見ておらず、同じ名前の別人を含むことがあります。費用の都合で、Wikipediaの閲覧数の急上昇に入った議員だけ、その時点の直近7日を取得しています。";
+const X_NOTE = "X（旧Twitter）で、議員のフルネームを含む投稿の数です（リポストを除く。姓だけ・愛称・肩書きでの言及は数えません）。投稿の中身や賛否は見ておらず、同じ名前の別人を含むことがあります。費用の都合で、Wikipediaの閲覧数の急上昇に入った議員と、閲覧数が急に増えた時期（山）があった議員だけ、その時点の直近7日を取得しています。";
 
 const RISE_NOTE = `${PV_NOTE} 名前の横の新聞のアイコンで同じ期間のニュース（Googleニュース）を、Xのアイコンで同じ期間のXの投稿（Xの検索。閲覧にはログインが必要）を探せます。${X_NOTE}`;
 
@@ -1789,7 +1789,7 @@ function PvSection({ pv, name, spikes, onLink }) {
   );
 }
 
-// 議員ページ：Xで名前を含む投稿の数（日別、急上昇に入った時期だけ）
+// 議員ページ：Xで名前を含む投稿の数（日別、急上昇・閲覧数の山があった時期だけ）
 function XSection({ x, name }) {
   const d = x.days || [];
   const max = Math.max(1, ...d.map(([, v]) => v));
@@ -1867,7 +1867,7 @@ function HelpDialog({ tab, setTab, rosterAsOf }) {
               <li>衆議院・参議院の議員一覧、インターネット審議中継</li>
               <li>公職選挙法 別表第一（e-Gov法令検索）</li>
               <li>Wikipedia日本語版・Wikidata（経歴の事実項目のみ）</li>
-              <li>X API（急上昇の議員について、名前を含む投稿の件数のみ。投稿の本文は取得・掲載していません）</li>
+              <li>X API（急上昇や閲覧数の山があった議員について、名前を含む投稿の件数のみ。投稿の本文は取得・掲載していません）</li>
             </ul>
             <p className="hdh">ご注意</p>
             <p>集計の方法によって数値は変わります。誤りや古い情報を含むことがあります。正式な内容は各出典でご確認ください。</p>

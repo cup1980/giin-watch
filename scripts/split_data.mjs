@@ -134,7 +134,7 @@ if (PV) {
   }
   data.popular = { from: PV.meta.from, until: PV.meta.until, top, rising, hist: HIST > 1 ? hist : null };
 }
-// Xで名前を含む投稿の数（pipeline/stage9_x_counts.py の出力。急上昇に入った議員だけ取得している）
+// Xで名前を含む投稿の数（pipeline/stage9_x_counts.py の出力。急上昇・閲覧数の山があった議員だけ取得している）
 const XC = existsSync("src/data/x_counts.json") ? JSON.parse(readFileSync("src/data/x_counts.json", "utf8")) : null;
 if (XC && data.popular) {
   // 急上昇の集計日以降に取った件数だけを添える（古い件数を今の急上昇に並べない）
