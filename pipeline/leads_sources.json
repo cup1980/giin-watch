@@ -94,7 +94,9 @@
     },
     {
       "ministry": "こども家庭庁",
-      "posts": [],
+      "posts": [
+        "こども政策"
+      ],
       "index": "https://www.cfa.go.jp/speech"
     },
     {

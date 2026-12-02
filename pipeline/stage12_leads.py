@@ -108,9 +108,12 @@ ABBR = {
 }
 
 
+_RAW_POSTS = {}
+
+
 def latest_posts():
     """衆議院インターネット審議中継の答弁者の肩書き（自前のデータ）から、議員ごとの最新の役職を出す"""
-    posts = {}
+    posts = _RAW_POSTS
     for f in sorted(glob.glob(str(WEBTV / "20*.json"))):
         for m in json.loads(pathlib.Path(f).read_text(encoding="utf-8")).get("meetings", []):
             for a in m.get("answerers") or []:
@@ -258,15 +261,25 @@ def kaiken_links(src, today, verbose=False):
     return out[:KAIKEN_MAX]
 
 
+def holder(keys):
+    """肩書きに keys のどれかを含む議員のうち、最も新しく答弁した人（例: こども家庭庁 → 「こども政策」担当の大臣）"""
+    if not _RAW_POSTS:
+        latest_posts()
+    best = None
+    for mid, (d, label) in _RAW_POSTS.items():
+        if any(k in label and not re.search(k + r"(副|政務官)", label) for k in keys) and (best is None or d > best[0]):
+            best = (d, mid)
+    return [best[1]] if best else []
+
+
 def collect_kaiken(sources, pats, today, known_urls, verbose=False):
     items, entries = [], []
-    posts_by_id = {mid: post for mid, _, _, post in pats}
     for src in sources:
         if not allowed_by_robots(src["index"]):
             print(f"  {src['ministry']}: robots.txt で不可。スキップ")
             continue
+        ministers = holder(src.get("posts", []))
         for d, title, url in kaiken_links(src, today, verbose):
-            ministers = [mid for mid, post in posts_by_id.items() if post and post in src.get("posts", [])]
             entries.append({"ministry": src["ministry"], "date": d.isoformat(), "title": title, "url": url, "ministers": ministers})
             if url in known_urls:
                 continue
@@ -327,7 +340,8 @@ def collect_youtube(channels, pats, key, since, verbose=False):
                         old = True
                         continue
                     n += 1
-                    text = (sn.get("title") or "") + "\n" + (sn.get("description") or "")[:600]
+                    desc = re.sub(r"#\S+", " ", sn.get("description") or "")[:600]
+                    text = (sn.get("title") or "") + "\n" + desc
                     for mid, snip in find_names(text, pats):
                         vid = sn["resourceId"]["videoId"]
                         items.append({"type": "youtube", "id": mid, "date": pub.date().isoformat(), "source": title,

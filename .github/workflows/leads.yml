@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "collect（集めて leads ブランチに置く）／ issue（collect＋朝のお知らせ）／ dry（集めるだけ）／ probe（取得先の確認）"
+        description: "collect（集めて leads ブランチに置く）／ fresh（前回分を捨てて collect）／ issue（collect＋朝のお知らせ）／ dry（集めるだけ）／ probe（取得先の確認）"
         required: false
         default: "collect"
   schedule:
@@ -47,12 +47,14 @@ jobs:
         if: ${{ github.event.inputs.mode != 'probe' }}
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          MODE: ${{ github.event.inputs.mode }}
         run: |
-          git fetch -q origin leads --depth=1 && git show origin/leads:leads.json > /tmp/old.json || echo '{}' > /tmp/old.json
+          git fetch -q origin leads --depth=1 && git show FETCH_HEAD:leads.json > /tmp/old.json || echo '{}' > /tmp/old.json
+          [ "$MODE" = "fresh" ] && echo '{}' > /tmp/old.json
           python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json
 
       - name: Push to leads branch
-        if: ${{ github.event_name == 'schedule' || github.event.inputs.mode == 'collect' || github.event.inputs.mode == 'issue' }}
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.mode == 'collect' || github.event.inputs.mode == 'fresh' || github.event.inputs.mode == 'issue' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
