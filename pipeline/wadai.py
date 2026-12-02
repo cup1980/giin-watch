@@ -160,6 +160,13 @@ def cmd_targets(a):
     if hp.exists():
         hints = json.loads(hp.read_text(encoding="utf-8")).get("members", {})
     leads = load_leads()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from stage12_leads import latest_posts  # noqa: E402
+    posts = latest_posts()   # 大臣・副大臣・政務官など（衆議院の審議中継の答弁者の肩書きから）
+    kidx = {}
+    for k in json.loads((ROOT / "pipeline" / "leads_sources.json").read_text(encoding="utf-8")).get("kaiken", []):
+        for post in k.get("posts", []):
+            kidx[post] = k["index"]
     peaks = {}   # ピークの日 → その日に山があった議員の名前
     names = {m["id"]: m["name"].replace("\u3000", " ") for m in ms}
     for mid, xs in spikes.items():
@@ -180,6 +187,10 @@ def cmd_targets(a):
             "district": m.get("district"), "why": why, "lastChecked": out["checked"].get(m["id"]),
             "recent": [{"date": x["date"], "text": x["text"]} for x in out["members"].get(m["id"], [])[:3]],
         }
+        if posts.get(m["id"]):
+            row["post"] = posts[m["id"]]
+            if posts[m["id"]] in kidx:
+                row["kaikenIndex"] = kidx[posts[m["id"]]]   # 大臣会見の一覧（Actions から取れない省もあるので、定期タスクが直接開く）
         if sp:
             x = max(sp, key=lambda e: e["views"])
             row["spike"] = {"from": x["from"], "until": x["until"], "peak": x["peak"], "views": x["views"], "ratio": x["ratio"],

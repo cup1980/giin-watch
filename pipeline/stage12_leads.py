@@ -191,6 +191,16 @@ def date_in(text, today):
     return None
 
 
+def url_date(url, today):
+    """URLのファイル名の YYMMDD（例: daijin261127.html → 2026-11-27）。今日から60日以内のものだけ"""
+    name = urllib.parse.urlparse(url).path.rsplit("/", 1)[-1]
+    m = re.search(r"(?<!\d)(2\d)(0[1-9]|1[0-2])([0-3]\d)(?!\d)", name)
+    if not m:
+        return None
+    d = safe_date(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    return d if d and 0 <= (today - d).days <= 60 else None
+
+
 def safe_date(y, mo, d):
     try:
         return datetime.date(y, mo, d)
@@ -222,6 +232,12 @@ def kaiken_links(src, today, verbose=False):
         if par:
             ctx = nfkc(par.get_text(" ", strip=True))[:200]
         d = date_in(label, today) or date_in(ctx, today)
+        if not d and par is not None:
+            prev = par.find_previous_sibling()      # <dt>日付</dt><dd><a>…</a></dd> の形
+            if prev is not None:
+                d = date_in(prev.get_text(" ", strip=True)[:60], today)
+        if not d:
+            d = url_date(url, today)                # daijin261127.html のように URL に日付がある形
         if not d:
             continue
         dated += 1
@@ -386,15 +402,17 @@ def probe(src, key):
     print("\n== YouTube ==")
     if key:
         for ch in src["youtube"] + src.get("youtube_probe", []):
+            label = ch.get("handle") or ch.get("id")
             try:
-                j = yt("channels", key, part="snippet,statistics", forHandle=ch["handle"])
+                q = {"id": ch["id"]} if ch.get("id") else {"forHandle": ch["handle"]}
+                j = yt("channels", key, part="snippet,statistics", **q)
                 if j.get("items"):
                     it = j["items"][0]
-                    print(f"  OK {ch['handle']:24} {it['id']} {it['snippet']['title']} 登録者{it['statistics'].get('subscriberCount')}")
+                    print(f"  OK {label:26} {it['id']} {it['snippet']['title']} 登録者{it['statistics'].get('subscriberCount')}")
                 else:
-                    print(f"  NG {ch['handle']}")
+                    print(f"  NG {label}")
             except Exception as e:  # noqa: BLE001
-                print(f"  ERR {ch['handle']} {e}")
+                print(f"  ERR {label} {e}")
         for q in src.get("youtube_search", []):
             try:
                 j = yt("search", key, part="snippet", type="channel", q=q, maxResults=3, regionCode="JP")
