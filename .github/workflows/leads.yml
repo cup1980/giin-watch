@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "collect（集めて leads ブランチに置く）／ fresh（前回分を捨てて collect）／ backfill（YouTube を8日分さかのぼって collect）／ issue（collect＋朝のお知らせ）／ dry（集めるだけ）／ probe（取得先の確認）"
+        description: "collect（集めて leads ブランチに置く）／ fresh（前回分を捨てて collect）／ backfill（YouTube を8日分さかのぼって collect）／ issue（collect＋朝のお知らせ）／ dry（集めるだけ）／ probe（取得先の確認）／ ytsearch（山の議員を YouTube 全体で検索して表示）"
         required: false
         default: "collect"
   schedule:
@@ -40,6 +40,16 @@ jobs:
       - name: Install
         run: pip install -r pipeline/requirements.txt lxml
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: YouTube search (show only)
+        if: ${{ github.event.inputs.mode == 'ytsearch' }}
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python pipeline/stage12_leads.py --yt-search 7
+
       - name: Probe
         if: ${{ github.event.inputs.mode == 'probe' }}
         env:
@@ -47,15 +57,19 @@ jobs:
         run: python pipeline/stage12_leads.py --probe
 
       - name: Collect
-        if: ${{ github.event.inputs.mode != 'probe' }}
+        if: ${{ github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'ytsearch' }}
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           MODE: ${{ github.event.inputs.mode }}
+          EVENT: ${{ github.event_name }}
         run: |
           git fetch -q origin leads --depth=1 && git show FETCH_HEAD:leads.json > /tmp/old.json || echo '{}' > /tmp/old.json
           [ "$MODE" = "fresh" ] && echo '{}' > /tmp/old.json
           if [ "$MODE" = "backfill" ]; then
             python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json --hours 192 --pages 25
+          elif [ "$EVENT" = "workflow_run" ] || [ "$MODE" = "issue" ]; then
+            # 閲覧数の更新後（1日1回）は、山の議員を YouTube 全体でも検索する
+            python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json --with-search
           else
             python pipeline/stage12_leads.py --in /tmp/old.json --out /tmp/leads.json
           fi
@@ -73,11 +87,6 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "leads: $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" leads
           echo "leads ブランチを更新しました"
-
-      - uses: actions/setup-node@v4
-        if: ${{ github.event_name == 'workflow_run' || github.event.inputs.mode == 'issue' }}
-        with:
-          node-version: "20"
 
       # お知らせ：直近2日にかかる閲覧数の山と手がかりを Issue にする（前日の分は閉じる）。山が無ければ出さない
       - name: Morning notice

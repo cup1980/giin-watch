@@ -136,9 +136,9 @@ def leads_for(mid, lo, hi, leads):
     items = [x for x in leads.get("items", []) if x["id"] == mid and lo <= x["date"] <= hi]
     items.sort(key=lambda x: x["date"], reverse=True)
     picked = []
-    for typ in ("kaiken", "rss", "youtube"):   # 種類ごとに偏らないように
+    for typ in ("kaiken", "rss", "youtube", "ytsearch"):   # 種類ごとに偏らないように
         picked += [x for x in items if x["type"] == typ][:4]
-    out = [{k: x.get(k) for k in ("type", "date", "source", "title", "text", "url")} for x in picked[:10]]
+    out = [{k: x.get(k) for k in ("type", "date", "source", "title", "text", "url", "views") if x.get(k) is not None} for x in picked[:14]]
     own = [{"date": e["date"], "ministry": e["ministry"], "title": e["title"], "url": e["url"]}
            for e in leads.get("kaiken", []) if mid in e.get("ministers", []) and lo <= e["date"] <= hi][:4]
     return out, own

@@ -357,6 +357,62 @@ def collect_youtube(channels, pats, key, since, verbose=False, pages=3):
     return items, used
 
 
+def recent_spikes(days):
+    """scripts/attention.mjs --recent N の山（議員ID → 山の一覧）"""
+    import subprocess
+    r = subprocess.run(["node", "scripts/attention.mjs", "--recent", str(days)], cwd=ROOT, capture_output=True, text=True, check=True)
+    return json.loads(r.stdout).get("members", {})
+
+
+def search_youtube_spikes(pats, key, days=3, limit=15, per=10, verbose=False):
+    """閲覧数の山があった議員の名前で、山の期間（前2日〜後1日）に投稿された動画を YouTube 全体から探す（再生の多い順）。
+    報道機関に限らず、国会質疑の切り抜きや討論番組の動画など「何が見られていたか」をつかむための手がかり。
+    規約：件数や再生数から独自の指標を作ってサイトに出すことはしない。題などは30日で消す（leads と同じ扱い）。
+    費用：1名あたり search 100単位＋videos 1単位"""
+    names = {mid: (name, ps) for mid, name, ps, _ in pats}
+    sp = recent_spikes(days)
+    rows = sorted(((max(x["views"] for x in xs), mid, max(xs, key=lambda e: e["views"])) for mid, xs in sp.items() if mid in names), reverse=True)
+    items, used = [], 0
+    for views, mid, x in rows[:limit]:
+        name, ps = names[mid]
+        joined = name.replace(" ", "")
+        lo = datetime.datetime.fromisoformat(x["from"]).replace(tzinfo=JST) - datetime.timedelta(days=2)
+        hi = datetime.datetime.fromisoformat(x["until"]).replace(tzinfo=JST) + datetime.timedelta(days=2)
+        try:
+            j = yt("search", key, part="snippet", type="video", q=joined, order="viewCount", maxResults=25,
+                   regionCode="JP", relevanceLanguage="ja",
+                   publishedAfter=lo.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   publishedBefore=hi.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+            used += 100
+            ids = [it["id"]["videoId"] for it in j.get("items", []) if it.get("id", {}).get("videoId")]
+            if not ids:
+                continue
+            v = yt("videos", key, part="snippet,statistics", id=",".join(ids))
+            used += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"  {name}: 失敗 {e}")
+            continue
+        hits = []
+        for it in v.get("items", []):
+            sn = it["snippet"]
+            text = (sn.get("title") or "") + "\n" + re.sub(r"#\S+", " ", sn.get("description") or "")[:600]
+            if not any(p in nfkc(text) for p in ps):      # 名前が題・説明に無い動画は除く（検索の当て推量を避ける）
+                continue
+            pub = datetime.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")).astimezone(JST)
+            hits.append((int(it.get("statistics", {}).get("viewCount", 0)), pub, sn, it["id"]))
+        hits.sort(key=lambda h: h[0], reverse=True)
+        if verbose:
+            print(f"\n■ {name}（{mid}） 山 {x['from']}〜{x['until']} ピーク {x['peak']} 閲覧 {views:,}回（{x['ratio']}倍）  検索 {len(ids)}本 → 名前あり {len(hits)}本")
+            for n, pub, sn, vid in hits[:per]:
+                print(f"   {pub:%m/%d} 再生{n:>9,} {sn.get('channelTitle', '')[:18]:18} {sn.get('title', '')[:70]}")
+        for n, pub, sn, vid in hits[:per]:
+            snip = next((s for i, s in find_names(sn.get("title", "") + "\n" + re.sub(r"#\S+", " ", sn.get("description") or "")[:600], [(mid, name, ps, "")])), "")
+            items.append({"type": "ytsearch", "id": mid, "date": pub.date().isoformat(), "source": "YouTube（" + sn.get("channelTitle", "")[:30] + "）",
+                          "title": sn.get("title", "")[:120], "text": snip[:200], "url": f"https://www.youtube.com/watch?v={vid}",
+                          "views": n})
+    return items, used
+
+
 # ---------------- RSS（配信条件を確認できたものだけ） ----------------
 
 def collect_rss(feeds, pats, since):
@@ -525,13 +581,16 @@ def issue_body(leads):
         if same:
             out.append(f"- 同じ日に山：{'、'.join(same[:8])}")
         its = [i for i in leads.get("items", []) if i["id"] == mid and lo <= i["date"] <= hi]
-        for i in [i for i in its if i["type"] != "youtube"][:4]:
+        for i in [i for i in its if i["type"] not in ("youtube", "ytsearch")][:4]:
             out.append(f"- {i['source']}（{md(i['date'])}）：[{i['title'][:40]}]({i['url']})")
         for e in [e for e in leads.get("kaiken", []) if mid in e.get("ministers", []) and lo <= e["date"] <= hi][:3]:
             out.append(f"- 本人の会見（{md(e['date'])}）：[{e['ministry']}]({e['url']})")
         nyt = sum(1 for i in its if i["type"] == "youtube")
         if nyt:
             out.append(f"- 報道チャンネルの動画：{nyt}本（題は leads ブランチ）")
+        nys = sum(1 for i in its if i["type"] == "ytsearch")
+        if nys:
+            out.append(f"- YouTube 全体の検索で名前の出た動画：{nys}本（題は leads ブランチ）")
         h = hints.get(mid) or {}
         if h.get("edits"):
             refs = " ".join(h.get("refs", [])[:3])
@@ -550,6 +609,8 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--issue", help="leads.json を読み、朝のお知らせの本文（Markdown）を出力する")
+    ap.add_argument("--yt-search", type=int, metavar="DAYS", help="直近DAYS日にかかる山の議員を YouTube 全体で検索して表示する（確認用・保存しない）")
+    ap.add_argument("--with-search", action="store_true", help="収集時に、直近3日にかかる山の議員を YouTube 全体でも検索する（1名約100単位）")
     ap.add_argument("--hours", type=int, default=36, help="YouTube・RSSで見る新着の範囲（時間）")
     ap.add_argument("--pages", type=int, default=3, help="YouTube の1チャンネルあたりに読む新着一覧のページ数（1ページ50本・1単位）")
     a = ap.parse_args()
@@ -557,6 +618,9 @@ def main():
     key = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if a.probe:
         probe(src, key)
+        return
+    if a.yt_search:
+        search_youtube_spikes(name_patterns(), key, days=a.yt_search, limit=20, verbose=True)
         return
     if a.issue:
         p = pathlib.Path(a.issue)
@@ -584,6 +648,11 @@ def main():
         print(f"  名前の出た動画 {len(y_items)}件（API {used}単位）")
     else:
         print("YouTube: YOUTUBE_API_KEY が無いのでスキップ")
+    if key and a.with_search:
+        s_items, s_used = search_youtube_spikes(pats, key)
+        y_items += s_items
+        used += s_used
+        print(f"  山の議員の YouTube 検索：{len(s_items)}件（API {s_used}単位）")
     r_items = collect_rss(src.get("rss", []), pats, since) if src.get("rss") else []
     if src.get("rss"):
         print(f"RSS: 名前の出た見出し {len(r_items)}件")
