@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-stage9_x_counts.py — 急上昇の議員について、X（旧Twitter）で名前を含む投稿の数を取得する
+stage9_x_counts.py — 急上昇の議員と閲覧数に山があった議員について、X（旧Twitter）で名前を含む投稿の数を取得する
 
 投稿の本文は取得しない（件数だけ）。人気や評価ではなく、話題の量の目安。
 取得元: X API v2 GET /2/tweets/counts/recent（直近7日の件数。従量課金 1リクエスト$0.005）
   https://docs.x.com/x-api/posts/counts/introduction
-対象: Wikipediaの閲覧数の「急上昇」に入っている議員だけ（split_data.mjs と同じ計算）。費用を抑えるため。
+対象: Wikipediaの閲覧数の「急上昇」に入っている議員（split_data.mjs と同じ計算）と、
+      閲覧数の「山」が直近3日にかかる議員（scripts/spikes.mjs）。合わせて最大20名。費用を抑えるため。
 認証: 環境変数 X_BEARER_TOKEN（GitHub の Secrets）。無い場合は何もせず終了する。
 
 検索条件: フルネーム（姓名を続けた形と、間に空白を入れた形）を含む投稿。リポストは除く。
@@ -17,7 +18,7 @@ stage9_x_counts.py — 急上昇の議員について、X（旧Twitter）で名�
                            "days": {"YYYY-MM-DD": 件数（日本時間の1日分。取得期間に丸ごと入った日だけ）}}}}
 
 使い方:
-  python pipeline/stage9_x_counts.py              # 急上昇の議員（最大10名）
+  python pipeline/stage9_x_counts.py              # 急上昇・山の議員（最大20名）
   python pipeline/stage9_x_counts.py --dry-run    # 対象と検索条件の表示だけ（APIを呼ばない）
   python pipeline/stage9_x_counts.py --ids san-5986024 shu-001   # 議員を指定（試行用）
 """
@@ -28,6 +29,8 @@ import os
 import pathlib
 import sys
 import time
+
+import subprocess
 
 import requests
 
@@ -41,7 +44,8 @@ OUT = ROOT / "src" / "data" / "x_counts.json"
 JST = datetime.timezone(datetime.timedelta(hours=9))
 API = "https://api.x.com/2/tweets/counts/recent"
 KEEP_DAYS = 30
-MAX_REQUESTS = 15   # 1回の実行で呼ぶ上限（費用の歯止め。1リクエスト$0.005）
+MAX_REQUESTS = 25   # 1回の実行で呼ぶ上限（費用の歯止め。1リクエスト$0.005）
+MAX_MEMBERS = 20
 
 
 def rising_ids(pv, current):
@@ -59,6 +63,18 @@ def rising_ids(pv, current):
             rows.append((mid, ratio))
     rows.sort(key=lambda r: -r[1])
     return [mid for mid, _ in rows[:10]]
+
+
+def spike_ids(current):
+    """閲覧数の山が直近3日にかかる議員（ピークの閲覧数が多い順）"""
+    try:
+        r = subprocess.run(["node", "scripts/spikes.mjs", "--recent", "3"], cwd=ROOT, capture_output=True, text=True, check=True)
+        sp = json.loads(r.stdout).get("members", {})
+    except Exception as e:  # noqa: BLE001
+        print(f"山の取得に失敗: {e}")
+        return []
+    rows = [(max(x["views"] for x in xs), mid) for mid, xs in sp.items() if mid in current]
+    return [mid for _, mid in sorted(rows, reverse=True)]
 
 
 def queries(name):
@@ -116,6 +132,8 @@ def main():
         ids = [i for i in a.ids if i in names]
     else:
         ids = rising_ids(json.loads(PV.read_text(encoding="utf-8")), set(names))
+        ids += [i for i in spike_ids(set(names)) if i not in ids]
+        ids = ids[:MAX_MEMBERS]
     over = {}
     if OVERRIDES.exists():
         over = {k: v for k, v in json.loads(OVERRIDES.read_text(encoding="utf-8")).items() if not k.startswith("_")}

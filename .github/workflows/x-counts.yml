@@ -1,7 +1,7 @@
 name: x-counts
 
-# 急上昇の議員について、X（旧Twitter）で名前を含む投稿の数（直近7日・件数のみ）を取得し、src/data/x_counts.json を更新する。
-# 費用：X API の従量課金（counts/recent は1リクエスト$0.005）。急上昇は最大10名なので1日あたり約$0.05。
+# 急上昇の議員と閲覧数に山があった議員について、X（旧Twitter）で名前を含む投稿の数（直近7日・件数のみ）を取得し、src/data/x_counts.json を更新する。
+# 費用：X API の従量課金（counts/recent は1リクエスト$0.005）。最大20名なので1日あたり約$0.1。
 # 前提：リポジトリの Secrets に X_BEARER_TOKEN を登録すること（無い場合は何もせず終わる）。
 # 急上昇の判定は pageviews（毎日 9:13 JST）の結果を使うため、その後に動かす。
 on:
@@ -12,7 +12,7 @@ on:
         required: false
         default: "false"
       ids:
-        description: "議員IDを空白区切りで指定（空なら急上昇の議員）"
+        description: "議員IDを空白区切りで指定（空なら急上昇・山の議員）"
         required: false
         default: ""
   schedule:
@@ -40,6 +40,10 @@ jobs:
 
       - name: Install
         run: pip install -r pipeline/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
       - name: Fetch X counts
         env:

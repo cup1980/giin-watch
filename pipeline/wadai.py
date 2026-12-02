@@ -5,9 +5,10 @@ wadai.py — 議員ごとの「最近の話題（報道から）」の対象選�
 報道の要約は Claude の定期タスク（毎日）が書く。このスクリプトはその前後を受け持つ。
   1) targets : 今日調べる議員を選ぶ
                  山   … Wikipediaの閲覧数の山が直近3日にかかる議員（scripts/attention.mjs）。山の期間・自前の出来事・
-                        Wikipedia記事のその時期の編集（src/data/wiki_hints.json）を手がかりとして添える
+                        Wikipedia記事のその時期の編集と足された出典URL（src/data/wiki_hints.json）・同じ日に山があった議員を添える
                  急上昇 … トップの「急上昇」の議員
                  巡回 … 全議員を名簿順に7日で一巡（軽い確認）
+               山・急上昇の議員には、leads ブランチの手がかり（pipeline/stage12_leads.py が集めた大臣会見・報道チャンネルの動画）も添える
   2) merge   : 定期タスクが書いた結果（JSON）を検査して src/data/wadai.json に取り込む
 
 使い方
@@ -119,6 +120,34 @@ def recent_spikes():
         return {}
 
 
+def load_leads():
+    """leads ブランチの手がかり（pipeline/stage12_leads.py）。取れなければ空"""
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "leads", "--depth=1"], cwd=ROOT, capture_output=True, timeout=90, check=True)
+        r = subprocess.run(["git", "show", "FETCH_HEAD:leads.json"], cwd=ROOT, capture_output=True, text=True, check=True)
+        return json.loads(r.stdout)
+    except Exception as e:  # noqa: BLE001
+        print(f"手がかり（leads ブランチ）の取得に失敗: {e}", file=sys.stderr)
+        return {"items": [], "kaiken": []}
+
+
+def leads_for(mid, lo, hi, leads):
+    """期間 [lo, hi] の手がかり（会見・動画・RSS）と、本人が大臣として開いた会見"""
+    items = [x for x in leads.get("items", []) if x["id"] == mid and lo <= x["date"] <= hi]
+    items.sort(key=lambda x: x["date"], reverse=True)
+    picked = []
+    for typ in ("kaiken", "rss", "youtube"):   # 種類ごとに偏らないように
+        picked += [x for x in items if x["type"] == typ][:4]
+    out = [{k: x.get(k) for k in ("type", "date", "source", "title", "text", "url")} for x in picked[:10]]
+    own = [{"date": e["date"], "ministry": e["ministry"], "title": e["title"], "url": e["url"]}
+           for e in leads.get("kaiken", []) if mid in e.get("ministers", []) and lo <= e["date"] <= hi][:4]
+    return out, own
+
+
+def shift(d, n):
+    return (datetime.date.fromisoformat(d) + datetime.timedelta(days=n)).isoformat()
+
+
 def cmd_targets(a):
     day = datetime.date.fromisoformat(a.date) if a.date else today_jst()
     ms = load_master()
@@ -130,6 +159,12 @@ def cmd_targets(a):
     hp = ROOT / "src" / "data" / "wiki_hints.json"
     if hp.exists():
         hints = json.loads(hp.read_text(encoding="utf-8")).get("members", {})
+    leads = load_leads()
+    peaks = {}   # ピークの日 → その日に山があった議員の名前
+    names = {m["id"]: m["name"].replace("\u3000", " ") for m in ms}
+    for mid, xs in spikes.items():
+        for x in xs:
+            peaks.setdefault(x["peak"], []).append(names.get(mid, mid))
     wd = day.weekday()   # 月=0 … 日=6
     rows = []
     for i, m in enumerate(ms):
@@ -151,7 +186,18 @@ def cmd_targets(a):
                             "events": [{"date": e["date"], "text": e["text"]} for e in x["events"]]}
             h = hints.get(m["id"])
             if h:
-                row["wikiHint"] = {"edits": h["edits"], "comments": h["comments"][:8], "added": h["added"][:500]}
+                row["wikiHint"] = {"edits": h["edits"], "comments": h["comments"][:8], "added": h["added"][:500],
+                                   "refs": h.get("refs", [])}
+            same = [n for n in peaks.get(x["peak"], []) if n != row["name"]]
+            if same:
+                row["samePeak"] = same[:12]
+            lo, hi = shift(x["from"], -3), shift(x["until"], 1)
+        else:
+            lo, hi = shift(day.isoformat(), -7), day.isoformat()
+        if why in ("山", "急上昇"):
+            row["leads"], own = leads_for(m["id"], lo, hi, leads)
+            if own:
+                row["ownKaiken"] = own
         rows.append(row)
     order = {"山": 0, "急上昇": 1, "巡回": 2}
     rows.sort(key=lambda r: (order[r["why"]], -(r.get("spike") or {}).get("views", 0), r["id"]))

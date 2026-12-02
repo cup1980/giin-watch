@@ -86,6 +86,7 @@ def get(url, **kw):
             time.sleep(1)
             if r.status_code < 500:
                 return r
+            print(f"    {r.status_code} {url}")
         except Exception as e:  # noqa: BLE001
             print(f"    取得失敗 {url}: {e}")
         time.sleep(3 * (i + 1))
@@ -207,7 +208,8 @@ def kaiken_links(src, today, verbose=False):
         return []
     sp = soup_of(r)
     host = urllib.parse.urlparse(r.url).netloc
-    seen, out = set(), []
+    folder = urllib.parse.urlparse(r.url).path.rsplit("/", 1)[0] + "/"
+    seen, out, dated = set(), [], 0
     for a in sp.find_all("a", href=True):
         url = urllib.parse.urljoin(r.url, a["href"]).split("#")[0]
         if urllib.parse.urlparse(url).netloc != host or url in seen or url == r.url:
@@ -219,16 +221,22 @@ def kaiken_links(src, today, verbose=False):
         par = a.find_parent(["li", "tr", "dd", "p", "dl"])
         if par:
             ctx = nfkc(par.get_text(" ", strip=True))[:200]
-        if not re.search(src.get("match", "会見|記者"), ctx + " " + url):
-            continue
         d = date_in(label, today) or date_in(ctx, today)
-        if not d or (today - d).days > KAIKEN_DAYS or d > today:
+        if not d:
+            continue
+        dated += 1
+        if verbose and dated <= 3:
+            print(f"     （日付つきリンクの例）{d} {label[:40]} {url}")
+        under = urllib.parse.urlparse(url).path.startswith(folder) and folder != "/"
+        if not (under or re.search(src.get("match", "会見|記者"), ctx + " " + url)):
+            continue
+        if (today - d).days > KAIKEN_DAYS or d > today:
             continue
         seen.add(url)
         out.append((d, label[:80] or ctx[:80], url))
     out.sort(reverse=True)
     if verbose:
-        print(f"  {src['ministry']}: {len(out)}件 {src['index']}")
+        print(f"  {src['ministry']}: {len(out)}件（リンク {len(sp.find_all('a'))}・日付つき {dated}） {r.url}")
         for d, t, u in out[:4]:
             print(f"     {d} {t[:40]} {u}")
     return out[:KAIKEN_MAX]
@@ -275,8 +283,8 @@ def collect_youtube(channels, pats, key, since, verbose=False):
     items, used = [], 0
     for ch in channels:
         try:
-            if ch.get("uploads"):
-                uploads, title = ch["uploads"], ch.get("name", "")
+            if ch.get("id"):
+                uploads, title = "UU" + ch["id"][2:], ch.get("name", "")
             else:
                 j = yt("channels", key, part="contentDetails,snippet", forHandle=ch["handle"])
                 used += 1
@@ -435,6 +443,73 @@ def probe(src, key):
                 print(f"     | {ln}")
 
 
+# ---------------- 朝のお知らせ（GitHub Issue の本文） ----------------
+
+EV = {"report": "報道", "vote": "採決", "kokkai": "国会"}
+
+
+def issue_body(leads):
+    """直近2日にかかる閲覧数の山と、その手がかり。山が無ければ空文字。
+    YouTube の動画は題やURLを残さない（規約：保存は30日まで）。本数だけ書く"""
+    import subprocess
+    try:
+        r = subprocess.run(["node", "scripts/attention.mjs", "--recent", "2"], cwd=ROOT, capture_output=True, text=True, check=True)
+        att = json.loads(r.stdout)
+    except Exception as e:  # noqa: BLE001
+        print(f"山の取得に失敗: {e}", file=sys.stderr)
+        return ""
+    ms = {m["id"]: m for m in json.loads(MASTER.read_text(encoding="utf-8"))["members"]}
+    hints = {}
+    hp = ROOT / "src" / "data" / "wiki_hints.json"
+    if hp.exists():
+        hints = json.loads(hp.read_text(encoding="utf-8")).get("members", {})
+    xc = {}
+    xp = ROOT / "src" / "data" / "x_counts.json"
+    if xp.exists():
+        xc = json.loads(xp.read_text(encoding="utf-8")).get("members", {})
+    rows = []
+    for mid, xs in att["members"].items():
+        x = max(xs, key=lambda e: e["views"])
+        rows.append((x["views"], mid, x))
+    if not rows:
+        return ""
+    rows.sort(reverse=True)
+    peaks = {}
+    for _, mid, x in rows:
+        peaks.setdefault(x["peak"], []).append(mid)
+    name = lambda i: nfkc(ms[i]["name"]).replace("　", " ") if i in ms else i  # noqa: E731
+    md = lambda d: f"{int(d[5:7])}/{int(d[8:10])}"  # noqa: E731
+    out = [f"閲覧数のデータは {md(att['until'])} まで。直近2日にかかる山 {len(rows)}名（多い順）。サイトには載せない手がかりです。", ""]
+    for views, mid, x in rows[:15]:
+        m = ms.get(mid, {})
+        lo = (datetime.date.fromisoformat(x["from"]) - datetime.timedelta(days=3)).isoformat()
+        hi = (datetime.date.fromisoformat(x["until"]) + datetime.timedelta(days=1)).isoformat()
+        out.append(f"### [{name(mid)}](https://pl.giin-watch.com/giin/{mid}/)（{m.get('group') or ''}）")
+        span = md(x["from"]) if x["from"] == x["until"] else f"{md(x['from'])}〜{md(x['until'])}、ピーク {md(x['peak'])}"
+        out.append(f"- 山：{span} {views:,}回（ふだんの{x['ratio']}倍）")
+        for e in x.get("events", [])[:4]:
+            out.append(f"- {EV.get(e.get('type'), '出来事')}（{md(e['date'])}）：{e['text'][:80]}")
+        same = [name(i) for i in peaks.get(x["peak"], []) if i != mid]
+        if same:
+            out.append(f"- 同じ日に山：{'、'.join(same[:8])}")
+        its = [i for i in leads.get("items", []) if i["id"] == mid and lo <= i["date"] <= hi]
+        for i in [i for i in its if i["type"] != "youtube"][:4]:
+            out.append(f"- {i['source']}（{md(i['date'])}）：[{i['title'][:40]}]({i['url']})")
+        for e in [e for e in leads.get("kaiken", []) if mid in e.get("ministers", []) and lo <= e["date"] <= hi][:3]:
+            out.append(f"- 本人の会見（{md(e['date'])}）：[{e['ministry']}]({e['url']})")
+        nyt = sum(1 for i in its if i["type"] == "youtube")
+        if nyt:
+            out.append(f"- 報道チャンネルの動画：{nyt}本（題は leads ブランチ）")
+        h = hints.get(mid) or {}
+        if h.get("edits"):
+            refs = " ".join(h.get("refs", [])[:3])
+            out.append(f"- Wikipediaの編集：{h['edits']}件 {refs}".rstrip())
+        if (xc.get(mid) or {}).get("total7") is not None:
+            out.append(f"- Xの投稿数（7日間）：{xc[mid]['total7']:,}件")
+        out.append("")
+    return "\n".join(out)
+
+
 # ---------------- 本体 ----------------
 
 def main():
@@ -442,12 +517,17 @@ def main():
     ap.add_argument("--in", dest="inp")
     ap.add_argument("--out")
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--issue", help="leads.json を読み、朝のお知らせの本文（Markdown）を出力する")
     ap.add_argument("--hours", type=int, default=36, help="YouTube・RSSで見る新着の範囲（時間）")
     a = ap.parse_args()
     src = json.loads(SOURCES.read_text(encoding="utf-8"))
     key = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if a.probe:
         probe(src, key)
+        return
+    if a.issue:
+        p = pathlib.Path(a.issue)
+        print(issue_body(json.loads(p.read_text(encoding="utf-8")) if p.exists() and p.stat().st_size else {}))
         return
 
     now = now_jst()

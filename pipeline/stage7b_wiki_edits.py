@@ -8,7 +8,8 @@ stage7b_wiki_edits.py — 閲覧数の山（直近3日にかかるもの）に�
 入力  : node scripts/spikes.mjs --recent 3 の出力、src/data/profiles.json（記事名）
 出力  : src/data/wiki_hints.json
   {"meta": {"fetchedAt", "source"},
-   "members": {"議員ID": {"title", "from", "until", "edits", "comments": [編集の要約…], "added": "追加された文の抜粋（800字まで）"}}}
+   "members": {"議員ID": {"title", "from", "until", "edits", "comments": [編集の要約…], "added": "追加された文の抜粋（800字まで）",
+                          "refs": [追加された出典のURL（10件まで）]}}}
 
 MediaWiki Action API（ja.wikipedia.org/w/api.php）を使う。1秒に1回程度に抑える。
 """
@@ -56,9 +57,15 @@ def added_text(fromrev, torev):
     parts += re.findall(r"<ins[^>]*>(.*?)</ins>", body, re.S)
     txt = " ".join(html.unescape(re.sub(r"<[^>]+>", "", p)) for p in parts)
     txt = re.sub(r"\s+", " ", txt).strip()
+    # 足された出典のURL（報道記事などへの直接の手がかり）。Wikipedia自身・アーカイブは除く
+    refs = []
+    for u in re.findall(r"https?://[^\s|\]}<>\"']+", txt):
+        u = u.rstrip(".,、。)）")
+        if not re.search(r"wikipedia\.org|wikimedia\.org|wikidata\.org|archive\.org|archive\.(is|ph|today)", u) and u not in refs:
+            refs.append(u)
     # 参照タグ・テンプレートの記号を軽く落とす
     txt = re.sub(r"\{\{[^{}]*\}\}|<ref[^>]*/?>|</ref>", "", txt)
-    return txt[:800]
+    return txt[:800], refs[:10]
 
 
 def main():
@@ -82,12 +89,12 @@ def main():
         revs = (pages[0].get("revisions") if pages else None) or []
         time.sleep(1)
         hint = {"title": title, "from": x["from"], "until": x["until"], "edits": len(revs),
-                "comments": [r.get("comment") for r in revs if r.get("comment")][:15], "added": ""}
+                "comments": [r.get("comment") for r in revs if r.get("comment")][:15], "added": "", "refs": []}
         if revs:
             newest, oldest = revs[0], revs[-1]
             base = oldest.get("parentid")
             if base:
-                hint["added"] = added_text(base, newest["revid"])
+                hint["added"], hint["refs"] = added_text(base, newest["revid"])
                 time.sleep(1)
         out[mid] = hint
         print(f"{mid} {title}: 編集 {len(revs)}件")
