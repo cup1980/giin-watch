@@ -1,0 +1,50 @@
+{
+  "_note": "stage12_leads.py の取得先。kaiken は各省の大臣会見の一覧ページ。youtube は報道チャンネル（handle で指定）。rss は配信条件を確認できたものだけ入れる。*_probe / youtube_search は --probe での確認用",
+  "kaiken": [
+    {"ministry": "内閣官房", "posts": ["内閣官房長官"], "index": "https://www.kantei.go.jp/jp/tyoukanpress/index.html"},
+    {"ministry": "総務省", "posts": ["総務大臣"], "index": "https://www.soumu.go.jp/menu_news/kaiken/index.html"},
+    {"ministry": "法務省", "posts": ["法務大臣"], "index": "https://www.moj.go.jp/hisho/kouhou/kaiken_index.html"},
+    {"ministry": "外務省", "posts": ["外務大臣"], "index": "https://www.mofa.go.jp/mofaj/press/kaiken/index.html"},
+    {"ministry": "財務省", "posts": ["財務大臣"], "index": "https://www.mof.go.jp/public_relations/conference/index.htm"},
+    {"ministry": "文部科学省", "posts": ["文部科学大臣"], "index": "https://www.mext.go.jp/b_menu/daijin/index.htm"},
+    {"ministry": "厚生労働省", "posts": ["厚生労働大臣"], "index": "https://www.mhlw.go.jp/stf/kaiken/daijin/index.html"},
+    {"ministry": "農林水産省", "posts": ["農林水産大臣"], "index": "https://www.maff.go.jp/j/press-conf/index.html"},
+    {"ministry": "経済産業省", "posts": ["経済産業大臣"], "index": "https://www.meti.go.jp/speeches/index.html"},
+    {"ministry": "国土交通省", "posts": ["国土交通大臣"], "index": "https://www.mlit.go.jp/report/interview/daijin.html"},
+    {"ministry": "環境省", "posts": ["環境大臣"], "index": "https://www.env.go.jp/annai/kaiken/index.html"},
+    {"ministry": "防衛省", "posts": ["防衛大臣"], "index": "https://www.mod.go.jp/j/press/kisha/index.html"},
+    {"ministry": "デジタル庁", "posts": ["デジタル大臣"], "index": "https://www.digital.go.jp/speech"},
+    {"ministry": "こども家庭庁", "posts": [], "index": "https://www.cfa.go.jp/speech"},
+    {"ministry": "国家公安委員会", "posts": ["国家公安委員会委員長"], "index": "https://www.npsc.go.jp/pressconference/index.html"}
+  ],
+  "youtube": [
+    {"handle": "@ANNnewsCH"},
+    {"handle": "@tbsnewsdig"},
+    {"handle": "@ntv_news"},
+    {"handle": "@FNNnewsCH"},
+    {"handle": "@tvtokyobiz"}
+  ],
+  "youtube_probe": [
+    {"handle": "@kyodonews"}, {"handle": "@jijipress"}, {"handle": "@mainichi"}, {"handle": "@sankeinews"},
+    {"handle": "@asahicom"}, {"handle": "@nikkei"}, {"handle": "@BSFujiPrimeNews"}, {"handle": "@ABEMANews"},
+    {"handle": "@ABEMAPrime"}, {"handle": "@nhk"}
+  ],
+  "youtube_search": ["BSフジ プライムニュース", "報道1930", "深層NEWS", "ABEMA Prime", "日経テレ東大学 政治", "毎日新聞 動画", "産経ニュース 動画", "共同通信 動画", "時事通信 映像"],
+  "rss_probe": [
+    {"name": "NHK", "home": "https://news.web.nhk/", "terms": ["https://www.nhk.or.jp/toppage/rss/index.html"], "feeds": ["https://www.nhk.or.jp/rss/news/cat4.xml"]},
+    {"name": "Yahoo!ニュース", "home": "https://news.yahoo.co.jp/", "terms": ["https://news.yahoo.co.jp/rss"], "feeds": ["https://news.yahoo.co.jp/rss/topics/domestic.xml"]},
+    {"name": "朝日新聞", "home": "https://www.asahi.com/", "terms": ["https://www.asahi.com/information/rss/"], "feeds": ["https://www.asahi.com/rss/asahi/newsheadlines.rdf"]},
+    {"name": "時事通信", "home": "https://www.jiji.com/", "terms": [], "feeds": []},
+    {"name": "共同通信", "home": "https://www.kyodo.co.jp/", "terms": [], "feeds": []},
+    {"name": "47NEWS", "home": "https://www.47news.jp/", "terms": [], "feeds": []},
+    {"name": "産経新聞", "home": "https://www.sankei.com/", "terms": [], "feeds": []},
+    {"name": "東京新聞", "home": "https://www.tokyo-np.co.jp/", "terms": [], "feeds": []},
+    {"name": "毎日新聞", "home": "https://mainichi.jp/", "terms": [], "feeds": []},
+    {"name": "日本経済新聞", "home": "https://www.nikkei.com/", "terms": [], "feeds": []},
+    {"name": "TBS NEWS DIG", "home": "https://newsdig.tbs.co.jp/", "terms": [], "feeds": []},
+    {"name": "日テレNEWS", "home": "https://news.ntv.co.jp/", "terms": [], "feeds": []},
+    {"name": "テレ朝NEWS", "home": "https://news.tv-asahi.co.jp/", "terms": [], "feeds": []},
+    {"name": "FNNプライムオンライン", "home": "https://www.fnn.jp/", "terms": [], "feeds": []}
+  ],
+  "rss": []
+}

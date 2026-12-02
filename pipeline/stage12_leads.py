@@ -1,0 +1,501 @@
+#!/usr/bin/env python3
+"""
+stage12_leads.py — 議員の名前が「どこに出たか」を毎日ためておく（話題の理由を探す手がかり）
+
+閲覧数の山が出てから探すのでは見つけにくいので、先に網を張っておく。
+集めたものはサイトには載せない。Claude の定期タスク（pipeline/wadai.py targets 経由）が
+山のあった議員について手がかりを開き、確かめたうえで自分の言葉で要約する。
+
+集める先
+  kaiken  : 各省の大臣会見の記録（go.jp。政府標準利用規約・公共データ利用規約で商用も可、出典を記載）
+            一覧ページから直近の会見を開き、本文に出てくる議員名を拾う。会見した大臣も記録する
+  youtube : テレビ局などの報道チャンネルの新着動画（YouTube Data API v3。環境変数 YOUTUBE_API_KEY）
+            規約上、取得したデータは30日を超えて保存できない／独自の指標を作って表示できない。
+            → 名前が出た動画だけを手がかりとして残し、30日で消す。件数などをサイトに出さない
+  rss     : 報道機関のRSS（配信条件を確認できたものだけ。pipeline/leads_sources.json の rss）
+
+保存先: リポジトリの leads ブランチ（履歴を持たない1コミットを毎回作り直す）。30日より古いものは消す。
+  {"meta": {"updatedAt", "note"},
+   "items": [{"type": "kaiken"|"youtube"|"rss", "id": 議員ID, "date": "YYYY-MM-DD", "source": 媒体・省庁名,
+              "title": 題, "text": 名前の前後の抜粋, "url": URL, "found": 取得日時}],
+   "kaiken": [{"ministry", "date", "title", "url", "ministers": [議員ID]}]}
+
+使い方
+  python pipeline/stage12_leads.py --in old.json --out new.json        # 収集
+  python pipeline/stage12_leads.py --probe                             # 取得先の確認（一覧ページ・チャンネル・RSSの条件）
+"""
+import argparse
+import datetime
+import glob
+import json
+import os
+import pathlib
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.robotparser
+
+import requests
+from bs4 import BeautifulSoup
+
+sys.stdout.reconfigure(line_buffering=True)
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+MASTER = ROOT / "src" / "data" / "members_master.json"
+WEBTV = ROOT / "src" / "data" / "webtv"
+SOURCES = ROOT / "pipeline" / "leads_sources.json"
+JST = datetime.timezone(datetime.timedelta(hours=9))
+UA = "giin-watch/1.0 (+https://pl.giin-watch.com; Diet member data)"
+KEEP_DAYS = 30          # YouTube の規約（保存は30日まで）に合わせて全体を30日にする
+KAIKEN_DAYS = 10        # 会見一覧から開く範囲
+KAIKEN_MAX = 6          # 1省あたりに開く会見の数
+YT = "https://www.googleapis.com/youtube/v3"
+
+s = requests.Session()
+s.headers.update({"User-Agent": UA})
+_robots = {}
+
+
+def now_jst():
+    return datetime.datetime.now(JST)
+
+
+def nfkc(t):
+    return unicodedata.normalize("NFKC", t or "")
+
+
+def allowed_by_robots(url):
+    u = urllib.parse.urlparse(url)
+    base = f"{u.scheme}://{u.netloc}"
+    if base not in _robots:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            r = s.get(base + "/robots.txt", timeout=20)
+            rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+        except Exception:  # noqa: BLE001
+            rp.parse([])
+        _robots[base] = rp
+    return _robots[base].can_fetch(UA, url)
+
+
+def get(url, **kw):
+    for i in range(3):
+        try:
+            r = s.get(url, timeout=30, **kw)
+            time.sleep(1)
+            if r.status_code < 500:
+                return r
+        except Exception as e:  # noqa: BLE001
+            print(f"    取得失敗 {url}: {e}")
+        time.sleep(3 * (i + 1))
+    return None
+
+
+def soup_of(r):
+    return BeautifulSoup(r.content, "html.parser")
+
+
+# ---------------- 議員名の照合 ----------------
+
+ABBR = {
+    "内閣総理大臣": ["首相"], "内閣官房長官": ["官房長官"], "総務大臣": ["総務相"], "法務大臣": ["法相"],
+    "外務大臣": ["外相"], "財務大臣": ["財務相"], "文部科学大臣": ["文科相"], "厚生労働大臣": ["厚労相"],
+    "農林水産大臣": ["農相", "農水相"], "経済産業大臣": ["経産相"], "国土交通大臣": ["国交相"], "環境大臣": ["環境相"],
+    "防衛大臣": ["防衛相"], "デジタル大臣": ["デジタル相"], "復興大臣": ["復興相"],
+    "国家公安委員会委員長": ["国家公安委員長"],
+}
+
+
+def latest_posts():
+    """衆議院インターネット審議中継の答弁者の肩書き（自前のデータ）から、議員ごとの最新の役職を出す"""
+    posts = {}
+    for f in sorted(glob.glob(str(WEBTV / "20*.json"))):
+        for m in json.loads(pathlib.Path(f).read_text(encoding="utf-8")).get("meetings", []):
+            for a in m.get("answerers") or []:
+                d = m.get("date") or ""
+                if a.get("id") and a.get("label") and d >= posts.get(a["id"], ("",))[0]:
+                    posts[a["id"]] = (d, nfkc(a["label"]))
+    out, single = {}, {}
+    for k, (d, label) in posts.items():
+        # 「国土交通大臣 水循環政策担当 …」「財務大臣、内閣府特命担当大臣(金融)…」→ 最初の大臣・長官の肩書き
+        for tok in re.split(r"[\s、,兼]+", label):
+            if re.search(r"(大臣|長官|委員長|政務官)$", tok) and "特命担当" not in tok and tok != "国務大臣":
+                out[k] = tok
+                # 大臣・長官は1人だけ。最も新しく答弁した人を残す（交代した前任者を外す）
+                if not re.search(r"副|政務官", tok) and d >= single.get(tok, ("",))[0]:
+                    single[tok] = (d, k)
+                break
+    return {k: tok for k, tok in out.items() if re.search(r"副|政務官", tok) or single.get(tok, ("", k))[1] == k}
+
+
+def name_patterns():
+    """[(議員ID, 表示名, [照合する文字列…])]。フルネーム（空白なし・あり）と、大臣は「姓＋〇〇相」「姓＋〇〇大臣」"""
+    ms = json.loads(MASTER.read_text(encoding="utf-8"))["members"]
+    posts = latest_posts()
+    out = []
+    for m in ms:
+        parts = nfkc(m["name"]).replace("　", " ").split()
+        joined = "".join(parts)
+        pats = []
+        if len(joined) >= 3:
+            pats.append(joined)
+            if len(parts) > 1:
+                pats.append(" ".join(parts))
+        post = posts.get(m["id"], "")
+        if parts and post:
+            sei = parts[0]
+            pats.append(sei + post)
+            for ab in ABBR.get(post, []):
+                pats.append(sei + ab)
+        if pats:
+            out.append((m["id"], " ".join(parts), pats, post))
+    return out
+
+
+def find_names(text, pats, limit=4):
+    """本文に出てくる議員 → [(議員ID, 抜粋)]"""
+    t = nfkc(text)
+    hits = []
+    for mid, name, ps, _ in pats:
+        for p in ps:
+            i = t.find(p)
+            if i >= 0:
+                hits.append((mid, re.sub(r"\s+", " ", t[max(0, i - 60): i + len(p) + 80]).strip()))
+                break
+        if len(hits) >= 40:
+            break
+    return hits
+
+
+# ---------------- 日付 ----------------
+
+def date_in(text, today):
+    t = nfkc(text)
+    m = re.search(r"令和(\d+)年(\d+)月(\d+)日", t)
+    if m:
+        return safe_date(2018 + int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r"(20\d\d)\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})", t)
+    if m:
+        return safe_date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r"R(\d+)\.(\d+)\.(\d+)", t)
+    if m:
+        return safe_date(2018 + int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r"(\d{1,2})月(\d{1,2})日", t)
+    if m:
+        d = safe_date(today.year, int(m.group(1)), int(m.group(2)))
+        if d and d > today:
+            d = safe_date(today.year - 1, int(m.group(1)), int(m.group(2)))
+        return d
+    return None
+
+
+def safe_date(y, mo, d):
+    try:
+        return datetime.date(y, mo, d)
+    except ValueError:
+        return None
+
+
+# ---------------- 大臣会見 ----------------
+
+def kaiken_links(src, today, verbose=False):
+    """一覧ページから、直近の会見記録へのリンク [(日付, 題, URL)]"""
+    r = get(src["index"])
+    if not r or r.status_code != 200:
+        print(f"  {src['ministry']}: 一覧を取得できない（{r.status_code if r else '接続失敗'}） {src['index']}")
+        return []
+    sp = soup_of(r)
+    host = urllib.parse.urlparse(r.url).netloc
+    seen, out = set(), []
+    for a in sp.find_all("a", href=True):
+        url = urllib.parse.urljoin(r.url, a["href"]).split("#")[0]
+        if urllib.parse.urlparse(url).netloc != host or url in seen or url == r.url:
+            continue
+        if not re.search(r"\.html?$|/$|\.php|/[^./]+$", urllib.parse.urlparse(url).path):
+            continue
+        label = nfkc(a.get_text(" ", strip=True))
+        ctx = label
+        par = a.find_parent(["li", "tr", "dd", "p", "dl"])
+        if par:
+            ctx = nfkc(par.get_text(" ", strip=True))[:200]
+        if not re.search(src.get("match", "会見|記者"), ctx + " " + url):
+            continue
+        d = date_in(label, today) or date_in(ctx, today)
+        if not d or (today - d).days > KAIKEN_DAYS or d > today:
+            continue
+        seen.add(url)
+        out.append((d, label[:80] or ctx[:80], url))
+    out.sort(reverse=True)
+    if verbose:
+        print(f"  {src['ministry']}: {len(out)}件 {src['index']}")
+        for d, t, u in out[:4]:
+            print(f"     {d} {t[:40]} {u}")
+    return out[:KAIKEN_MAX]
+
+
+def collect_kaiken(sources, pats, today, known_urls, verbose=False):
+    items, entries = [], []
+    posts_by_id = {mid: post for mid, _, _, post in pats}
+    for src in sources:
+        if not allowed_by_robots(src["index"]):
+            print(f"  {src['ministry']}: robots.txt で不可。スキップ")
+            continue
+        for d, title, url in kaiken_links(src, today, verbose):
+            ministers = [mid for mid, post in posts_by_id.items() if post and post in src.get("posts", [])]
+            entries.append({"ministry": src["ministry"], "date": d.isoformat(), "title": title, "url": url, "ministers": ministers})
+            if url in known_urls:
+                continue
+            r = get(url)
+            if not r or r.status_code != 200:
+                continue
+            sp = soup_of(r)
+            for t in sp(["script", "style", "nav", "header", "footer"]):
+                t.decompose()
+            text = sp.get_text(" ", strip=True)
+            for mid, snip in find_names(text, pats):
+                if mid in ministers:
+                    continue          # 会見した本人は ministers に入れてある
+                items.append({"type": "kaiken", "id": mid, "date": d.isoformat(), "source": src["ministry"] + "の大臣会見",
+                              "title": title, "text": snip[:200], "url": url})
+    return items, entries
+
+
+# ---------------- YouTube ----------------
+
+def yt(path, key, **params):
+    params["key"] = key
+    r = s.get(f"{YT}/{path}", params=params, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"YouTube API {path} {r.status_code}: {r.text[:200]}")
+    return r.json()
+
+
+def collect_youtube(channels, pats, key, since, verbose=False):
+    items, used = [], 0
+    for ch in channels:
+        try:
+            if ch.get("uploads"):
+                uploads, title = ch["uploads"], ch.get("name", "")
+            else:
+                j = yt("channels", key, part="contentDetails,snippet", forHandle=ch["handle"])
+                used += 1
+                if not j.get("items"):
+                    print(f"  {ch.get('handle')}: チャンネルが見つからない")
+                    continue
+                it = j["items"][0]
+                uploads = it["contentDetails"]["relatedPlaylists"]["uploads"]
+                title = ch.get("name") or it["snippet"]["title"]
+                if verbose:
+                    print(f"  {ch['handle']} → {it['id']} {it['snippet']['title']}")
+            token, n = None, 0
+            for _ in range(ch.get("pages", 3)):
+                p = {"part": "snippet", "playlistId": uploads, "maxResults": 50}
+                if token:
+                    p["pageToken"] = token
+                j = yt("playlistItems", key, **p)
+                used += 1
+                old = False
+                for v in j.get("items", []):
+                    sn = v["snippet"]
+                    pub = datetime.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")).astimezone(JST)
+                    if pub < since:
+                        old = True
+                        continue
+                    n += 1
+                    text = (sn.get("title") or "") + "\n" + (sn.get("description") or "")[:600]
+                    for mid, snip in find_names(text, pats):
+                        vid = sn["resourceId"]["videoId"]
+                        items.append({"type": "youtube", "id": mid, "date": pub.date().isoformat(), "source": title,
+                                      "title": sn.get("title", "")[:120], "text": snip[:200],
+                                      "url": f"https://www.youtube.com/watch?v={vid}"})
+                token = j.get("nextPageToken")
+                if old or not token:
+                    break
+            if verbose:
+                print(f"    {title}: 新着 {n}本")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {ch.get('handle') or ch.get('name')}: 失敗 {e}")
+    return items, used
+
+
+# ---------------- RSS（配信条件を確認できたものだけ） ----------------
+
+def collect_rss(feeds, pats, since):
+    items = []
+    for f in feeds:
+        if not allowed_by_robots(f["url"]):
+            print(f"  {f['name']}: robots.txt で不可。スキップ")
+            continue
+        r = get(f["url"])
+        if not r or r.status_code != 200:
+            print(f"  {f['name']}: 取得できない")
+            continue
+        sp = BeautifulSoup(r.content, "xml")
+        for it in sp.find_all(["item", "entry"]):
+            title = nfkc(it.title.get_text(strip=True) if it.title else "")
+            link = it.link.get("href") if it.link and it.link.get("href") else (it.link.get_text(strip=True) if it.link else "")
+            dt = None
+            for tag in ("pubDate", "dc:date", "date", "updated", "published"):
+                el = it.find(tag)
+                if el and el.get_text(strip=True):
+                    dt = parse_dt(el.get_text(strip=True))
+                    if dt:
+                        break
+            if dt and dt < since:
+                continue
+            for mid, snip in find_names(title, pats):
+                items.append({"type": "rss", "id": mid, "date": (dt or now_jst()).date().isoformat(), "source": f["name"],
+                              "title": title[:120], "text": "", "url": link})
+    return items
+
+
+def parse_dt(t):
+    from email.utils import parsedate_to_datetime
+    try:
+        return parsedate_to_datetime(t).astimezone(JST)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        return datetime.datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(JST)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# ---------------- 確認用 ----------------
+
+TERMS_RE = re.compile(r"個人|営利|商用|商業|禁止|許可|許諾|申請|再配布|転載|利用規約|ご利用|利用条件|著作")
+
+
+def probe(src, key):
+    today = now_jst().date()
+    print("== 大臣会見の一覧ページ ==")
+    for k in src["kaiken"]:
+        if not allowed_by_robots(k["index"]):
+            print(f"  {k['ministry']}: robots.txt で不可")
+            continue
+        kaiken_links(k, today, verbose=True)
+    print("\n== YouTube ==")
+    if key:
+        for ch in src["youtube"] + src.get("youtube_probe", []):
+            try:
+                j = yt("channels", key, part="snippet,statistics", forHandle=ch["handle"])
+                if j.get("items"):
+                    it = j["items"][0]
+                    print(f"  OK {ch['handle']:24} {it['id']} {it['snippet']['title']} 登録者{it['statistics'].get('subscriberCount')}")
+                else:
+                    print(f"  NG {ch['handle']}")
+            except Exception as e:  # noqa: BLE001
+                print(f"  ERR {ch['handle']} {e}")
+        for q in src.get("youtube_search", []):
+            try:
+                j = yt("search", key, part="snippet", type="channel", q=q, maxResults=3, regionCode="JP")
+                for it in j.get("items", []):
+                    sn = it["snippet"]
+                    print(f"  検索「{q}」→ {sn['channelId']} {sn['channelTitle']} {sn.get('customUrl', '')}")
+            except Exception as e:  # noqa: BLE001
+                print(f"  ERR search {q} {e}")
+    else:
+        print("  YOUTUBE_API_KEY が無いので省略")
+    print("\n== 報道機関のRSSと配信条件 ==")
+    for o in src.get("rss_probe", []):
+        print(f"\n--- {o['name']} ---")
+        pages = list(o.get("terms", []))
+        hr = get(o["home"]) if o.get("home") else None
+        if hr is not None:
+            print(f"  トップ {hr.status_code} {hr.url}  robots:{'可' if allowed_by_robots(hr.url) else '不可'}")
+            if hr.status_code == 200:
+                sp = soup_of(hr)
+                for l in sp.find_all("link", rel=True, href=True):
+                    if "alternate" in l.get("rel") and re.search(r"rss|atom|xml", l.get("type", "")):
+                        print(f"  feed: {urllib.parse.urljoin(hr.url, l['href'])}")
+                for a in sp.find_all("a", href=True):
+                    tx = a.get_text(" ", strip=True)
+                    if re.fullmatch(r"(?i)rss.*|.*RSS.*", tx) and len(tx) < 30:
+                        u = urllib.parse.urljoin(hr.url, a["href"])
+                        print(f"  RSSリンク: {tx} {u}")
+                        if u not in pages:
+                            pages.append(u)
+        for u in o.get("feeds", []):
+            r = get(u)
+            n = len(re.findall(r"<item[ >]|<entry[ >]", r.text)) if r is not None and r.status_code == 200 else 0
+            print(f"  feed {r.status_code if r is not None else '-'} 件数{n} robots:{'可' if allowed_by_robots(u) else '不可'} {u}")
+        for u in pages[:4]:
+            r = get(u)
+            if r is None or r.status_code != 200:
+                print(f"  条件ページ {r.status_code if r is not None else '-'} {u}")
+                continue
+            sp = soup_of(r)
+            for t in sp(["script", "style"]):
+                t.decompose()
+            lines = [ln.strip() for ln in nfkc(sp.get_text("\n")).splitlines() if ln.strip()]
+            hits = [ln for ln in lines if TERMS_RE.search(ln) and 6 < len(ln) < 300]
+            print(f"  条件ページ {u}（該当{len(hits)}行）")
+            for ln in hits[:14]:
+                print(f"     | {ln}")
+
+
+# ---------------- 本体 ----------------
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in", dest="inp")
+    ap.add_argument("--out")
+    ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--hours", type=int, default=36, help="YouTube・RSSで見る新着の範囲（時間）")
+    a = ap.parse_args()
+    src = json.loads(SOURCES.read_text(encoding="utf-8"))
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if a.probe:
+        probe(src, key)
+        return
+
+    now = now_jst()
+    today = now.date()
+    old = {"items": [], "kaiken": []}
+    if a.inp and pathlib.Path(a.inp).exists() and pathlib.Path(a.inp).stat().st_size:
+        old = json.loads(pathlib.Path(a.inp).read_text(encoding="utf-8"))
+    pats = name_patterns()
+    print(f"照合する議員: {len(pats)}名（大臣など役職つき {sum(1 for p in pats if p[3])}名）")
+    since = now - datetime.timedelta(hours=a.hours)
+    found = now.isoformat(timespec="seconds")
+
+    known = {e["url"] for e in old.get("kaiken", [])}
+    print("大臣会見:")
+    k_items, k_entries = collect_kaiken(src["kaiken"], pats, today, known)
+    print(f"  会見 {len(k_entries)}件（新規に開いた分から名前 {len(k_items)}件）")
+    y_items, used = [], 0
+    if key:
+        print("YouTube:")
+        y_items, used = collect_youtube(src["youtube"], pats, key, since)
+        print(f"  名前の出た動画 {len(y_items)}件（API {used}単位）")
+    else:
+        print("YouTube: YOUTUBE_API_KEY が無いのでスキップ")
+    r_items = collect_rss(src.get("rss", []), pats, since) if src.get("rss") else []
+    if src.get("rss"):
+        print(f"RSS: 名前の出た見出し {len(r_items)}件")
+
+    # まとめる（同じ種類・議員・URLは1件）。30日より古いものは消す
+    limit = (now - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+    seen, items = set(), []
+    for x in [dict(i, found=found) for i in k_items + y_items + r_items] + old.get("items", []):
+        k = (x["type"], x["id"], x["url"])
+        if k in seen or x.get("found", found) < limit:
+            continue
+        seen.add(k)
+        items.append(x)
+    items.sort(key=lambda x: (x["date"], x["found"]), reverse=True)
+    ent = {e["url"]: e for e in old.get("kaiken", [])}
+    for e in k_entries:
+        ent[e["url"]] = e
+    cutoff = (today - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+    kaiken = sorted((e for e in ent.values() if e["date"] >= cutoff), key=lambda e: e["date"], reverse=True)
+    out = {"meta": {"updatedAt": found, "youtubeUnits": used,
+                    "note": "話題の理由を探す手がかり。サイトには載せない。YouTube の規約に合わせて30日で消す"},
+           "items": items, "kaiken": kaiken}
+    pathlib.Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"書き出し: {a.out}（手がかり {len(items)}件・会見 {len(kaiken)}件）")
+
+
+if __name__ == "__main__":
+    main()
