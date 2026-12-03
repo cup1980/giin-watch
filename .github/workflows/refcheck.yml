@@ -1,0 +1,42 @@
+name: refcheck
+
+# リファレンスチェック：衆参の公式ページ（名簿・参院の投票結果・質問主意書）を取り直し、
+# 保存したページを成果物（artifact）として残す。リポジトリには何もコミットしない。
+# 突き合わせは pipeline/refcheck.py で行う。手動実行のみ。
+on:
+  workflow_dispatch:
+    inputs:
+      sleep:
+        description: "取得の間隔（秒）"
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch official pages
+        env:
+          SLEEP: ${{ inputs.sleep }}
+        run: python pipeline/refcheck_fetch.py
+
+      - name: Check against site data
+        run: python pipeline/refcheck.py || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refcheck
+          path: refcheck/
+          retention-days: 14
