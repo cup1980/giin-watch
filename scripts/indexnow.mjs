@@ -74,13 +74,21 @@ if (!urls.length || opt("--dry")) process.exit(0);
 let failed = false;
 for (let i = 0; i < urls.length; i += CHUNK) {
   const urlList = urls.slice(i, i + CHUNK);
-  const r = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({ host: HOST, key: KEY, keyLocation: KEY_LOCATION, urlList }),
-    signal: AbortSignal.timeout(60000),
-  });
-  const body = (await r.text()).slice(0, 300);
+  let r, body;
+  // 鍵の確認待ち（初回に403 SiteVerificationNotCompleted が返る）と送りすぎ（429）は、待って送り直す
+  for (let t = 1; t <= 5; t++) {
+    r = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ host: HOST, key: KEY, keyLocation: KEY_LOCATION, urlList }),
+      signal: AbortSignal.timeout(60000),
+    });
+    body = (await r.text()).slice(0, 300);
+    const wait = r.status === 429 || (r.status === 403 && body.includes("SiteVerificationNotCompleted"));
+    if (!wait || t === 5) break;
+    console.log(`HTTP ${r.status}（${t}回目）。${t * 60}秒待って送り直します`);
+    await sleep(t * 60000);
+  }
   // 200＝受付／202＝受付（鍵の確認待ち）。400 形式の誤り／403 鍵が無効／422 ホストと合わない／429 送りすぎ
   const ok = r.status === 200 || r.status === 202;
   console.log(`${i + 1}〜${i + urlList.length}件目：HTTP ${r.status}${body ? ` ${body}` : ""}`);
