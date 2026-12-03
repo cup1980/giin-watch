@@ -1,7 +1,7 @@
 {
   "meta": {
     "rosterAsOf": "2026-12-02",
-    "builtAt": "2026-12-03T13:34:09+00:00",
+    "builtAt": "2026-12-03T14:45:07+00:00",
     "memberCount": 710,
     "defaultPeriod": "2026-01-01_2026-12-02",
     "sources": [
@@ -45559,6 +45559,7 @@
               "role": ""
             }
           ],
+          "post": "副議長",
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998050.htm",
           "yomi": "ふくやまてつろう",
           "questionCount": 0,
@@ -46623,6 +46624,7 @@
               "role": ""
             }
           ],
+          "post": "議長",
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7003005.htm",
           "yomi": "せきぐちまさかず",
           "questionCount": 0,
@@ -102911,6 +102913,7 @@
           "electionCount": 11,
           "firstElected": null,
           "committees": [],
+          "post": "副議長",
           "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/027.html",
           "yomi": "いしいけいいち",
           "questionCount": 0,
@@ -153799,6 +153802,7 @@
           "electionCount": 13,
           "firstElected": null,
           "committees": [],
+          "post": "議長",
           "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/418.html",
           "yomi": "もりえいすけ",
           "questionCount": 0,
@@ -219891,6 +219895,7 @@
               "role": ""
             }
           ],
+          "post": "副議長",
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998050.htm",
           "yomi": "ふくやまてつろう",
           "questionCount": 176,
@@ -221206,6 +221211,7 @@
               "role": ""
             }
           ],
+          "post": "議長",
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7003005.htm",
           "yomi": "せきぐちまさかず",
           "questionCount": 0,
@@ -269208,6 +269214,7 @@
           "electionCount": 11,
           "firstElected": null,
           "committees": [],
+          "post": "副議長",
           "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/027.html",
           "yomi": "いしいけいいち",
           "questionCount": 0,
@@ -315234,6 +315241,7 @@
           "electionCount": 13,
           "firstElected": null,
           "committees": [],
+          "post": "議長",
           "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/418.html",
           "yomi": "もりえいすけ",
           "questionCount": 0,
