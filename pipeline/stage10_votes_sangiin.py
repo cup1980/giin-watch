@@ -177,12 +177,19 @@ def parse_vote(html):
 def main():
     if not MASTER.exists():
         sys.exit(f"議員マスタがありません: {MASTER}")
-    master = [m for m in json.loads(MASTER.read_text(encoding="utf-8"))["members"] if m["house"] == "参"]
+    allm = json.loads(MASTER.read_text(encoding="utf-8"))["members"]
+    master = [m for m in allm if m["house"] == "参"]
     by_key, by_loose = defaultdict(list), defaultdict(list)
     for m in master:
         for nm in {m["name"], m.get("realName") or ""} - {""}:
             by_key[name_key(nm)].append(m)
             by_loose[loose_key(nm)].append(m)
+    # 参議院から衆議院に移った議員（衆の名簿の当選回数に「参○」とある議員）。
+    # 参の現職に同じ名前がいないときだけ、参議院議員だった間の賛否をこの議員に紐づける
+    moved = defaultdict(list)
+    for m in allm:
+        if m["house"] == "衆" and "参" in (m.get("electionNote") or ""):
+            moved[loose_key(m["name"])].append(m)
 
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() and not REFRESH else {}
     cache = {v["id"]: v for v in old.get("raw", [])}
@@ -239,7 +246,7 @@ def main():
         groups = defaultdict(lambda: {"y": 0, "n": 0, "x": 0})
         for g, mark, nm in ((g, mk, nm) for g, by in v["rows"].items() for mk, nms in by.items() for nm in nms):
             groups[g][mark] += 1
-            cands = by_key.get(name_key(nm)) or by_loose.get(loose_key(nm)) or []
+            cands = by_key.get(name_key(nm)) or by_loose.get(loose_key(nm)) or moved.get(loose_key(nm)) or []
             if len(cands) == 1:
                 members[cands[0]["id"]][v["id"]] = [mark, g]
             else:
@@ -254,6 +261,7 @@ def main():
         "sessions": per_session,
         "total": len(votes),
         "membersMatched": len(members),
+        "movedToShu": sorted({m["id"] for ms in moved.values() for m in ms if m["id"] in members}),
         "unmatched": [{"name": k, "count": c} for k, c in unmatched.most_common()],
         "sources": ["参議院 本会議投票結果"],
     }

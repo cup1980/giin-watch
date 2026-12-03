@@ -2353,7 +2353,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const live = useLive(m);
   const hasLive = !!(live && live.length);
   const shuisho = useShuisho(m, !!period.hasShuisho && m.shitsumonCount > 0);
-  const showVotes = m.house === "参" && !!period.hasVotes;
+  // 衆議院議員は、参議院議員だった間の賛否がこの期間にあるときだけ出す
+  const showVotes = !!period.hasVotes && (m.house === "参" || m.voteCount > 0);
   const votes = useVotes(m, showVotes);
   const inLatest = data.periods[0].members.some((x) => x.id === m.id);
   const speakerKeys = [m.name, m.realName].filter(Boolean).map(nameKeyOf).join(" ");
@@ -2432,6 +2433,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
               <span>当選{m.electionCount}回{m.firstElected ? `（初当選${m.firstElected}年）` : ""}</span>
               {hasCareer && ageOf(pr.birthDate) != null && <><span className="sep">｜</span><span>{ageOf(pr.birthDate)}歳</span></>}
               {m.govSide && <span className="govtag">答弁側</span>}
+              {m.post && <span className="govtag">{houseFull}{m.post}</span>}
             </div>
             {m.groupHistory && (
               <p className="parea"><span className="pareal">この期間の会派</span>
@@ -3018,6 +3020,7 @@ function VotesSection({ m, period, rows }) {
   return (
     <section className="sec" id="sec-votes">
       <h2>本会議での賛否（参議院）</h2>
+      {m.house === "衆" && <p className="note readblock top0">参議院議員だったときの記録です。</p>}
       {rows === null ? <p className="note">読み込み中…</p> : !list.length ? (
         <p className="lead readblock">{vScope}の本会議の記名投票に、この議員の記録はありません。</p>
       ) : (

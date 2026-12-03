@@ -216,6 +216,8 @@ def build_period(master, period, with_party=True, gmap=None, is_newest=True):
             "electionCount": m["electionCount"],
             "firstElected": m.get("firstElected"),
             "committees": m.get("committees", []),
+            # 議長・副議長（院の名簿・役員等一覧による）
+            **({"post": m["post"]} if m.get("post") else {}),
             "profileUrl": m.get("profileUrl", ""),
             # 院が公開している本名（通称と異なる場合のみ。現状は参議院の名簿だけが持つ）
             **({"realName": disp_name(m["realName"])} if m.get("realName") else {}),

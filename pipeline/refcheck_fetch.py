@@ -73,6 +73,7 @@ def main():
     for u in ["https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm",
               "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/kaiha_m.htm"]:
         save("shu_kaiha", u)
+    save("shu_officer", "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/officer.htm")
 
     r = save("san_list_current", "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/current/giin.htm")
     list_url, html = None, ""

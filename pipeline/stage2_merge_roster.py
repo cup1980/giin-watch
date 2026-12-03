@@ -82,6 +82,7 @@ def norm_shu(m):
         "electionNote": m.get("electionNote", ""),
         "electionYears": [], "firstElected": None, "termEnd": "",
         "committees": [],   # 衆院名簿には委員会情報が無い
+        "post": m.get("post", ""),
         "profileUrl": m.get("profileUrl", ""),
     }
 
@@ -99,6 +100,7 @@ def norm_san(m):
         "firstElected": m.get("firstElected"),
         "termEnd": m.get("termEnd", ""),
         "committees": [split_committee(c) for c in m.get("committees", [])],
+        "post": m.get("post", ""),
         "profileUrl": m.get("profileUrl", ""),
     }
 

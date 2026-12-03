@@ -296,7 +296,8 @@ if (existsSync("src/data/votes_sangiin.json")) {
     p.hasVotes = n > 0;
     p.voteTotal = n;
     for (const m of p.members) {
-      if (m.house !== "参") continue;
+      // 衆議院議員でも、参議院議員だった間の賛否があれば数える（参から衆に移った議員）
+      if (m.house !== "参" && !perMember.has(m.id)) continue;
       const rows = (perMember.get(m.id) || []).filter((r) => inP(p, r.d));
       m.voteCount = rows.filter((r) => r.v !== "x").length;
       m.voteDiff = rows.filter((r) => r.diff).length;

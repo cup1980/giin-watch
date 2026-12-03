@@ -47,6 +47,8 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/{}giin.htm"
+# 役員等一覧（議長・副議長・委員長など）。議長・副議長だけを使う
+OFFICER = "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/officer.htm"
 PROFILE_RE = re.compile(r"/profile/(\d+)\.html")
 SLEEP = 3.0
 TIMEOUT = 30
@@ -131,6 +133,26 @@ def parse_page(html, base_url):
     return out
 
 
+def parse_officer(html):
+    """役員等一覧 → {profile番号: "議長" | "副議長"}。
+    見出し「議長」「副議長」の後に出る最初の議員リンクを、その役職の議員とする。常任委員長の欄に入ったら打ち切る。"""
+    from bs4 import NavigableString
+    soup = BeautifulSoup(html, "html.parser")
+    found, cur = {}, None
+    for el in soup.body.descendants if soup.body else soup.descendants:
+        if isinstance(el, NavigableString):
+            t = norm(str(el))
+            if t in ("議長", "副議長"):
+                cur = t
+            elif "委員長" in t and found:
+                break
+        elif getattr(el, "name", None) == "a" and cur and cur not in found.values():
+            mm = PROFILE_RE.search(el.get("href", ""))
+            if mm:
+                found[mm.group(1)] = cur
+    return found
+
+
 def main():
     members, seen = [], set()
     for i in range(1, 11):
@@ -146,6 +168,20 @@ def main():
         except Exception as e:
             print(f"NG  {url}: {e}", file=sys.stderr)
         time.sleep(SLEEP)
+
+    # 議長・副議長（取れなくても名簿は書き出す）
+    try:
+        posts = parse_officer(fetch(OFFICER))
+        if sorted(posts.values()) != ["副議長", "議長"]:
+            print(f"注意: 役員等一覧から議長・副議長を読めませんでした {posts}", file=sys.stderr)
+            posts = {}
+        for m in members:
+            pid = m["id"].split("-", 1)[1]
+            if pid in posts:
+                m["post"] = posts[pid]
+                print(f"{posts[pid]}: {m['name']}")
+    except Exception as e:
+        print(f"NG  {OFFICER}: {e}", file=sys.stderr)
 
     members.sort(key=lambda m: m["id"])
     OUT.write_text(json.dumps({

@@ -141,6 +141,25 @@ def check_roster_shu():
                 put(sec, f"{f}（画面用データと名簿が不一致）", {"id": i, "name": o["name"], "名簿": sv, "画面": w.get(f)})
             if (nk(str(ov)) if isinstance(ov, str) else ov) != (nk(str(sv)) if isinstance(sv, str) else sv):
                 put(sec, f, {"id": i, "name": o["name"], "公式": ov, "サイト": sv})
+    # 議長・副議長：役員等一覧で「議長」「副議長」の文字のあとに最初に出る議員リンク
+    for x, s in pages("shu_officer"):
+        html = str(s)
+        cut = html.find("委員長")
+        posts = {}
+        for post in ("副議長", "議長"):
+            for mt in re.finditer(post, html[:cut if cut > 0 else None]):
+                if post == "議長" and html[max(0, mt.start() - 1):mt.start()] == "副":
+                    continue
+                ml = re.search(r"profile/(\d+)\.html", html[mt.end():])
+                if ml:
+                    posts[f"shu-{ml.group(1)}"] = post
+                    break
+        report[sec]["_議長・副議長（公式）"] = {k: f"{v} {off.get(k, {}).get('name', '')}" for k, v in posts.items()}
+        for i in sorted(set(ours)):
+            if posts.get(i, "") != (ours[i].get("post") or ""):
+                put(sec, "議長・副議長", {"id": i, "name": ours[i]["name"], "公式": posts.get(i, ""), "サイト": ours[i].get("post")})
+            if site_m.get(i, {}).get("post", "") != (ours[i].get("post") or ""):
+                put(sec, "議長・副議長（画面用データと名簿が不一致）", {"id": i, "name": ours[i]["name"]})
     # 会派別の人数
     for x, s in pages("shu_kaiha"):
         t = unicodedata.normalize("NFKC", s.get_text(" "))
@@ -235,10 +254,15 @@ def check_roster_san():
             put(sec, "当選年", {"id": i, "name": o["name"], "公式": p.get("electionYears"), "サイト": m.get("electionYears")})
         if p.get("electionYears") and m.get("firstElected") != min(p["electionYears"]):
             put(sec, "初当選年", {"id": i, "name": o["name"], "公式": min(p["electionYears"]), "サイト": m.get("firstElected")})
-        oc = [nk(c) for c in p["committees"]]
+        opost = next((c for c in p["committees"] if c in ("議長", "副議長")), "")
+        if opost != (m.get("post") or ""):
+            put(sec, "議長・副議長", {"id": i, "name": o["name"], "公式": opost, "サイト": m.get("post")})
+        if (w and w.get("post", "") != (m.get("post") or "")):
+            put(sec, "議長・副議長（画面用データと名簿が不一致）", {"id": i, "name": o["name"], "名簿": m.get("post"), "画面": w.get("post")})
+        oc = [nk(c) for c in p["committees"] if c not in ("議長", "副議長")]
         sc = [nk(c["name"] + (f"({c['role']})" if c.get("role") else "")) for c in m.get("committees", [])]
         if sorted(oc) != sorted(sc):
-            put(sec, "所属委員会", {"id": i, "name": o["name"], "公式": p["committees"],
+            put(sec, "所属委員会", {"id": i, "name": o["name"], "公式": [c for c in p["committees"] if c not in ("議長", "副議長")],
                                 "サイト": [c["name"] + (f"（{c['role']}）" if c.get("role") else "") for c in m.get("committees", [])]})
     # 会派別の人数（正式名で数える）
     for x, s in pages("san_kaiha"):
@@ -288,6 +312,9 @@ def check_votes():
     for m in san:
         for nm in {m["name"], m.get("realName") or ""} - {""}:
             by[lk(nm)].add(m["id"])
+    for m in master:          # 参から衆に移った議員（衆の当選回数に「参○」）。参の現職に同名がいなければ当てる
+        if m["house"] == "衆" and "参" in (m.get("electionNote") or "") and lk(m["name"]) not in by:
+            by[lk(m["name"])].add(m["id"])
 
     mark_count = Counter()
     for x, s in pages("vote"):

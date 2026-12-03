@@ -39,6 +39,7 @@ stage2_sangiin_roster.py
   electionYears : 当選年の西暦リスト（例 [2007, 2016, 2022]）
   firstElected  : 参院での初当選年
   committees    : 所属委員会等のリスト
+  post          : 議長・副議長のときだけ "議長" / "副議長"（役職等一覧から）
   profileUrl    : プロフィールURL
 
 注意:
@@ -236,6 +237,9 @@ def parse_profile(html):
         for line in block.split("\n"):
             line = clean_text(line)
             if not line or re.search(r"現在$", line):
+                continue
+            if line in ("議長", "副議長") and not res.get("post"):
+                res["post"] = line          # 議長・副議長は委員会の欄とは別に持つ
                 continue
             if COMMITTEE_RE.match(line):
                 res["committees"].append(line)
