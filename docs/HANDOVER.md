@@ -315,3 +315,15 @@
   - 2025年の期間は再収集するまで言葉が出ない
 - **都道府県のページ**：`src/prefs.js`（ローマ字の slug・比例ブロック・`membersOfPref`）。`/ken/`・`/ken/{slug}/`（最新の名簿だけ）。小選挙区・参院選挙区（合区を含む）・比例ブロック、会派の内訳、速報での最近の発言。静的ページとサイトマップ。議員ページ・地域の検索結果からリンク
 - フッターの集計期間は、注目議員・読みもの・お知らせ・速報のページでは出さない
+
+### 9-19. v0.33.2 IndexNow（2026-12-03）
+- 内容が変わったページを IndexNow に知らせる（Bing・Yandex・Naver・Seznam・Yep で共有。Google は非参加なので sitemap と Search Console のまま）
+- **鍵**：`public/99204caf1f7d3b0735f472ae4a67a93e.txt`（中身は鍵そのもの）。公開して使うもので秘密ではない。変えるときはファイルを差し替えるだけ（`scripts/indexnow.mjs` は public の32桁のファイルを鍵として読む）
+- **変わったページの判定**：`scripts/page_hashes.mjs`（`prerender.mjs` の最後から呼ぶ）。ページのタイトル・説明文・#root の中身のハッシュを、公開中の `/indexnow-pages.json`（前回のビルド分）と比べる。JSのファイル名など毎回変わる部分は比べない。状態はリポジトリに持たない
+  - 出力 `dist/indexnow-pages.json`：`sha`（Vercel の `VERCEL_GIT_COMMIT_SHA`）・`prev`（none＝初回／ok／error）・`changed`（送るパス。消えたページも含む）・`pages`（パス → [ハッシュ, 最終更新日]）
+  - sitemap の lastmod は「中身が変わった日」になった（以前は全URLがビルド日）
+  - 前回分が取れなかったビルドは送信対象を空にする（全ページを送らない）。最終更新日はその日になる
+- **送信**：`.github/workflows/indexnow.yml`。Vercel がコミットに付ける状態（context＝Vercel）が success になると動き、そのコミットの一覧が公開されるのを待って（最大10分）`api.indexnow.org` に送る。main 以外は対象外。pending の状態でも実行が作られるが、スキップになるだけ
+  - 手動実行の mode：changed（直近のビルドで変わったページ）／all（全ページ）／dry（送らず確認）
+  - 応答：200・202 が受付。403＝鍵が無効、422＝ホストと合わない、429＝送りすぎ
+- 確認は Bing Webmaster Tools の IndexNow の画面（サイトの登録が要る。利用者が行う）

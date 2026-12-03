@@ -21,6 +21,7 @@ import { NEWS } from "../src/news.js";
 import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
+import { pageDates } from "./page_hashes.mjs";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
 // 独自ドメイン取得後は、Vercelの環境変数 SITE_ORIGIN を設定するか、ここを変更する。
@@ -710,12 +711,14 @@ for (const a of archives) {
 }
 
 // ── sitemap / robots ──
+// lastmod はページの中身が変わった日（scripts/page_hashes.mjs が前回の公開分と比べて決める。IndexNow の送信にも使う）
 const today = String(data.meta.builtAt || new Date().toISOString()).slice(0, 10);
+const lastmod = await pageDates([...new Set(urls)], ORIGIN);
 writeFileSync(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+  [...new Set(urls)].map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod[u.slice(ORIGIN.length)] || today}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`
 );
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

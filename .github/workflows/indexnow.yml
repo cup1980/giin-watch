@@ -1,0 +1,52 @@
+name: indexnow
+
+# Vercel の本番デプロイが終わったら、内容が変わったページを IndexNow に知らせる（Bing・Yandex など。Google は対象外）。
+# Vercel がコミットに付ける状態（context＝Vercel）が success になったときに動く。main 以外のコミットは対象外。
+# 送るURLはビルド時に scripts/page_hashes.mjs が前回の公開分と比べて決める（公開中の /indexnow-pages.json）。
+on:
+  status:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "changed＝直近のビルドで変わったページ／all＝全ページ／dry＝送らず確認だけ"
+        required: false
+        default: changed
+        type: choice
+        options: [changed, all, dry]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' && github.event.state == 'success' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            public
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Submit
+        env:
+          MODE: ${{ inputs.mode }}
+          SHA: ${{ github.event.sha }}
+        run: |
+          ARGS=""
+          if [ -n "$SHA" ]; then ARGS="--sha $SHA"; fi
+          if [ "$MODE" = "all" ]; then ARGS="$ARGS --all"; fi
+          if [ "$MODE" = "dry" ]; then ARGS="$ARGS --dry"; fi
+          node scripts/indexnow.mjs $ARGS
