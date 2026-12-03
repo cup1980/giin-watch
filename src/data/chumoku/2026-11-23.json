@@ -5,7 +5,7 @@
   {
    "id": "shu-224",
    "from": "2026-11-16",
-   "until": "2026-11-30",
+   "until": "2026-12-01",
    "peak": "2026-11-24",
    "views": 53988,
    "base": 318,
@@ -49,6 +49,12 @@
      "type": "vote",
      "text": "参議院本会議で「文部科学大臣関芳弘君問責決議案」が否決（賛成120・反対124）",
      "url": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1127-v001.htm"
+    },
+    {
+     "date": "2026-12-01",
+     "type": "kokkai",
+     "text": "衆 文部科学委員会で答弁（スポーツ競技不正対策の推進に関する法案を起草 ほか1件）",
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56553"
     }
    ]
   },
@@ -82,7 +88,19 @@
    "views": 5743,
    "base": 440,
    "ratio": 13.1,
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-27",
+     "type": "report",
+     "text": "代表を務める党支部が2024年衆院選の公示2日前に、国の事業を請け負った企業から10万円の寄付を受けていたと報じられた。11月27日の会見で「通常の寄付だった」と述べ、全額を返金したと説明した。",
+     "src": [
+      {
+       "name": "上毛新聞",
+       "url": "https://www.jomo-news.co.jp/articles/-/1075475"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "san-7025050",
@@ -158,7 +176,19 @@
    "views": 2752,
    "base": 102,
    "ratio": 27,
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-24",
+     "type": "report",
+     "text": "11月24日放送のBSフジ「プライムニュース」に出演し、中国の外交姿勢と高市政権の対中外交の打開策をテーマに専門家と議論した。",
+     "src": [
+      {
+       "name": "BSフジ",
+       "url": "https://www.bsfuji.tv/primenews/archive/2026.html"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "san-7007053",
@@ -213,6 +243,21 @@
    "events": [
     {
      "date": "2026-11-27",
+     "type": "report",
+     "text": "11月27日の参院本会議で、関文科相への問責決議案の討論に立った。自民党会派は全員が反対し、決議案は賛成120・反対124で否決された。",
+     "src": [
+      {
+       "name": "参議院インターネット審議中継",
+       "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9352"
+      },
+      {
+       "name": "参議院",
+       "url": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1127-v001.htm"
+      }
+     ]
+    },
+    {
+     "date": "2026-11-27",
      "type": "kokkai",
      "text": "参 本会議で討論（文部科学大臣（関芳弘）の問責決議案）",
      "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9352"
@@ -254,7 +299,23 @@
    "views": 1998,
    "base": 458,
    "ratio": 4.4,
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-27",
+     "type": "report",
+     "text": "公明党代表として11月27日放送のBSフジ「プライムニュース」に日本維新の会の藤田文武共同代表と出演し、関文科相の問責決議の影響や国会審議の行方を議論した。",
+     "src": [
+      {
+       "name": "BSフジ",
+       "url": "https://www.bsfuji.tv/primenews/archive/2026.html"
+      },
+      {
+       "name": "公明党",
+       "url": "https://www.komei.or.jp/media/"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "san-7001027",
@@ -286,7 +347,23 @@
    "views": 1752,
    "base": 369,
    "ratio": 4.8,
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-29",
+     "type": "report",
+     "text": "代表を務める政治団体が2025年、スナックやクラブラウンジに少なくとも18件・計92万円余りを政治資金から支出していたと報じられた。事務所は政治資金規正法にのっとり処理していると回答した。",
+     "src": [
+      {
+       "name": "共同通信",
+       "url": "https://www.saga-s.co.jp/articles/-/1839961"
+      },
+      {
+       "name": "共同通信",
+       "url": "https://373news.com/news/national/photo/2026112901000413/"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "san-5998050",
@@ -306,7 +383,19 @@
    "views": 1590,
    "base": 170,
    "ratio": 9.4,
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-29",
+     "type": "report",
+     "text": "参政党幹事長として11月29日のNHK「日曜討論」に出演し、各党の税制責任者と消費税減税や暮らしに関わる税制を議論した。",
+     "src": [
+      {
+       "name": "NHK",
+       "url": "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/4V48FU4GKY"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "shu-104",
@@ -316,7 +405,19 @@
    "views": 1583,
    "base": 148,
    "ratio": 10.7,
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-29",
+     "type": "report",
+     "text": "自民党税制調査会長として11月29日のNHK「日曜討論」に出演し、各党の税制責任者と消費税減税の財源や暮らしに関わる税制を議論した。",
+     "src": [
+      {
+       "name": "NHK",
+       "url": "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/4V48FU4GKY"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "shu-026",
@@ -326,7 +427,19 @@
    "views": 1526,
    "base": 117,
    "ratio": 13.1,
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-29",
+     "type": "report",
+     "text": "公明党税制調査会副会長として11月29日のNHK「日曜討論」に出演し、各党の税制責任者と消費税減税や暮らしに関わる税制を議論した。",
+     "src": [
+      {
+       "name": "NHK",
+       "url": "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/4V48FU4GKY"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
