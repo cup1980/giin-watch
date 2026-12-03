@@ -354,7 +354,8 @@
       "districtType": "比例",
       "electionCount": 11,
       "electionNote": "",
-      "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/027.html"
+      "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/027.html",
+      "post": "副議長"
     },
     {
       "id": "shu-028",
@@ -5437,7 +5438,8 @@
       "districtType": "小選挙区",
       "electionCount": 13,
       "electionNote": "",
-      "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/418.html"
+      "profileUrl": "https://www.shugiin.go.jp/internet/itdb_giinprof.nsf/html/profile/418.html",
+      "post": "議長"
     },
     {
       "id": "shu-419",
