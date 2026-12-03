@@ -129,8 +129,10 @@ def check_roster_shu():
         put(sec, "サイトにあって公式にない", {"id": i, "name": ours[i]["name"]})
     for i in sorted(set(off) & set(ours)):
         o, m, w = off[i], ours[i], site_m.get(i, {})
-        if nk(o["name"]) != m["nameKey"] or sp(w.get("name")) != sp(o["name"]):
+        if nk(o["name"]) != m["nameKey"] or nk(w.get("name")) != nk(o["name"]):
             put(sec, "氏名", {"id": i, "公式": o["name"], "サイト": w.get("name") or m["name"]})
+        elif sp(w.get("name")) != sp(o["name"]):
+            put(sec, "_氏名の空白だけ違う（姓名の間に半角スペースを入れる仕様）", {"id": i, "公式": o["name"], "サイト": w.get("name")})
         if nk(o["yomi"]) != nk(m["yomi"]):
             put(sec, "ふりがな", {"id": i, "name": o["name"], "公式": o["yomi"], "サイト": m["yomi"]})
         for f in ["group", "district", "districtType", "electionCount", "electionNote"]:
