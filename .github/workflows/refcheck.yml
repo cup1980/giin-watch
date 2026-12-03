@@ -1,7 +1,7 @@
 name: refcheck
 
 # リファレンスチェック：衆参の公式ページ（名簿・参院の投票結果・質問主意書）を取り直し、
-# 保存したページを成果物（artifact）として残す。リポジトリには何もコミットしない。
+# 保存したページと照合結果を refcheck ブランチ（履歴なし・毎回上書き）に置く。main には何もコミットしない。
 # 突き合わせは pipeline/refcheck.py で行う。手動実行のみ。
 on:
   workflow_dispatch:
@@ -9,9 +9,13 @@ on:
       sleep:
         description: "取得の間隔（秒）"
         default: "2"
+      from_run:
+        description: "取り直さず、この実行の成果物（refcheck）を使う（実行ID）"
+        default: ""
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 jobs:
   fetch:
@@ -28,9 +32,19 @@ jobs:
         run: pip install -r pipeline/requirements.txt
 
       - name: Fetch official pages
+        if: ${{ inputs.from_run == '' }}
         env:
           SLEEP: ${{ inputs.sleep }}
         run: python pipeline/refcheck_fetch.py
+
+      - name: Reuse pages from an earlier run
+        if: ${{ inputs.from_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: refcheck
+          path: refcheck/
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
 
       - name: Check against site data
         run: python pipeline/refcheck.py || true
@@ -40,3 +54,13 @@ jobs:
           name: refcheck
           path: refcheck/
           retention-days: 14
+
+      - name: Push to refcheck branch
+        run: |
+          cd refcheck
+          git init -q -b refcheck
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "refcheck: ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" refcheck:refcheck
