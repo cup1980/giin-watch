@@ -21,8 +21,16 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5986024.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 7,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1986,
+        1992,
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1986,
       "committees": [
         "外交防衛委員会"
       ]
@@ -41,8 +49,15 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5995054.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 6,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1995,
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 1995,
       "committees": [
         "文教科学委員会",
         "行政監視委員会",
@@ -63,8 +78,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998003.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1998,
+        2004,
+        2022
+      ],
+      "firstElected": 1998,
       "committees": [
         "経済産業委員会",
         "行政監視委員会（理）",
@@ -85,8 +104,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998022.htm",
       "groupFull": "日本共産党",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1998,
+        2004,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 1998,
       "committees": [
         "財政金融委員会",
         "国家基本政策委員会",
@@ -107,8 +132,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998030.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
       "committees": [
         "財政金融委員会",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会（長）"
@@ -128,8 +159,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998036.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
       "committees": [
         "内閣委員会",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
@@ -149,10 +186,16 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998049.htm",
       "groupFull": "社会民主党",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
       "committees": [
-        "財政金融委員会",
+        "外交防衛委員会",
         "行政監視委員会",
         "北朝鮮による拉致問題等に関する特別委員会"
       ]
@@ -171,8 +214,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998050.htm",
       "groupFull": "各派に属しない議員",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        1998,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 1998,
       "committees": [
         "法務委員会"
       ]
@@ -191,8 +240,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001001.htm",
       "groupFull": "日本共産党",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2001,
+        2004,
+        2010,
+        2016,
+        2024
+      ],
+      "firstElected": 2001,
       "committees": [
         "法務委員会",
         "予算委員会",
@@ -213,8 +268,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001006.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2001,
       "committees": [
         "法務委員会",
         "予算委員会（長）"
@@ -234,8 +295,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001027.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2001,
       "committees": [
         "外交防衛委員会",
         "国家基本政策委員会",
@@ -256,8 +323,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001037.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2001,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2001,
       "committees": [
         "経済産業委員会",
         "行政監視委員会",
@@ -278,10 +350,16 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001046.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2001,
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2001,
       "committees": [
-        "厚生労働委員会",
+        "国土交通委員会",
         "国家基本政策委員会（理）",
         "政府開発援助及び国際協力・人道支援等に関する特別委員会"
       ]
@@ -300,8 +378,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7001047.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2001,
+        2007,
+        2016,
+        2025
+      ],
+      "firstElected": 2001,
       "committees": [
         "財政金融委員会（理）",
         "北朝鮮による拉致問題等に関する特別委員会",
@@ -322,8 +405,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7003005.htm",
       "groupFull": "各派に属しない議員",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2003,
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2003,
       "committees": [
         "法務委員会"
       ]
@@ -342,8 +431,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004012.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "農林水産委員会",
         "懲罰委員会",
@@ -364,8 +458,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004013.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "法務委員会",
         "行政監視委員会",
@@ -386,8 +485,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004033.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "文教科学委員会",
         "決算委員会"
@@ -407,8 +511,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004036.htm",
       "groupFull": "公明党",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "農林水産委員会",
         "北朝鮮による拉致問題等に関する特別委員会",
@@ -429,10 +538,15 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004043.htm",
       "groupFull": "公明党",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
-        "総務委員会",
+        "国土交通委員会",
         "国家基本政策委員会"
       ]
     },
@@ -450,8 +564,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004045.htm",
       "groupFull": "日本共産党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2013,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "内閣委員会",
         "災害対策及び東日本大震災復興特別委員会"
@@ -471,8 +589,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004046.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "農林水産委員会",
         "懲罰委員会（理）"
@@ -492,8 +615,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004050.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2023,
+        2025
+      ],
+      "firstElected": 2004,
       "committees": [
         "外交防衛委員会",
         "行政監視委員会（理）",
@@ -514,8 +642,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004056.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "環境委員会",
         "消費者問題に関する特別委員会",
@@ -536,10 +669,15 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004057.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
-        "農林水産委員会",
+        "厚生労働委員会",
         "行政監視委員会",
         "政府開発援助及び国際協力・人道支援等に関する特別委員会",
         "消費税・支援金法案に関する特別委員会（長）",
@@ -560,8 +698,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004058.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2019,
+        2025
+      ],
+      "firstElected": 2004,
       "committees": [
         "環境委員会",
         "国家基本政策委員会"
@@ -581,8 +724,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004060.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 5,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022,
+        2025
+      ],
+      "firstElected": 2004,
       "committees": [
         "国土交通委員会（理）",
         "政治改革に関する特別委員会",
@@ -603,8 +752,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7004062.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2004,
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2004,
       "committees": [
         "国土交通委員会",
         "決算委員会"
@@ -624,8 +778,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007006.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2016,
+        2022
+      ],
+      "firstElected": 2007,
       "committees": [
         "国土交通委員会",
         "決算委員会",
@@ -646,8 +804,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007007.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "環境委員会"
       ]
@@ -666,8 +829,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007017.htm",
       "groupFull": "いのちの党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2023
+      ],
+      "firstElected": 2007,
       "committees": [
         "財政金融委員会",
         "行政監視委員会",
@@ -689,8 +856,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007022.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2016,
+        2022
+      ],
+      "firstElected": 2007,
       "committees": [
         "経済産業委員会（長）",
         "北朝鮮による拉致問題等に関する特別委員会",
@@ -711,8 +882,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007041.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "環境委員会",
         "憲法審査会（長）"
@@ -732,8 +908,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007044.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "財政金融委員会",
         "消費税・支援金法案に関する特別委員会"
@@ -753,8 +934,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007052.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2016,
+        2022
+      ],
+      "firstElected": 2007,
       "committees": [
         "農林水産委員会",
         "懲罰委員会",
@@ -776,8 +961,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007053.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "環境委員会"
       ]
@@ -796,8 +986,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007054.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "国土交通委員会",
         "政府開発援助及び国際協力・人道支援等に関する特別委員会（長）"
@@ -817,8 +1012,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007055.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "法務委員会（理）",
         "予算委員会",
@@ -839,8 +1039,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007061.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "環境委員会（理）",
         "決算委員会",
@@ -861,8 +1066,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007071.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2007,
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2007,
       "committees": [
         "総務委員会（理）",
         "懲罰委員会",
@@ -883,8 +1093,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010001.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "総務委員会",
         "懲罰委員会",
@@ -905,8 +1119,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010003.htm",
       "groupFull": "公明党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "財政金融委員会（理）",
         "政府開発援助及び国際協力・人道支援等に関する特別委員会",
@@ -928,8 +1146,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010005.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "文教科学委員会",
         "決算委員会（長）"
@@ -949,8 +1171,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010006.htm",
       "groupFull": "公明党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "経済産業委員会",
         "懲罰委員会",
@@ -971,8 +1197,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010007.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "厚生労働委員会（理）",
         "行政監視委員会",
@@ -994,8 +1224,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010008.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "環境委員会",
         "懲罰委員会"
@@ -1015,8 +1249,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010009.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "環境委員会（長）"
       ]
@@ -1035,8 +1273,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010013.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "文教科学委員会（理）",
         "行政監視委員会",
@@ -1057,8 +1299,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010018.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "経済産業委員会",
         "政治改革に関する特別委員会（長）"
@@ -1078,8 +1324,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010020.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "文教科学委員会"
       ]
@@ -1098,8 +1348,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010024.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "内閣委員会",
         "政治改革に関する特別委員会",
@@ -1120,8 +1374,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010027.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "文教科学委員会",
         "国家基本政策委員会"
@@ -1141,8 +1399,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010029.htm",
       "groupFull": "日本維新の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2019,
+        2025
+      ],
+      "firstElected": 2010,
       "committees": [
         "内閣委員会",
         "懲罰委員会",
@@ -1163,8 +1425,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010033.htm",
       "groupFull": "公明党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "文教科学委員会",
         "国家基本政策委員会",
@@ -1185,8 +1451,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010036.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "農林水産委員会",
         "国家基本政策委員会（理）",
@@ -1208,8 +1478,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010038.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "内閣委員会"
       ]
@@ -1228,8 +1502,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010043.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "財政金融委員会（理）",
         "消費税・支援金法案に関する特別委員会（理）",
@@ -1250,8 +1528,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010045.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "総務委員会",
         "北朝鮮による拉致問題等に関する特別委員会（長）"
@@ -1271,8 +1553,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010046.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "総務委員会",
         "議院運営委員会（長）"
@@ -1292,8 +1578,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010048.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "内閣委員会",
         "国家基本政策委員会（理）",
@@ -1314,8 +1604,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010050.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "財政金融委員会",
         "消費税・支援金法案に関する特別委員会",
@@ -1336,8 +1630,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010052.htm",
       "groupFull": "公明党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "環境委員会",
         "予算委員会",
@@ -1358,8 +1656,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010053.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2019,
+        2025
+      ],
+      "firstElected": 2010,
       "committees": [
         "農林水産委員会",
         "決算委員会",
@@ -1380,8 +1682,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010055.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2010,
+        2016,
+        2022
+      ],
+      "firstElected": 2010,
       "committees": [
         "内閣委員会（長）"
       ]
@@ -1400,8 +1706,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7012005.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2012,
+        2019,
+        2025
+      ],
+      "firstElected": 2012,
       "committees": [
         "総務委員会（理）",
         "決算委員会",
@@ -1424,8 +1734,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013001.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2016,
+        2022
+      ],
+      "firstElected": 2013,
       "committees": [
         "農林水産委員会",
         "行政監視委員会（理）",
@@ -1448,8 +1762,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013006.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2022
+      ],
+      "firstElected": 2013,
       "committees": [
         "農林水産委員会",
         "決算委員会（理）",
@@ -1472,8 +1789,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013010.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "厚生労働委員会",
         "予算委員会（理）"
@@ -1493,8 +1814,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013011.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "国土交通委員会（理）"
       ]
@@ -1513,8 +1838,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013016.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2026
+      ],
+      "firstElected": 2013,
       "committees": [
         "厚生労働委員会"
       ]
@@ -1533,8 +1861,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013017.htm",
       "groupFull": "日本共産党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "文教科学委員会",
         "決算委員会",
@@ -1555,8 +1887,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013019.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2021,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "厚生労働委員会（理）",
         "予算委員会",
@@ -1578,8 +1915,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013021.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "経済産業委員会（理）",
         "予算委員会",
@@ -1602,8 +1943,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013022.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "農林水産委員会（理）",
         "行政監視委員会",
@@ -1625,8 +1970,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013024.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "国土交通委員会（理）",
         "予算委員会",
@@ -1647,8 +1996,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013028.htm",
       "groupFull": "公明党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "財政金融委員会",
         "行政監視委員会",
@@ -1669,8 +2022,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013030.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "総務委員会",
         "議院運営委員会（理）"
@@ -1690,8 +2047,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013032.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "法務委員会（理）",
         "決算委員会",
@@ -1713,8 +2074,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013044.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "総務委員会",
         "政治改革に関する特別委員会（理）",
@@ -1736,8 +2101,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013045.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "環境委員会",
         "予算委員会",
@@ -1758,8 +2127,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013046.htm",
       "groupFull": "公明党",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "外交防衛委員会（理）",
         "災害対策及び東日本大震災復興特別委員会（理）",
@@ -1780,8 +2153,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013048.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "外交防衛委員会"
       ]
@@ -1800,8 +2177,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013049.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "内閣委員会（理）",
         "予算委員会",
@@ -1823,8 +2204,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013050.htm",
       "groupFull": "日本維新の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2022
+      ],
+      "firstElected": 2013,
       "committees": [
         "外交防衛委員会",
         "消費者問題に関する特別委員会（長）",
@@ -1845,8 +2230,13 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013053.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 4,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2022,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "経済産業委員会",
         "国家基本政策委員会",
@@ -1867,8 +2257,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013054.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
         "経済産業委員会（理）",
         "北朝鮮による拉致問題等に関する特別委員会",
@@ -1889,10 +2283,14 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7013060.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2013,
+        2019,
+        2025
+      ],
+      "firstElected": 2013,
       "committees": [
-        "内閣委員会",
+        "総務委員会",
         "決算委員会",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会（理）"
       ]
@@ -1911,8 +2309,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7014002.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 3,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2014,
+        2016,
+        2022
+      ],
+      "firstElected": 2014,
       "committees": [
         "財政金融委員会（長）"
       ]
@@ -1931,8 +2333,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016003.htm",
       "groupFull": "日本維新の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "財政金融委員会",
         "国家基本政策委員会（長）",
@@ -1954,8 +2359,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016004.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "国土交通委員会",
         "国家基本政策委員会"
@@ -1975,8 +2383,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016005.htm",
       "groupFull": "公明党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "法務委員会（理）",
         "こども・子育て・若者活躍に関する特別委員会",
@@ -1997,8 +2408,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016006.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "文教科学委員会（理）",
         "国家基本政策委員会",
@@ -2020,8 +2434,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016007.htm",
       "groupFull": "沖縄の風",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "総務委員会",
         "行政監視委員会"
@@ -2041,8 +2458,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016009.htm",
       "groupFull": "日本維新の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "経済産業委員会",
         "国際問題に関する調査会"
@@ -2062,8 +2482,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016010.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "内閣委員会",
         "国家基本政策委員会"
@@ -2083,8 +2506,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016011.htm",
       "groupFull": "日本共産党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "農林水産委員会",
         "行政監視委員会",
@@ -2106,8 +2532,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016012.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2025
+      ],
+      "firstElected": 2016,
       "committees": [
         "厚生労働委員会",
         "行政監視委員会",
@@ -2129,8 +2558,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016013.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "財政金融委員会"
       ]
@@ -2149,8 +2581,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016014.htm",
       "groupFull": "日本維新の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "財政金融委員会",
         "議院運営委員会（理）",
@@ -2172,8 +2607,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016015.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2024
+      ],
+      "firstElected": 2016,
       "committees": [
         "内閣委員会",
         "議院運営委員会（理）",
@@ -2194,8 +2632,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016017.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "外交防衛委員会",
         "国家基本政策委員会"
@@ -2215,8 +2656,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016018.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "国土交通委員会（長）",
         "行政監視委員会",
@@ -2237,8 +2681,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016019.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "総務委員会（理）",
         "議院運営委員会",
@@ -2261,8 +2708,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016020.htm",
       "groupFull": "公明党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "厚生労働委員会（理）",
         "こども・子育て・若者活躍に関する特別委員会",
@@ -2284,8 +2734,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016021.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "厚生労働委員会（長）"
       ]
@@ -2304,8 +2757,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016022.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "財政金融委員会",
         "国家基本政策委員会"
@@ -2325,8 +2781,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016023.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "総務委員会（長）",
         "こども・子育て・若者活躍に関する特別委員会",
@@ -2347,8 +2806,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016025.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "農林水産委員会",
         "国家基本政策委員会"
@@ -2368,8 +2830,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016026.htm",
       "groupFull": "日本維新の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "内閣委員会",
         "決算委員会",
@@ -2390,8 +2855,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016032.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "厚生労働委員会",
         "予算委員会"
@@ -2411,8 +2879,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016033.htm",
       "groupFull": "各派に属しない議員",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "国土交通委員会"
       ]
@@ -2431,8 +2902,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016034.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "農林水産委員会",
         "国家基本政策委員会"
@@ -2452,8 +2926,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016035.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "内閣委員会（理）",
         "予算委員会",
@@ -2475,8 +2952,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016036.htm",
       "groupFull": "公明党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "外交防衛委員会（長）",
         "国民生活・経済に関する調査会"
@@ -2496,8 +2976,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016037.htm",
       "groupFull": "公明党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "総務委員会",
         "決算委員会",
@@ -2518,8 +3001,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016042.htm",
       "groupFull": "日本共産党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "外交防衛委員会",
         "政治改革に関する特別委員会",
@@ -2540,8 +3026,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016043.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2016,
+        2022
+      ],
+      "firstElected": 2016,
       "committees": [
         "厚生労働委員会",
         "行政監視委員会",
@@ -2562,8 +3051,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7017001.htm",
       "groupFull": "公明党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2017,
+        2022
+      ],
+      "firstElected": 2017,
       "committees": [
         "法務委員会（長）",
         "国際問題に関する調査会"
@@ -2583,8 +3075,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019003.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "内閣委員会",
         "予算委員会",
@@ -2606,8 +3101,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019005.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "外交防衛委員会（理）",
         "行政監視委員会",
@@ -2629,8 +3127,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019006.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "法務委員会",
         "沖縄・北方問題及び地方に関する特別委員会（長）",
@@ -2651,8 +3152,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019007.htm",
       "groupFull": "参政党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "環境委員会（理）",
         "災害対策及び東日本大震災復興特別委員会",
@@ -2673,8 +3177,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019008.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "総務委員会",
         "懲罰委員会",
@@ -2695,8 +3202,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019011.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "経済産業委員会",
         "議院運営委員会（理）",
@@ -2718,8 +3228,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019012.htm",
       "groupFull": "日本維新の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "法務委員会",
         "決算委員会",
@@ -2740,8 +3253,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019013.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "財政金融委員会",
         "議院運営委員会（理）",
@@ -2763,8 +3279,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019015.htm",
       "groupFull": "いのちの党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "国土交通委員会"
       ]
@@ -2783,8 +3302,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019016.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "内閣委員会（理）",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
@@ -2805,8 +3327,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019017.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "法務委員会",
         "予算委員会（理）",
@@ -2828,8 +3353,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019018.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "文教科学委員会",
         "予算委員会（理）",
@@ -2850,8 +3378,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019020.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "文教科学委員会（長）",
         "政治改革に関する特別委員会",
@@ -2872,8 +3403,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019021.htm",
       "groupFull": "公明党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "文教科学委員会",
         "議院運営委員会（理）",
@@ -2894,8 +3428,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019023.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "法務委員会",
         "沖縄・北方問題及び地方に関する特別委員会",
@@ -2916,8 +3453,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019024.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "外交防衛委員会（理）",
         "議院運営委員会",
@@ -2938,8 +3478,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019025.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "厚生労働委員会",
         "行政監視委員会（長）",
@@ -2960,8 +3503,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019026.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "内閣委員会（理）",
         "決算委員会",
@@ -2982,8 +3528,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019027.htm",
       "groupFull": "公明党",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "農林水産委員会",
         "予算委員会（理）",
@@ -3004,8 +3553,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019030.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "法務委員会",
         "予算委員会",
@@ -3027,8 +3579,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019031.htm",
       "groupFull": "各派に属しない議員",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "国土交通委員会"
       ]
@@ -3047,8 +3602,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019032.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "厚生労働委員会（理）",
         "議院運営委員会",
@@ -3069,8 +3627,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019034.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "厚生労働委員会（理）",
         "行政監視委員会",
@@ -3093,8 +3654,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019040.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2025
+      ],
+      "firstElected": 2019,
       "committees": [
         "農林水産委員会（理）",
         "災害対策及び東日本大震災復興特別委員会",
@@ -3115,8 +3679,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019042.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2019,
+        2022
+      ],
+      "firstElected": 2019,
       "committees": [
         "財政金融委員会",
         "決算委員会",
@@ -3138,8 +3705,11 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7021002.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 2,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2021,
+        2025
+      ],
+      "firstElected": 2021,
       "committees": [
         "国土交通委員会",
         "決算委員会（理）",
@@ -3160,8 +3730,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022002.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "国土交通委員会",
         "国民生活・経済に関する調査会"
@@ -3181,8 +3753,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022003.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "文教科学委員会",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会"
@@ -3202,8 +3776,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022004.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "外交防衛委員会",
         "政府開発援助及び国際協力・人道支援等に関する特別委員会"
@@ -3223,8 +3799,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022005.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "厚生労働委員会",
         "行政監視委員会",
@@ -3245,8 +3823,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022006.htm",
       "groupFull": "公明党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "内閣委員会",
         "予算委員会",
@@ -3267,8 +3847,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022007.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "国土交通委員会",
         "行政監視委員会（理）",
@@ -3291,8 +3873,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022008.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "経済産業委員会（理）",
         "決算委員会",
@@ -3314,8 +3898,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022009.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "総務委員会",
         "議院運営委員会",
@@ -3337,8 +3923,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022010.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "経済産業委員会",
         "議院運営委員会（理）",
@@ -3359,8 +3947,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022012.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "外交防衛委員会（理）",
         "決算委員会",
@@ -3382,8 +3972,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022013.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "総務委員会",
         "災害対策及び東日本大震災復興特別委員会"
@@ -3403,8 +3995,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022014.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "総務委員会"
       ]
@@ -3423,10 +4017,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022015.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
-        "国土交通委員会",
+        "厚生労働委員会",
         "予算委員会（理）",
         "消費者問題に関する特別委員会"
       ]
@@ -3445,8 +4041,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022016.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "環境委員会（理）",
         "予算委員会",
@@ -3469,8 +4067,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022017.htm",
       "groupFull": "公明党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "内閣委員会",
         "決算委員会",
@@ -3491,8 +4091,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022018.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "外交防衛委員会",
         "決算委員会（理）",
@@ -3516,8 +4118,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022019.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "文教科学委員会",
         "消費者問題に関する特別委員会",
@@ -3538,8 +4142,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022020.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "法務委員会（理）",
         "予算委員会",
@@ -3562,8 +4168,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022021.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "財政金融委員会",
         "行政監視委員会",
@@ -3585,8 +4193,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022023.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "厚生労働委員会",
         "予算委員会",
@@ -3607,8 +4217,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022024.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "財政金融委員会（理）",
         "政治改革に関する特別委員会",
@@ -3629,8 +4241,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022025.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "外交防衛委員会",
         "予算委員会（理）",
@@ -3651,8 +4265,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022026.htm",
       "groupFull": "いのちの党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "厚生労働委員会",
         "災害対策及び東日本大震災復興特別委員会"
@@ -3672,8 +4288,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022027.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "国土交通委員会",
         "予算委員会（理）",
@@ -3694,8 +4312,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022028.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "環境委員会",
         "予算委員会（理）",
@@ -3717,8 +4337,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022029.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "文教科学委員会",
         "北朝鮮による拉致問題等に関する特別委員会",
@@ -3739,8 +4361,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022030.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "環境委員会（理）",
         "予算委員会",
@@ -3762,8 +4386,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022031.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "厚生労働委員会",
         "消費者問題に関する特別委員会"
@@ -3783,8 +4409,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022033.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "外交防衛委員会",
         "国際問題に関する調査会"
@@ -3804,8 +4432,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022034.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "農林水産委員会（長）"
       ]
@@ -3824,8 +4454,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022035.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "財政金融委員会（理）",
         "行政監視委員会",
@@ -3848,8 +4480,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022036.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "文教科学委員会（理）",
         "政治改革に関する特別委員会",
@@ -3870,8 +4504,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022037.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "環境委員会",
         "北朝鮮による拉致問題等に関する特別委員会（理）",
@@ -3892,8 +4528,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022039.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "経済産業委員会",
         "予算委員会",
@@ -3914,8 +4552,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022040.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "文教科学委員会（理）",
         "予算委員会",
@@ -3937,8 +4577,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022041.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "国土交通委員会（理）",
         "予算委員会",
@@ -3961,8 +4603,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022042.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "外交防衛委員会",
         "北朝鮮による拉致問題等に関する特別委員会"
@@ -3982,8 +4626,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022043.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2022
+      ],
+      "firstElected": 2022,
       "committees": [
         "農林水産委員会",
         "予算委員会",
@@ -4006,8 +4652,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7023002.htm",
       "groupFull": "各派に属しない議員",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2023
+      ],
+      "firstElected": 2023,
       "committees": [
         "総務委員会"
       ]
@@ -4026,8 +4674,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025002.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "総務委員会",
         "決算委員会",
@@ -4049,8 +4699,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025003.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "法務委員会",
         "予算委員会",
@@ -4071,8 +4723,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025004.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "国土交通委員会",
         "消費税・支援金法案に関する特別委員会"
@@ -4092,8 +4746,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025005.htm",
       "groupFull": "チームみらい・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "総務委員会",
         "行政監視委員会",
@@ -4114,10 +4770,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025006.htm",
       "groupFull": "社会民主党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
-        "外交防衛委員会",
+        "財政金融委員会",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
         "資源エネルギー・持続可能社会に関する調査会"
       ]
@@ -4136,8 +4794,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025007.htm",
       "groupFull": "各派に属しない議員",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "経済産業委員会"
       ]
@@ -4156,8 +4816,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025008.htm",
       "groupFull": "いのちの党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "内閣委員会",
         "決算委員会",
@@ -4180,8 +4842,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025009.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "文教科学委員会",
         "決算委員会",
@@ -4202,8 +4866,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025010.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "総務委員会",
         "議院運営委員会",
@@ -4227,8 +4893,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025011.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "内閣委員会（理）",
         "行政監視委員会",
@@ -4249,8 +4917,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025012.htm",
       "groupFull": "いのちの党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "環境委員会",
         "予算委員会",
@@ -4271,8 +4941,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025013.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "内閣委員会",
         "議院運営委員会（理）",
@@ -4294,8 +4966,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025014.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "総務委員会（理）",
         "国家基本政策委員会",
@@ -4317,8 +4991,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025015.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "総務委員会",
         "政府開発援助及び国際協力・人道支援等に関する特別委員会（理）",
@@ -4339,8 +5015,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025016.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "農林水産委員会（理）",
         "予算委員会",
@@ -4362,10 +5040,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025017.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
-        "厚生労働委員会",
+        "経済産業委員会",
         "議院運営委員会",
         "災害対策及び東日本大震災復興特別委員会",
         "国民生活・経済に関する調査会",
@@ -4386,8 +5066,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025018.htm",
       "groupFull": "公明党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "経済産業委員会",
         "決算委員会",
@@ -4409,8 +5091,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025019.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "外交防衛委員会（理）",
         "議院運営委員会",
@@ -4432,8 +5116,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025020.htm",
       "groupFull": "日本保守党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "法務委員会",
         "行政監視委員会",
@@ -4454,8 +5140,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025021.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "国土交通委員会",
         "行政監視委員会",
@@ -4477,8 +5165,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025022.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "厚生労働委員会",
         "決算委員会",
@@ -4500,8 +5190,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025023.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "文教科学委員会（理）",
         "決算委員会",
@@ -4523,8 +5215,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025024.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "文教科学委員会",
         "国家基本政策委員会（理）",
@@ -4546,8 +5240,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025025.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "国土交通委員会",
         "議院運営委員会（理）",
@@ -4569,8 +5265,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025026.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "財政金融委員会",
         "決算委員会",
@@ -4593,8 +5291,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025027.htm",
       "groupFull": "沖縄の風",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "環境委員会",
         "政府開発援助及び国際協力・人道支援等に関する特別委員会",
@@ -4615,8 +5315,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025028.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "経済産業委員会",
         "決算委員会",
@@ -4637,10 +5339,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025029.htm",
       "groupFull": "公明党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
-        "国土交通委員会",
+        "総務委員会",
         "議院運営委員会",
         "沖縄・北方問題及び地方に関する特別委員会",
         "憲法審査会"
@@ -4660,8 +5364,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025030.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "財政金融委員会",
         "予算委員会",
@@ -4683,8 +5389,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025031.htm",
       "groupFull": "日本共産党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "厚生労働委員会",
         "国民生活・経済に関する調査会"
@@ -4704,8 +5412,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025032.htm",
       "groupFull": "チームみらい・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "環境委員会",
         "国民生活・経済に関する調査会"
@@ -4725,8 +5435,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025033.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "農林水産委員会",
         "行政監視委員会（理）",
@@ -4748,8 +5460,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025034.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "文教科学委員会",
         "議院運営委員会",
@@ -4771,8 +5485,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025035.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "内閣委員会",
         "行政監視委員会",
@@ -4793,8 +5509,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025036.htm",
       "groupFull": "公明党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "国土交通委員会（理）",
         "予算委員会",
@@ -4816,10 +5534,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025037.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
-        "総務委員会",
+        "内閣委員会",
         "議院運営委員会",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
         "消費税・支援金法案に関する特別委員会",
@@ -4841,8 +5561,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025038.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "厚生労働委員会",
         "行政監視委員会（理）",
@@ -4864,8 +5586,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025039.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "総務委員会（理）",
         "予算委員会",
@@ -4886,8 +5610,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025040.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "農林水産委員会",
         "予算委員会",
@@ -4909,8 +5635,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025041.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "法務委員会（理）",
         "議院運営委員会",
@@ -4931,8 +5659,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025042.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "厚生労働委員会",
         "予算委員会（理）",
@@ -4953,8 +5683,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025043.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "財政金融委員会",
         "議院運営委員会",
@@ -4978,8 +5710,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025044.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "環境委員会"
       ]
@@ -4998,8 +5732,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025045.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "国土交通委員会",
         "行政監視委員会",
@@ -5020,8 +5756,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025046.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "国土交通委員会",
         "議院運営委員会",
@@ -5042,8 +5780,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025047.htm",
       "groupFull": "公明党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "厚生労働委員会",
         "行政監視委員会（理）",
@@ -5065,8 +5805,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025048.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "財政金融委員会",
         "予算委員会",
@@ -5089,10 +5831,12 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025049.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
-        "経済産業委員会",
+        "農林水産委員会",
         "議院運営委員会",
         "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
         "消費者問題に関する特別委員会",
@@ -5113,8 +5857,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025050.htm",
       "groupFull": "日本保守党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "経済産業委員会",
         "北朝鮮による拉致問題等に関する特別委員会",
@@ -5136,8 +5882,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025051.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "経済産業委員会（理）",
         "沖縄・北方問題及び地方に関する特別委員会",
@@ -5158,8 +5906,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025052.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "経済産業委員会",
         "予算委員会",
@@ -5181,8 +5931,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025053.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "法務委員会",
         "予算委員会",
@@ -5205,8 +5957,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025054.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "財政金融委員会",
         "懲罰委員会（長）",
@@ -5229,8 +5983,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025055.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "法務委員会",
         "行政監視委員会",
@@ -5252,8 +6008,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025056.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "厚生労働委員会",
         "政治改革に関する特別委員会",
@@ -5275,8 +6033,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025057.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "農林水産委員会",
         "予算委員会",
@@ -5300,8 +6060,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025058.htm",
       "groupFull": "各派に属しない議員",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "環境委員会"
       ]
@@ -5320,8 +6082,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025059.htm",
       "groupFull": "立憲民主・無所属",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "厚生労働委員会",
         "予算委員会",
@@ -5343,8 +6107,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025060.htm",
       "groupFull": "国民民主党・新緑風会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "外交防衛委員会",
         "沖縄・北方問題及び地方に関する特別委員会（理）",
@@ -5366,8 +6132,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025061.htm",
       "groupFull": "参政党",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "外交防衛委員会",
         "決算委員会",
@@ -5388,8 +6156,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025062.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "国土交通委員会",
         "議院運営委員会",
@@ -5412,8 +6182,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025063.htm",
       "groupFull": "自由民主党・無所属の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "総務委員会",
         "予算委員会",
@@ -5437,8 +6209,10 @@
       "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025064.htm",
       "groupFull": "日本維新の会",
       "electionCount": 1,
-      "electionYears": [],
-      "firstElected": null,
+      "electionYears": [
+        2025
+      ],
+      "firstElected": 2025,
       "committees": [
         "経済産業委員会（理）",
         "予算委員会",
