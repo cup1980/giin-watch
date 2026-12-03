@@ -1,7 +1,7 @@
 {
   "meta": {
     "rosterAsOf": "2026-12-02",
-    "builtAt": "2026-12-02T14:59:16+00:00",
+    "builtAt": "2026-12-03T13:34:09+00:00",
     "memberCount": 710,
     "defaultPeriod": "2026-01-01_2026-12-02",
     "sources": [
@@ -44525,7 +44525,7 @@
           "district": "群馬",
           "districtType": "選挙区",
           "electionCount": 7,
-          "firstElected": null,
+          "firstElected": 1986,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -44574,7 +44574,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 6,
-          "firstElected": null,
+          "firstElected": 1995,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -44632,7 +44632,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -44737,7 +44737,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -45028,7 +45028,7 @@
           "district": "宮城",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -45154,7 +45154,7 @@
           "district": "和歌山",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "内閣委員会",
@@ -45249,10 +45249,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
-              "name": "財政金融委員会",
+              "name": "外交防衛委員会",
               "role": ""
             },
             {
@@ -45552,7 +45552,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "法務委員会",
@@ -45604,7 +45604,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "法務委員会",
@@ -45912,7 +45912,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "法務委員会",
@@ -45991,7 +45991,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -46208,7 +46208,7 @@
           "district": "富山",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -46268,10 +46268,10 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
-              "name": "厚生労働委員会",
+              "name": "国土交通委員会",
               "role": ""
             },
             {
@@ -46351,7 +46351,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -46616,7 +46616,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2003,
           "committees": [
             {
               "name": "法務委員会",
@@ -46669,7 +46669,7 @@
           "district": "石川",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -46750,7 +46750,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "法務委員会",
@@ -46980,7 +46980,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -47061,7 +47061,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -47342,10 +47342,10 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
-              "name": "総務委員会",
+              "name": "国土交通委員会",
               "role": ""
             },
             {
@@ -47545,7 +47545,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "内閣委員会",
@@ -47836,7 +47836,7 @@
           "district": "鹿児島",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -47889,7 +47889,7 @@
           "district": "徳島・高知",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -48153,7 +48153,7 @@
           "district": "宮崎",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "環境委員会",
@@ -48213,10 +48213,10 @@
           "district": "熊本",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
-              "name": "農林水産委員会",
+              "name": "厚生労働委員会",
               "role": ""
             },
             {
@@ -48308,7 +48308,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "環境委員会",
@@ -48450,7 +48450,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -48687,7 +48687,7 @@
           "district": "愛媛",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -48740,7 +48740,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -48999,7 +48999,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -49086,7 +49086,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -49391,7 +49391,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -49689,7 +49689,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -49910,7 +49910,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -49966,7 +49966,7 @@
           "district": "山形",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -50246,7 +50246,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -50345,7 +50345,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -50422,7 +50422,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "法務委員会",
@@ -50710,7 +50710,7 @@
           "district": "福島",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -51012,7 +51012,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "総務委員会",
@@ -51179,7 +51179,7 @@
           "district": "鳥取・島根",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "総務委員会",
@@ -51262,7 +51262,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -51568,7 +51568,7 @@
           "district": "秋田",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -51621,7 +51621,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -51899,7 +51899,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -52194,7 +52194,7 @@
           "district": "香川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "環境委員会",
@@ -52247,7 +52247,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "環境委員会",
@@ -52299,7 +52299,7 @@
           "district": "栃木",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -52403,7 +52403,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -52486,7 +52486,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -52558,7 +52558,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -52841,7 +52841,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -53055,7 +53055,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -53344,7 +53344,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -53448,7 +53448,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -53733,7 +53733,7 @@
           "district": "徳島・高知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -53863,7 +53863,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -54029,7 +54029,7 @@
           "district": "佐賀",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "総務委員会",
@@ -54112,7 +54112,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "総務委員会",
@@ -54170,7 +54170,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -54256,7 +54256,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -54339,7 +54339,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "環境委員会",
@@ -54614,7 +54614,7 @@
           "district": "大分",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -54897,7 +54897,7 @@
           "district": "岐阜",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -54976,7 +54976,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2012,
           "committees": [
             {
               "name": "総務委員会",
@@ -55152,7 +55152,7 @@
           "district": "山口",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -55287,7 +55287,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -55404,7 +55404,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -55646,7 +55646,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -55914,7 +55914,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -55991,7 +55991,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -56266,7 +56266,7 @@
           "district": "山口",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -56331,7 +56331,7 @@
           "district": "長崎",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -56466,7 +56466,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -56693,7 +56693,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -56756,7 +56756,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -57031,7 +57031,7 @@
           "district": "栃木",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "総務委員会",
@@ -57089,7 +57089,7 @@
           "district": "福井",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "法務委員会",
@@ -57178,7 +57178,7 @@
           "district": "熊本",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "総務委員会",
@@ -57267,7 +57267,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "環境委員会",
@@ -57554,7 +57554,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -57843,7 +57843,7 @@
           "district": "奈良",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -57899,7 +57899,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "内閣委員会",
@@ -57966,7 +57966,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -58249,7 +58249,7 @@
           "district": "石川",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -58310,7 +58310,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -58600,10 +58600,10 @@
           "district": "佐賀",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
-              "name": "内閣委員会",
+              "name": "総務委員会",
               "role": ""
             },
             {
@@ -58663,7 +58663,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2014,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -58789,7 +58789,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -59078,7 +59078,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -59180,7 +59180,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "法務委員会",
@@ -59451,7 +59451,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -59713,7 +59713,7 @@
           "district": "沖縄",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -59996,7 +59996,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -60272,7 +60272,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -60510,7 +60510,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -60814,7 +60814,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -60953,7 +60953,7 @@
           "district": "岡山",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -61010,7 +61010,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -61316,7 +61316,7 @@
           "district": "岩手",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -61559,7 +61559,7 @@
           "district": "滋賀",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -61716,7 +61716,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -61989,7 +61989,7 @@
           "district": "奈良",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -62058,7 +62058,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -62294,7 +62294,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -62561,7 +62561,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -62680,7 +62680,7 @@
           "district": "長野",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -62971,7 +62971,7 @@
           "district": "青森",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -63206,7 +63206,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -63497,7 +63497,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -63706,7 +63706,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -63968,7 +63968,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -64026,7 +64026,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -64309,7 +64309,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -64584,7 +64584,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -64871,7 +64871,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -65180,7 +65180,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -65282,7 +65282,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2017,
           "committees": [
             {
               "name": "法務委員会",
@@ -65575,7 +65575,7 @@
           "district": "宮城",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "内閣委員会",
@@ -65876,7 +65876,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -66156,7 +66156,7 @@
           "district": "新潟",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -66438,7 +66438,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "環境委員会",
@@ -66733,7 +66733,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "総務委員会",
@@ -67018,7 +67018,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -67240,7 +67240,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -67531,7 +67531,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -67839,7 +67839,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -68139,7 +68139,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "内閣委員会",
@@ -68441,7 +68441,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -68658,7 +68658,7 @@
           "district": "群馬",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -68720,7 +68720,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -68988,7 +68988,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -69268,7 +69268,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -69554,7 +69554,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -69843,7 +69843,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -70124,7 +70124,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "内閣委員会",
@@ -70214,7 +70214,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -70508,7 +70508,7 @@
           "district": "秋田",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -70799,7 +70799,7 @@
           "district": "愛媛",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -71062,7 +71062,7 @@
           "district": "山形",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -71340,7 +71340,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -71649,7 +71649,7 @@
           "district": "岩手",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -71907,7 +71907,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -72199,7 +72199,7 @@
           "district": "長野",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2021,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -72475,7 +72475,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -72766,7 +72766,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -72905,7 +72905,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -73155,7 +73155,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -73456,7 +73456,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "内閣委員会",
@@ -73743,7 +73743,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -73884,7 +73884,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -73989,7 +73989,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "総務委員会",
@@ -74298,7 +74298,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -74469,7 +74469,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -74535,7 +74535,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "総務委員会",
@@ -74824,7 +74824,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "総務委員会",
@@ -75119,10 +75119,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
-              "name": "国土交通委員会",
+              "name": "厚生労働委員会",
               "role": ""
             },
             {
@@ -75182,7 +75182,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -75483,7 +75483,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "内閣委員会",
@@ -75777,7 +75777,7 @@
           "district": "新潟",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -76075,7 +76075,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -76349,7 +76349,7 @@
           "district": "大分",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "法務委員会",
@@ -76648,7 +76648,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -76926,7 +76926,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -77219,7 +77219,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -77521,7 +77521,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -77706,7 +77706,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -77993,7 +77993,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -78275,7 +78275,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -78342,7 +78342,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -78608,7 +78608,7 @@
           "district": "山梨",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -78674,7 +78674,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -78781,7 +78781,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -78949,7 +78949,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -79028,7 +79028,7 @@
           "district": "福島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -79164,7 +79164,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -79461,7 +79461,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -79759,7 +79759,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -80055,7 +80055,7 @@
           "district": "長崎",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -80149,7 +80149,7 @@
           "district": "三重",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -80336,7 +80336,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -80521,7 +80521,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -80590,7 +80590,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2023,
           "committees": [
             {
               "name": "総務委員会",
@@ -80857,7 +80857,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -81162,7 +81162,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -81451,7 +81451,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -81729,7 +81729,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -82037,10 +82037,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "外交防衛委員会",
+              "name": "財政金融委員会",
               "role": ""
             },
             {
@@ -82354,7 +82354,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -82662,7 +82662,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -82995,7 +82995,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -83282,7 +83282,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -83564,7 +83564,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -83872,7 +83872,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -84159,7 +84159,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -84470,7 +84470,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -84759,7 +84759,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -85046,7 +85046,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -85338,10 +85338,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "厚生労働委員会",
+              "name": "経済産業委員会",
               "role": ""
             },
             {
@@ -85634,7 +85634,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -85938,7 +85938,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -86232,7 +86232,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -86515,7 +86515,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -86692,7 +86692,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -86990,7 +86990,7 @@
           "district": "三重",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -87291,7 +87291,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -87579,7 +87579,7 @@
           "district": "山梨",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -87868,7 +87868,7 @@
           "district": "岡山",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -88159,7 +88159,7 @@
           "district": "沖縄",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -88443,7 +88443,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -88738,10 +88738,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "国土交通委員会",
+              "name": "総務委員会",
               "role": ""
             },
             {
@@ -89051,7 +89051,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -89341,7 +89341,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -89632,7 +89632,7 @@
           "district": "鹿児島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -89906,7 +89906,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -90210,7 +90210,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -90465,7 +90465,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -90754,7 +90754,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -91057,10 +91057,10 @@
           "district": "鳥取・島根",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "総務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
@@ -91255,7 +91255,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -91549,7 +91549,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -91832,7 +91832,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -92119,7 +92119,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -92410,7 +92410,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -92705,7 +92705,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -93004,7 +93004,7 @@
           "district": "富山",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -93279,7 +93279,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -93574,7 +93574,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -93846,7 +93846,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -94159,7 +94159,7 @@
           "district": "香川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -94466,10 +94466,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "経済産業委員会",
+              "name": "農林水産委員会",
               "role": ""
             },
             {
@@ -94624,7 +94624,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -94913,7 +94913,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -95205,7 +95205,7 @@
           "district": "青森",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -95497,7 +95497,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -95592,7 +95592,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -95892,7 +95892,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -96191,7 +96191,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -96498,7 +96498,7 @@
           "district": "滋賀",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -96768,7 +96768,7 @@
           "district": "和歌山",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -97029,7 +97029,7 @@
           "district": "宮崎",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -97318,7 +97318,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -97626,7 +97626,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -97907,7 +97907,7 @@
           "district": "岐阜",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -98215,7 +98215,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -98525,7 +98525,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -218963,7 +218963,7 @@
           "district": "群馬",
           "districtType": "選挙区",
           "electionCount": 7,
-          "firstElected": null,
+          "firstElected": 1986,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -219014,7 +219014,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 6,
-          "firstElected": null,
+          "firstElected": 1995,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -219072,7 +219072,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -219135,7 +219135,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -219446,7 +219446,7 @@
           "district": "宮城",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -219529,7 +219529,7 @@
           "district": "和歌山",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "内閣委員会",
@@ -219587,10 +219587,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
-              "name": "財政金融委員会",
+              "name": "外交防衛委員会",
               "role": ""
             },
             {
@@ -219884,7 +219884,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 1998,
           "committees": [
             {
               "name": "法務委員会",
@@ -220163,7 +220163,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "法務委員会",
@@ -220478,7 +220478,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "法務委員会",
@@ -220663,7 +220663,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -220948,7 +220948,7 @@
           "district": "富山",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -221022,10 +221022,10 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
-              "name": "厚生労働委員会",
+              "name": "国土交通委員会",
               "role": ""
             },
             {
@@ -221117,7 +221117,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2001,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -221199,7 +221199,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2003,
           "committees": [
             {
               "name": "法務委員会",
@@ -221255,7 +221255,7 @@
           "district": "石川",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -221312,7 +221312,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "法務委員会",
@@ -221573,7 +221573,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -221672,7 +221672,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -221947,10 +221947,10 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
-              "name": "総務委員会",
+              "name": "国土交通委員会",
               "role": ""
             },
             {
@@ -222083,7 +222083,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "内閣委員会",
@@ -222383,7 +222383,7 @@
           "district": "鹿児島",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -222436,7 +222436,7 @@
           "district": "徳島・高知",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -222744,7 +222744,7 @@
           "district": "宮崎",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "環境委員会",
@@ -222805,10 +222805,10 @@
           "district": "熊本",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
-              "name": "農林水産委員会",
+              "name": "厚生労働委員会",
               "role": ""
             },
             {
@@ -222870,7 +222870,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "環境委員会",
@@ -223122,7 +223122,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 5,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -223269,7 +223269,7 @@
           "district": "愛媛",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2004,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -223374,7 +223374,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -223623,7 +223623,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -223673,7 +223673,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -223990,7 +223990,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -224291,7 +224291,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -224371,7 +224371,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -224574,7 +224574,7 @@
           "district": "山形",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -224880,7 +224880,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -225011,7 +225011,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -225070,7 +225070,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "法務委員会",
@@ -225159,7 +225159,7 @@
           "district": "福島",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "環境委員会",
@@ -225334,7 +225334,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2007,
           "committees": [
             {
               "name": "総務委員会",
@@ -225595,7 +225595,7 @@
           "district": "鳥取・島根",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "総務委員会",
@@ -225681,7 +225681,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -225990,7 +225990,7 @@
           "district": "秋田",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -226046,7 +226046,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -226327,7 +226327,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -226614,7 +226614,7 @@
           "district": "香川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "環境委員会",
@@ -226715,7 +226715,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "環境委員会",
@@ -226795,7 +226795,7 @@
           "district": "栃木",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -226904,7 +226904,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -226977,7 +226977,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -227031,7 +227031,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -227312,7 +227312,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -227575,7 +227575,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -227863,7 +227863,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -228152,7 +228152,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -228446,7 +228446,7 @@
           "district": "徳島・高知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -228583,7 +228583,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -228684,7 +228684,7 @@
           "district": "佐賀",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "総務委員会",
@@ -228747,7 +228747,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "総務委員会",
@@ -228803,7 +228803,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -228882,7 +228882,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -228971,7 +228971,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "環境委員会",
@@ -229198,7 +229198,7 @@
           "district": "大分",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -229336,7 +229336,7 @@
           "district": "岐阜",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2010,
           "committees": [
             {
               "name": "内閣委員会",
@@ -229433,7 +229433,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2012,
           "committees": [
             {
               "name": "総務委員会",
@@ -229528,7 +229528,7 @@
           "district": "山口",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -229621,7 +229621,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -229774,7 +229774,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -230030,7 +230030,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -230319,7 +230319,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -230368,7 +230368,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -230668,7 +230668,7 @@
           "district": "山口",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -230806,7 +230806,7 @@
           "district": "長崎",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -230900,7 +230900,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -231110,7 +231110,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -231353,7 +231353,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -231634,7 +231634,7 @@
           "district": "栃木",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "総務委員会",
@@ -231695,7 +231695,7 @@
           "district": "福井",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "法務委員会",
@@ -231802,7 +231802,7 @@
           "district": "熊本",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "総務委員会",
@@ -231891,7 +231891,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "環境委員会",
@@ -232174,7 +232174,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -232473,7 +232473,7 @@
           "district": "奈良",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -232656,7 +232656,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "内閣委員会",
@@ -232722,7 +232722,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -233015,7 +233015,7 @@
           "district": "石川",
           "districtType": "選挙区",
           "electionCount": 4,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -233149,7 +233149,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -233424,10 +233424,10 @@
           "district": "佐賀",
           "districtType": "選挙区",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2013,
           "committees": [
             {
-              "name": "内閣委員会",
+              "name": "総務委員会",
               "role": ""
             },
             {
@@ -233631,7 +233631,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 3,
-          "firstElected": null,
+          "firstElected": 2014,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -233685,7 +233685,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -233967,7 +233967,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -234067,7 +234067,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "法務委員会",
@@ -234357,7 +234357,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -234653,7 +234653,7 @@
           "district": "沖縄",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -234950,7 +234950,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -235242,7 +235242,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -235328,7 +235328,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -235648,7 +235648,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -235800,7 +235800,7 @@
           "district": "岡山",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -236041,7 +236041,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -236341,7 +236341,7 @@
           "district": "岩手",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -236632,7 +236632,7 @@
           "district": "滋賀",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -236756,7 +236756,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -237051,7 +237051,7 @@
           "district": "奈良",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -237188,7 +237188,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -237436,7 +237436,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -237685,7 +237685,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -237967,7 +237967,7 @@
           "district": "長野",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -238263,7 +238263,7 @@
           "district": "青森",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -238529,7 +238529,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -238822,7 +238822,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -239132,7 +239132,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -239400,7 +239400,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -239591,7 +239591,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "内閣委員会",
@@ -239872,7 +239872,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -240193,7 +240193,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "総務委員会",
@@ -240450,7 +240450,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -240754,7 +240754,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2016,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -240857,7 +240857,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2017,
           "committees": [
             {
               "name": "法務委員会",
@@ -240986,7 +240986,7 @@
           "district": "宮城",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "内閣委員会",
@@ -241301,7 +241301,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -241536,7 +241536,7 @@
           "district": "新潟",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -241836,7 +241836,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "環境委員会",
@@ -242143,7 +242143,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "総務委員会",
@@ -242406,7 +242406,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -242661,7 +242661,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -242979,7 +242979,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -243276,7 +243276,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -243565,7 +243565,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "内閣委員会",
@@ -243857,7 +243857,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -244139,7 +244139,7 @@
           "district": "群馬",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -244245,7 +244245,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -244539,7 +244539,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -244856,7 +244856,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -245139,7 +245139,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -245424,7 +245424,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -245711,7 +245711,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "内閣委員会",
@@ -245971,7 +245971,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -246261,7 +246261,7 @@
           "district": "秋田",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "法務委員会",
@@ -246540,7 +246540,7 @@
           "district": "愛媛",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -246809,7 +246809,7 @@
           "district": "山形",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -247118,7 +247118,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -247363,7 +247363,7 @@
           "district": "岩手",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -247661,7 +247661,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2019,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -247972,7 +247972,7 @@
           "district": "長野",
           "districtType": "選挙区",
           "electionCount": 2,
-          "firstElected": null,
+          "firstElected": 2021,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -248263,7 +248263,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -248569,7 +248569,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -248679,7 +248679,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -248765,7 +248765,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -249058,7 +249058,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "内閣委員会",
@@ -249343,7 +249343,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -249557,7 +249557,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -249854,7 +249854,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "総務委員会",
@@ -250181,7 +250181,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -250294,7 +250294,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -250525,7 +250525,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "総務委員会",
@@ -250831,7 +250831,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "総務委員会",
@@ -251106,10 +251106,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
-              "name": "国土交通委員会",
+              "name": "厚生労働委員会",
               "role": ""
             },
             {
@@ -251360,7 +251360,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -251678,7 +251678,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "内閣委員会",
@@ -251966,7 +251966,7 @@
           "district": "新潟",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -252039,7 +252039,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -252342,7 +252342,7 @@
           "district": "大分",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "法務委員会",
@@ -252637,7 +252637,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -252924,7 +252924,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -253228,7 +253228,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -253525,7 +253525,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -253714,7 +253714,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -253998,7 +253998,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -254288,7 +254288,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -254358,7 +254358,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -254644,7 +254644,7 @@
           "district": "山梨",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -254783,7 +254783,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -254890,7 +254890,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -255069,7 +255069,7 @@
           "district": "北海道",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -255352,7 +255352,7 @@
           "district": "福島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -255510,7 +255510,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -255807,7 +255807,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "環境委員会",
@@ -256099,7 +256099,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -256396,7 +256396,7 @@
           "district": "長崎",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -256708,7 +256708,7 @@
           "district": "三重",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -256805,7 +256805,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -256863,7 +256863,7 @@
           "district": "静岡",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2022,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -257163,7 +257163,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2023,
           "committees": [
             {
               "name": "総務委員会",
@@ -257439,7 +257439,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -257569,7 +257569,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -257809,7 +257809,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -258030,7 +258030,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -258151,10 +258151,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "外交防衛委員会",
+              "name": "財政金融委員会",
               "role": ""
             },
             {
@@ -258262,7 +258262,7 @@
           "district": "兵庫",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -258364,7 +258364,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -258657,7 +258657,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -258742,7 +258742,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -258864,7 +258864,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -258974,7 +258974,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -259142,7 +259142,7 @@
           "district": "埼玉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -259283,7 +259283,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -259372,7 +259372,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -259475,7 +259475,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -259583,10 +259583,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "厚生労働委員会",
+              "name": "経済産業委員会",
               "role": ""
             },
             {
@@ -259677,7 +259677,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -259902,7 +259902,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -259991,7 +259991,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -260128,7 +260128,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -260217,7 +260217,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -260409,7 +260409,7 @@
           "district": "三重",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -260522,7 +260522,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -260669,7 +260669,7 @@
           "district": "山梨",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -260758,7 +260758,7 @@
           "district": "岡山",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -260851,7 +260851,7 @@
           "district": "沖縄",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -260961,7 +260961,7 @@
           "district": "茨城",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -261046,10 +261046,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "国土交通委員会",
+              "name": "総務委員会",
               "role": ""
             },
             {
@@ -261159,7 +261159,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -261291,7 +261291,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -261520,7 +261520,7 @@
           "district": "鹿児島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -261602,7 +261602,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -261732,7 +261732,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "文教科学委員会",
@@ -261793,7 +261793,7 @@
           "district": "東京",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "内閣委員会",
@@ -261981,7 +261981,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -262111,10 +262111,10 @@
           "district": "鳥取・島根",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "総務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
@@ -262251,7 +262251,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -262433,7 +262433,7 @@
           "district": "福岡",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -262542,7 +262542,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -262650,7 +262650,7 @@
           "district": "千葉",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -262838,7 +262838,7 @@
           "district": "京都",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -262983,7 +262983,7 @@
           "district": "広島",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -263080,7 +263080,7 @@
           "district": "富山",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -263175,7 +263175,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -263261,7 +263261,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -263381,7 +263381,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -263507,7 +263507,7 @@
           "district": "香川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -263641,10 +263641,10 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
-              "name": "経済産業委員会",
+              "name": "農林水産委員会",
               "role": ""
             },
             {
@@ -263734,7 +263734,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -263846,7 +263846,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -263954,7 +263954,7 @@
           "district": "青森",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
@@ -264057,7 +264057,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -264152,7 +264152,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "財政金融委員会",
@@ -264330,7 +264330,7 @@
           "district": "愛知",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "法務委員会",
@@ -264437,7 +264437,7 @@
           "district": "大阪",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -264545,7 +264545,7 @@
           "district": "滋賀",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "農林水産委員会",
@@ -264614,7 +264614,7 @@
           "district": "和歌山",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "環境委員会",
@@ -264691,7 +264691,7 @@
           "district": "宮崎",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "厚生労働委員会",
@@ -264882,7 +264882,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -265073,7 +265073,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "外交防衛委員会",
@@ -265193,7 +265193,7 @@
           "district": "岐阜",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "国土交通委員会",
@@ -265258,7 +265258,7 @@
           "district": "神奈川",
           "districtType": "選挙区",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "総務委員会",
@@ -265355,7 +265355,7 @@
           "district": "比例",
           "districtType": "比例",
           "electionCount": 1,
-          "firstElected": null,
+          "firstElected": 2025,
           "committees": [
             {
               "name": "経済産業委員会",
