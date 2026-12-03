@@ -140,6 +140,14 @@ def parse_vote(html):
     m = re.search(r"投票総数\s*(\d+)\s*賛成票\s*(\d+)\s*反対票\s*(\d+)", joined.replace("\n", " "))
     if m:
         yes, no = int(m.group(2)), int(m.group(3))
+    # 「投票なし」は「投票」「なし」の2行に分かれて出る（span が2つ）。1行に戻してから読む
+    merged = []
+    for ln in ls:
+        if ln == "なし" and merged and merged[-1] == "投票":
+            merged[-1] = "投票なし"
+        else:
+            merged.append(ln)
+    ls = merged
     rows, group, pending = [], None, None
     started = False
     for ln in ls:

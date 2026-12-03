@@ -208,16 +208,18 @@ def parse_profile(html):
     if m:
         res["groupFull"] = clean_text(m.group(1))
 
-    # 「選挙区・比例区／当選年／当選回数」の次行
-    #   例: 比例代表選出／平成19年、28年、令和4年／当選 3 回
-    m = re.search(r"選挙区・比例区／当選年／当選回数\s*\n\s*(.+)", text)
+    # 「（選挙種類／）選挙区・比例区／当選年／当選回数（／任期満了）」の次行
+    #   例: 通常選挙／比例代表選出／平成19年、28年、令和4年／当選 3 回／令和10年7月25日
+    #   （2026年には先頭に選挙種類、末尾に任期満了が付く形になった。当選年は位置でなく中身で探す）
+    m = re.search(r"選挙区・比例区／当選年／当選回数[^\n]*\n\s*(.+)", text)
     if m:
         line = m.group(1)
         parts = [p.strip() for p in re.split(r"／|/", line)]
-        if len(parts) >= 2:
-            res["electionYears"] = parse_election_years(parts[1])
-            if res["electionYears"]:
-                res["firstElected"] = min(res["electionYears"])
+        ypart = next((p for p in parts if re.search(r"\d+\s*年|元\s*年", p)
+                      and not re.search(r"月|当選|選出", p)), "")
+        res["electionYears"] = parse_election_years(ypart)
+        if res["electionYears"]:
+            res["firstElected"] = min(res["electionYears"])
         mc = re.search(r"当選\s*(\d+)\s*回", line)
         if mc:
             res["electionCount"] = int(mc.group(1))
