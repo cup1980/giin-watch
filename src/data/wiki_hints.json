@@ -1,13 +1,13 @@
 {
  "meta": {
-  "fetchedAt": "2026-12-03T06:30:47+09:00",
+  "fetchedAt": "2026-12-04T10:03:20+09:00",
   "source": "Wikipedia日本語版の編集履歴（MediaWiki API）。理由を探す手がかりで、サイトには載せない"
  },
  "members": {
   "shu-224": {
    "title": "関芳弘",
    "from": "2026-11-16",
-   "until": "2026-12-01",
+   "until": "2026-12-02",
    "edits": 15,
    "comments": [
     "/* 議員会館での政治資金パーティー開催および官僚招致問題　 */",
@@ -37,26 +37,6 @@
     "https://web.pref.hyogo.lg.jp/si01/senkyo/r6shuushihoukoku/documents/010394.pdf"
    ]
   },
-  "san-7025050": {
-   "title": "百田尚樹",
-   "from": "2026-11-27",
-   "until": "2026-11-29",
-   "edits": 5,
-   "comments": [
-    "/* */",
-    "/* */",
-    "/* */",
-    "/* */",
-    "/* 番組構成 */"
-   ],
-   "added": "| 出身校 = [[奈良県立添上高等学校]] [[同志社大学]][[法学部]]中退 代表作に『[[永遠の0]]』（2006年）や『[[海賊とよばれた男|海賊と呼ばれた男]]』（2013年）、『[[影法師 (百田尚樹)|影法師]]』（2010年）、『[[殉愛 (百田尚樹)|殉愛]]』（2014年）などがある。『海賊とよばれた男』で本屋大賞を受賞したほか、第30回[[吉川英治文学新人賞]]候補となった。[[NHK]]経営委員時代、[[南京事件]]否定支持（[[南京事件論争]]）で知られている。 * 『[[わいわいサタデー]]』 * 『[[大発見!恐怖の法則]]』ほか 否定支持（ ） [[ ]]",
-   "refs": [
-    "https://hoshuto.jp/member/hyakuta/",
-    "https://evening.kodansha.co.jp/c/kaizokutoyobaretaotoko.html",
-    "https://dhctv.jp/performer/p38/",
-    "https://www.japantimes.co.jp/culture/2014/02/20/films/debate-still-rages-over-abe-endorsed-wwii-drama/"
-   ]
-  },
   "shu-205": {
    "title": "下村博文",
    "from": "2026-11-30",
@@ -66,37 +46,19 @@
    "added": "",
    "refs": []
   },
-  "san-7001027": {
-   "title": "榛葉賀津也",
-   "from": "2026-11-29",
-   "until": "2026-11-29",
+  "san-7016010": {
+   "title": "今井絵理子",
+   "from": "2026-12-02",
+   "until": "2026-12-02",
    "edits": 0,
    "comments": [],
    "added": "",
    "refs": []
   },
-  "san-7019023": {
-   "title": "鈴木宗男",
-   "from": "2026-11-29",
-   "until": "2026-11-29",
-   "edits": 0,
-   "comments": [],
-   "added": "",
-   "refs": []
-  },
-  "san-7025004": {
-   "title": "安藤裕 (政治家)",
-   "from": "2026-11-29",
-   "until": "2026-11-29",
-   "edits": 0,
-   "comments": [],
-   "added": "",
-   "refs": []
-  },
-  "shu-104": {
-   "title": "小野寺五典",
-   "from": "2026-11-29",
-   "until": "2026-11-29",
+  "shu-026": {
+   "title": "伊佐進一",
+   "from": "2026-12-02",
+   "until": "2026-12-02",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -106,15 +68,6 @@
    "title": "井林辰憲",
    "from": "2026-12-01",
    "until": "2026-12-01",
-   "edits": 0,
-   "comments": [],
-   "added": "",
-   "refs": []
-  },
-  "shu-026": {
-   "title": "伊佐進一",
-   "from": "2026-11-29",
-   "until": "2026-11-29",
    "edits": 0,
    "comments": [],
    "added": "",
