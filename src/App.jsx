@@ -24,7 +24,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.33.2";
+const VERSION = "v0.34.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -849,6 +849,64 @@ function Monthly({ months, series, label }) {
 }
 
 // 質疑の記録（会議単位）。1件目の抜粋を見せ、残りは折りたたむ。
+// 最新の期間に発言の記録が無い議員の「前の期間の発言」。件数・会議・抜粋（最大2回の会議）
+// 政府の役職の議員は質疑の会議が無いので、答弁に立った会議を全会議の一覧（public/sittings/）から数える
+function PrevPeriodSection({ m, period, onPeriod }) {
+  const ex = useExcerpts(m, period, false);
+  const sits = sittingsOf(ex).slice(0, 2);
+  const [ans, setAns] = useState(null);
+  useEffect(() => {
+    if (!m.govSide || !m.sitCount) { setAns([]); return; }
+    let alive = true;
+    fetch(`/sittings/${period.label}/${encodeURIComponent(m.id)}.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((xs) => {
+        const n = new Map();
+        for (const x of xs || []) if (x.k === "a") {
+          const k = `${x.h}|${x.n}|${x.cid}`;
+          n.set(k, (n.get(k) || 0) + 1);
+        }
+        if (alive) setAns([...n].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, c]) => { const [h, nm, cid] = k.split("|"); return { h, nm, cid, c }; }));
+      })
+      .catch(() => { if (alive) setAns([]); });
+    return () => { alive = false; };
+  }, [m.id, m.govSide, m.sitCount, period.label]);
+  const ps = periodShort(period);
+  const pb = `/${periodSlug(period)}`;
+  const parts = [
+    m.questionCount > 0 ? `質疑の発言${num(m.questionCount)}件${m.questionSittings ? `（${num(m.questionSittings)}回の会議）` : ""}` : "",
+    m.answerCount > 0 ? `答弁${num(m.answerCount)}件` : "",
+    m.procedureCount > 0 ? `議事進行${num(m.procedureCount)}件` : "",
+  ].filter(Boolean).join("、");
+  const meets = m.govSide
+    ? (ans || []).map((x) => ({ key: x.cid || x.nm, href: x.cid ? `${pb}/kaigi/${x.cid}/` : null, label: `${houseName(x.h)} ${x.nm}`, n: `${x.c}回` }))
+    : m.meetings.slice(0, 5).map((x) => ({ key: x.cid || x.name, href: x.cid ? `${pb}/kaigi/${x.cid}/` : null, label: x.name, n: `${num(x.count)}件` }));
+  return (
+    <section className="sec" id="sec-prev">
+      <h2>{ps}の国会での発言</h2>
+      <p className="note top0 readblock">
+        {ps}は{m.govSide ? "政府の役職（大臣・副大臣・政務官など）として" : ""}<b>{parts}</b>。
+        {m.chairOf.length > 0 && `${m.chairOf.slice(0, 3).join("・")}で議事進行役（委員長等）を務めました。`}
+        最新の期間には発言の記録が無いため、直前の期間の記録をまとめています。
+      </p>
+      {meets.length > 0 && (
+        <>
+          <p className="note">{m.govSide ? "答弁に立った会議（回数の多い順）" : "質疑に立った会議（発言の多い順）"}</p>
+          <div className="chips">
+            {meets.map((x) => (
+              <span key={x.key} className="chip">{x.href ? <a href={x.href}>{x.label}</a> : x.label}<b>（{x.n}）</b></span>
+            ))}
+          </div>
+        </>
+      )}
+      {sits.length > 0 && <div className="rqs">{sits.map((s, i) => <SittingCard key={i} s={s} />)}</div>}
+      <p>
+        <a href={`${pb}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPeriod(period); }}>{ps}の記録を詳しく見る</a>
+      </p>
+    </section>
+  );
+}
+
 function SittingCard({ s }) {
   const [first, ...rest] = s.excerpts || [];
   return (
@@ -2364,7 +2422,12 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const hasMonthly = series && Object.keys(series).length > 0;
   const hasMeets = m.meetings.length > 0 || m.committees.length > 0;
   const hasWadai = !archived && !!(pr && pr.wadai && pr.wadai.length);
+  // 最新の期間に発言の記録が無い議員は、直前の期間の発言をまとめて出す
+  const prevP = !archived && period === latest && !m.active
+    ? periods.find((p) => p !== period && p.members.some((x) => x.id === m.id && x.active)) : null;
+  const prevM = prevP ? prevP.members.find((x) => x.id === m.id) : null;
   const navItems = [
+    { id: "sec-prev", label: prevP ? `${periodShort(prevP)}の発言` : "", show: !!prevM },
     { id: "sec-wadai", label: "最近の話題", show: hasWadai },
     { id: "sec-cohort", label: "当選回数別の比較", show: true },
     { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
@@ -2496,6 +2559,12 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
               、{m.groupFull || partyOf(m)}（{houseFull}{m.partySize}名）の中では<b>{prTxt}番目</b>です。
             </> : <b>{cr === 1 ? (crTie ? "最も多い（同率）" : "最も多い") : `${crTxt}番目（上位${top}%）`}</b>}{m.partyRank == null && "です。"}
           </p>
+        ) : !m.active ? (
+          <p className="psum">
+            {periodShort(period)}の会議録に{m.name}議員の質疑・答弁・議事進行の発言の記録はありません
+            {m.formalCount > 0 ? `（委員長報告や趣旨説明など${num(m.formalCount)}件のみ）` : ""}。
+            {period === latest && !archived && "会議録は会議の数週間後に公開されるため直近の発言は含まれません。"}
+          </p>
         ) : (
           <p className="psum">{periodShort(period)}の質疑の発言は<b>{num(m.questionCount)}件</b>です。</p>
         )}
@@ -2528,6 +2597,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       {navItems.length > 1 && <PageNav items={navItems} />}
       <div key={period.label} className="pfade">
 
+      {prevM && <PrevPeriodSection m={prevM} period={prevP} onPeriod={onPeriod} />}
       {hasWadai && <WadaiSection items={pr.wadai} name={m.name} />}
 
       <section className="sec" id="sec-cohort">

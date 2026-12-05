@@ -129,12 +129,13 @@ const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).re
 const LATEST_IDS = new Set(data.periods[0].members.map((m) => m.id));
 const ogImage = (id) => `${ORIGIN}/og/${id && LATEST_IDS.has(id) ? id : "default"}.png`;
 
-function metaBlock({ title, desc, path, type = "article", jsonld = null, image = null, feed = null }) {
+function metaBlock({ title, desc, path, type = "article", jsonld = null, image = null, feed = null, noindex = false }) {
   return [
     // 更新を受け取るRSS（scripts/feeds.mjs が dist/feed/ に生成）
     ...(feed && mode !== "archive" ? [`<link rel="alternate" type="application/rss+xml" title="${esc(feed.title)}" href="${ORIGIN}${feed.path}">`] : []),
-    // アーカイブは最新ページと内容が重なるため検索結果に出さない（リンクはたどらせる）
-    ...(mode === "archive" ? [`<meta name="robots" content="noindex,follow">`] : []),
+    // アーカイブは最新ページと内容が重なるため検索結果に出さない（リンクはたどらせる）。
+    // 過去の期間で発言の記録が無い議員のページも、中身がほぼ空なので同じ扱い（noindex）
+    ...(mode === "archive" || noindex ? [`<meta name="robots" content="noindex,follow">`] : []),
     `<meta name="description" content="${esc(desc)}">`,
     `<link rel="canonical" href="${ORIGIN}${path}">`,
     `<meta property="og:type" content="${type}">`,
@@ -400,9 +401,53 @@ function emitThemes(outDir) {
 // 同じ議員の他の期間のページへのリンク（期間ごとに別URL）
 function otherPeriodsHtml(m) {
   if (mode === "archive") return "";
-  const others = data.periods.filter((p) => p !== period && p.members.some((x) => x.id === m.id));
+  // 過去の期間は、その期間に発言の記録がある場合だけリンクする（空のページは noindex にしているため）
+  const others = data.periods.filter((p) => p !== period && p.members.some((x) => x.id === m.id && (x.active || p === LATEST)));
   if (!others.length) return "";
   return `<p>他の期間：${others.map((p) => `<a href="${urlIn(p, `/giin/${esc(m.id)}/`)}">${esc(periodName(p))}${p === LATEST ? "（最新）" : ""}</a>`).join("／")}</p>`;
+}
+
+// ── 最新の期間に発言の記録が無い議員 ──
+// ページが「0件」だけにならないよう、所属している委員会と、前の期間の発言（件数・会議・抜粋）を載せる
+const ROLE_NAME = { 長: "委員長", 理: "理事", 幹: "幹事" };
+const answerId = (a) => (typeof a === "string" ? a : a && a.id);
+// その期間に答弁に立った会議（回数の多い順）。政府の役職の議員は質疑の会議が無いため
+function answeredMeetings(p, id) {
+  const n = new Map();
+  for (const c of p.committees || []) for (const st of c.sittings || [])
+    if ((st.answerers || []).some((a) => answerId(a) === id)) n.set(c, (n.get(c) || 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1]);
+}
+function quietHtml(m) {
+  if (mode !== "latest" || m.active) return "";
+  const out = [];
+  if ((m.committees || []).length) {
+    out.push(`<h2>所属している委員会</h2><ul>${m.committees.map((c) =>
+      `<li>${esc(c.name)}${ROLE_NAME[c.role] ? `（${ROLE_NAME[c.role]}）` : ""}</li>`).join("")}</ul>`);
+  }
+  for (const p of PAST) {
+    const x = p.members.find((y) => y.id === m.id);
+    if (!x || !x.active) continue;
+    const pb = `/${periodSlug(p)}`;
+    const nm = periodName(p);
+    const parts = [
+      x.questionCount > 0 ? `質疑の発言${fmt(x.questionCount)}件${x.questionSittings ? `（${fmt(x.questionSittings)}回の会議）` : ""}` : "",
+      x.answerCount > 0 ? `答弁${fmt(x.answerCount)}件` : "",
+      x.procedureCount > 0 ? `議事進行${fmt(x.procedureCount)}件` : "",
+    ].filter(Boolean).join("、");
+    const meets = x.govSide
+      ? answeredMeetings(p, m.id).slice(0, 5).map(([c, k]) => `<li><a href="${pb}/kaigi/${esc(c.id)}/">${esc(comTitle(c))}</a>（${k}回）</li>`)
+      : (x.meetings || []).slice(0, 5).map((c) => `<li>${c.cid ? `<a href="${pb}/kaigi/${esc(c.cid)}/">${esc(c.name)}</a>` : esc(c.name)}（質疑の発言${fmt(c.count)}件）</li>`);
+    const qs = excerptsOf(x).slice(0, 2).map((q) => `
+      <section><h3>${esc(q.date)}　${esc(q.meeting)}</h3><p>${esc(q.excerpt)}</p><p><a href="${esc(q.url)}">会議録で全文を読む</a></p></section>`).join("");
+    out.push(`<h2>${esc(nm)}の国会での発言</h2>
+      <p>${esc(nm)}は${x.govSide ? "政府の役職（大臣・副大臣・政務官など）として" : ""}${parts}。${(x.chairOf || []).length ? `${x.chairOf.slice(0, 3).map(esc).join("・")}で議事進行役（委員長等）を務めました。` : ""}</p>
+      ${meets.length ? `<h3>${x.govSide ? "答弁に立った会議" : "質疑に立った会議"}</h3><ul>${meets.join("")}</ul>` : ""}
+      ${qs}
+      <p><a href="${pb}/giin/${esc(m.id)}/">${esc(nm)}の記録を詳しく見る</a></p>`);
+    break;   // 直前の期間だけ
+  }
+  return out.join("\n");
 }
 
 function memberHtml(m) {
@@ -423,11 +468,13 @@ function memberHtml(m) {
     <h1>${esc(m.name)}（${esc(partyOf(m))}・${esc(m.house)}議院）の国会での発言記録${esc(asOfNote)}</h1>
     ${m.realName ? `<p>本名：${esc(m.realName)}（${esc(m.house)}議院の公表による）</p>` : ""}
     <p>選挙区：${esc(m.district)}（${esc(m.districtType)}）／当選${esc(m.electionCount)}回${m.firstElected ? `・初当選${esc(m.firstElected)}年` : ""}${m.post ? `／${esc(m.house)}議院${esc(m.post)}` : ""}</p>
+    ${!m.active ? `<p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))} の会議録に${esc(m.name)}議員の質疑・答弁・議事進行の発言の記録はありません${m.formalCount > 0 ? `（委員長報告や趣旨説明など${fmt(m.formalCount)}件のみ）` : ""}。${mode === "latest" ? "会議録は会議の数週間後に公開されるため直近の発言は含まれません。" : ""}</p>` : `
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))}：
        質疑の発言${fmt(m.questionCount)}件${m.questionSittings != null ? `（${fmt(m.questionSittings)}回の会議）` : ""}、答弁${fmt(m.answerCount)}件、議事進行${fmt(m.procedureCount)}件${m.formalCount > 0 ? `、委員長報告や趣旨説明など${fmt(m.formalCount)}件` : ""}。
        ${m.govSide ? "この期間は政府の役職として答弁に立っているため、質疑数の比較の対象外。" : ""}
        ${band ? `質疑の発言数は同じ当選回数の議員${esc(m.cohortSize)}名の中で${band}（中央値${esc(m.cohortMedian)}件）。` : ""}
-       ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>
+       ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>`}
+    ${quietHtml(m)}
     ${wadaiHtml(m)}
     ${spikesHtml(m)}
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
@@ -627,8 +674,21 @@ ${rows}
   </article>`;
 }
 
+// 最新の期間に発言の記録が無い議員の説明文。前の期間の発言があればそれを入れる
+function quietDesc(m) {
+  const p = PAST.find((q) => q.members.some((x) => x.id === m.id && x.active));
+  const x = p && p.members.find((y) => y.id === m.id);
+  const prev = !x ? "" : x.govSide ? `${periodName(p)}は政府の役職として答弁${fmt(x.answerCount)}件。`
+    : x.questionCount > 0 ? `${periodName(p)}は質疑の発言${fmt(x.questionCount)}件${(x.meetings || [])[0] ? `（${x.meetings[0].name}ほか）` : ""}。`
+    : (x.chairOf || []).length ? `${periodName(p)}は${x.chairOf[0]}の委員長等として議事進行${fmt(x.procedureCount)}件。`
+    : `${periodName(p)}は議事進行${fmt(x.procedureCount)}件・答弁${fmt(x.answerCount)}件。`;
+  return (`${m.name}（${partyOf(m)}・${m.house}議院・${m.district}・当選${m.electionCount}回）の国会活動と経歴：` +
+    `${periodName(LATEST)}の会議録に発言の記録なし。${prev}`).slice(0, 120);
+}
+
 // 一覧ページ1枚と議員別ページ一式を書き出す（最新・アーカイブ共通）
 const urls = [];
+let thinCount = 0;             // noindex にした過去の期間の議員ページの数
 function emit(outDir) {
   const desc = mode === "archive"
     ? `${asOfNote.slice(1, -1)}の国会議員${period.members.length}名の質疑・答弁の記録（アーカイブ）。`
@@ -666,14 +726,17 @@ function emit(outDir) {
       (firstQ ? `${firstQ.meeting}での質疑ほか。` : "")
     ).slice(0, 120);
     const path = `${base}/giin/${m.id}/`;
+    // 過去の期間で発言の記録が無い議員：検索結果に出さず、サイトマップにも載せない
+    const thin = mode === "period" && !m.active;
+    if (thin) thinCount++;
     const html = tpl
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-      .replace("</head>", `${metaBlock({ title, desc: d, path, jsonld: memberLd(m, path), image: ogImage(m.id),
+      .replace("</head>", `${metaBlock({ title, desc: mode === "latest" && !m.active ? quietDesc(m) : d, path, jsonld: memberLd(m, path), image: ogImage(m.id), noindex: thin,
         feed: LATEST_IDS.has(m.id) ? { title: `${m.name}の国会での動き（RSS）`, path: `/feed/giin/${m.id}.xml` } : null })}\n</head>`)
       .replace('<div id="root"></div>', `<div id="root">${memberHtml(m)}</div>`);
     mkdirSync(`${outDir}/giin/${m.id}`, { recursive: true });
     writeFileSync(`${outDir}/giin/${m.id}/index.html`, html);
-    if (mode !== "archive") urls.push(`${ORIGIN}${path}`);
+    if (mode !== "archive" && !thin) urls.push(`${ORIGIN}${path}`);
     n++;
   }
   comCount += emitCommittees(outDir);
@@ -723,4 +786,4 @@ writeFileSync(
 );
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
-console.log(`prerender: 議員ページ ${count}件 + 速報 ${liveCount}件 + 会議ページ ${comCount}件 + テーマ ${themeCount}件 + 過去の期間 ${PAST.length}期間（${perCount}件） + アーカイブ ${archives.length}時点（${archCount}件） + sitemap(${urls.length}URL) + robots.txt を生成`);
+console.log(`prerender: 議員ページ ${count}件 + 速報 ${liveCount}件 + 会議ページ ${comCount}件 + テーマ ${themeCount}件 + 過去の期間 ${PAST.length}期間（${perCount}件・うち発言なしで noindex ${thinCount}件） + アーカイブ ${archives.length}時点（${archCount}件） + sitemap(${urls.length}URL) + robots.txt を生成`);
