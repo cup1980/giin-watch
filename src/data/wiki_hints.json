@@ -1,6 +1,6 @@
 {
  "meta": {
-  "fetchedAt": "2026-12-04T10:03:20+09:00",
+  "fetchedAt": "2026-12-05T16:36:38+09:00",
   "source": "Wikipedia日本語版の編集履歴（MediaWiki API）。理由を探す手がかりで、サイトには載せない"
  },
  "members": {
@@ -37,10 +37,28 @@
     "https://web.pref.hyogo.lg.jp/si01/senkyo/r6shuushihoukoku/documents/010394.pdf"
    ]
   },
-  "shu-205": {
-   "title": "下村博文",
-   "from": "2026-11-30",
-   "until": "2026-12-01",
+  "shu-056": {
+   "title": "井林辰憲",
+   "from": "2026-12-01",
+   "until": "2026-12-04",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "san-7010020": {
+   "title": "片山さつき",
+   "from": "2026-12-03",
+   "until": "2026-12-03",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "shu-011": {
+   "title": "浅野哲",
+   "from": "2026-12-04",
+   "until": "2026-12-04",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -55,19 +73,46 @@
    "added": "",
    "refs": []
   },
-  "shu-026": {
-   "title": "伊佐進一",
-   "from": "2026-12-02",
-   "until": "2026-12-02",
+  "shu-286": {
+   "title": "中曽根康隆",
+   "from": "2026-12-03",
+   "until": "2026-12-03",
    "edits": 0,
    "comments": [],
    "added": "",
    "refs": []
   },
-  "shu-056": {
-   "title": "井林辰憲",
-   "from": "2026-12-01",
-   "until": "2026-12-01",
+  "shu-333": {
+   "title": "畑野君枝",
+   "from": "2026-12-03",
+   "until": "2026-12-03",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "san-7010050": {
+   "title": "宮澤洋一",
+   "from": "2026-12-04",
+   "until": "2026-12-04",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "shu-457": {
+   "title": "早稲田夕季",
+   "from": "2026-12-04",
+   "until": "2026-12-04",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "shu-026": {
+   "title": "伊佐進一",
+   "from": "2026-12-02",
+   "until": "2026-12-02",
    "edits": 0,
    "comments": [],
    "added": "",
