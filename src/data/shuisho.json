@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collectedAt": "2026-11-29T10:41:26+00:00",
+  "collectedAt": "2026-12-06T10:37:11+00:00",
   "fromSession": 217,
   "sessions": {
    "217": {
@@ -36,12 +36,12 @@
    "222": {
     "from": "2026-10-05",
     "until": "",
-    "衆": 29,
-    "参": 40
+    "衆": 36,
+    "参": 58
    }
   },
-  "total": 1179,
-  "matched": 468,
+  "total": 1204,
+  "matched": 493,
   "unmatched": [
    {
     "name": "参・浜田 聡君",
@@ -566,7 +566,7 @@
     "s": 222,
     "n": 28,
     "t": "日本放送協会の受信料未納者及び未契約者への戸別訪問業務の再開に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222028.htm"
    },
    {
@@ -640,9 +640,17 @@
    {
     "h": "参",
     "s": 222,
+    "n": 42,
+    "t": "ＣＥＶ補助金の申請受付終了に伴う購入者への影響と制度の運用に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222042.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
     "n": 33,
     "t": "学校徴収金の管理及び校長等による私費での補填に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222033.htm"
    },
    {
@@ -650,7 +658,7 @@
     "s": 222,
     "n": 26,
     "t": "証券取引に係るシステムへのサイバー攻撃及び安全管理体制に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222026.htm"
    },
    {
@@ -1584,7 +1592,7 @@
     "s": 222,
     "n": 30,
     "t": "日本とペルーとの間の社会保障協定の締結に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222030.htm"
    },
    {
@@ -1766,7 +1774,7 @@
     "s": 222,
     "n": 31,
     "t": "ミャンマーに係る金融活動作業部会（ＦＡＴＦ）の「行動要請対象の高リスク国・地域」指定をめぐる政府の対応に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222031.htm"
    },
    {
@@ -1943,6 +1951,46 @@
   "san-7007055": [
    {
     "h": "参",
+    "s": 222,
+    "n": 48,
+    "t": "国際会議に係る行政文書の保存期間に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222048.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 47,
+    "t": "高齢者の孤独・孤立防止に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222047.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 46,
+    "t": "在留手数料引上げに係るパブリックコメントに関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222046.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 45,
+    "t": "選択的夫婦別氏制度導入の停滞に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222045.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 44,
+    "t": "取調べの可視化に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222044.htm"
+   },
+   {
+    "h": "参",
     "s": 221,
     "n": 104,
     "t": "参議院議員通常選挙の実施時期に関する質問主意書",
@@ -2110,7 +2158,7 @@
     "s": 222,
     "n": 25,
     "t": "公務員の政治的行為に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222025.htm"
    },
    {
@@ -2762,7 +2810,7 @@
     "s": 222,
     "n": 26,
     "t": "財政法第四条及び地方財政法第五条に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222026.htm"
    },
    {
@@ -2823,6 +2871,22 @@
    }
   ],
   "shu-457": [
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 31,
+    "t": "政府備蓄米の無償交付におけるこども食堂の対象者及び交付要件の見直しに関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222031.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 30,
+    "t": "高齢者虐待事案における介護事業者及び関係職員の個人情報保護と記録開示・提供の在り方に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222030.htm"
+   },
    {
     "h": "衆",
     "s": 221,
@@ -3120,6 +3184,22 @@
    {
     "h": "参",
     "s": 222,
+    "n": 52,
+    "t": "被災地支援の人員増強に向けたボランティア経験者の公費での雇用に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222052.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 51,
+    "t": "別居中の公務員に対する単身赴任手当支給に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222051.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
     "n": 37,
     "t": "学校部活動等における生徒への人権侵害の防止及び改善に関する質問主意書",
     "a": false,
@@ -3130,7 +3210,7 @@
     "s": 222,
     "n": 27,
     "t": "国民からの公助の要望に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222027.htm"
    },
    {
@@ -3534,7 +3614,7 @@
     "s": 222,
     "n": 32,
     "t": "帰化及び永住許可等の審査の厳格化及び在留許可手数料の引上げによる外国人の定着及び地域社会への影響に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222032.htm"
    },
    {
@@ -3565,6 +3645,62 @@
    }
   ],
   "san-7022025": [
+   {
+    "h": "参",
+    "s": 222,
+    "n": 58,
+    "t": "柔軟仕上げ剤等の家庭用品及び化粧品における香料の成分表示並びに「無香料」等の表示に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222058.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 57,
+    "t": "教科書から放散される化学物質及び化学物質の放散が少ない対応本に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222057.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 56,
+    "t": "学校におけるいわゆる香害の実態把握及び児童生徒への配慮に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222056.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 55,
+    "t": "化学物質過敏症の診断及び診療を行う医療機関の状況並びに患者の制度上の位置付けに関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222055.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 54,
+    "t": "化学物質過敏症の患者数の把握及びいわゆる香害に関する全国的な実態調査の実施に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222054.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 53,
+    "t": "化学物質過敏症及びいわゆる香害への対策を求める地方議会の意見書に対する政府の対応に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222053.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 43,
+    "t": "陸上自衛隊・現地情報隊による「個人ＢＳＤ報告書」に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222043.htm"
+   },
    {
     "h": "参",
     "s": 221,
@@ -3631,6 +3767,14 @@
    }
   ],
   "san-7025027": [
+   {
+    "h": "参",
+    "s": 222,
+    "n": 41,
+    "t": "沖縄県北部やんばる地域における米軍北部訓練場跡地の廃棄物等の調査及び回収に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222041.htm"
+   },
    {
     "h": "参",
     "s": 222,
@@ -3774,7 +3918,7 @@
     "s": 222,
     "n": 29,
     "t": "独立行政法人地域医療機能推進機構による船橋中央病院の移転用地取得における審議に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222029.htm"
    },
    {
@@ -3941,6 +4085,30 @@
   "shu-246": [
    {
     "h": "衆",
+    "s": 222,
+    "n": 34,
+    "t": "育児休業給付金と育児休業手当金の支給要件の官民格差に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222034.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 33,
+    "t": "化学物質過敏症の療養環境改善に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222033.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 32,
+    "t": "入院時の病院都合による差額ベッド代徴収に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222032.htm"
+   },
+   {
+    "h": "衆",
     "s": 221,
     "n": 13,
     "t": "在日米軍基地から排出されたＰＣＢ含有機器の処理と「ポリ塩化ビフェニル廃棄物の適正な処理の推進に関する特別措置法」改正案に関する質問主意書",
@@ -3959,6 +4127,22 @@
    }
   ],
   "shu-440": [
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 36,
+    "t": "住民基本台帳データの漏えいに関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222036.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 35,
+    "t": "国税総合管理システムの移行に伴う納税者への影響に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222035.htm"
+   },
    {
     "h": "衆",
     "s": 222,
@@ -4166,6 +4350,24 @@
     "t": "ギャンブルの日常化の防止等に関する質問主意書",
     "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/221038.htm"
+   }
+  ],
+  "san-7025038": [
+   {
+    "h": "参",
+    "s": 222,
+    "n": 50,
+    "t": "新型コロナウイルスワクチンの脂質ナノ粒子成分ＡＬＣ―〇三一五の立体異性体に係る品質評価及び新たな科学的知見への対応に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222050.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 49,
+    "t": "新型コロナワクチンの費用対効果評価、利益とリスクの情報提供及び予防接種データベースによる安全性検証体制に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222049.htm"
    }
   ],
   "shu-260": [
