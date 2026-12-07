@@ -24,7 +24,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.34.0";
+const VERSION = "v0.34.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -3622,7 +3622,7 @@ export default function App() {
   useEffect(() => {
     const tail = route.asOf ? `（${fmtDate(route.asOf)}時点）` : route.per ? `（${periodName(period)}）` : "";
     document.title = sel
-      ? `${sel.name}（${partyOf(sel)}・${sel.house}議院）の国会質疑・発言記録${tail} | 国会ウォッチ`
+      ? `${sel.name}（${partyOf(sel)}・${sel.house}議院）の${sel.govSide ? "国会答弁・発言記録" : "国会質疑・発言記録"}${tail} | 国会ウォッチ`
       : comInfo ? `${comTitle(comInfo)}で質疑した議員${tail} | 国会ウォッチ`
       : route.cmt === "" ? `委員会・会議から探す${tail} | 国会ウォッチ`
       : themeInfo ? `${themeInfo.name}の国会質疑${tail} | 国会ウォッチ`

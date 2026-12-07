@@ -125,11 +125,33 @@ function excerptsOf(m) {
 // 構造化データ（JSON-LD）。</script> を含まないよう < を逃がす
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
+// パンくず（BreadcrumbList）。途中の階層はURLの区切りから名前を当て、最後はそのページの名前にする。
+// 過去の期間（/2025/…）は期間名の階層を挟む。トップ（/）には付けない
+const CRUMB = { giin: "国会議員一覧", kaigi: "委員会・会議", theme: "政策テーマ", ken: "都道府県", kiji: "読みもの",
+  chumoku: "今週の注目議員", shingi: "国会の質疑（速報）", news: "お知らせ" };
+const pageName = (title) => String(title).replace(/\s*[|｜]\s*国会ウォッチ.*$/, "").trim();
+function crumbLd(path, title, crumb) {
+  const segs = path.split("/").filter(Boolean);
+  if (!segs.length) return null;
+  const items = [["国会ウォッチ", "/"]];
+  let acc = "";
+  segs.forEach((s, i) => {
+    acc += `/${s}`;
+    const name = base && acc === base ? periodName(period)
+      : i < segs.length - 1 ? (CRUMB[s] || s)
+      : crumb || CRUMB[s] || pageName(title);
+    items.push([name, `${acc}/`]);
+  });
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${ORIGIN}${p}` })) };
+}
+
 // OGP画像（scripts/og_images.mjs が dist/og/ に生成）。最新の名簿にいる議員は議員ごとの画像、それ以外は共通の画像
 const LATEST_IDS = new Set(data.periods[0].members.map((m) => m.id));
 const ogImage = (id) => `${ORIGIN}/og/${id && LATEST_IDS.has(id) ? id : "default"}.png`;
 
-function metaBlock({ title, desc, path, type = "article", jsonld = null, image = null, feed = null, noindex = false }) {
+function metaBlock({ title, desc, path, type = "article", jsonld = null, image = null, feed = null, noindex = false, crumb = null }) {
+  const bc = mode !== "archive" ? crumbLd(path, title, crumb) : null;
   return [
     // 更新を受け取るRSS（scripts/feeds.mjs が dist/feed/ に生成）
     ...(feed && mode !== "archive" ? [`<link rel="alternate" type="application/rss+xml" title="${esc(feed.title)}" href="${ORIGIN}${feed.path}">`] : []),
@@ -149,6 +171,7 @@ function metaBlock({ title, desc, path, type = "article", jsonld = null, image =
     `<meta property="og:image:height" content="630">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     ...(jsonld && mode !== "archive" ? [ld(jsonld)] : []),
+    ...(bc ? [ld(bc)] : []),
   ].join("\n");
 }
 
@@ -199,13 +222,9 @@ function memberLd(m, path) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "ProfilePage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: `${m.name}の国会質疑・発言記録`,
+      { "@type": "ProfilePage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: `${m.name}の${recordWord(m)}`,
         inLanguage: "ja", isPartOf: { "@type": "WebSite", name: "国会ウォッチ", url: `${ORIGIN}/` }, mainEntity: person },
-      { "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "国会ウォッチ", item: `${ORIGIN}/` },
-        { "@type": "ListItem", position: 2, name: m.name, item: `${ORIGIN}${path}` },
-      ] },
-    ],
+    ],   // パンくずは metaBlock が付ける
   };
 }
 
@@ -268,6 +287,14 @@ const HOUSE_NAME = { 衆: "衆議院", 参: "参議院", 両院: "両院" };
 const comTitle = (c) => `${HOUSE_NAME[c.house] || c.house} ${c.name}`;
 
 function meetingsHtml(m) {
+  // 政府の役職の議員は質疑の会議が無いので、答弁に立った会議を出す
+  if (m.govSide && !(m.meetings || []).length) {
+    const as = answeredMeetings(period, m.id).slice(0, 8);
+    if (!as.length) return "";
+    return `<h2>答弁に立った会議</h2><ul>${as.map(([c, k]) => mode !== "archive"
+      ? `<li><a href="${base}/kaigi/${esc(c.id)}/">${esc(comTitle(c))}</a>（${k}回）</li>`
+      : `<li>${esc(comTitle(c))}（${k}回）</li>`).join("")}</ul>`;
+  }
   const xs = (m.meetings || []).slice(0, 8);
   if (!xs.length) return "";
   const li = xs.map((x) => x.cid && mode !== "archive"
@@ -686,6 +713,41 @@ function quietDesc(m) {
     `${periodName(LATEST)}の会議録に発言の記録なし。${prev}`).slice(0, 120);
 }
 
+// 政府の役職（大臣・副大臣・政務官など）の議員は質疑でなく答弁が中心なので、タイトル等の言葉を変える
+const recordWord = (m) => (m.govSide ? "国会答弁・発言記録" : "国会質疑・発言記録");
+// 期間の短い表記：「2026年（11月25日まで）」「2025年」
+function spanJa(p) {
+  if (!isRollingYear(p)) return periodName(p);
+  const [, mo, d] = shownUntil(p).split("-").map(Number);
+  return `${p.dateFrom.slice(0, 4)}年（${mo}月${d}日まで）`;
+}
+// 議員ページの説明文（検索結果に出る文）。0件の項目は書かず、その議員の活動の中心を先に書く
+function memberDesc(m) {
+  const head = `${m.name}（${partyOf(m)}・${m.house}議院・${m.district}・当選${m.electionCount}回）`;
+  const sp = spanJa(period);
+  let body;
+  if (!m.active) {
+    body = `の国会活動：${sp}の会議録に発言の記録なし。`;
+  } else if (m.govSide) {
+    const ms = answeredMeetings(period, m.id).slice(0, 2).map(([c]) => comTitle(c));
+    body = `の国会答弁の記録。${sp}は政府の役職として答弁${fmt(m.answerCount)}件` +
+      `${m.questionCount > 0 ? `・質疑の発言${fmt(m.questionCount)}件` : ""}。` +
+      (ms.length ? `主な会議は${ms.join("・")}。` : "");
+  } else if (m.questionCount > 0) {
+    const ms = [...new Set((m.meetings || []).map((x) => x.name))].slice(0, 2);   // 衆参で同じ名前の会議は1つに
+    const ws = (m.terms || []).slice(0, 3).map(([w]) => w);
+    body = `の国会質疑の記録。${sp}は質疑の発言${fmt(m.questionCount)}件` +
+      `${m.questionSittings ? `（${fmt(m.questionSittings)}回の会議）` : ""}。` +
+      (ms.length ? `主な会議は${ms.join("・")}。` : "") +
+      (ws.length ? `よく取り上げる言葉は${ws.join("・")}。` : "");
+  } else {
+    const role = m.post ? `${m.house}議院${m.post}として` : (m.chairOf || []).length ? `${m.chairOf[0]}の委員長等として` : "";
+    body = `の国会活動。${sp}は${role}議事進行${fmt(m.procedureCount)}件` +
+      `${m.answerCount > 0 ? `・答弁${fmt(m.answerCount)}件` : ""}。`;
+  }
+  return (head + body).slice(0, 120);
+}
+
 // 一覧ページ1枚と議員別ページ一式を書き出す（最新・アーカイブ共通）
 const urls = [];
 let thinCount = 0;             // noindex にした過去の期間の議員ページの数
@@ -717,21 +779,15 @@ function emit(outDir) {
 
   let n = 0;
   for (const m of period.members) {
-    const title = `${m.name}（${partyOf(m)}・${m.house}議院）の国会質疑・発言記録${asOfNote} | 国会ウォッチ`;
-    const firstQ = excerptsOf(m)[0];
-    const d = (
-      `${m.name}（${partyOf(m)}・${m.house}議院・${m.district}・当選${m.electionCount}回）の国会活動：` +
-      `質疑の発言${fmt(m.questionCount)}件・答弁${fmt(m.answerCount)}件` +
-      `（${period.dateFrom}〜${shownUntil(period)}）。` +
-      (firstQ ? `${firstQ.meeting}での質疑ほか。` : "")
-    ).slice(0, 120);
+    const title = `${m.name}（${partyOf(m)}・${m.house}議院）の${recordWord(m)}${asOfNote} | 国会ウォッチ`;
+    const d = memberDesc(m);
     const path = `${base}/giin/${m.id}/`;
     // 過去の期間で発言の記録が無い議員：検索結果に出さず、サイトマップにも載せない
     const thin = mode === "period" && !m.active;
     if (thin) thinCount++;
     const html = tpl
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-      .replace("</head>", `${metaBlock({ title, desc: mode === "latest" && !m.active ? quietDesc(m) : d, path, jsonld: memberLd(m, path), image: ogImage(m.id), noindex: thin,
+      .replace("</head>", `${metaBlock({ title, desc: mode === "latest" && !m.active ? quietDesc(m) : d, path, jsonld: memberLd(m, path), image: ogImage(m.id), noindex: thin, crumb: m.name,
         feed: LATEST_IDS.has(m.id) ? { title: `${m.name}の国会での動き（RSS）`, path: `/feed/giin/${m.id}.xml` } : null })}\n</head>`)
       .replace('<div id="root"></div>', `<div id="root">${memberHtml(m)}</div>`);
     mkdirSync(`${outDir}/giin/${m.id}`, { recursive: true });
