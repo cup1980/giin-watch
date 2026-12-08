@@ -1,13 +1,13 @@
 {
  "meta": {
-  "fetchedAt": "2026-12-07T16:58:37+09:00",
+  "fetchedAt": "2026-12-08T19:53:51+09:00",
   "source": "Wikipedia日本語版の編集履歴（MediaWiki API）。理由を探す手がかりで、サイトには載せない"
  },
  "members": {
   "shu-161": {
    "title": "小泉進次郎",
    "from": "2026-12-06",
-   "until": "2026-12-06",
+   "until": "2026-12-07",
    "edits": 2,
    "comments": [
     "外部リンクの修正 https:// -> web.archive.org (news.yahoo.co.jp) ([[Wikipedia:Bot|Bot]]による編集)"
@@ -20,19 +20,19 @@
     "https://www.tokyo-np.co.jp/article/353803"
    ]
   },
-  "shu-056": {
-   "title": "井林辰憲",
-   "from": "2026-12-01",
-   "until": "2026-12-04",
+  "san-7010024": {
+   "title": "小西洋之",
+   "from": "2026-12-07",
+   "until": "2026-12-07",
    "edits": 0,
    "comments": [],
    "added": "",
    "refs": []
   },
-  "shu-011": {
-   "title": "浅野哲",
-   "from": "2026-12-04",
-   "until": "2026-12-04",
+  "san-7007017": {
+   "title": "大島九州男",
+   "from": "2026-12-07",
+   "until": "2026-12-07",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -42,6 +42,15 @@
    "title": "豊田真由子",
    "from": "2026-12-06",
    "until": "2026-12-06",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "san-7025054": {
+   "title": "松田学",
+   "from": "2026-12-07",
+   "until": "2026-12-07",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -83,19 +92,19 @@
    "added": "",
    "refs": []
   },
-  "san-7010050": {
-   "title": "宮澤洋一",
-   "from": "2026-12-04",
-   "until": "2026-12-04",
+  "san-7025063": {
+   "title": "脇雅昭",
+   "from": "2026-12-07",
+   "until": "2026-12-07",
    "edits": 0,
    "comments": [],
    "added": "",
    "refs": []
   },
-  "shu-457": {
-   "title": "早稲田夕季",
-   "from": "2026-12-04",
-   "until": "2026-12-04",
+  "san-7022035": {
+   "title": "星北斗",
+   "from": "2026-12-07",
+   "until": "2026-12-07",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -105,6 +114,15 @@
    "title": "山添拓",
    "from": "2026-12-06",
    "until": "2026-12-06",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "san-7019013": {
+   "title": "勝部賢志",
+   "from": "2026-12-07",
+   "until": "2026-12-07",
    "edits": 0,
    "comments": [],
    "added": "",
