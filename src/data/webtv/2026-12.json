@@ -2211,6 +2211,204 @@
      "id": "shu-400"
     }
    ]
+  },
+  {
+   "key": "san-9367",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-07",
+   "name": "消費税・支援金法案に関する特別委員会",
+   "minutes": 382,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9367",
+   "agenda": [],
+   "speakers": [
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 1859.66
+    },
+    {
+     "name": "石橋通宏",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010007",
+     "offset": 1938.92
+    },
+    {
+     "name": "竹詰仁",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7022024",
+     "offset": 5354.36
+    },
+    {
+     "name": "原田大二郎",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025047",
+     "offset": 7524.86
+    },
+    {
+     "name": "塩入清香",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025030",
+     "offset": 9655.21
+    },
+    {
+     "name": "大門実紀史",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7001001",
+     "offset": 11367.96
+    },
+    {
+     "name": "大島九州男",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7007017",
+     "offset": 12329.7
+    },
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 16247.98
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 16278.08
+    },
+    {
+     "name": "勝部賢志",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019013",
+     "offset": 17994.53
+    },
+    {
+     "name": "原田秀一",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025048",
+     "offset": 19387.88
+    },
+    {
+     "name": "秋野公造",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010003",
+     "offset": 21263.88
+    },
+    {
+     "name": "松田学",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025054",
+     "offset": 23108.16
+    },
+    {
+     "name": "小池晃",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-5998022",
+     "offset": 24663.39
+    },
+    {
+     "name": "大島九州男",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7007017",
+     "offset": 25622.83
+    },
+    {
+     "name": "星北斗",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022035",
+     "offset": 26436.23
+    },
+    {
+     "name": "片山大介",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7016014",
+     "offset": 26965.77
+    }
+   ],
+   "answerers": [],
+   "keika": "消費税・支援金法案に関する特別委員会(第九回)政府参考人の出席を求めることを決定した。租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案(閣法第一号)(衆議院送付)消費税の税率を当分の間の措置として引き下げる等のために講ずべき措置に関する法律案(参第二号)就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案(参第三号)生活負担軽減給付等の実施等のために講ずべき措置に関する法律案(参第八号)右四案について発議者参議院議員熊谷裕人君、同浜口誠君、同堂込麻紀子君、同安藤裕君、高市内閣総理大臣、関文部科学大臣、赤澤経済産業大臣、片山国務大臣、武部農林水産大臣、上野厚生労働大臣、藤井内閣府特命担当大臣、中司国務大臣、木原内閣官房長官及び政府参考人に対し質疑を行った。"
+  },
+  {
+   "key": "san-9368",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-08",
+   "name": "内閣委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9368",
+   "agenda": [],
+   "speakers": [],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9369",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-08",
+   "name": "総務委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9369",
+   "agenda": [],
+   "speakers": [],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9370",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-08",
+   "name": "厚生労働委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9370",
+   "agenda": [],
+   "speakers": [],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9371",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-08",
+   "name": "経済産業委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9371",
+   "agenda": [],
+   "speakers": [],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9372",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-08",
+   "name": "環境委員会",
+   "minutes": null,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9372",
+   "agenda": [],
+   "speakers": [],
+   "answerers": [],
+   "keika": ""
   }
  ]
 }
