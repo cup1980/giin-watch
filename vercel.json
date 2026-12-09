@@ -1,4 +1,7 @@
 {
+  "git": {
+    "deploymentEnabled": { "leads": false, "refcheck": false }
+  },
   "redirects": [
     {
       "source": "/:path*",

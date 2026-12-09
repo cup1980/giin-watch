@@ -61,6 +61,8 @@ jobs:
           git init -q -b refcheck
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # データだけのブランチなので Vercel にビルドさせない（package.json が無く vite build が失敗する）
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json
           git add -A
           git commit -q -m "refcheck: ${{ github.run_id }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" refcheck:refcheck

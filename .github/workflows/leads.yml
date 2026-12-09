@@ -83,6 +83,8 @@ jobs:
           git init -q -b leads
           cp /tmp/leads.json leads.json
           printf '%s\n' "話題の理由を探す手がかり（pipeline/stage12_leads.py が作る）。サイトには載せない。" "履歴を残さないため、毎回この1コミットだけに置き換える。" > README.md
+          # データだけのブランチなので Vercel にビルドさせない（package.json が無く vite build が失敗する）
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json
           git add .
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "leads: $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" leads
