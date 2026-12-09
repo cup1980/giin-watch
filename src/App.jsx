@@ -969,6 +969,13 @@ function PageNav({ items }) {
   }, [items]);
   // スマホでは1行の横スクロールなので、いま見ている項目が枠の外なら横に送って見せる
   const navRef = useRef(null);
+  // 貼り付く位置は固定ヘッダーのすぐ下。ヘッダーの高さは幅で変わる（タブレット幅は2段）ので実測する
+  useEffect(() => {
+    const fit = () => { if (navRef.current) navRef.current.style.top = `${headOffset()}px`; };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
   useEffect(() => {
     const nav = navRef.current;
     if (!nav || nav.scrollWidth <= nav.clientWidth) return;
