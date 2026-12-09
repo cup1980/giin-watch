@@ -25,7 +25,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.35.1";
+const VERSION = "v0.36.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -3348,6 +3348,60 @@ function TopicVote({ v, byId, onLink }) {
     </div>
   );
 }
+// 国会での審議：審議中継の速報から、法案名などで拾った会議の発言者（public/topicmeetings/{slug}.json）
+function TopicMeetings({ slug, onLink }) {
+  const [ms, setMs] = useState(null);
+  const [all, setAll] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch(`/topicmeetings/${encodeURIComponent(slug)}.json`).then((r) => (r.ok ? r.json() : []))
+      .then((x) => { if (alive) setMs(Array.isArray(x) ? x : []); }).catch(() => { if (alive) setMs([]); });
+    return () => { alive = false; };
+  }, [slug]);
+  if (!ms) return <p className="note">審議の記録を読み込み中…</p>;
+  if (!ms.length) return <p className="note">審議中継の記録に、この話題の会議はまだありません。</p>;
+  const people = new Set(ms.flatMap((m) => m.q.map(([id]) => id)));
+  const rows = all ? ms : ms.slice(-8);
+  const names = (xs) => xs.map(([id, n], i) => (
+    <span key={id}>{i ? "、" : ""}<a href={`/giin/${id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${id}/`); }}>{n}</a></span>
+  ));
+  return (
+    <>
+      <p className="tmsum">{fmtJDate(ms[0].date)}から{fmtJDate(ms[ms.length - 1].date)}までの{ms.length}回の会議で、<b className="mono">{people.size}</b>人の議員が発言しました（答弁・説明を除く）。</p>
+      {!all && ms.length > rows.length && (
+        <button type="button" className="more" onClick={() => setAll(true)}>前の{ms.length - rows.length}回も見る</button>
+      )}
+      <ul className="tmeet">
+        {rows.map((m, i) => (
+          <li key={i}>
+            <p className="tmhead">
+              <time className="mono" dateTime={m.date}>{fmtDate(m.date)}</time>
+              <b>{m.house}議院 {m.name}</b>
+              <a href={m.url} target="_blank" rel="noreferrer">審議中継 ↗</a>
+            </p>
+            {m.q.length > 0 && <p className="tmrow"><span className="dim">{m.mixed ? "発言した議員" : "質疑・討論など"}</span>{names(m.q)}</p>}
+            {m.a.length > 0 && <p className="tmrow"><span className="dim">答弁・説明</span>{names(m.a)}</p>}
+          </li>
+        ))}
+      </ul>
+      <p className="note">衆参の審議中継の発言者一覧から作っています。質疑と討論、答弁と趣旨説明は区別していません。参議院の委員会は答弁者の一覧がありません。衆議院で答弁者の一覧が無い回は「発言した議員」にまとめて出しています（法案の提出者が含まれることがあります）。</p>
+    </>
+  );
+}
+function PartyVotes({ items }) {
+  return items.map((v, i) => (
+    <div key={i} className="tvote">
+      <p className="tvhead"><b>{v.label}</b><span className="dim">{fmtJDate(v.date)}</span></p>
+      <p className="tvres"><span className="chip">{v.result}</span></p>
+      <dl className="pvote">
+        <div><dt>賛成</dt><dd>{v.yes}</dd></div>
+        <div><dt>反対</dt><dd>{v.no}</dd></div>
+      </dl>
+      {v.note && <p className="note">{v.note}</p>}
+      <p className="note">会派ごとの賛否は報道によります<SrcLinks src={v.src} /></p>
+    </div>
+  ));
+}
 function TopicView({ slug, byId, onLink, onIndex }) {
   const t = TOPICS.find((x) => x.slug === slug);
   if (!t) {
@@ -3365,9 +3419,12 @@ function TopicView({ slug, byId, onLink, onIndex }) {
       <h1 className="ptitle">{t.title}</h1>
       <p className="kdate"><span className="chip">{t.kind}</span> <time dateTime={t.date}>{fmtJDate(t.date)}</time>〜（更新 <time dateTime={t.updated}>{fmtJDate(t.updated)}</time>）</p>
       <div className="kbody">
+        {t.status && <p className="tstatus"><span className="chip">いまの状況</span>{t.status}</p>}
         {t.lead.map((x, i) => <p key={i}>{x}</p>)}
         <h2>経過</h2>
         <RefList items={t.events} />
+        {(t.match || []).length > 0 && <h2>国会での審議</h2>}
+        {(t.match || []).length > 0 && <TopicMeetings slug={t.slug} onLink={onLink} />}
         <h2>関係する議員</h2>
         {roles.map(([r, xs]) => (
           <section key={r} className="trole">
@@ -3389,7 +3446,8 @@ function TopicView({ slug, byId, onLink, onIndex }) {
             </ul>
           </section>
         ))}
-        {(t.votes || []).length > 0 && <h2>採決</h2>}
+        {((t.votes || []).length > 0 || (t.partyVotes || []).length > 0) && <h2>採決</h2>}
+        {(t.partyVotes || []).length > 0 && <PartyVotes items={t.partyVotes} />}
         {(t.votes || []).map((v) => <TopicVote key={v.id} v={v} byId={byId} onLink={onLink} />)}
         {(t.links || []).length > 0 && <h2>関連</h2>}
         {(t.links || []).length > 0 && <ul className="klinks">{t.links.map((x, j) => <li key={j}><Inline parts={[x]} onLink={onLink} /></li>)}</ul>}

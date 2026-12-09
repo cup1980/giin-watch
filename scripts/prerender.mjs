@@ -22,6 +22,7 @@ import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/pr
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
+import { topicMeetings } from "./topic_meetings.mjs";
 import { pageDates } from "./page_hashes.mjs";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
@@ -673,10 +674,16 @@ function topicBody(t) {
   const byId = new Map(LATEST.members.map((m) => [m.id, m]));
   const who = (id) => { const m = byId.get(id); return m ? `<a href="/giin/${esc(id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}・${esc(m.house)}議院）` : esc(id); };
   const roles = ROLE_ORDER.map((r) => [r, t.people.filter((x) => x.role === r)]).filter(([, xs]) => xs.length);
-  return `${t.lead.map((x) => `<p>${esc(x)}</p>`).join("")}
+  const ms = topicMeetings(t);
+  const link = ([id, n]) => byId.has(id) ? `<a href="/giin/${esc(id)}/">${esc(n)}</a>` : esc(n);
+  const meetHtml = ms.length ? `<h2>国会での審議</h2><p>${ms.length}回の会議で、${new Set(ms.flatMap((m) => m.q.map(([id]) => id))).size}人の議員が発言しました（答弁・説明を除く。審議中継の発言者一覧から）。</p><ul>${ms.map((m) =>
+    `<li>${esc(jdate(m.date))} ${esc(m.house)}議院 ${esc(m.name)}（<a href="${esc(m.url)}" rel="nofollow">審議中継</a>）${m.q.length ? `<br>${m.mixed ? "発言した議員" : "質疑・討論など"}：${m.q.map(link).join("、")}` : ""}${m.a.length ? `<br>答弁・説明：${m.a.map(link).join("、")}` : ""}</li>`).join("")}</ul>` : "";
+  const pvHtml = (t.partyVotes || []).map((v) => `<h3>${esc(v.label)}（${esc(jdate(v.date))}）</h3><p>${esc(v.result)}。賛成：${esc(v.yes)}。反対：${esc(v.no)}。${esc(v.note || "")}${srcHtml(v.src)}</p>`).join("");
+  return `${t.status ? `<p>いまの状況：${esc(t.status)}</p>` : ""}${t.lead.map((x) => `<p>${esc(x)}</p>`).join("")}
     <h2>経過</h2>${refsHtml(t.events)}
+    ${meetHtml}
     <h2>関係する議員</h2>${roles.map(([r, xs]) => `<h3>${esc(r)}（${xs.length}名）</h3><ul>${xs.map((x) => `<li>${who(x.id)}${refsHtml(x.refs)}</li>`).join("")}</ul>`).join("")}
-    ${(t.votes || []).length ? `<h2>採決</h2>${t.votes.map(topicVoteHtml).join("")}` : ""}
+    ${(t.votes || []).length || (t.partyVotes || []).length ? `<h2>採決</h2>${pvHtml}${(t.votes || []).map(topicVoteHtml).join("")}` : ""}
     ${(t.links || []).length ? `<h2>関連</h2><ul>${t.links.map((x) => `<li>${inlineHtml([x])}</li>`).join("")}</ul>` : ""}
     <p>${esc(TOPICS_NOTE)}</p>`;
 }

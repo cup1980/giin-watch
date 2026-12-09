@@ -15,11 +15,14 @@
 //   lead     概要の段落（文字列の配列）
 //   events   経過 [{ date, text, src: [{ name, url }] }]（古い順）
 //   people   関係する議員 [{ id, role, refs: [{ date, text, src }] }]。role は ROLE_ORDER のどれか
-//   votes    採決 [{ id, label }]。id は src/data/votes_sangiin.json の投票ID
+//   votes    採決 [{ id, label }]。id は src/data/votes_sangiin.json の投票ID（参議院の議員ごとの賛否）
+//   partyVotes 会派ごとの賛否（衆議院など議員ごとの記録が無い採決）[{ date, label, result, yes, no, note, src }]
+//   status   いまの状況（審議中など。updated の日付の時点）
+//   match    「国会での審議」を審議中継から拾うための法案名・会議名（scripts/topic_meetings.mjs）。since はその日以降だけ
 //   kw       国会会議録で探す語（/theme/?kw=）
 //   links    関連 [{ t, href }]
 
-export const ROLE_ORDER = ["当事者", "国会で取り上げた", "採決の審議で発言", "番組・会見で発言"];
+export const ROLE_ORDER = ["当事者", "提出・答弁", "国会で取り上げた", "採決の審議で発言", "番組・会見で発言"];
 
 export const TOPICS_NOTE = "報道と国会の公式記録（会議録・審議中継・投票結果）をもとに国会ウォッチがまとめたものです。問題の当否を判断するものではありません。内容は各出典でご確認ください。";
 
@@ -27,8 +30,169 @@ const kaigiroku = (issue, no) => `https://kokkai.ndl.go.jp/txt/${issue}/${no}`;
 const KYODO = (n) => ({ name: "共同通信", url: `https://kumanichi.com/articles/${n}` });
 const VOTE_1127 = { name: "参議院 投票結果", url: "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1127-v001.htm" };
 const WEBTV_1127 = { name: "参議院インターネット審議中継", url: "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9352" };
+const SHU_TV = (id) => ({ name: "衆議院インターネット審議中継", url: `https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=${id}` });
+const SAN_TV = (id) => ({ name: "参議院インターネット審議中継", url: `https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=${id}` });
+const NHK_TOURON_1129 = { name: "NHK「日曜討論」", url: "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/4V48FU4GKY" };
+const NHK_TOURON_1206 = { name: "NHK「日曜討論」", url: "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/XWJIM9BIKD" };
+const KYODO_1209 = { name: "共同通信（沖縄タイムス）", url: "https://www.okinawatimes.co.jp/articles/-/1984809" };
+const JIJI_1205 = { name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026120500344&g=pol" };
 
 export const TOPICS = [
+  {
+    slug: "shohizei-genzei-hoan",
+    title: "食料品の消費税減税関連法案",
+    kind: "法案",
+    date: "2026-02-20",
+    updated: "2026-12-09",
+    desc: "飲食料品の消費税率を2027年4月から2年間1％に下げ、所得に連動した支援金を設ける政府の法案。衆院は自民・維新などの賛成で通過し、参院で審議中。経過と国会で発言した議員、会派の賛否をまとめます。",
+    status: "参議院の特別委員会で審議中です（12月9日時点）。参議院では与党が過半数に届いていません。会期末は12月12日で、延長が取り沙汰されています。",
+    lead: [
+      "政府が2026年10月に国会へ出した法案です。飲食料品の消費税率を2027年4月から2年間、8％から1％に下げます。あわせて働く中低所得者に所得に連動した「就業者負担軽減支援金」を配る仕組みを設けます。",
+      "衆議院では11月6日に自民・維新などの賛成多数で可決され、野党はすべて反対しました。参議院では与党が過半数に届かず、野党も対案を出して審議が続いています。",
+    ],
+    events: [
+      { date: "2026-02-20", text: "高市首相が施政方針演説で「食料品消費税の2年間ゼロ」に向けた関連法案を早く出す方針を示した。",
+        src: [{ name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/news/q202602/" }] },
+      { date: "2026-08-05", text: "政府が臨時閣議で、飲食料品の税率を2027年4月から2年間1％に下げる方針を決めた。",
+        src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026080500718&g=pol" }] },
+      { date: "2026-10-09", text: "政府が法案を閣議決定し、臨時国会に提出した。",
+        src: [{ name: "税務研究会", url: "https://www.zeiken.co.jp/special/shohizei/news_20261009_houan.html" }] },
+      { date: "2026-10-20", text: "衆院本会議で趣旨説明と質疑があり、審議入りした。衆院財務金融委員会で審議が続いた（下の「国会での審議」）。",
+        src: [SHU_TV(56452)] },
+      { date: "2026-11-04", text: "国民民主党が出した対案（就業者の負担軽減の措置法案）もあわせて衆院財務金融委員会で審議された。",
+        src: [SHU_TV(56505)] },
+      { date: "2026-11-06", text: "首相が出席した衆院財務金融委員会で、支援金の対象を就業者の「3割以上」とする方針が示された。同日の衆院本会議で自民・維新などの賛成多数で可決され、野党はすべて反対した。自民党の石破茂前首相ら4人は採決前に退席した。国民民主党の対案は否決された。",
+        src: [{ name: "NHK", url: "https://news.web.nhk/newsweb/na/nd-20261106de71359" }, { name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57018" }, KYODO(2055280)] },
+      { date: "2026-11-11", text: "参院本会議で審議入りした。首相は支援金の対象を就業者全体の3割以上に広げる考えを重ねて示した。",
+        src: [KYODO(2056542), SAN_TV(9320)] },
+      { date: "2026-11-13", text: "参院の「消費税・支援金法案に関する特別委員会」で趣旨説明と質疑が始まった。その後、関文科相のパーティー問題で審議が遅れたと報じられている。",
+        src: [SAN_TV(9329), { name: "産経新聞（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/d0e2aef83afe578e68202e59a901aba5e55fa817" }] },
+      { date: "2026-12-05", text: "与党は11日の特別委での採決を目指すが、参院本会議では過半数に4議席足りないと報じられた。",
+        src: [JIJI_1205] },
+      { date: "2026-12-07", text: "参院の特別委員会に首相が出席した。野党が出した対案3本もあわせて審議され、発議者が答弁した。",
+        src: [SAN_TV(9367)] },
+      { date: "2026-12-09", text: "参院の野党5党の国対委員長が、採決で一致して否決を目指す方針を確認したと報じられた。自民党内では会期延長はやむを得ないとの声が出ている。",
+        src: [KYODO_1209] },
+    ],
+    people: [
+      { id: "shu-230", role: "提出・答弁", refs: [
+        { date: "2026-11-06", text: "首相として衆院財務金融委員会に出席し、支援金の対象を就業者の「3割以上」とする方針を示した。", src: [{ name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57018" }] },
+        { date: "2026-11-11", text: "参院本会議で質問に答え、対象を3割以上に広げる考えを重ねて示した。", src: [KYODO(2056542)] },
+      ] },
+      { id: "san-7010020", role: "提出・答弁", refs: [
+        { date: "2026-11-11", text: "財務大臣として参院本会議と特別委員会で法案の趣旨を説明し、答弁した。衆院でも答弁に立った。", src: [SAN_TV(9320), SAN_TV(9329)] },
+      ] },
+      { id: "shu-180", role: "提出・答弁", refs: [
+        { date: "2026-11-04", text: "衆院財務金融委員会で、国民民主党の対案について答弁に立った。", src: [SHU_TV(56505)] },
+      ] },
+      ...[["san-7019017", "熊谷"], ["san-7016032", "浜口"], ["san-7022027", "堂込"], ["san-7025004", "安藤"]].map(([id]) => ({ id, role: "提出・答弁", refs: [
+        { date: "2026-12-07", text: "参院の特別委員会で、野党が出した対案の発議者として答弁した。", src: [SAN_TV(9367)] },
+      ] })),
+      { id: "shu-093", role: "国会で取り上げた", refs: [
+        { date: "2026-11-06", text: "衆院財務金融委員会で支援金の対象を首相にただし、首相は「3割以上」とする方針を示した。", src: [{ name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57018" }] },
+      ] },
+      { id: "san-7004033", role: "国会で取り上げた", refs: [
+        { date: "2026-11-11", text: "参院本会議で質問し、首相は対象者の大半が減税の効果を上回る支援を受けられると答えた。", src: [{ name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57259" }] },
+      ] },
+      { id: "san-7022021", role: "国会で取り上げた", refs: [
+        { date: "2026-11-11", text: "参院本会議で質問し、首相は支援金の対象を3割以上に広げる考えを示した。", src: [KYODO(2056542)] },
+      ] },
+      { id: "san-7022024", role: "国会で取り上げた", refs: [
+        { date: "2026-11-11", text: "参院本会議で、2年後に税率を戻すことは増税にあたるのかをただした。", src: [{ name: "テレビ朝日系（ANN）", url: "https://news.ksb.co.jp/ann/article/17040903" }] },
+      ] },
+      { id: "san-7010003", role: "国会で取り上げた", refs: [
+        { date: "2026-12-07", text: "参院の特別委員会で、支援金の対象から外れる年金生活者への支援などを首相に求めた。", src: [{ name: "公明党", url: "https://www.komei.or.jp/komeinews/p516825/" }] },
+      ] },
+      ...["shu-026", "shu-249", "shu-384", "shu-399"].map((id) => ({ id, role: "採決の審議で発言", refs: [
+        { date: "2026-11-06", text: "衆院本会議の採決の前に討論に立った。", src: [SHU_TV(56510)] },
+      ] })),
+      ...["shu-104", "shu-026", "san-7025004", "shu-329", "shu-399"].map((id) => ({ id, role: "番組・会見で発言", refs: [
+        { date: "2026-11-29", text: "NHK「日曜討論」で各党の税制責任者と消費税減税の財源などを議論した。", src: [NHK_TOURON_1129] },
+      ] })),
+      ...["shu-175", "shu-277", "san-7010036", "shu-130", "san-7016042", "san-7016032", "shu-074"].map((id) => ({ id, role: "番組・会見で発言", refs: [
+        { date: "2026-12-06", text: "NHK「日曜討論」で各党の政策責任者と法案の行方などを議論した。", src: [NHK_TOURON_1206] },
+      ] })),
+    ],
+    partyVotes: [
+      { date: "2026-11-06", label: "衆議院本会議", result: "可決", yes: "自民・維新など", no: "中道・国民民主・参政などすべての野党",
+        note: "自民党の4人が採決前に退席した。", src: [{ name: "NHK", url: "https://news.web.nhk/newsweb/na/nd-20261106de71359" }, KYODO(2055280)] },
+    ],
+    votes: [],
+    match: ["飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案", "消費税・支援金法案に関する特別委員会"],
+    kw: "消費税 支援金",
+    links: [
+      { t: "国会会議録で「消費税 支援金」を含む発言を探す", href: "/theme/?kw=消費税 支援金" },
+      { t: "話題のまとめ：関文科相の議員会館パーティー問題", href: "/wadai/seki-giinkaikan-party/" },
+    ],
+  },
+  {
+    slug: "teisu-sakugen-hoan",
+    title: "衆院の比例定数31削減法案",
+    kind: "法案",
+    date: "2025-12-05",
+    updated: "2026-12-09",
+    desc: "衆議院の比例代表の定数を31減らし総定数を434とする法案。自民・維新・国民民主の3党が共同提出し、12月1日に衆院を通過した。経過と提出者・審議で発言した議員、会派の賛否をまとめます。",
+    status: "衆議院を通過し、参議院に送られています（12月9日時点）。参議院では審議入りのめどが立っておらず、会期末は12月12日です。",
+    lead: [
+      "衆議院の比例代表の定数を176から145に31減らし、総定数を465から434にする法案です。比例の議席の配り方を「修正サンラグ式」に変えることや、中国・四国ブロックの統合も含みます。",
+      "定数削減は自民党と日本維新の会の連立合意の一つです。自民・維新・国民民主の3党が2026年11月に共同で提出し、12月1日に衆議院で可決されました。中道・参政・チームみらい・共産などは反対しています。",
+    ],
+    events: [
+      { date: "2025-12-05", text: "自民党と日本維新の会が、衆院定数の1割削減を目標とする法案を提出した（当時の臨時国会）。",
+        src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2025120500796&g=pol" }] },
+      { date: "2026-11-12", text: "自民・維新・国民民主の3党が、比例31削減の法案を衆院に共同提出した。公明党の中野洋昌政調会長は会見で批判し、民主改革の会の小川淳也代表も記者団にけん制した。",
+        src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026111200096&g=pol" }, { name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57333" }] },
+      { date: "2026-11-17", text: "衆院政治改革特別委員会で審議入りし、提出者の加藤勝信議員が趣旨を説明した。与党は先の特別国会に出していた比例45削減の法案を取り下げた。",
+        src: [SHU_TV(56525), { name: "産経新聞（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/450aebf28bdf6387477783237ad760e34e3c4e26" }] },
+      { date: "2026-11-24", text: "衆院政治改革特別委員会で参考人質疑があった（中北浩爾・大山礼子・谷口将紀・小澤隆一の4氏）。",
+        src: [SHU_TV(56539)] },
+      { date: "2026-11-30", text: "衆院政治改革特別委員会で、自民・維新・国民民主の賛成多数で可決された。中道・参政・チームみらい・共産は反対した。",
+        src: [{ name: "時事通信（Infoseekニュース）", url: "https://news.infoseek.co.jp/article/jiji_2026113000856/" }, SHU_TV(56550)] },
+      { date: "2026-12-01", text: "衆院本会議で可決され、参議院に送られた。",
+        src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026120100570&g=pol" }, SHU_TV(56552)] },
+      { date: "2026-12-05", text: "参議院では審議入りのめどが立たず、野党は消費税減税法案との並行審議に応じていないと報じられた。",
+        src: [JIJI_1205] },
+      { date: "2026-12-09", text: "自民党内で会期延長はやむを得ないとの声が出ていると報じられた。",
+        src: [KYODO_1209] },
+    ],
+    people: [
+      { id: "shu-116", role: "提出・答弁", refs: [
+        { date: "2026-11-17", text: "提出者として衆院政治改革特別委員会で趣旨を説明した。自民党の責任者として3党の提出を確認した。", src: [SHU_TV(56525), { name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026111200096&g=pol" }] },
+      ] },
+      { id: "shu-125", role: "提出・答弁", refs: [
+        { date: "2026-11-12", text: "日本維新の会の責任者として3党の提出を確認した。特別委員会で答弁に立った。", src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026111200096&g=pol" }, SHU_TV(56550)] },
+      ] },
+      { id: "shu-371", role: "提出・答弁", refs: [
+        { date: "2026-11-12", text: "国民民主党の責任者として3党の提出を確認した。", src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026111200096&g=pol" }] },
+      ] },
+      ...["shu-212", "shu-022", "shu-113", "shu-332", "shu-053"].map((id) => ({ id, role: "提出・答弁", refs: [
+        { date: "2026-11-30", text: "衆院政治改革特別委員会で法案について答弁に立った（審議中継の答弁者一覧）。", src: [SHU_TV(56550)] },
+      ] })),
+      { id: "shu-297", role: "採決の審議で発言", refs: [
+        { date: "2026-11-12", text: "公明党の政調会長として、比例を減らす制度改正には納得できないと会見で述べた。", src: [{ name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57333" }] },
+        { date: "2026-11-30", text: "特別委員会の討論で、多様な民意を反映する機能が大きく損なわれると述べた。12月1日の本会議でも討論に立った。", src: [{ name: "時事通信（Infoseekニュース）", url: "https://news.infoseek.co.jp/article/jiji_2026113000856/" }, SHU_TV(56552)] },
+      ] },
+      { id: "shu-030", role: "採決の審議で発言", refs: [
+        { date: "2026-11-30", text: "特別委員会の討論で、政治資金の改革を優先すべきだと主張した。12月1日の本会議でも討論に立った。", src: [{ name: "時事通信（Infoseekニュース）", url: "https://news.infoseek.co.jp/article/jiji_2026113000856/" }, SHU_TV(56552)] },
+      ] },
+      ...["shu-375", "shu-003", "shu-399", "shu-072"].map((id) => ({ id, role: "採決の審議で発言", refs: [
+        { date: "2026-12-01", text: "衆院本会議の採決の前に討論に立った。", src: [SHU_TV(56552)] },
+      ] })),
+      { id: "shu-095", role: "番組・会見で発言", refs: [
+        { date: "2026-11-12", text: "民主改革の会の代表として、定数削減は多数で押し切ってよい課題ではないと記者団に述べた。", src: [{ name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57333" }] },
+      ] },
+    ],
+    partyVotes: [
+      { date: "2026-12-01", label: "衆議院本会議", result: "可決", yes: "自民・維新・国民民主など", no: "公明・民主改革の会（会派「中道」）・参政・チームみらい・共産・会派「志士の会」など",
+        src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026120100570&g=pol" }] },
+    ],
+    votes: [],
+    match: ["現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案"],
+    kw: "定数削減",
+    links: [
+      { t: "国会会議録で「定数削減」を含む発言を探す", href: "/theme/?kw=定数削減" },
+    ],
+  },
   {
     slug: "seki-giinkaikan-party",
     title: "関文科相の議員会館パーティー問題",

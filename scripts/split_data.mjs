@@ -14,6 +14,7 @@
 //   public/votes/{議員ID}.json                … 参議院本会議の賛否（src/data/votes_sangiin.json がある場合）。期間ごとの件数は voteCount / voteDiff
 //   public/theme-data/{期間ラベル}/{テーマ}.json … 政策テーマごとの質疑者・開催一覧（src/themes.js の対応表で会議をまとめる）
 //   public/topicvotes/{投票ID}.json           … 話題のまとめ（src/topics.js）の採決の、議員ごとの賛否
+//   public/topicmeetings/{slug}.json          … 話題のまとめの「国会での審議」（審議中継の速報から。scripts/topic_meetings.mjs）
 //
 // 目的: 抜粋（1件400字×全議員）がJSの9割を占め、初回表示が約10MBになっていたため。
 // どちらも生成物なのでコミットしない（.gitignore 済み）。元データは site_data.json のまま。
@@ -22,6 +23,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { TOPICS } from "../src/topics.js";
+import { topicMeetings } from "./topic_meetings.mjs";
 
 const EXCERPT_KEYS = ["terms", "recentQuestions", "recentSittings"];
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
@@ -271,6 +273,7 @@ if (existsSync("src/data/shuisho.json")) {
 // 会派の賛否が同数のとき、会派の投票が1人のとき、「各派に属しない議員」は判定しない。
 rmSync("public/votes", { recursive: true, force: true });
 rmSync("public/topicvotes", { recursive: true, force: true });
+rmSync("public/topicmeetings", { recursive: true, force: true });
 let voteFiles = 0;
 if (existsSync("src/data/votes_sangiin.json")) {
   const VT = JSON.parse(readFileSync("src/data/votes_sangiin.json", "utf8"));
@@ -370,3 +373,16 @@ mkdirSync("src/data/gen", { recursive: true });
 const core = JSON.stringify(data);
 writeFileSync("src/data/gen/core.json", core);
 console.log(`split_data: core.json ${(core.length / 1024).toFixed(0)}KB（文字数換算）＋ 抜粋 ${files}ファイル ＋ 経歴 ${profFiles}ファイル ＋ 会議 ${comFiles}ファイル ＋ 審議中継 ${liveFiles}ファイル ＋ 質問主意書 ${shuFiles}ファイル ＋ 賛否 ${voteFiles}ファイル ＋ テーマ ${themeFiles}ファイル`);
+
+// 話題のまとめ：「国会での審議」（法案名などで審議中継の会議を拾う）
+{
+  let n = 0;
+  mkdirSync("public/topicmeetings", { recursive: true });
+  for (const t of TOPICS) {
+    if (!(t.match || []).length) continue;
+    const ms = topicMeetings(t, WEBTV);
+    writeFileSync(`public/topicmeetings/${t.slug}.json`, JSON.stringify(ms));
+    n += ms.length;
+  }
+  console.log(`split_data: 話題の審議 ${n}会議`);
+}

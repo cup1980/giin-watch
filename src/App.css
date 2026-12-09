@@ -1288,3 +1288,17 @@ a.pvtn:hover { color: var(--accent); text-decoration: underline; }
   .tvote { padding: 14px 12px; }
   .tvtable th, .tvtable td { padding: 6px 5px; }
 }
+.tstatus { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 14px; background: #fff; border: 1px solid #e3e1d9; border-radius: 10px; }
+.tmsum { margin: 4px 0 8px; }
+.tmeet { list-style: none; margin: 8px 0 6px; padding: 0; }
+.tmeet > li { padding: 10px 0; border-top: 1px solid var(--line); }
+.tmeet > li:first-child { border-top: 0; }
+.tmhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 4px; font-size: 15px; }
+.tmhead time { color: var(--muted); font-size: 13px; }
+.tmhead a { font-size: 13px; }
+.tmrow { margin: 2px 0; font-size: 14px; line-height: 1.8; }
+.tmrow .dim { display: inline-block; min-width: 7.5em; font-size: 12.5px; }
+.pvote { margin: 0; font-size: 14.5px; line-height: 1.75; }
+.pvote > div { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.pvote dt { flex: 0 0 3em; color: var(--muted); font-size: 13px; padding-top: 1px; }
+.pvote dd { margin: 0; }
