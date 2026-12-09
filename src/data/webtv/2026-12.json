@@ -2351,10 +2351,146 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-08",
    "name": "内閣委員会",
-   "minutes": null,
+   "minutes": 280,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9368",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の一部を改正する法律案（閣法第１８号）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律案（閣法第１９号）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律の施行に伴う関係法律の整備等に関する法律案（閣法第２０号）",
+    "政府参考人の出席要求に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 1850.9
+    },
+    {
+     "name": "森田朗",
+     "label": "参考人　東京大学名誉教授",
+     "kind": "other",
+     "offset": 1974.81
+    },
+    {
+     "name": "海渡雄一",
+     "label": "参考人　弁護士",
+     "kind": "other",
+     "offset": 2603.03
+    },
+    {
+     "name": "渡邉雅之",
+     "label": "参考人　弁護士",
+     "kind": "other",
+     "offset": 3242.38
+    },
+    {
+     "name": "高橋はるみ",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7019026",
+     "offset": 3833.88
+    },
+    {
+     "name": "石垣のりこ",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019003",
+     "offset": 4647.27
+    },
+    {
+     "name": "江原くみ子",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025011",
+     "offset": 5575.82
+    },
+    {
+     "name": "窪田哲也",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022017",
+     "offset": 6524.59
+    },
+    {
+     "name": "柴田巧",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7010029",
+     "offset": 7357.0
+    },
+    {
+     "name": "大津力",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025013",
+     "offset": 8257.88
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 9097.12
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 10020.68
+    },
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 14451.72
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 14511.53
+    },
+    {
+     "name": "江原くみ子",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025011",
+     "offset": 16607.8
+    },
+    {
+     "name": "上田勇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022006",
+     "offset": 17900.11
+    },
+    {
+     "name": "大津力",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025013",
+     "offset": 19115.17
+    },
+    {
+     "name": "仁比聡平",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7004045",
+     "offset": 20030.75
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 21005.25
+    }
+   ],
    "answerers": [],
    "keika": ""
   },
@@ -2364,10 +2500,71 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-08",
    "name": "総務委員会",
-   "minutes": null,
+   "minutes": 164,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9369",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "参考人の出席要求に関する件",
+    "行政制度、地方行財政、選挙、消防、情報通信及び郵政事業等に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "杉尾秀哉",
+     "label": "総務委員長",
+     "kind": "chair",
+     "id": "san-7016023",
+     "offset": 1852.33
+    },
+    {
+     "name": "吉川沙織",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7007071",
+     "offset": 1931.29
+    },
+    {
+     "name": "奥村祥大",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025015",
+     "offset": 4340.44
+    },
+    {
+     "name": "宮崎勝",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016037",
+     "offset": 5741.67
+    },
+    {
+     "name": "神谷宗幣",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7022014",
+     "offset": 7250.95
+    },
+    {
+     "name": "伊波洋一",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7016007",
+     "offset": 8832.78
+    },
+    {
+     "name": "安野貴博",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025005",
+     "offset": 9776.51
+    },
+    {
+     "name": "齊藤健一郎",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7023002",
+     "offset": 10671.11
+    }
+   ],
    "answerers": [],
    "keika": ""
   },
@@ -2377,10 +2574,77 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-08",
    "name": "厚生労働委員会",
-   "minutes": null,
+   "minutes": 204,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9370",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "社会保障及び労働問題等に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "自見はなこ",
+     "label": "厚生労働委員長",
+     "kind": "chair",
+     "id": "san-7016021",
+     "offset": 1852.74
+    },
+    {
+     "name": "高木真理",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022023",
+     "offset": 1904.85
+    },
+    {
+     "name": "郡山りょう",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7025022",
+     "offset": 3568.8
+    },
+    {
+     "name": "田村まみ",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019025",
+     "offset": 5269.48
+    },
+    {
+     "name": "芳賀道也",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019032",
+     "offset": 6365.48
+    },
+    {
+     "name": "原田大二郎",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025047",
+     "offset": 7848.35
+    },
+    {
+     "name": "宮出千慧",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025056",
+     "offset": 9595.37
+    },
+    {
+     "name": "吉良よし子",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7013017",
+     "offset": 11456.59
+    },
+    {
+     "name": "天畠大輔",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7022026",
+     "offset": 12541.98
+    }
+   ],
    "answerers": [],
    "keika": ""
   },
@@ -2390,10 +2654,84 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-08",
    "name": "経済産業委員会",
-   "minutes": null,
+   "minutes": 188,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9371",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "独立行政法人エネルギー・金属鉱物資源機構法の一部を改正する法律案（閣法第１３号）"
+   ],
+   "speakers": [
+    {
+     "name": "川合孝典",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "san-7007022",
+     "offset": 1850.46
+    },
+    {
+     "name": "加田裕之",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7019011",
+     "offset": 1916.12
+    },
+    {
+     "name": "村田享子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022039",
+     "offset": 3355.92
+    },
+    {
+     "name": "平戸航太",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025051",
+     "offset": 5452.29
+    },
+    {
+     "name": "石川博崇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010006",
+     "offset": 6931.75
+    },
+    {
+     "name": "上野ほたる",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025064",
+     "offset": 8463.78
+    },
+    {
+     "name": "櫻井祥子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025028",
+     "offset": 9932.5
+    },
+    {
+     "name": "百田尚樹",
+     "label": "日本保守党",
+     "kind": "question",
+     "id": "san-7025050",
+     "offset": 10837.46
+    },
+    {
+     "name": "泉房穂",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7025007",
+     "offset": 11774.73
+    },
+    {
+     "name": "平戸航太",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025051",
+     "offset": 12728.67
+    }
+   ],
    "answerers": [],
    "keika": ""
   },
@@ -2403,10 +2741,70 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-08",
    "name": "環境委員会",
-   "minutes": null,
+   "minutes": 123,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9372",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "環境及び公害問題に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "猪口邦子",
+     "label": "環境委員長",
+     "kind": "chair",
+     "id": "san-7010009",
+     "offset": 1854.35
+    },
+    {
+     "name": "長浜博行",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7007041",
+     "offset": 1920.21
+    },
+    {
+     "name": "浜野喜史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7013045",
+     "offset": 3456.4
+    },
+    {
+     "name": "横山信一",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010052",
+     "offset": 4425.32
+    },
+    {
+     "name": "梅村みずほ",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7019007",
+     "offset": 5344.78
+    },
+    {
+     "name": "高良沙哉",
+     "label": "沖縄の風",
+     "kind": "question",
+     "id": "san-7025027",
+     "offset": 6261.93
+    },
+    {
+     "name": "尾辻朋実",
+     "label": "チームみらい・無所属の会",
+     "kind": "question",
+     "id": "san-7025032",
+     "offset": 7204.72
+    },
+    {
+     "name": "望月良男",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7025058",
+     "offset": 8168.37
+    }
+   ],
    "answerers": [],
    "keika": ""
   }
