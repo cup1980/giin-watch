@@ -1,13 +1,13 @@
 {
  "meta": {
-  "fetchedAt": "2026-12-08T19:53:51+09:00",
+  "fetchedAt": "2026-12-09T20:10:56+09:00",
   "source": "Wikipedia日本語版の編集履歴（MediaWiki API）。理由を探す手がかりで、サイトには載せない"
  },
  "members": {
   "shu-161": {
    "title": "小泉進次郎",
    "from": "2026-12-06",
-   "until": "2026-12-07",
+   "until": "2026-12-08",
    "edits": 2,
    "comments": [
     "外部リンクの修正 https:// -> web.archive.org (news.yahoo.co.jp) ([[Wikipedia:Bot|Bot]]による編集)"
@@ -23,7 +23,7 @@
   "san-7010024": {
    "title": "小西洋之",
    "from": "2026-12-07",
-   "until": "2026-12-07",
+   "until": "2026-12-08",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -56,15 +56,6 @@
    "added": "",
    "refs": []
   },
-  "shu-064": {
-   "title": "岩屋毅",
-   "from": "2026-12-05",
-   "until": "2026-12-05",
-   "edits": 0,
-   "comments": [],
-   "added": "",
-   "refs": []
-  },
   "san-7010036": {
    "title": "徳永エリ",
    "from": "2026-12-06",
@@ -82,6 +73,38 @@
    "comments": [],
    "added": "",
    "refs": []
+  },
+  "san-7013032": {
+   "title": "滝波宏文",
+   "from": "2026-12-08",
+   "until": "2026-12-08",
+   "edits": 11,
+   "comments": [
+    "/* 農林水産政策 */",
+    "/* 略歴 */ 来歴と重複のため削除",
+    "項目整理　冗長な部分、出典で本人の関与が認められない内容について除去",
+    "/* 海洋開発 */ 冗長削除",
+    "/* 原子力政策 */ 単発の発言、本人に直接無関係な内容の出典に基づく内容を削除",
+    "/* 農林水産政策（農林水産副大臣等） */ 無出典、単発の発言等冗長な部分を削除",
+    "/* 北陸新幹線・中部縦貫自動車道 */ 本人とは直接無関係な記事を出典とする事項などを削除",
+    "/* 産業技術総合研究所の福井県内への誘致 */",
+    "/* 財政・金融政策 */ 冗長削除",
+    "/* 産業政策 */ 冗長、無出典、無効な出典、出典が裏付けていな部分削除",
+    "{{一次資料}}、{{雑多な内容の箇条書き}}、{{宣伝}}の貼付"
+   ],
+   "added": "{{政治家 == 主張・政策 ==  ==== 戸籍の「台湾」表記を可能に ==== *[[戸籍法]]施行規則改正に取り組み、「国籍」欄が「国籍・地域」欄に変更され、「[[台湾]]」と記載できるようになった。台湾出身の妻を持つ滝波が2022年より働きかけを続けていた。 ==== 歴史認識 ==== * [[首相]]や閣僚の[[靖国神社]]参拝は問題ない[http://senkyo.mainichi.jp/2013san/kaihyo_party_area_meikan.html?mid=B18000002001 2013参院選 毎日新聞候補者アンケート]。 * [[村山内閣総理大臣談話|村山談話]]について、見直すべきではない。 * [[慰安婦関係調査結果発表に関する河野内閣官房長官談話|河野談話]]について、見直すべきではない。 ====== 憲法・防衛 ====== *「戦後80年が近づく中、（憲法を）一文字も変えていないのは国としての柔軟性を損ねている」と述べ、憲法改正を推進していく立場を示した。 *[[憲法]]9条を改正して[[自衛隊]]を他国同様「国防軍」にすべき。 *日本の[[核武装]]について、国際情勢によっては検討すべき。 ====== 拉致問題 ====== *全被害者の帰国を訴えている。「拉致被害者5人の帰国から20年以上たつ。問題を風化させず、一日も早く解決させなければならない」と強調している{{Cite web |title=拉致早期解決を自民県連が訴え 福井、小浜で街頭演説  政治・行政  福井のニュース |url=https://www.fukuishimbun.co.jp/articles/-/2062756 |website=福井新聞Ｄ刊 |access-date=2025-02-11 |language=ja}}{{Cite web |ti",
+   "refs": [
+    "https://news.yahoo.co.jp/articles/d2b126e6cef973fc89c6104929c80b91727db52f",
+    "https://www.sankei.com/article/20250226-KTKFC5Q4QJACRGUPMXDH7OMF7A/",
+    "http://senkyo.mainichi.jp/2013san/kaihyo_party_area_meikan.html?mid=B18000002001",
+    "https://www.nikkei.com/article/DGXZQOUA20BBU0Q4A220C2000000/",
+    "https://www.fukuishimbun.co.jp/articles/-/2062756",
+    "https://www.fukuishimbun.co.jp/articles/-/1799655",
+    "https://www.fukuishimbun.co.jp/articles/-/2283493",
+    "https://www.mlit.go.jp/common/001174926.pdf",
+    "https://www.yomiuri.co.jp/local/fukui/feature/CO073396/20240608-OYTAT50016/",
+    "https://www.fukuishimbun.co.jp/articles/-/2064523"
+   ]
   },
   "shu-175": {
    "title": "小林鷹之",
