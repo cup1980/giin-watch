@@ -23,6 +23,7 @@ import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
 import { topicMeetings } from "./topic_meetings.mjs";
+import { cleanTerms } from "../src/terms_stop.js";
 import { pageDates } from "./page_hashes.mjs";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
@@ -30,6 +31,8 @@ import { pageDates } from "./page_hashes.mjs";
 const ORIGIN = (process.env.SITE_ORIGIN || "https://pl.giin-watch.com").replace(/\/$/, "");
 
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
+// よく取り上げる言葉から党名の一部・決まり文句を除く（説明文にも使うため、読み込んだ直後に）
+for (const p of data.periods) for (const m of p.members) if (m.terms) m.terms = cleanTerms(m.terms);
 // 器のHTML。説明文はページごとに差し込むので、器にある既定の説明文は外す（重複させない）
 const tpl = readFileSync("dist/index.html", "utf8").replace(/\s*<meta name="description"[^>]*>/, "");
 // 経歴・選挙歴（pipeline/stage5_wiki_profile.py の出力。無ければ空）
@@ -700,7 +703,7 @@ function emitTopics() {
   writeFileSync("dist/wadai/index.html", tpl
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace("</head>", `${metaBlock({ title, desc, path: "/wadai/", type: "website" })}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root"><article><h1>話題のまとめ</h1><p>${esc(desc)}</p><ul>${TOPICS.map(topicLi).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`));
+    .replace('<div id="root"></div>', `<div id="root"><article><h1>話題のまとめ</h1><p>${esc(desc)}</p><ul>${TOPICS.map(topicLi).join("")}</ul>${KIJI.length ? `<h2>読みもの</h2><ul>${KIJI.map((k) => `<li><a href="/kiji/${esc(k.slug)}/">${esc(k.title)}</a>（${esc(jdate(k.date))}）</li>`).join("")}</ul>` : ""}<p><a href="/">トップへ</a></p></article></div>`));
   urls.push(`${ORIGIN}/wadai/`);
   for (const t of TOPICS) {
     const path = `/wadai/${t.slug}/`;
@@ -777,7 +780,7 @@ function topHtml() {
     ${mode === "latest" && POPULAR && POPULAR.top.length ? `<h2>いま注目されている議員（Wikipediaの閲覧数、${esc(POPULAR.until)}まで7日間）</h2><ol>${POPULAR.top.map((r) => { const m = LATEST.members.find((x) => x.id === r.id); return m ? `<li><a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}）${fmt(r.v7)}回</li>` : ""; }).join("")}</ol><p>Wikipedia日本語版の閲覧数による関心の目安で、人気や評価を示すものではありません。</p>` : ""}
     ${mode === "latest" && LIVE && LIVE.meetings.length ? `<h2>最近の国会の質疑（速報）</h2>${liveListHtml(LIVE.meetings, 2)}<p>${LIVE_NOTE}<a href="/shingi/">直近1か月分を見る</a></p>` : ""}
     ${PAST.length ? `<p>期間：${data.periods.map((p) => `<a href="${urlIn(p, "/")}">${esc(periodName(p))}${p === LATEST ? "（最新）" : ""}</a>`).join("／")}</p>` : ""}
-    <p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))}／データ収集日 ${esc((period.collectedAt || "").slice(0, 10))}</p>
+    <p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))}の会議／データ取得日 ${esc((period.collectedAt || "").slice(0, 10))}</p>
     <h2>議員一覧（質疑の発言が多い順）</h2>
     <ul>
 ${rows}

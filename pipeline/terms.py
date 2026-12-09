@@ -38,9 +38,15 @@ STOP = set("""
 ページ 理事会 招集 本法案 法改正 修正案 附帯決議 委員各位 衆議院 参議院 質問時間 持ち時間 通告 質問通告 本会議 閣法 議員立法
 現場 環境 変化 安心 実感 地域 社会 経済 国家 世界 国際 全国 地方 年度 今年 昨年 来年 毎年 事実 本当 皆様方 委員会質疑
 新選組 中道改革連合 改革連合 無所属 自由民主 立憲民主 国民民主 日本維新 チームみらい 社会民主 日本共産
+チーム 新緑風会 緑風会 維新 公明 共産 立憲 自民 参政 社民 中道
+期待 一層 所見 気持 頂戴 先般 昨今 道府県
+本人 本日最後 本会議場 本修正 本改正案 本改正法案 本法 本法律案 本法案成立後 本法施行 本省 本文 本務
+本事業 本審査会 本予算 本予算案 本税制 本構想 本件 本制度
 """.split())
 # 送り仮名の前で切れた語（「国家及び」→「国家及」、「御理解頂く」→「御理解頂」）
-FRAG_END = tuple("及並申伺含踏伴於沿基頂") + ("頑張",)
+FRAG_END = tuple("及並申伺含踏伴於沿基頂又若") + ("頑張",)   # 又・若＝「又は」「若しくは」の前
+# 「御」で始まる語はほぼ敬語（御回答・御所見など）。話題を表すものだけ残す（src/terms_stop.js と同じ）
+GO_KEEP = {"御遺族", "御遺骨", "御高齢", "御高齢者", "御家族"}
 
 
 def terms_of(body: str):
@@ -51,6 +57,8 @@ def terms_of(body: str):
         if len(w) < 2 or w in STOP:
             continue
         if NUM_UNIT_RE.search(w) or ERA_RE.match(w) or TITLE_RE.search(w) or w.endswith(FRAG_END):
+            continue
+        if w.startswith("御") and w not in GO_KEEP:
             continue
         out.add(w)
     return out

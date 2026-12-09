@@ -24,6 +24,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { TOPICS } from "../src/topics.js";
 import { topicMeetings } from "./topic_meetings.mjs";
+import { cleanTerms } from "../src/terms_stop.js";
 
 const EXCERPT_KEYS = ["terms", "recentQuestions", "recentSittings"];
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
@@ -35,6 +36,7 @@ for (const p of data.periods) {
   mkdirSync(dir, { recursive: true });
   for (const m of p.members) {
     const ex = {};
+    if (m.terms) m.terms = cleanTerms(m.terms);   // 党名の一部・決まり文句を除く（src/terms_stop.js）
     for (const k of EXCERPT_KEYS) {
       if (Array.isArray(m[k]) && m[k].length) ex[k] = m[k];
       delete m[k];

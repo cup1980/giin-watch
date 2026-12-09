@@ -25,7 +25,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.37.0";
+const VERSION = "v0.38.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -148,6 +148,9 @@ const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) :
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
 // その年の1月1日から毎月伸ばしている集計（collect-speech の毎月実行）。終わりは集計に入った最後の日
 const isRollingYear = (p) => /-01-01$/.test(p.dateFrom) && !/-12-31$/.test(p.dateUntil) && p.dateFrom.slice(0, 4) === p.dateUntil.slice(0, 4);
+// 表示用の終わりの日＝集計に入った最後の会議の日。dateUntil は会議録を問い合わせた最後の日で、
+// 会議録の公開待ちの分だけ先に進んでいるため、画面にはこちらを出す（ページごとに日付がずれないように）
+const untilOf = (p) => p.lastDate || p.dateUntil;
 const untilJ = (p) => { const [, mm, dd] = (p.lastDate || p.dateUntil).split("-").map(Number); return `${mm}月${dd}日`; };
 const periodShort = (p) => {
   if (isRollingYear(p)) return `${p.dateFrom.slice(0, 4)}年（${untilJ(p)}まで）`;
@@ -208,12 +211,14 @@ function BandCell({ p, word, gov }) {
   );
 }
 
-function BarList({ rows, onPick, render, ecTag, hideMeta }) {
+// 行は議員ページへのリンク（キーボード・新しいタブ・検索エンジンでもたどれるように）
+function BarList({ rows, onPick, render, ecTag, hideMeta, base = "" }) {
   const max = Math.max(...rows.map((r) => Math.abs(r.v)), 1);
   return (
     <div className="blist">
       {rows.map((r, i) => (
-        <div key={r.m.id} className="brow" onClick={() => onPick(r.m)}>
+        <a key={r.m.id} className="brow" href={`${base}/giin/${r.m.id}/`}
+          onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onPick(r.m); }}>
           <span className="brank" style={{ color: i < 3 ? MEDAL[i] : "#a8a29e" }}>{i + 1}</span>
           <div className="btrack">
             <div className="bfill"
@@ -228,13 +233,13 @@ function BarList({ rows, onPick, render, ecTag, hideMeta }) {
             </div>
             <div className="bval">{render(r)}</div>
           </div>
-        </div>
+        </a>
       ))}
     </div>
   );
 }
 
-function RankCard({ title, subtitle, rows, onPick, render }) {
+function RankCard({ title, subtitle, rows, onPick, render, base }) {
   return (
     <div className="card">
       <div className="chead">
@@ -242,14 +247,14 @@ function RankCard({ title, subtitle, rows, onPick, render }) {
         <span className="ctitle">{title}</span>
       </div>
       {subtitle && <p className="csub">{subtitle}</p>}
-      <BarList rows={rows} onPick={onPick} render={render} />
+      <BarList rows={rows} onPick={onPick} render={render} base={base} />
     </div>
   );
 }
 
 // 当選回数別の上位カード。全体の上位と顔ぶれが重ならないよう、当選回数で切り替える。
 // 政府側（答弁する側）は質疑の機会が無いため対象から外す。
-function EcCard({ active, onPick }) {
+function EcCard({ active, onPick, base }) {
   const TABS = [["1回", (n) => n === 1], ["2回", (n) => n === 2], ["3〜4回", (n) => n === 3 || n === 4]];
   const [tab, setTab] = useState(0);
   const rows = active
@@ -269,7 +274,7 @@ function EcCard({ active, onPick }) {
         </span>
       </div>
       <p className="csub">当選{TABS[tab][0]}の議員で、質疑の発言が多い順（衆参あわせて）</p>
-      <BarList rows={rows} onPick={onPick} ecTag render={(r) => num(r.m.questionCount)} />
+      <BarList rows={rows} onPick={onPick} base={base} ecTag render={(r) => num(r.m.questionCount)} />
     </div>
   );
 }
@@ -648,7 +653,7 @@ function CommitteeIndex({ period, base, onOpen }) {
     <div className="detail">
       <h1 className="ptitle">委員会・会議から探す</h1>
       <p className="note readblock">
-        集計期間（{fmtDate(period.dateFrom)}〜{fmtDate(period.dateUntil)}）に開かれた会議です。質疑の発言数が多い順に並べています。
+        集計期間（{fmtDate(period.dateFrom)}〜{fmtDate(untilOf(period))}の会議）に開かれた会議です。質疑の発言数が多い順に並べています。
         会議名を選ぶと、その会議で質疑した議員と、開催ごとの発言者を見られます。
       </p>
       {all.length === 0 ? (
@@ -696,7 +701,7 @@ function CommitteeView({ period, cid, base, onPick, onIndex }) {
   const head = (
     <div className="dhead">
       <h1>{comTitle(info)}</h1>
-      <span className="chip">{fmtDate(period.dateFrom)}〜{fmtDate(period.dateUntil)}</span>
+      <span className="chip">{fmtDate(period.dateFrom)}〜{fmtDate(untilOf(period))}</span>
     </div>
   );
   if (!c || !c.id) {
@@ -962,14 +967,26 @@ function PageNav({ items }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [items]);
+  // スマホでは1行の横スクロールなので、いま見ている項目が枠の外なら横に送って見せる
+  const navRef = useRef(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const a = nav.querySelector("a.on");
+    if (!a) return;
+    const l = a.offsetLeft - nav.offsetLeft, r = l + a.offsetWidth;
+    if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth - 32) nav.scrollTo({ left: Math.max(0, l - 16), behavior: "smooth" });
+  }, [active]);
   const go = (e, id) => {
     e.preventDefault();
     const el = document.getElementById(id);
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headOffset() - 68, behavior: "smooth" });
+    const nav = navRef.current;
+    const navH = nav && getComputedStyle(nav).position === "sticky" ? nav.offsetHeight : 0;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headOffset() - Math.max(navH + 12, 68), behavior: "smooth" });
   };
   return (
-    <nav className="pagenav">
+    <nav className="pagenav" ref={navRef} aria-label="このページの目次">
       {items.map((x) => (
         <a key={x.id} href={`#${x.id}`} className={active === x.id ? "on" : ""}
           onClick={(e) => go(e, x.id)}>{x.label}</a>
@@ -1328,7 +1345,7 @@ function MemberCards({ rows, base, onPick }) {
 
 // 期間・時点の切替は、ヘッダー右の1つのメニューにまとめる
 function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, listHref, cbase, hasCommittees,
-  onHome, onList, onCommittees, onLive, onPeriod, onAsOf, onHelp, onFind, onThemes, isTop }) {
+  onHome, onList, onCommittees, onLive, onPeriod, onAsOf, onHelp, onFind, onThemes, onTopics, isTop }) {
   const ref = useRef(null);
   const close = () => { if (ref.current) ref.current.open = false; };
   useEffect(() => {
@@ -1337,7 +1354,12 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
     return () => document.removeEventListener("click", onDoc);
   }, []);
   const [mopen, setMopen] = useState(false);
-  const on = route.live ? "live" : route.cmt != null ? "cmt" : route.theme != null ? "theme" : route.id || route.list ? "find" : "home";
+  // いま開いているページに当たるナビ。都道府県は「議員一覧」、話題・読みものは「話題・読みもの」。
+  // 今週の注目・お知らせはナビに無いので、どれも選択中にしない（「ホーム」と誤って見えないように）
+  const on = route.live ? "live" : route.cmt != null ? "cmt" : route.theme != null ? "theme"
+    : route.id || route.list || route.ken != null ? "find"
+    : route.wadai != null || route.kiji != null ? "yomu"
+    : route.chumoku != null || route.news ? "" : "home";
   const cur = route.asOf ? `${periodShort(period)}・${fmtDate(route.asOf)}時点` : periodShort(period);
   const nav = (fn) => (e) => { e.preventDefault(); setMopen(false); fn(); };
   const pmenu = !route.live && (
@@ -1412,6 +1434,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
         <nav className="gnav" aria-label="サイト内">
           <a href="/" className={on === "home" ? "on" : ""} onClick={nav(onHome)}>ホーム</a>
           <a href={listHref} className={on === "find" ? "on" : ""} onClick={nav(onFind)}>議員一覧</a>
+          {onTopics && <a href="/wadai/" className={on === "yomu" ? "on" : ""} onClick={nav(onTopics)}>話題・読みもの</a>}
           {hasCommittees && <a href={`${cbase}/theme/`} className={on === "theme" ? "on" : ""} onClick={nav(onThemes)}>テーマ・発言検索</a>}
           {hasCommittees && <a href={`${cbase}/kaigi/`} className={on === "cmt" ? "on" : ""} onClick={nav(onCommittees)}>委員会・会議</a>}
           {LIVE && <a href="/shingi/" className={on === "live" ? "on" : ""} onClick={nav(onLive)}>審議速報</a>}
@@ -1472,13 +1495,13 @@ function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, sh
         <dl className="h2stats">
           <div><span className="h2si">{ICON.people}</span><span><dt>対象議員</dt><dd>{num(count)}<small>名</small></dd></span></div>
           <div><span className="h2si">{ICON.doc}</span><span><dt>会議録の集計</dt><dd>
-            <button type="button" className="h2link" onClick={onFind} title="議員一覧で期間を切り替えられます">{isRollingYear(period) ? `〜${fmtDot(period.lastDate || period.dateUntil)}` : fmtSpan(period)}</button>
+            <button type="button" className="h2link" onClick={onFind} title="議員一覧で期間を切り替えられます">{isRollingYear(period) ? `〜${fmtDot(untilOf(period))}` : fmtSpan(period)}</button>
           </dd></span></div>
           {showLive && LIVE && LIVE.latest && (
             <div><span className="h2si">{ICON.cal}</span><span><dt>審議速報</dt><dd>〜{fmtDot(LIVE.latest)}</dd></span></div>
           )}
           <Info label="データの範囲の説明" text={
-            `会議録の集計：国会会議録（国立国会図書館）から発言を集計した範囲です（${fmtJDate(period.dateFrom)}〜${fmtJDate(period.lastDate || period.dateUntil)}、データ取得日 ${fmtJDate((period.collectedAt || "").slice(0, 10))}）。会議録は公開まで時間がかかるため、速報より前までになります。` +
+            `会議録の集計：国会会議録（国立国会図書館）から発言を集計した範囲です（${fmtJDate(period.dateFrom)}〜${fmtJDate(untilOf(period))}の会議、データ取得日 ${fmtJDate((period.collectedAt || "").slice(0, 10))}）。会議録は公開まで時間がかかるため、速報より前までになります。` +
             (showLive && LIVE ? `　審議速報：衆議院・参議院のインターネット審議中継の発言者一覧から取り込んだもので、正式な記録ではありません（${fmtJDate(LIVE.from)}〜${fmtJDate(LIVE.latest)}）。` : "") +
             (data.meta.rosterAsOf ? `　会派・選挙区：${fmtJDate(data.meta.rosterAsOf)}時点の議員名簿によります。` : "")
           } />
@@ -2213,6 +2236,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
 // トップの「発言数で見る議員」（質疑・当選回数別・答弁・議事進行の上位）
 function ChumokuSection({ period, onPick, listHref, onList }) {
   const active = period.members.filter((m) => m.active);
+  const base = (listHref || "").replace(/\/giin\/$/, "");
   const topA = active.filter((m) => m.answerCount > 0)
     .sort((a, b) => b.answerCount - a.answerCount).slice(0, 5)
     .map((m) => ({ m, v: m.answerCount }));
@@ -2228,17 +2252,17 @@ function ChumokuSection({ period, onPick, listHref, onList }) {
         <div className="cards">
           <RankCard title="質疑の発言が多い議員"
             subtitle="質疑での発言数。1回の質疑で質問・再質問を重ねるため、質問に立った回数よりも多くなります"
-            rows={topQ} onPick={onPick} render={(r) => num(r.m.questionCount)} />
-          <EcCard active={period.members.filter((m) => m.active)} onPick={onPick} />
+            rows={topQ} onPick={onPick} base={base} render={(r) => num(r.m.questionCount)} />
+          <EcCard active={period.members.filter((m) => m.active)} onPick={onPick} base={base} />
           {topA.length > 0 && (
             <RankCard title="答弁が多い議員（政府側）"
               subtitle="大臣・副大臣・政務官などとしての答弁。質疑の比較には含めていません"
-              rows={topA} onPick={onPick} render={(r) => num(r.m.answerCount)} />
+              rows={topA} onPick={onPick} base={base} render={(r) => num(r.m.answerCount)} />
           )}
           {topChair.length > 0 && (
             <RankCard title="議事進行が多い議員"
               subtitle="委員長など議事を進める発言。質疑には含めていません"
-              rows={topChair} onPick={onPick} render={(r) => num(r.m.procedureCount)} />
+              rows={topChair} onPick={onPick} base={base} render={(r) => num(r.m.procedureCount)} />
           )}
         </div>
       </section>
@@ -2582,7 +2606,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           ))}
         </div>
         <p className="note">
-          質疑の発言数は{fmtJSpan(period.dateFrom, period.dateUntil)}の会議録から、質問・再質問など発言1つを1件と数えたものです（質問に立った回数ではありません）。
+          質疑の発言数は{fmtJSpan(period.dateFrom, untilOf(period))}の会議録から、質問・再質問など発言1つを1件と数えたものです（質問に立った回数ではありません）。
           {!m.govSide && (m.answerCount > 0 || m.procedureCount > 0 || m.formalCount > 0) && ` ほかに答弁${num(m.answerCount)}件・議事進行${num(m.procedureCount)}件${m.formalCount > 0 ? `・委員長報告や趣旨説明など${num(m.formalCount)}件` : ""}があります（質疑には数えていません）。`}
           {m.chairOf.length > 0 && ` この期間、${m.chairOf.slice(0, 3).join("・")}で議事進行役（委員長等）を務めています。`}
         </p>
@@ -2961,7 +2985,7 @@ function ThemeView({ period, slug, base, onPick, onIndex, onCommittee }) {
   const head = (
     <div className="dhead">
       <h1>{info.name}</h1>
-      <span className="chip">{fmtDate(period.dateFrom)}〜{fmtDate(period.dateUntil)}</span>
+      <span className="chip">{fmtDate(period.dateFrom)}〜{fmtDate(untilOf(period))}</span>
     </div>
   );
   if (!t || !t.slug) return <div className="detail">{back}{head}<p className="note">{t ? "データを読み込めませんでした。" : "読み込み中…"}</p></div>;
@@ -3106,7 +3130,7 @@ function VotesSection({ m, period, rows }) {
           </p>
           {beyond && (
             <p className="note readblock top0">
-              質疑の発言数（会議録の集計）は{fmtJDate(period.dateUntil)}までですが、賛否は{fmtJDate(vNew)}の投票まで載せています。
+              質疑の発言数（会議録の集計）は{fmtJDate(untilOf(period))}の会議までですが、賛否は{fmtJDate(vNew)}の投票まで載せています。
             </p>
           )}
           {diffs.length > 0 && (
@@ -3489,13 +3513,21 @@ function TopicList({ items, onOpen }) {
     </ul>
   );
 }
-function TopicIndex({ onOpen }) {
+// ナビの「話題・読みもの」の行き先。話題のまとめの下に読みものの一覧も出す
+function TopicIndex({ onOpen, onKiji }) {
   return (
     <div className="detail kiji">
       <h1 className="ptitle">話題のまとめ</h1>
       <p className="lead">大きく報道された件ごとに、経過と関係する議員をまとめています。国会で取り上げた議員や採決での賛否を、会議録・投票結果・報道の出典つきでたどれます。</p>
       <TopicList items={TOPICS} onOpen={onOpen} />
       <p className="note">{TOPICS_NOTE}</p>
+      {onKiji && KIJI.length > 0 && (
+        <section className="idxsub" aria-label="読みもの">
+          <h2 className="ptitle2">読みもの</h2>
+          <p className="lead">国会の質疑を1つの話題で読み解く記事です。</p>
+          <KijiList items={KIJI} onOpen={onKiji} />
+        </section>
+      )}
     </div>
   );
 }
@@ -3651,12 +3683,13 @@ function KijiList({ items, onOpen }) {
     </ul>
   );
 }
-function KijiIndex({ onOpen }) {
+function KijiIndex({ onOpen, onTopics }) {
   return (
     <div className="detail kiji">
       <h1 className="ptitle">読みもの</h1>
       <p className="lead">国会の質疑を1つの話題で読み解きます。議員の質問と大臣の答弁を並べ、原文は国会会議録で確かめられます。</p>
       <KijiList items={KIJI} onOpen={onOpen} />
+      {TOPICS.length > 0 && <p className="note">大きく報道された件の経過と関係する議員は<a href="/wadai/" onClick={(e) => { e.preventDefault(); onTopics && onTopics(""); }}>話題のまとめ</a>にあります。</p>}
     </div>
   );
 }
@@ -4066,7 +4099,7 @@ export default function App() {
       hasCommittees={(period.committeeIndex || []).length > 0}
       onHome={() => { go(EMPTY_ROUTE); window.scrollTo({ top: 0 }); }} onList={goList}
       onCommittees={() => openCommittee("")} onThemes={() => openTheme("")} onLive={openLive} onPeriod={goPeriod} onAsOf={setAsOf}
-      onHelp={setHelp} onFind={onFind} />
+      onHelp={setHelp} onFind={onFind} onTopics={TOPICS.length ? () => openTopic("") : null} />
     <HelpDialog tab={help} setTab={setHelp} rosterAsOf={data.meta.rosterAsOf} />
     {!loading && isHome && (
       <HomeHero count={period.members.length} dq={dq} onSearch={searchFromHome}
@@ -4107,11 +4140,11 @@ export default function App() {
       ) : route.chumoku != null ? (
         <ChumokuView week={route.chumoku || (CHUMOKU && CHUMOKU.weeks[0] && CHUMOKU.weeks[0].week)} byId={latestById} onPick={openLatestMember} onWeek={openChumoku} />
       ) : route.wadai === "" ? (
-        <TopicIndex onOpen={openTopic} />
+        <TopicIndex onOpen={openTopic} onKiji={openKiji} />
       ) : route.wadai ? (
         <TopicView slug={route.wadai} byId={latestById} onLink={goPath} onIndex={() => openTopic("")} />
       ) : route.kiji === "" ? (
-        <KijiIndex onOpen={openKiji} />
+        <KijiIndex onOpen={openKiji} onTopics={openTopic} />
       ) : route.kiji ? (
         <KijiView slug={route.kiji} byId={latestById} onLink={goPath} onIndex={() => openKiji("")} />
       ) : route.theme === "" ? (
@@ -4166,8 +4199,8 @@ export default function App() {
 
       <footer className="foot">
         {!(route.live || route.news || route.kiji != null || route.chumoku != null || route.wadai != null) && <p>
-          集計期間 <span className="mono">{fmtDate(period.dateFrom)}〜{fmtDate(period.lastDate || period.dateUntil)}</span>
-          ／ データ収集日 <span className="mono">{fmtDate((period.collectedAt || "").slice(0, 10))}</span>
+          集計期間 <span className="mono">{fmtDate(period.dateFrom)}〜{fmtDate(untilOf(period))}</span>の会議
+          ／ データ取得日 <span className="mono">{fmtDate((period.collectedAt || "").slice(0, 10))}</span>
           {shown.meta.rosterAsOf && <> ／ 議員名簿 <span className="mono">{fmtDate(shown.meta.rosterAsOf)}</span>時点</>}
         </p>}
         {shown.meta.rosterAsOf && !(route.live || route.news || route.kiji != null || route.chumoku != null || route.wadai != null) && (
