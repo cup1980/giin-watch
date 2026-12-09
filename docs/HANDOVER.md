@@ -349,3 +349,12 @@
 - **政府の役職の議員**：タイトルと ProfilePage の名前を「国会答弁・発言記録」に（`recordWord`。App.jsx の document.title も同じ）。静的ページに「答弁に立った会議」の節を足した（`meetingsHtml`）
 - **パンくず（BreadcrumbList）**：`metaBlock` が全ページに付ける（トップとアーカイブを除く）。途中の階層の名前は `CRUMB`、過去の期間は「2025年」を挟む。議員ページは「国会ウォッチ > 国会議員一覧 > 氏名」。`memberLd` からは外した
 - 確認：Search Console の「拡張」→「パンくずリスト」に数日〜数週間で出る
+
+### 9-23. 話題のまとめ（/wadai/）（2026-12-09、v0.35.0）
+- 大きく報道された件ごとに、経過・関係する議員・採決をまとめるページ。利用者の方針：不祥事・疑惑も対象（1-B）、Claudeが下書きを作り了承後に公開（2-A）。決まりは `claude/site-rules.md`
+- データ：`src/topics.js`（`TOPICS`）。経過 `events`、関係する議員 `people`（役割は `ROLE_ORDER`：当事者／国会で取り上げた／採決の審議で発言／番組・会見で発言）、採決 `votes`（`votes_sangiin.json` の投票ID）。根拠は会議録・審議中継・投票結果・報道のURL
+- 画面：`App.jsx` の TopicView・TopicIndex・HomeTopics（トップの読みものの上）・TopicStrip（議員ページの帯。投票しただけの議員には出さない）。採決は会派別の表と、議員ごとの賛否（`split_data.mjs` が `public/topicvotes/{投票ID}.json` に書き出す）
+- 静的ページ：`prerender.mjs` の emitTopics（Article の構造化データ・sitemap）。議員の静的ページに「関係する話題」、トップに一覧
+- 下書きの確認：話題を足すときは main 以外のブランチ（例 `wadai-draft-…`）に push し、Vercel のプレビューで利用者に見てもらう。了承後に main へ
+- 会議録は会議の2〜3週間後に公開されるため、直近の質疑は報道（議員の所属政党の発表を含む）を出典にする。会議録APIはClaudeの環境から curl では届かず、WebFetch なら読める
+- 第1弾：関文科相の議員会館パーティー問題（`seki-giinkaikan-party`）

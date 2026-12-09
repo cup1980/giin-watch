@@ -21,6 +21,7 @@ import { NEWS } from "../src/news.js";
 import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
+import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
 import { pageDates } from "./page_hashes.mjs";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
@@ -127,7 +128,7 @@ const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).re
 
 // パンくず（BreadcrumbList）。途中の階層はURLの区切りから名前を当て、最後はそのページの名前にする。
 // 過去の期間（/2025/…）は期間名の階層を挟む。トップ（/）には付けない
-const CRUMB = { giin: "国会議員一覧", kaigi: "委員会・会議", theme: "政策テーマ", ken: "都道府県", kiji: "読みもの",
+const CRUMB = { giin: "国会議員一覧", kaigi: "委員会・会議", theme: "政策テーマ", ken: "都道府県", kiji: "読みもの", wadai: "話題のまとめ",
   chumoku: "今週の注目議員", shingi: "国会の質疑（速報）", news: "お知らせ" };
 const pageName = (title) => String(title).replace(/\s*[|｜]\s*国会ウォッチ.*$/, "").trim();
 function crumbLd(path, title, crumb) {
@@ -503,6 +504,7 @@ function memberHtml(m) {
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>`}
     ${quietHtml(m)}
     ${wadaiHtml(m)}
+    ${memberTopicsHtml(m)}
     ${spikesHtml(m)}
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
     ${memberLiveHtml(m)}
@@ -644,6 +646,76 @@ function emitChumoku() {
   urls.push(`${ORIGIN}/chumoku/`);
 }
 
+// 話題のまとめ（src/topics.js）。/wadai/ と /wadai/{slug}/ は最新のときだけ作る
+const VT_ALL = existsSync("src/data/votes_sangiin.json") ? JSON.parse(readFileSync("src/data/votes_sangiin.json", "utf8")) : null;
+const topicLi = (t) => `<li><a href="/wadai/${esc(t.slug)}/">${esc(t.title)}</a>（${esc(t.kind)}・${esc(t.date)}〜）${esc(t.desc)}</li>`;
+const srcHtml = (src) => (src || []).length ? `（${src.map((x) => `<a href="${esc(x.url)}" rel="nofollow">${esc(x.name)}</a>`).join("、")}）` : "";
+const refsHtml = (xs) => `<ul>${xs.map((x) => `<li>${esc(jdate(x.date))} ${esc(x.text)}${srcHtml(x.src)}</li>`).join("")}</ul>`;
+function topicVoteHtml(v) {
+  const d = VT_ALL && VT_ALL.votes.find((x) => x.id === v.id);
+  if (!d) return "";
+  const byId = new Map(LATEST.members.map((m) => [m.id, m]));
+  const word = { y: "賛成", n: "反対", x: "投票なし" };
+  const groups = Object.entries(d.groups || {}).sort((a, b) => (b[1].y + b[1].n + b[1].x) - (a[1].y + a[1].n + a[1].x));
+  const rows = Object.entries(VT_ALL.members).filter(([, rec]) => rec[v.id]).map(([id, rec]) => [id, rec[v.id][0], rec[v.id][1]]);
+  const lists = ["y", "n", "x"].map((mk) => {
+    const xs = rows.filter((r) => r[1] === mk);
+    if (!xs.length) return "";
+    const gs = groups.map(([g]) => [g, xs.filter((r) => r[2] === g)]).filter(([, ys]) => ys.length);
+    return `<h4>${word[mk]}（${xs.length}名）</h4><ul>${gs.map(([g, ys]) => `<li>${esc(g)}：${ys.map(([id]) => { const m = byId.get(id); return m ? `<a href="/giin/${esc(id)}/">${esc(m.name)}</a>` : esc(id); }).join("、")}</li>`).join("")}</ul>`;
+  }).join("");
+  return `<h3>${esc(v.label)}（${esc(jdate(d.d))} 参議院本会議）</h3>
+    <p>${d.yes > d.no ? "可決" : "否決"}：賛成${d.yes}・反対${d.no}（<a href="${esc(d.u)}">参議院の投票結果</a>）</p>
+    <table><thead><tr><th>会派</th><th>賛成</th><th>反対</th><th>投票なし</th></tr></thead><tbody>${groups.map(([g, c]) => `<tr><td>${esc(g)}</td><td>${c.y}</td><td>${c.n}</td><td>${c.x}</td></tr>`).join("")}</tbody></table>
+    ${lists}`;
+}
+function topicBody(t) {
+  const byId = new Map(LATEST.members.map((m) => [m.id, m]));
+  const who = (id) => { const m = byId.get(id); return m ? `<a href="/giin/${esc(id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}・${esc(m.house)}議院）` : esc(id); };
+  const roles = ROLE_ORDER.map((r) => [r, t.people.filter((x) => x.role === r)]).filter(([, xs]) => xs.length);
+  return `${t.lead.map((x) => `<p>${esc(x)}</p>`).join("")}
+    <h2>経過</h2>${refsHtml(t.events)}
+    <h2>関係する議員</h2>${roles.map(([r, xs]) => `<h3>${esc(r)}（${xs.length}名）</h3><ul>${xs.map((x) => `<li>${who(x.id)}${refsHtml(x.refs)}</li>`).join("")}</ul>`).join("")}
+    ${(t.votes || []).length ? `<h2>採決</h2>${t.votes.map(topicVoteHtml).join("")}` : ""}
+    ${(t.links || []).length ? `<h2>関連</h2><ul>${t.links.map((x) => `<li>${inlineHtml([x])}</li>`).join("")}</ul>` : ""}
+    <p>${esc(TOPICS_NOTE)}</p>`;
+}
+function emitTopics() {
+  if (mode !== "latest" || !TOPICS.length) return;
+  const title = "話題のまとめ | 国会ウォッチ";
+  const desc = "大きく報道された件ごとに、経過と関係する国会議員をまとめています。国会で取り上げた議員や採決での賛否を、会議録・投票結果・報道の出典つきでたどれます。";
+  mkdirSync("dist/wadai", { recursive: true });
+  writeFileSync("dist/wadai/index.html", tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc, path: "/wadai/", type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root"><article><h1>話題のまとめ</h1><p>${esc(desc)}</p><ul>${TOPICS.map(topicLi).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`));
+  urls.push(`${ORIGIN}/wadai/`);
+  for (const t of TOPICS) {
+    const path = `/wadai/${t.slug}/`;
+    const tt = `${t.title}｜経過と関係する議員 | 国会ウォッチ`;
+    const jsonld = {
+      "@context": "https://schema.org", "@type": "Article", headline: t.title, description: t.desc,
+      datePublished: t.date, dateModified: t.updated || t.date, inLanguage: "ja",
+      mainEntityOfPage: `${ORIGIN}${path}`,
+      author: { "@type": "Organization", name: "国会ウォッチ", url: `${ORIGIN}/` },
+      publisher: { "@type": "Organization", name: "国会ウォッチ", url: `${ORIGIN}/` },
+      about: t.people.map((x) => { const m = LATEST.members.find((y) => y.id === x.id); return m ? { "@type": "Person", name: m.name.replace(" ", ""), url: `${ORIGIN}/giin/${x.id}/` } : null; }).filter(Boolean),
+    };
+    mkdirSync(`dist${path}`, { recursive: true });
+    writeFileSync(`dist${path}index.html`, tpl
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(tt)}</title>`)
+      .replace("</head>", `${metaBlock({ title: tt, desc: t.desc, path, type: "article", jsonld, crumb: t.title })}\n</head>`)
+      .replace('<div id="root"></div>', `<div id="root"><article><p><a href="/wadai/">話題のまとめ</a></p><h1>${esc(t.title)}</h1><p>${esc(t.kind)}・${esc(jdate(t.date))}〜（更新 ${esc(jdate(t.updated))}）</p>${topicBody(t)}<p><a href="/wadai/">話題のまとめの一覧へ</a></p></article></div>`));
+    urls.push(`${ORIGIN}${path}`);
+  }
+}
+// 議員ページ：この議員が関係する話題（投票しただけの議員には出さない）
+function memberTopicsHtml(m) {
+  if (mode !== "latest") return "";
+  const xs = TOPICS.map((t) => [t, t.people.find((x) => x.id === m.id)]).filter(([, p]) => p);
+  return xs.length ? `<h2>関係する話題</h2><ul>${xs.map(([t, p]) => `<li><a href="/wadai/${esc(t.slug)}/">${esc(t.title)}</a>（${esc(p.role)}）</li>`).join("")}</ul>` : "";
+}
+
 function emitKiji() {
   if (mode !== "latest" || !KIJI.length) return;
   const title = "読みもの | 国会ウォッチ";
@@ -685,6 +757,7 @@ function topHtml() {
     <p>${esc(mode === "latest" ? topDesc : `国会議員${period.members.length}名の質疑・答弁の記録。`)}</p>
     ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/">最新の一覧を見る</a></p>` : ""}
     ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
+    ${mode === "latest" && TOPICS.length ? `<h2>話題のまとめ</h2><ul>${TOPICS.slice(0, 3).map(topicLi).join("")}</ul><p><a href="/wadai/">話題のまとめの一覧</a></p>` : ""}
     ${mode === "latest" && KIJI.length ? `<h2>読みもの</h2><ul>${KIJI.slice(0, 3).map(kijiLi).join("")}</ul><p><a href="/kiji/">読みものの一覧</a></p>` : ""}
     ${mode === "latest" && NEWS.length ? `<h2>お知らせ</h2><ul>${NEWS.slice(0, 3).map(newsLi).join("")}</ul><p><a href="/news/">お知らせの一覧</a></p>` : ""}
     ${mode === "latest" ? archiveLinks() : ""}
@@ -806,6 +879,7 @@ const liveCount = emitLive();
 emitNews();
 emitKen();
 emitKiji();
+emitTopics();
 emitChumoku();
 
 // ── 過去の期間（/{期間}/ の別URL） ──

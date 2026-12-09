@@ -1252,3 +1252,33 @@ a.pvtn:hover { color: var(--accent); text-decoration: underline; }
 
 /* v0.33.1 PCで2列のときは、いま注目されている議員を7位分の高さに（隣の「最近の国会」に高さを寄せる） */
 @media (min-width: 901px) { .ecl.pscroll.pvlist { max-height: 362px; } }
+
+/* 話題のまとめ（/wadai/） */
+.topic .kbody > h2 + .wadai { margin-top: 0; }
+.trole { margin: 6px 0 14px; }
+.trole h3 { font-size: 16px; margin: 18px 0 4px; }
+.trole h3 .dim { font-weight: normal; font-size: 13px; margin-left: 4px; }
+.tpeople { list-style: none; margin: 0; padding: 0; }
+.tpeople > li { padding: 10px 0 2px; border-top: 1px solid var(--line); }
+.tpeople > li:first-child { border-top: 0; }
+.tphead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15.5px; }
+.tphead .dim { font-size: 13px; }
+.tpeople .wadai { margin: 2px 0 6px; }
+.tpeople .wadai li { font-size: 14.5px; padding: 5px 0; border-top: 0; }
+.tvote { margin: 10px 0 18px; padding: 16px 18px; background: #fff; border: 1px solid #e3e1d9; border-radius: 12px; }
+.tvhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 6px; font-size: 15.5px; }
+.tvhead .dim { font-size: 13px; }
+.tvres { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 10px; font-size: 15px; }
+.tvres a { font-size: 13px; }
+.tvtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tvtable th, .tvtable td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: right; }
+.tvtable th:first-child, .tvtable td:first-child { text-align: left; }
+.tvtable thead th { border-top: 0; color: var(--muted); font-weight: normal; font-size: 12.5px; }
+.tvlist h4 { font-size: 14.5px; margin: 14px 0 4px; }
+.tvlist dl { margin: 0; font-size: 14px; line-height: 1.8; }
+.tvlist dl > div { padding: 4px 0; border-top: 1px solid var(--line); }
+.tvlist dt { color: var(--muted); font-size: 12.5px; }
+.tvlist dd { margin: 0; }
+.tvote .note { font-size: 12.5px; margin: 10px 0 0; }
+.tlmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+.kijistrip .dim { font-size: 12.5px; }

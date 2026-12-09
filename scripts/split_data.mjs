@@ -13,6 +13,7 @@
 //   public/shuisho/{議員ID}.json              … 質問主意書の一覧（src/data/shuisho.json がある場合）。期間ごとの件数は core.json の shitsumonCount
 //   public/votes/{議員ID}.json                … 参議院本会議の賛否（src/data/votes_sangiin.json がある場合）。期間ごとの件数は voteCount / voteDiff
 //   public/theme-data/{期間ラベル}/{テーマ}.json … 政策テーマごとの質疑者・開催一覧（src/themes.js の対応表で会議をまとめる）
+//   public/topicvotes/{投票ID}.json           … 話題のまとめ（src/topics.js）の採決の、議員ごとの賛否
 //
 // 目的: 抜粋（1件400字×全議員）がJSの9割を占め、初回表示が約10MBになっていたため。
 // どちらも生成物なのでコミットしない（.gitignore 済み）。元データは site_data.json のまま。
@@ -20,6 +21,7 @@
 // 実行: node scripts/split_data.mjs  （package.json の build に組み込み済み）
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
+import { TOPICS } from "../src/topics.js";
 
 const EXCERPT_KEYS = ["terms", "recentQuestions", "recentSittings"];
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
@@ -268,6 +270,7 @@ if (existsSync("src/data/shuisho.json")) {
 // 「会派の多数と異なる」：その投票で、同じ会派の賛成・反対の多い方と逆に投じたもの。
 // 会派の賛否が同数のとき、会派の投票が1人のとき、「各派に属しない議員」は判定しない。
 rmSync("public/votes", { recursive: true, force: true });
+rmSync("public/topicvotes", { recursive: true, force: true });
 let voteFiles = 0;
 if (existsSync("src/data/votes_sangiin.json")) {
   const VT = JSON.parse(readFileSync("src/data/votes_sangiin.json", "utf8"));
@@ -305,6 +308,14 @@ if (existsSync("src/data/votes_sangiin.json")) {
   }
   mkdirSync("public/votes", { recursive: true });
   for (const [id, rows] of perMember) { writeFileSync(`public/votes/${id}.json`, JSON.stringify(rows)); voteFiles++; }
+  // 話題のまとめの採決：投票ごとに [議員ID, 賛否, 会派] の一覧を書き出す（話題のページを開いたときに読み込む）
+  mkdirSync("public/topicvotes", { recursive: true });
+  for (const vid of new Set(TOPICS.flatMap((t) => (t.votes || []).map((x) => x.id)))) {
+    const v = byVote.get(vid);
+    if (!v) { console.warn(`split_data: 話題の採決 ${vid} が votes_sangiin.json に無い`); continue; }
+    const rows = Object.entries(VT.members).filter(([, rec]) => rec[vid]).map(([mid, rec]) => [mid, rec[vid][0], rec[vid][1]]);
+    writeFileSync(`public/topicvotes/${vid}.json`, JSON.stringify({ id: v.id, d: v.d, t: v.t, u: v.u, yes: v.yes, no: v.no, groups: v.groups, members: rows }));
+  }
   data.meta.votes = { collectedAt: VT.meta.collectedAt, total: VT.votes.length };
 }
 

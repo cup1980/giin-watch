@@ -10,6 +10,7 @@ import { NEWS } from "./news.js";
 import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
 import { KIJI, speechUrl } from "./kiji.js";
+import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
 
 // 時点アーカイブ（過去の画面用データ）。選ばれたときだけ読み込む。
 const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
@@ -24,7 +25,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.34.1";
+const VERSION = "v0.35.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -119,12 +120,13 @@ function sittingsOf(m) {
 //   /archive/{YYYY-MM-DD}/giin/{id}/
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
+//   /wadai/  /wadai/{slug}/            話題のまとめ（src/topics.js）。最新だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null, ken: null };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null, ken: null, wadai: null };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?|(/ken)(?:/([a-z]+))?)?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?|(/ken)(?:/([a-z]+))?|(/wadai)(?:/([^/]+))?)?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
@@ -136,10 +138,11 @@ function parsePath() {
     kiji: mt[11] ? (mt[12] ? decodeURIComponent(mt[12]) : "") : null,  // /kiji/ ＝読みもの（""＝一覧）
     chumoku: mt[13] ? (mt[14] || "") : null,                         // /chumoku/{週の月曜}/ ＝今週の注目議員
     ken: mt[15] ? (mt[16] || "") : null,                             // /ken/{都道府県}/ ＝都道府県の議員（""＝一覧）
+    wadai: mt[17] ? (mt[18] ? decodeURIComponent(mt[18]) : "") : null,  // /wadai/{slug}/ ＝話題のまとめ（""＝一覧）
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : r.ken != null ? (r.ken ? `/ken/${r.ken}/` : "/ken/") : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : r.ken != null ? (r.ken ? `/ken/${r.ken}/` : "/ken/") : r.wadai != null ? (r.wadai ? `/wadai/${r.wadai}/` : "/wadai/") : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -2389,7 +2392,7 @@ function ShuishoSection({ m, period, list }) {
   );
 }
 
-function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji }) {
+function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji, onTopic }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
   const exGov = period.govSideCount != null ? "（答弁側を除く）" : "";
@@ -2593,6 +2596,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
           ))}
         </p>
       )}
+
+      {!archived && <TopicStrip id={m.id} onOpen={onTopic} />}
 
       {navItems.length > 1 && <PageNav items={navItems} />}
       <div key={period.label} className="pfade">
@@ -3253,6 +3258,196 @@ function ChumokuView({ week, byId, onPick, onWeek }) {
   );
 }
 
+/* ───────── 話題のまとめ（/wadai/） ───────── */
+// src/topics.js の話題ごとに、経過・関係する議員・採決をまとめる。
+// 採決の議員ごとの賛否は split_data.mjs が書き出した public/topicvotes/{投票ID}.json を開いたときに読む
+const VOTE_WORD = { y: "賛成", n: "反対", x: "投票なし" };
+function SrcLinks({ src }) {
+  if (!src || !src.length) return null;
+  return (
+    <span className="wsrc">{src.map((s, j) => (
+      <a key={j} href={s.url} target="_blank" rel="noreferrer nofollow">{s.name} ↗</a>
+    ))}</span>
+  );
+}
+function RefList({ items }) {
+  return (
+    <ul className="wadai">
+      {items.map((x, i) => (
+        <li key={i}>
+          <time className="mono" dateTime={x.date}>{fmtDate(x.date)}</time>
+          <span className="wtext">{x.text}<SrcLinks src={x.src} /></span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+function TopicVote({ v, byId, onLink }) {
+  const [d, setD] = useState(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch(`/topicvotes/${encodeURIComponent(v.id)}.json`).then((r) => (r.ok ? r.json() : {}))
+      .then((x) => { if (alive) setD(x || {}); }).catch(() => { if (alive) setD({}); });
+    return () => { alive = false; };
+  }, [v.id]);
+  if (!d) return <p className="note">投票結果を読み込み中…</p>;
+  if (!d.id) return <p className="note">投票結果を読み込めませんでした。</p>;
+  const size = (c) => c.y + c.n + c.x;
+  const groups = Object.entries(d.groups || {}).sort((a, b) => size(b[1]) - size(a[1]));
+  const order = new Map(groups.map(([g], i) => [g, i]));
+  // 賛否ごとに、会派の大きい順・名簿の読み順で並べる
+  const lists = ["y", "n", "x"].map((mk) => {
+    const by = new Map();
+    for (const [id, k, g] of d.members) {
+      if (k !== mk) continue;
+      if (!by.has(g)) by.set(g, []);
+      by.get(g).push(byId.get(id) || { id, name: id });
+    }
+    return [mk, [...by.entries()].sort((a, b) => (order.get(a[0]) ?? 99) - (order.get(b[0]) ?? 99))];
+  }).filter(([, gs]) => gs.length);
+  return (
+    <div className="tvote">
+      <p className="tvhead"><b>{v.label}</b><span className="dim">{fmtJDate(d.d)}・参議院本会議</span></p>
+      <p className="tvres">
+        <span className="chip">{d.yes > d.no ? "可決" : "否決"}</span>
+        賛成 <b className="mono">{d.yes}</b>・反対 <b className="mono">{d.no}</b>
+        <a href={d.u} target="_blank" rel="noreferrer">参議院の投票結果 ↗</a>
+      </p>
+      <div className="tablewrap">
+        <table className="tvtable">
+          <thead><tr><th>会派</th><th>賛成</th><th>反対</th><th>投票なし</th></tr></thead>
+          <tbody>
+            {groups.map(([g, c]) => (
+              <tr key={g}><td>{g}</td><td className="mono">{c.y || "—"}</td><td className="mono">{c.n || "—"}</td><td className="mono">{c.x || "—"}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <button type="button" className="more" onClick={() => setOpen(!open)} aria-expanded={open}>
+        {open ? "議員ごとの賛否を閉じる" : "議員ごとの賛否を見る"}
+      </button>
+      {open && lists.map(([mk, gs]) => (
+        <div key={mk} className="tvlist">
+          <h4>{VOTE_WORD[mk]}（{gs.reduce((a, [, xs]) => a + xs.length, 0)}名）</h4>
+          <dl>
+            {gs.map(([g, xs]) => (
+              <div key={g}>
+                <dt>{g}</dt>
+                <dd>{xs.map((m, i) => (
+                  <span key={m.id}>{i ? "、" : ""}{m.house
+                    ? <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${m.id}/`); }}>{m.name}</a>
+                    : m.name}</span>
+                ))}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+      <p className="note">「投票なし」には議長と、投票しなかった議員が入ります。</p>
+    </div>
+  );
+}
+function TopicView({ slug, byId, onLink, onIndex }) {
+  const t = TOPICS.find((x) => x.slug === slug);
+  if (!t) {
+    return (
+      <div className="detail kiji">
+        <p className="note">話題が見つかりません。</p>
+        <p><a href="/wadai/" onClick={(e) => { e.preventDefault(); onIndex(); }}>話題のまとめの一覧へ</a></p>
+      </div>
+    );
+  }
+  const roles = ROLE_ORDER.map((r) => [r, t.people.filter((x) => x.role === r)]).filter(([, xs]) => xs.length);
+  return (
+    <article className="detail kiji topic">
+      <p className="kcrumb"><a href="/wadai/" onClick={(e) => { e.preventDefault(); onIndex(); }}>話題のまとめ</a></p>
+      <h1 className="ptitle">{t.title}</h1>
+      <p className="kdate"><span className="chip">{t.kind}</span> <time dateTime={t.date}>{fmtJDate(t.date)}</time>〜（更新 <time dateTime={t.updated}>{fmtJDate(t.updated)}</time>）</p>
+      <div className="kbody">
+        {t.lead.map((x, i) => <p key={i}>{x}</p>)}
+        <h2>経過</h2>
+        <RefList items={t.events} />
+        <h2>関係する議員</h2>
+        {roles.map(([r, xs]) => (
+          <section key={r} className="trole">
+            <h3>{r}<span className="dim">（{xs.length}名）</span></h3>
+            <ul className="tpeople">
+              {xs.map((x) => {
+                const m = byId.get(x.id);
+                return (
+                  <li key={x.id}>
+                    <div className="tphead">
+                      {m ? <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${m.id}/`); }}><b>{m.name}</b></a> : <b>{x.id}</b>}
+                      {m && <PartyChip g={partyOf(m)} />}
+                      {m && <span className="dim">{m.house}議院</span>}
+                    </div>
+                    <RefList items={x.refs} />
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+        {(t.votes || []).length > 0 && <h2>採決</h2>}
+        {(t.votes || []).map((v) => <TopicVote key={v.id} v={v} byId={byId} onLink={onLink} />)}
+        {(t.links || []).length > 0 && <h2>関連</h2>}
+        {(t.links || []).length > 0 && <ul className="klinks">{t.links.map((x, j) => <li key={j}><Inline parts={[x]} onLink={onLink} /></li>)}</ul>}
+        <p className="note">{TOPICS_NOTE}{t.votes && t.votes.length ? " 議員ごとの賛否は参議院の記名投票のものです。" : ""}</p>
+      </div>
+      <p className="kfoot"><a href="/wadai/" onClick={(e) => { e.preventDefault(); onIndex(); }}>話題のまとめの一覧へ</a></p>
+    </article>
+  );
+}
+function TopicList({ items, onOpen }) {
+  return (
+    <ul className="kijilist">
+      {items.map((t) => (
+        <li key={t.slug}>
+          <a href={`/wadai/${t.slug}/`} onClick={(e) => { e.preventDefault(); onOpen(t.slug); }}><b>{t.title}</b></a>
+          <span className="kdesc">{t.desc}</span>
+          <span className="tlmeta"><span className="chip">{t.kind}</span><time className="mono" dateTime={t.date}>{fmtDate(t.date)}〜</time><span className="dim">更新 {fmtDate(t.updated)}</span></span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+function TopicIndex({ onOpen }) {
+  return (
+    <div className="detail kiji">
+      <h1 className="ptitle">話題のまとめ</h1>
+      <p className="lead">大きく報道された件ごとに、経過と関係する議員をまとめています。国会で取り上げた議員や採決での賛否を、会議録・投票結果・報道の出典つきでたどれます。</p>
+      <TopicList items={TOPICS} onOpen={onOpen} />
+      <p className="note">{TOPICS_NOTE}</p>
+    </div>
+  );
+}
+function HomeTopics({ onOpen }) {
+  if (!TOPICS.length) return null;
+  return (
+    <section className="homenews homekiji" aria-label="話題のまとめ">
+      <div className="hnhead">
+        <h2>話題のまとめ</h2>
+        {TOPICS.length > 2 && <a href="/wadai/" onClick={(e) => { e.preventDefault(); onOpen(""); }}>一覧へ</a>}
+      </div>
+      <TopicList items={TOPICS.slice(0, 2)} onOpen={onOpen} />
+    </section>
+  );
+}
+// 議員ページの帯：この議員が関係する話題（投票しただけの議員には出さない）
+function TopicStrip({ id, onOpen }) {
+  const xs = TOPICS.map((t) => [t, t.people.find((x) => x.id === id)]).filter(([, p]) => p);
+  if (!xs.length) return null;
+  return (
+    <p className="kijistrip">
+      <span className="chip">話題</span>
+      {xs.slice(0, 3).map(([t, p]) => (
+        <span key={t.slug}><a href={`/wadai/${t.slug}/`} onClick={(e) => { e.preventDefault(); onOpen(t.slug); }}>{t.title}</a><span className="dim">（{p.role}）</span></span>
+      ))}
+    </p>
+  );
+}
+
 /* ───────── 読みもの（/kiji/） ───────── */
 
 // 段落の中身：文字列とリンク（{t, href}）。サイト内のパスはページ内で移る
@@ -3552,6 +3747,9 @@ export default function App() {
   const comInfo = route.cmt ? (period.committeeIndex || []).find((x) => x.id === route.cmt) : null;
   const themeInfo = route.theme ? (period.themeIndex || []).find((x) => x.slug === route.theme) : null;
   const kijiInfo = route.kiji ? KIJI.find((x) => x.slug === route.kiji) : null;
+  const topicInfo = route.wadai ? TOPICS.find((x) => x.slug === route.wadai) : null;
+  // 話題のまとめも最新だけ
+  useEffect(() => { if (route.wadai != null && (route.asOf || route.per)) go({ ...EMPTY_ROUTE, wadai: route.wadai }, false); }, [route.wadai, route.asOf, route.per]);
 
   // 検索条件はURLのクエリと対応させ、共有・ブックマークできるようにする
   const Q0 = useMemo(() => new URLSearchParams(window.location.search), []);
@@ -3590,8 +3788,8 @@ export default function App() {
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null || route.chumoku != null || route.ken != null) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji, route.chumoku, route.ken]);
+    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null || route.chumoku != null || route.ken != null || route.wadai != null) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -3631,11 +3829,13 @@ export default function App() {
       : route.news ? "お知らせ | 国会ウォッチ"
       : kijiInfo ? `${kijiInfo.title} | 国会ウォッチ`
       : route.kiji === "" ? "読みもの | 国会ウォッチ"
+      : topicInfo ? `${topicInfo.title}｜経過と関係する議員 | 国会ウォッチ`
+      : route.wadai === "" ? "話題のまとめ | 国会ウォッチ"
       : route.ken ? `${prefBySlug(route.ken) ? prefLong(prefBySlug(route.ken).name) : ""}の国会議員（小選挙区・選挙区・比例） | 国会ウォッチ`
       : route.ken === "" ? "都道府県から探す | 国会ウォッチ"
       : route.chumoku != null ? `今週の注目議員${route.chumoku ? `（${fmtJSpan(route.chumoku, dayOf(route.chumoku, 6))}）` : ""} | 国会ウォッチ`
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, themeInfo, kijiInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku, route.ken]);
+  }, [sel, comInfo, themeInfo, kijiInfo, topicInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -3649,6 +3849,7 @@ export default function App() {
   const openLive = () => go({ ...EMPTY_ROUTE, live: true });
   const openNews = () => go({ ...EMPTY_ROUTE, news: true });
   const openKiji = (slug) => go({ ...EMPTY_ROUTE, kiji: slug || "" });
+  const openTopic = (slug) => go({ ...EMPTY_ROUTE, wadai: slug || "" });
   const openChumoku = (week) => go({ ...EMPTY_ROUTE, chumoku: week || "" });
   const openKen = (slug) => go({ ...EMPTY_ROUTE, ken: slug || "" });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
@@ -3731,7 +3932,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null && route.ken == null;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null && route.ken == null && route.wadai == null;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -3789,6 +3990,10 @@ export default function App() {
         <KenView slug={route.ken} onPick={openLatestMember} onIndex={() => openKen("")} onLive={openLive} />
       ) : route.chumoku != null ? (
         <ChumokuView week={route.chumoku || (CHUMOKU && CHUMOKU.weeks[0] && CHUMOKU.weeks[0].week)} byId={latestById} onPick={openLatestMember} onWeek={openChumoku} />
+      ) : route.wadai === "" ? (
+        <TopicIndex onOpen={openTopic} />
+      ) : route.wadai ? (
+        <TopicView slug={route.wadai} byId={latestById} onLink={goPath} onIndex={() => openTopic("")} />
       ) : route.kiji === "" ? (
         <KijiIndex onOpen={openKiji} />
       ) : route.kiji ? (
@@ -3821,6 +4026,7 @@ export default function App() {
         <>
         <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onLive={openLive} onThemes={() => openTheme("")}
           hasCommittees={(period.committeeIndex || []).length > 0} cbase={cbase} listHref={listHref} />
+        {!route.per && !route.asOf && <HomeTopics onOpen={openTopic} />}
         {!route.per && !route.asOf && <HomeKiji onOpen={openKiji} />}
         {!route.per && !route.asOf && <HomeNews onLink={goPath} onAll={openNews} />}
         <div className="homecols">
@@ -3839,16 +4045,16 @@ export default function App() {
         <DetailView m={sel} period={period} archived={!!route.asOf} onPick={openMember}
           onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}
           cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={backToList}
-          periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} onKiji={openKiji} />
+          periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} onKiji={openKiji} onTopic={openTopic} />
       )}
 
       <footer className="foot">
-        {!(route.live || route.news || route.kiji != null || route.chumoku != null) && <p>
+        {!(route.live || route.news || route.kiji != null || route.chumoku != null || route.wadai != null) && <p>
           集計期間 <span className="mono">{fmtDate(period.dateFrom)}〜{fmtDate(period.lastDate || period.dateUntil)}</span>
           ／ データ収集日 <span className="mono">{fmtDate((period.collectedAt || "").slice(0, 10))}</span>
           {shown.meta.rosterAsOf && <> ／ 議員名簿 <span className="mono">{fmtDate(shown.meta.rosterAsOf)}</span>時点</>}
         </p>}
-        {shown.meta.rosterAsOf && !(route.live || route.news || route.kiji != null || route.chumoku != null) && (
+        {shown.meta.rosterAsOf && !(route.live || route.news || route.kiji != null || route.chumoku != null || route.wadai != null) && (
           <p>{period.groupFromSpeech && !route.asOf
             ? "会派は会議録に記録された当時のもの（期間内の最後の発言時）、選挙区は議員名簿の時点のものです。"
             : "会派・選挙区は議員名簿の時点のものです。集計期間の当時とは所属が異なる議員がいます。"}</p>
