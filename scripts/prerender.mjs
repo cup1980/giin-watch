@@ -684,6 +684,7 @@ function topicBody(t) {
     ${meetHtml}
     <h2>関係する議員</h2>${roles.map(([r, xs]) => `<h3>${esc(r)}（${xs.length}名）</h3><ul>${xs.map((x) => `<li>${who(x.id)}${refsHtml(x.refs)}</li>`).join("")}</ul>`).join("")}
     ${(t.votes || []).length || (t.partyVotes || []).length ? `<h2>採決</h2>${pvHtml}${(t.votes || []).map(topicVoteHtml).join("")}` : ""}
+    ${(t.polls || []).length ? `<h2>世論調査</h2><ul>${t.polls.map((x) => `<li>${esc(x.when)} ${esc(x.org)}：${esc(x.q)} → ${esc(x.r)}${srcHtml(x.src)}</li>`).join("")}</ul><p>質問の文言や調査の方法が社ごとに違うため、数字を単純に比べることはできません。</p>` : ""}
     ${(t.links || []).length ? `<h2>関連</h2><ul>${t.links.map((x) => `<li>${inlineHtml([x])}</li>`).join("")}</ul>` : ""}
     <p>${esc(TOPICS_NOTE)}</p>`;
 }

@@ -25,7 +25,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.36.1";
+const VERSION = "v0.36.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -3388,6 +3388,23 @@ function TopicMeetings({ slug, onLink }) {
     </>
   );
 }
+// 世論調査（報道各社）。社ごとに質問や方法が違うので並べるだけにする
+function TopicPolls({ items }) {
+  return (
+    <>
+      <ul className="tpolls">
+        {items.map((x, i) => (
+          <li key={i}>
+            <p className="tphead2"><span className="dim">{x.when}</span><b>{x.org}</b></p>
+            <p className="tpq">{x.q}</p>
+            <p className="tpr">{x.r}<SrcLinks src={x.src} /></p>
+          </li>
+        ))}
+      </ul>
+      <p className="note">質問の文言や調査の方法が社ごとに違うため、数字を単純に比べることはできません。</p>
+    </>
+  );
+}
 function PartyVotes({ items }) {
   return items.map((v, i) => (
     <div key={i} className="tvote">
@@ -3449,6 +3466,8 @@ function TopicView({ slug, byId, onLink, onIndex }) {
         {((t.votes || []).length > 0 || (t.partyVotes || []).length > 0) && <h2>採決</h2>}
         {(t.partyVotes || []).length > 0 && <PartyVotes items={t.partyVotes} />}
         {(t.votes || []).map((v) => <TopicVote key={v.id} v={v} byId={byId} onLink={onLink} />)}
+        {(t.polls || []).length > 0 && <h2>世論調査</h2>}
+        {(t.polls || []).length > 0 && <TopicPolls items={t.polls} />}
         {(t.links || []).length > 0 && <h2>関連</h2>}
         {(t.links || []).length > 0 && <ul className="klinks">{t.links.map((x, j) => <li key={j}><Inline parts={[x]} onLink={onLink} /></li>)}</ul>}
         <p className="note">{TOPICS_NOTE}{t.votes && t.votes.length ? " 議員ごとの賛否は参議院の記名投票のものです。" : ""}</p>

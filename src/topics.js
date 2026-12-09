@@ -18,6 +18,7 @@
 //   votes    採決 [{ id, label }]。id は src/data/votes_sangiin.json の投票ID（参議院の議員ごとの賛否）
 //   partyVotes 会派ごとの賛否（衆議院など議員ごとの記録が無い採決）[{ date, label, result, yes, no, note, src }]
 //   status   いまの状況（審議中など。updated の日付の時点）
+//   polls    世論調査 [{ when, org, q, r, src }]（when は表示用の時期。古い順）
 //   match    「国会での審議」を審議中継から拾うための法案名・会議名（scripts/topic_meetings.mjs）。since はその日以降だけ
 //   kw       国会会議録で探す語（/theme/?kw=）
 //   links    関連 [{ t, href }]
@@ -41,6 +42,9 @@ const NIKKEI_1106 = { name: "日本経済新聞", url: "https://www.nikkei.com/a
 const NIKKEI_1110 = { name: "日本経済新聞", url: "https://www.nikkei.com/article/DGXZQOUA1094D0Q6A111C2000000/" };
 const NHK_1110 = { name: "NHK", url: "https://news.web.nhk/newsweb/na/nd-20261110de73396" };
 const KYODO_1110 = { name: "共同通信（東京新聞）", url: "https://www.tokyo-np.co.jp/article/527156" };
+const JIJI_1208 = { name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026120801925&g=pol" };
+const KYODO_1209B = { name: "共同通信（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/e9f5907639c69af40a2fd4c5229cfc33042122f1" };
+const JIJI_POLL_11 = { name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57711" };
 
 export const TOPICS = [
   {
@@ -80,6 +84,10 @@ export const TOPICS = [
         src: [JIJI_1205] },
       { date: "2026-12-07", text: "参院の特別委員会に首相が出席した。野党が出した対案3本もあわせて審議され、発議者が答弁した。",
         src: [SAN_TV(9367)] },
+      { date: "2026-12-08", text: "特別委員会では与党が過半数に届かず否決の公算が大きいため、与党は本会議での「逆転可決」を目指す構えと報じられた。日本保守党（2議席）は賛成を決め、無所属の齊藤健一郎議員も賛成の意向を示した。",
+        src: [JIJI_1208] },
+      { date: "2026-12-09", text: "参院の特別委員会で、政府案と野党が出した対案3本の計4法案が一括して審議された。",
+        src: [{ name: "立憲民主党", url: "https://cdp-japan.jp/news/20261209_0844" }] },
       { date: "2026-12-09", text: "参院の野党5党の国対委員長が、採決で一致して否決を目指す方針を確認したと報じられた。自民党内では会期延長はやむを得ないとの声が出ている。",
         src: [KYODO_1209] },
     ],
@@ -112,6 +120,12 @@ export const TOPICS = [
       { id: "san-7010003", role: "国会で取り上げた", refs: [
         { date: "2026-12-07", text: "参院の特別委員会で、支援金の対象から外れる年金生活者への支援などを首相に求めた。", src: [{ name: "公明党", url: "https://www.komei.or.jp/komeinews/p516825/" }] },
       ] },
+      { id: "san-7025048", role: "国会で取り上げた", refs: [
+        { date: "2026-12-07", text: "参院の特別委員会で、支援金を受け取れない人は2年後に大きな負担を感じると述べ、恒久的かより長期の減税を求めた。", src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026120700885&g=pol" }] },
+      ] },
+      { id: "san-7022009", role: "国会で取り上げた", refs: [
+        { date: "2026-12-09", text: "参院の特別委員会で、減税終了後に負担が増える人の数を示さずに「大部分」が得をすると説明するのは誤解を招くと指摘した。", src: [{ name: "立憲民主党", url: "https://cdp-japan.jp/news/20261209_0844" }] },
+      ] },
       ...["shu-026", "shu-249", "shu-384", "shu-399"].map((id) => ({ id, role: "採決の審議で発言", refs: [
         { date: "2026-11-06", text: "衆院本会議の採決の前に討論に立った。", src: [SHU_TV(56510)] },
       ] })),
@@ -133,6 +147,23 @@ export const TOPICS = [
       ] },
       { id: "shu-328", role: "番組・会見で発言", refs: [
         { date: "2026-11-10", text: "幹事長代行として会見し、4人の処分は党内結束の観点から見過ごせず、参院審議を前に迅速に対応したと説明した。", src: [KYODO_1110, NHK_1110] },
+        { date: "2026-12-08", text: "会見で、参院の特別委員会で否決されても本会議での可決・成立を目指す考えを示した。", src: [KYODO_1209B] },
+      ] },
+      { id: "shu-093", role: "番組・会見で発言", refs: [
+        { date: "2026-11-06", text: "公明党の代表として、採決前に退席した自民党の4人を記者団に評価した。反対に回ったから評価するのではなく、党議拘束があっても自らの考えを貫いた点を評価すると述べた。", src: [{ name: "産経新聞（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/10884d610cee86d14f93f66dd5a23e79b1592832" }] },
+      ] },
+      { id: "shu-258", role: "番組・会見で発言", refs: [
+        { date: "2026-11-10", text: "国民民主党の代表として会見し、石破氏らの退席で、首相経験者でも反対せざるを得ない内容だと示されたと述べた。", src: [{ name: "産経新聞（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/3043603f237c938b12cc8b79abe2646e7b1d181d" }] },
+        { date: "2026-12-08", text: "会見で、特別委員会で否決されても本会議で通すという与党の構えをけん制した。", src: [JIJI_1208] },
+      ] },
+      { id: "san-7004058", role: "番組・会見で発言", refs: [
+        { date: "2026-12-09", text: "立憲民主党の代表として党の会合で、特別委で否決されても本会議で成立を期すとした萩生田幹事長代行の発言を批判した。", src: [KYODO_1209B] },
+      ] },
+      { id: "san-7004043", role: "番組・会見で発言", refs: [
+        { date: "2026-11-27", text: "公明党の幹事長として会見し、抜本的な修正が必要で、できなければ衆院と同じく反対すると述べた。", src: [{ name: "時事通信", url: "https://www.jiji.com/jc/article?k=2026112800237&g=pol" }] },
+      ] },
+      { id: "san-7023002", role: "番組・会見で発言", refs: [
+        { date: "2026-12-08", text: "無所属の参院議員として、取材に法案に賛成票を投じる意向を示した。", src: [JIJI_1208] },
       ] },
       ...["shu-104", "shu-026", "san-7025004", "shu-329", "shu-399"].map((id) => ({ id, role: "番組・会見で発言", refs: [
         { date: "2026-11-29", text: "NHK「日曜討論」で各党の税制責任者と消費税減税の財源などを議論した。", src: [NHK_TOURON_1129] },
@@ -140,6 +171,16 @@ export const TOPICS = [
       ...["shu-175", "shu-277", "san-7010036", "shu-130", "san-7016042", "san-7016032", "shu-074"].map((id) => ({ id, role: "番組・会見で発言", refs: [
         { date: "2026-12-06", text: "NHK「日曜討論」で各党の政策責任者と法案の行方などを議論した。", src: [NHK_TOURON_1206] },
       ] })),
+    ],
+    polls: [
+      { when: "11月13〜16日", org: "時事通信", q: "法案を今の国会で成立させるべきか", r: "思う 52.0%・思わない 30.9%", src: [JIJI_POLL_11] },
+      { when: "11月14〜15日", org: "共同通信", q: "物価高対策としての減税の効果／財源や支援金の詳細を首相が説明する必要", r: "効果は小さい 63.5%・大きい 30.9%／説明が必要 85.6%・必要ない 12.3%", src: [{ name: "共同通信（熊本日日新聞）", url: "https://kumanichi.com/articles/2058051" }] },
+      { when: "11月14〜15日", org: "産経新聞・FNN", q: "食料品の消費税減税への賛否", r: "賛成 59.8%・反対 31.7%", src: [{ name: "産経新聞（dメニュー）", url: "https://topics.smt.docomo.ne.jp/article/sankei/politics/sankei-_politics_situation_XPZXPITXQVOZNAEOMRIJ4OYCCI" }] },
+      { when: "11月14〜15日", org: "産経新聞・FNN", q: "石破氏ら4人の採決棄権", r: "理解できる 48.1%・理解できない 45.4%", src: [{ name: "産経新聞（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/a939346482c7c8a053836db5ecbffdf170a88810" }] },
+      { when: "11月", org: "読売新聞・NNN", q: "法案への賛否", r: "賛成 52%", src: [{ name: "日テレNEWS（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/c8d204a0a33fc116e0b9b34f79a0613f23663577" }] },
+      { when: "11月", org: "朝日新聞", q: "法案への賛否", r: "賛成 49%・反対 40%", src: [{ name: "朝日新聞（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/5befd16d6440003ae3bc631d8f9e8420162bed9c" }] },
+      { when: "11月27〜29日", org: "日本経済新聞・テレビ東京", q: "法案への賛否", r: "賛成 57%・反対 37%", src: [{ name: "日本経済新聞", url: "https://www.nikkei.com/article/DGXZQOUA275MZ0X21C26A1000000/" }] },
+      { when: "12月初めに公表", org: "毎日新聞", q: "石破氏ら4人の採決棄権", r: "理解できる 46%・どちらとも言えない 24%", src: [{ name: "毎日新聞（Yahoo!ニュース）", url: "https://news.yahoo.co.jp/articles/6a34659e0cef6ee6ae0be59ec80db68ccc3ac498" }] },
     ],
     partyVotes: [
       { date: "2026-11-06", label: "衆議院本会議", result: "可決", yes: "自民・維新など", no: "中道・国民民主・参政などすべての野党",
@@ -209,6 +250,9 @@ export const TOPICS = [
       { id: "shu-095", role: "番組・会見で発言", refs: [
         { date: "2026-11-12", text: "民主改革の会の代表として、定数削減は多数で押し切ってよい課題ではないと記者団に述べた。", src: [{ name: "nippon.com（時事通信）", url: "https://www.nippon.com/ja/articles/-/57333" }] },
       ] },
+    ],
+    polls: [
+      { when: "11月13〜16日", org: "時事通信", q: "衆院の定数を比例で31減らす法案への賛否", r: "賛成 57.7%・反対 14.4%・どちらとも言えない・分からない 27.9%", src: [JIJI_POLL_11] },
     ],
     partyVotes: [
       { date: "2026-12-01", label: "衆議院本会議", result: "可決", yes: "自民・維新・国民民主など", no: "公明・民主改革の会（会派「中道」）・参政・チームみらい・共産・会派「志士の会」など",
