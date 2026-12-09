@@ -613,7 +613,11 @@ function kijiBody(k) {
     : b.ol ? `<ol>${b.ol.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`
     : b.speech ? `<figure><figcaption>${esc(b.speech.role)}：<a href="/giin/${esc(b.speech.id)}/">${esc(memberName(b.speech.id))}</a> ${esc(jdate(b.speech.date))} ${esc(b.speech.house)} ${esc(b.speech.meeting)}</figcaption><ul>${b.speech.sum.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p><a href="${esc(speechUrl(b.speech))}">国会会議録で原文を読む</a>${b.speech.video ? `／<a href="${esc(b.speech.video)}">中継映像</a>` : ""}</p></figure>`
     : b.links ? `<ul>${b.links.map((x) => `<li>${inlineHtml([x])}</li>`).join("")}</ul>`
-    : b.note ? `<p>${esc(b.note)}</p>` : "").join("\n");
+    : b.note ? `<p>${esc(b.note)}</p>`
+    : b.src ? `<p>出典：${b.src.map((x) => `<a href="${esc(x.href)}" rel="nofollow">${esc(x.t)}</a>`).join("、")}</p>`
+    : b.table ? `<table><thead><tr>${b.table.head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+    : b.bars ? `<table><caption>${esc(b.bars.title)}（${esc(b.bars.unit)}）</caption><thead><tr><th></th>${b.bars.series.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.bars.rows.map((r) => `<tr><td>${esc(r.label)}</td>${r.v.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+    : "").join("\n");
 }
 // 今週の注目議員（/chumoku/）。最新のときだけ作る
 function emitChumoku() {

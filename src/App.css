@@ -1310,3 +1310,32 @@ a.pvtn:hover { color: var(--accent); text-decoration: underline; }
 .tpq { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
 .tpr { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
 .tpr .wsrc { font-weight: normal; }
+
+/* 読みもの：表・出典・横棒グラフ */
+.ksrc { font-size: 12.5px; color: var(--muted); margin: -4px 0 14px; }
+.ksrc a { margin-left: 2px; }
+.ktable { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0 12px; background: #fff; }
+.ktable th, .ktable td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.ktable th:first-child, .ktable td:first-child { text-align: left; white-space: normal; }
+.ktable thead th { color: var(--muted); font-weight: normal; font-size: 12.5px; background: transparent; position: static; }
+.kbars { margin: 14px 0 6px; padding: 14px 16px 10px; background: #fff; border: 1px solid #e3e1d9; border-radius: 12px; }
+.kbars figcaption { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.kbleg { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.kbleg span { display: inline-flex; align-items: center; gap: 6px; }
+.kbsw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.kbs1 { background: #257de0; }
+.kbs2 { background: #f47230; }
+.kbrows { display: grid; gap: 8px; }
+.kbrow { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 10px; }
+.kblab { font-size: 13.5px; text-align: right; line-height: 1.3; }
+.kbpair { display: grid; gap: 2px; }
+.kbline { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.kbbar { display: block; height: 10px; border-radius: 0 4px 4px 0; flex: 0 0 auto; max-width: calc(100% - 2.5em); outline-offset: 2px; }
+.kbval { font-size: 12px; color: var(--ink); }
+.kbtip { min-height: 1.4em; margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.kbtable summary { cursor: pointer; font-size: 13px; color: var(--accent); margin-top: 4px; }
+@media (max-width: 600px) {
+  .kbars { padding: 12px 10px 8px; }
+  .kbrow { grid-template-columns: 5.8em 1fr; gap: 8px; }
+  .kblab { font-size: 12.5px; }
+}
