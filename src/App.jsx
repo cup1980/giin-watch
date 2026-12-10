@@ -63,9 +63,18 @@ function PhotoFigure({ m, pr, onCredits }) {
     return (
       <figure className="pface">
         <img src={src} alt={`${m.name}の写真`} width={c.w} height={c.h} decoding="async" />
+        {/* 写真の下はライセンス名だけを1行で出し、作者・元ファイルなどは ⓘ の吹き出しに入れる（全員分は /shashin/） */}
         <figcaption>
-          写真：{c.artist}（{c.year}年）／{c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noreferrer license">{c.license}</a> : c.license}／<a href={c.page} target="_blank" rel="noreferrer">Wikimedia Commons</a>
-          <br /><a href="/shashin/" onClick={(e) => { e.preventDefault(); onCredits && onCredits(); }}>写真について</a>
+          写真 {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noreferrer license">{c.license}</a> : c.license}
+          <Info label="写真の作者と出典" text={
+            <span className="phcredit">
+              <span>作者：{c.artist}</span>
+              <span>撮影：{c.year}年</span>
+              <span>ライセンス：{c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noreferrer license">{c.license}</a> : c.license}</span>
+              <span>出典：<a href={c.page} target="_blank" rel="noreferrer">Wikimedia Commons</a>（縮小して表示）</span>
+              <a href="/shashin/" onClick={(e) => { e.preventDefault(); onCredits && onCredits(); }}>写真について</a>
+            </span>
+          } />
         </figcaption>
       </figure>
     );

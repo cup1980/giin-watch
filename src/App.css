@@ -1424,3 +1424,7 @@ td.nm .nmface { float: left; margin: 2px 10px 0 0; }
 /* クレジット一覧 */
 .ptable.credits { font-size: 13px; }
 .ptable.credits td { vertical-align: top; }
+/* 写真のクレジット：写真の下はライセンス名の1行だけ、詳しくは ⓘ の吹き出し */
+.pface figcaption { overflow-wrap: normal; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+.phcredit { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+.phcredit a { color: inherit; text-decoration: underline; }
