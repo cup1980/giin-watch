@@ -8,10 +8,6 @@ on:
   schedule:
     - cron: "37 19 4 * *"   # 毎月5日 4:37 JST
   workflow_dispatch:
-  # 作業ブランチで取り込みの仕組みを直したときに試す（手動実行はワークフローが main に入るまで使えないため）
-  push:
-    branches: [photos]
-    paths: [pipeline/stage9_photos.py, .github/workflows/photos.yml]
 
 permissions:
   contents: write
