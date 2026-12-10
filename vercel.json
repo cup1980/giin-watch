@@ -1,6 +1,6 @@
 {
   "git": {
-    "deploymentEnabled": { "leads": false, "refcheck": false }
+    "deploymentEnabled": { "leads": false, "refcheck": false, "photo-probe": false }
   },
   "redirects": [
     {

@@ -1,0 +1,38 @@
+name: photo-probe
+
+# 議員の顔写真の下調べ：Wikidata の画像（P18）と Commons のライセンスを調べ、
+# 結果を photo-probe ブランチ（履歴なし・毎回上書き）に置く。main には何もコミットしない。手動実行のみ。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probe Wikidata and Commons
+        run: python pipeline/photo_probe.py
+
+      - name: Summary
+        run: cat photo_probe/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push to photo-probe branch
+        run: |
+          cd photo_probe
+          git init -q -b photo-probe
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # データだけのブランチなので Vercel にビルドさせない
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json
+          git add -A
+          git commit -q -m "photo-probe: ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" photo-probe:photo-probe
