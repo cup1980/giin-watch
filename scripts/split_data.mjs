@@ -29,6 +29,19 @@ import { cleanTerms } from "../src/terms_stop.js";
 const EXCERPT_KEYS = ["terms", "recentQuestions", "recentSittings"];
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
 
+// 議員の顔写真（pipeline/stage9_photos.py）。一覧で使う版（ph）だけを名簿に付け、クレジットはプロフィールに入れる
+const PHOTOS = existsSync("src/data/photos.json") ? JSON.parse(readFileSync("src/data/photos.json", "utf8")) : null;
+const photoOf = (id) => (PHOTOS && PHOTOS.members[id] && existsSync(`public/photo/${id}.webp`) ? PHOTOS.members[id] : null);
+if (PHOTOS) {
+  for (const p of data.periods) for (const m of p.members) { const ph = photoOf(m.id); if (ph) m.ph = ph.v; }
+  // /shashin/ のクレジット一覧（最新の名簿の順）
+  const credits = data.periods[0].members.filter((m) => photoOf(m.id)).map((m) => {
+    const c = photoOf(m.id);
+    return { id: m.id, name: m.name, artist: c.artist, license: c.license, licenseUrl: c.licenseUrl, page: c.page, year: c.year };
+  });
+  writeFileSync("public/photo-credits.json", JSON.stringify(credits));
+}
+
 rmSync("public/excerpts", { recursive: true, force: true });
 let files = 0;
 for (const p of data.periods) {
@@ -193,6 +206,8 @@ if (existsSync("src/data/profiles.json")) {
     const wd = wadaiOf(id);
     if (wd.length) pr = { ...pr, wadai: wd };
     if (ATT && ATT.byMember[id]) pr = { ...pr, spikes: ATT.byMember[id] };
+    const ph = photoOf(id);
+    if (ph) pr = { ...pr, photo: { artist: ph.artist, license: ph.license, licenseUrl: ph.licenseUrl, page: ph.page, year: ph.year, w: ph.w, h: ph.h } };
     writeFileSync(`public/profiles/${id}.json`, JSON.stringify(pr));
     profFiles++;
   }

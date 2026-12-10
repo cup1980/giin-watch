@@ -25,7 +25,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.38.0";
+const VERSION = "v0.39.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -38,6 +38,86 @@ const PARTY_RGBA = {
 const rgba = (g, a) => `rgba(${PARTY_RGBA[g] || "112,112,112"},${a})`;
 function PartyChip({ g }) {
   return <span className="pchip" style={{ background: rgba(g, 1) }}>{g}</span>;
+}
+
+/* ───────── 議員の顔写真（Wikimedia Commons。pipeline/stage9_photos.py） ───────── */
+// 自由ライセンスで撮影から10年以内の写真だけを public/photo/{id}.webp に縮小して置いている（m.ph はその版）。
+// 写真が無い議員は頭文字の丸。クレジットは議員ページの写真の下と /shashin/ に出す
+const PHOTO_NOTE = "Wikimedia Commons にある自由に使えるライセンス（CC0・パブリックドメイン・CC BY・CC BY-SA）の写真のうち、撮影から10年以内のものだけを載せています。";
+const photoSrc = (m) => (m && m.ph ? `/photo/${encodeURIComponent(m.id)}.webp?v=${m.ph}` : null);
+function Face({ m, size = 32, className = "" }) {
+  const src = photoSrc(m);
+  const st = { width: size, height: size };
+  if (src) return <img className={`face ${className}`} src={src} alt="" width={size} height={size} loading="lazy" decoding="async" style={st} />;
+  const g = partyOf(m);
+  return (
+    <span className={`face fini ${className}`} aria-hidden="true"
+      style={{ ...st, fontSize: Math.round(size * 0.42), color: rgba(g, 1), background: rgba(g, 0.12) }}>{m.name.trim()[0]}</span>
+  );
+}
+// 議員ページの写真。クレジット（作者・ライセンス・元ファイル）は写真の下に必ず出す
+function PhotoFigure({ m, pr, onCredits }) {
+  const src = photoSrc(m);
+  const c = pr && pr.photo;
+  if (src && c) {
+    return (
+      <figure className="pface">
+        <img src={src} alt={`${m.name}の写真`} width={c.w} height={c.h} decoding="async" />
+        <figcaption>
+          写真：{c.artist}（{c.year}年）／{c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noreferrer license">{c.license}</a> : c.license}／<a href={c.page} target="_blank" rel="noreferrer">Wikimedia Commons</a>
+          <br /><a href="/shashin/" onClick={(e) => { e.preventDefault(); onCredits && onCredits(); }}>写真について</a>
+        </figcaption>
+      </figure>
+    );
+  }
+  if (src && !pr) return <figure className="pface"><span className="pface-ph" /></figure>;   // クレジットを読み込むまで
+  const g = partyOf(m);
+  return (
+    <figure className="pface none">
+      <span className="pface-ini" aria-hidden="true" style={{ color: rgba(g, 1), background: rgba(g, 0.1) }}>{m.name.trim()[0]}</span>
+      <figcaption>最近の写真はありません<Info label="写真の説明" text={PHOTO_NOTE} /></figcaption>
+    </figure>
+  );
+}
+// /shashin/ ＝ 写真のクレジット一覧（加工の内容もここに書く）
+function PhotoCredits({ byId, onPick }) {
+  const [rows, setRows] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/photo-credits.json").then((r) => (r.ok ? r.json() : null)).then((d) => { if (alive) setRows(d || []); }).catch(() => alive && setRows([]));
+    return () => { alive = false; };
+  }, []);
+  return (
+    <div className="detail">
+      <h1 className="ptitle">議員の写真について</h1>
+      <div className="lead readblock">
+        <p>議員の顔写真は、Wikimedia Commons（ウィキペディアの画像の保管庫）にある自由に使えるライセンス（CC0・パブリックドメイン・CC BY・CC BY-SA）の写真のうち、撮影から10年以内のものだけを載せています。ほかの写真（衆議院・参議院・政党・報道機関など）は使っていません。写真が無い議員は頭文字で表しています。</p>
+        <p>加工：表示のため幅240pxに縮小し、一覧では顔のあたりを丸く切り抜いて表示しています。CC BY-SA の写真を加工したものは、元と同じ CC BY-SA で提供します。写真の内容は作者・撮影者によるもので、写っている議員や作者がこのサイトを支持していることを示すものではありません。</p>
+        <p>写真の差し替えや掲載の停止のご希望は、Wikimedia Commons の各ファイルのページ、またはこのサイトの運営者までお知らせください。</p>
+      </div>
+      {!rows ? <p className="note">読み込み中…</p> : (
+        <div className="tablewrap">
+          <table className="ptable credits">
+            <thead><tr><th>議員</th><th>作者・出典</th><th>ライセンス</th><th>撮影年</th><th>元ファイル</th></tr></thead>
+            <tbody>
+              {rows.map((r) => {
+                const m = byId.get(r.id);
+                return (
+                  <tr key={r.id}>
+                    <td>{m ? <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a> : r.name}</td>
+                    <td>{r.artist}</td>
+                    <td>{r.licenseUrl ? <a href={r.licenseUrl} target="_blank" rel="noreferrer license">{r.license}</a> : r.license}</td>
+                    <td className="mono">{r.year}</td>
+                    <td><a href={r.page} target="_blank" rel="noreferrer">Commons ↗</a></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
 }
 // 会派の表示名。衆参で略称が違う同一政党はパイプライン側で party に揃えてある。
 // 古い時点アーカイブには party が無いので、同じ対応表でここでも揃える。
@@ -122,11 +202,11 @@ function sittingsOf(m) {
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
 //   /wadai/  /wadai/{slug}/            話題のまとめ（src/topics.js）。最新だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null, ken: null, wadai: null };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null, ken: null, wadai: null, shashin: false };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?|(/ken)(?:/([a-z]+))?|(/wadai)(?:/([^/]+))?)?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?|(/ken)(?:/([a-z]+))?|(/wadai)(?:/([^/]+))?|(/shashin))?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
@@ -139,10 +219,11 @@ function parsePath() {
     chumoku: mt[13] ? (mt[14] || "") : null,                         // /chumoku/{週の月曜}/ ＝今週の注目議員
     ken: mt[15] ? (mt[16] || "") : null,                             // /ken/{都道府県}/ ＝都道府県の議員（""＝一覧）
     wadai: mt[17] ? (mt[18] ? decodeURIComponent(mt[18]) : "") : null,  // /wadai/{slug}/ ＝話題のまとめ（""＝一覧）
+    shashin: !!mt[19],                                                // /shashin/ ＝議員の写真のクレジット一覧
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : r.ken != null ? (r.ken ? `/ken/${r.ken}/` : "/ken/") : r.wadai != null ? (r.wadai ? `/wadai/${r.wadai}/` : "/wadai/") : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : r.ken != null ? (r.ken ? `/ken/${r.ken}/` : "/ken/") : r.wadai != null ? (r.wadai ? `/wadai/${r.wadai}/` : "/wadai/") : r.shashin ? "/shashin/" : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -220,6 +301,7 @@ function BarList({ rows, onPick, render, ecTag, hideMeta, base = "" }) {
         <a key={r.m.id} className="brow" href={`${base}/giin/${r.m.id}/`}
           onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onPick(r.m); }}>
           <span className="brank" style={{ color: i < 3 ? MEDAL[i] : "#a8a29e" }}>{i + 1}</span>
+          <Face m={r.m} size={30} className="bface" />
           <div className="btrack">
             <div className="bfill"
               style={{ width: `${(Math.abs(r.v) / max) * 100}%`, background: rgba(partyOf(r.m), i < 3 ? 0.5 : 0.34) }} />
@@ -1326,7 +1408,7 @@ function MemberCards({ rows, base, onPick }) {
           return (
             <li key={m.id}>
               <a className="mcard" href={`${base}/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>
-                <span className="mav" style={{ color: rgba(g, 1), background: rgba(g, 0.12) }}>{m.name.trim()[0]}</span>
+                <Face m={m} size={40} className="mav" />
                 <span className="mmain">
                   <b className="mname">{m.name}</b>
                   <span className="msub"><PartyChip g={g} /> {m.house}・{m.district}・当選{m.electionCount}回</span>
@@ -1366,7 +1448,7 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
   const on = route.live ? "live" : route.cmt != null ? "cmt" : route.theme != null ? "theme"
     : route.id || route.list || route.ken != null ? "find"
     : route.wadai != null || route.kiji != null ? "yomu"
-    : route.chumoku != null || route.news ? "" : "home";
+    : route.chumoku != null || route.news || route.shashin ? "" : "home";
   const cur = route.asOf ? `${periodShort(period)}・${fmtDate(route.asOf)}時点` : periodShort(period);
   const nav = (fn) => (e) => { e.preventDefault(); setMopen(false); fn(); };
   const pmenu = !route.live && (
@@ -1759,6 +1841,7 @@ function PopularBox({ byId, onPick, onChumoku }) {
             return (
             <li key={r.id} title={tip || undefined} onClick={(e) => { if (!e.target.closest("a")) onPick(r.m); }}>
               <span className="ecn">{String(i + 1).padStart(2, "0")}</span>
+              <Face m={r.m} size={32} className="pvface" />
               <span className="ecm">
                 <span className="ect">
                   <a className="pvname" href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}><b>{r.m.name}</b></a>
@@ -2186,6 +2269,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
                       switch (c.key) {
                         case "name": return (
                           <td key="name" className="fix nm">
+                            <Face m={m} size={34} className="nmface" />
                             {/* 行全体のクリックに加え、実リンクにしておく（キーボード操作・別タブ・クローラ用） */}
                             <a href={`${base}/giin/${m.id}/`}
                               onClick={(e) => {
@@ -2423,7 +2507,7 @@ function ShuishoSection({ m, period, list }) {
   );
 }
 
-function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji, onTopic }) {
+function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji, onTopic, onCredits }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
   const exGov = period.govSideCount != null ? "（答弁側を除く）" : "";
@@ -2514,7 +2598,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
 
       <section className="pcard">
         <div className="pctop">
-          <div>
+          <PhotoFigure m={m} pr={pr} onCredits={onCredits} />
+          <div className="pcmain">
             <h1 className="pname1">{m.name}</h1>
             {m.realName && <span className="dim">（本名：{m.realName}）</span>}
             <div className="pmeta">
@@ -3275,6 +3360,7 @@ function ChumokuView({ week, byId, onPick, onWeek }) {
                 <li key={x.id + x.peak}>
                   <div className="chhead">
                     <span className="chrank mono">{String(k + 1).padStart(2, "0")}</span>
+                    {m && <Face m={m} size={36} />}
                     {m ? <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}><b>{m.name}</b></a> : <b>{x.id}</b>}
                     {m && <PartyChip g={partyOf(m)} />}
                     <span className="dim chstat">最大 {shortMD(x.peak)} {num(x.views)}回（ふだんの{x.ratio}倍）</span>
@@ -3750,7 +3836,7 @@ function KenRows({ list, onPick, labelOf }) {
         return (
           <div key={m.id} className="crow kenrow">
             <span className="dim">{labelOf(m)}</span>
-            <span><a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a></span>
+            <span className="kenname"><Face m={m} size={28} /><a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}>{m.name}</a></span>
             <span><PartyChip g={partyOf(m)} /></span>
             <span className="n mono">{m.electionCount}回</span>
             <span className="n">
@@ -3983,6 +4069,7 @@ export default function App() {
       : route.theme === "" ? `政策テーマ・キーワードから探す${tail} | 国会ウォッチ`
       : route.live ? "最近の国会の質疑（審議中継の速報） | 国会ウォッチ"
       : route.news ? "お知らせ | 国会ウォッチ"
+      : route.shashin ? "議員の写真について（クレジット） | 国会ウォッチ"
       : kijiInfo ? `${kijiInfo.title} | 国会ウォッチ`
       : route.kiji === "" ? "読みもの | 国会ウォッチ"
       : topicInfo ? `${topicInfo.title}｜経過と関係する議員 | 国会ウォッチ`
@@ -4088,7 +4175,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null && route.ken == null && route.wadai == null;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null && route.ken == null && route.wadai == null && !route.shashin;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -4140,6 +4227,8 @@ export default function App() {
         <LiveView byId={latestById} onPick={openLatestMember} />
       ) : route.news ? (
         <NewsPage onLink={goPath} />
+      ) : route.shashin ? (
+        <PhotoCredits byId={latestById} onPick={openLatestMember} />
       ) : route.ken === "" ? (
         <KenIndex onOpen={openKen} />
       ) : route.ken ? (
@@ -4201,7 +4290,8 @@ export default function App() {
         <DetailView m={sel} period={period} archived={!!route.asOf} onPick={openMember}
           onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}
           cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={backToList}
-          periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} onKiji={openKiji} onTopic={openTopic} />
+          periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} onKiji={openKiji} onTopic={openTopic}
+          onCredits={() => go({ ...EMPTY_ROUTE, shashin: true })} />
       )}
 
       <footer className="foot">

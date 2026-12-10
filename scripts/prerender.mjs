@@ -31,6 +31,16 @@ import { pageDates } from "./page_hashes.mjs";
 const ORIGIN = (process.env.SITE_ORIGIN || "https://pl.giin-watch.com").replace(/\/$/, "");
 
 const data = JSON.parse(readFileSync("src/data/site_data.json", "utf8"));
+// 議員の顔写真（pipeline/stage9_photos.py）。静的ページにも写真とクレジットを出す
+const PHOTOS = existsSync("src/data/photos.json") ? JSON.parse(readFileSync("src/data/photos.json", "utf8")).members : {};
+const photoOf = (id) => (PHOTOS[id] && existsSync(`public/photo/${id}.webp`) ? PHOTOS[id] : null);
+const photoUrl = (id) => `${ORIGIN}/photo/${encodeURIComponent(id)}.webp?v=${PHOTOS[id].v}`;
+const photoFig = (m) => {
+  const c = photoOf(m.id);
+  if (!c) return "";
+  const lic = c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" rel="license">${esc(c.license)}</a>` : esc(c.license);
+  return `<figure><img src="/photo/${esc(m.id)}.webp?v=${esc(c.v)}" alt="${esc(m.name)}の写真" width="${c.w}" height="${c.h}"><figcaption>写真：${esc(c.artist)}（${esc(c.year)}年）／${lic}／<a href="${esc(c.page)}">Wikimedia Commons</a>（<a href="/shashin/">写真について</a>）</figcaption></figure>`;
+};
 // よく取り上げる言葉から党名の一部・決まり文句を除く（説明文にも使うため、読み込んだ直後に）
 for (const p of data.periods) for (const m of p.members) if (m.terms) m.terms = cleanTerms(m.terms);
 // 器のHTML。説明文はページごとに差し込むので、器にある既定の説明文は外す（重複させない）
@@ -223,6 +233,7 @@ function memberLd(m, path) {
     ...(pr.birthPlace ? { birthPlace: { "@type": "Place", name: pr.birthPlace } } : {}),
     ...((pr.schools || []).length ? { alumniOf: pr.schools.map((x) => ({ "@type": "EducationalOrganization", name: stripGrad(x) })) } : {}),
     ...(sameAs.length ? { sameAs } : {}),
+    ...(photoOf(m.id) ? { image: photoUrl(m.id) } : {}),
   };
   return {
     "@context": "https://schema.org",
@@ -498,6 +509,7 @@ function memberHtml(m) {
   return `
   <article>
     <h1>${esc(m.name)}（${esc(partyOf(m))}・${esc(m.house)}議院）の国会での発言記録${esc(asOfNote)}</h1>
+    ${photoFig(m)}
     ${m.realName ? `<p>本名：${esc(m.realName)}（${esc(m.house)}議院の公表による）</p>` : ""}
     <p>選挙区：${esc(m.district)}（${esc(m.districtType)}）／当選${esc(m.electionCount)}回${m.firstElected ? `・初当選${esc(m.firstElected)}年` : ""}${m.post ? `／${esc(m.house)}議院${esc(m.post)}` : ""}</p>
     ${!m.active ? `<p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))} の会議録に${esc(m.name)}議員の質疑・答弁・議事進行の発言の記録はありません${m.formalCount > 0 ? `（委員長報告や趣旨説明など${fmt(m.formalCount)}件のみ）` : ""}。${mode === "latest" ? "会議録は会議の数週間後に公開されるため直近の発言は含まれません。" : ""}</p>` : `
@@ -592,6 +604,25 @@ function emitKen() {
     urls.push(`${ORIGIN}/ken/${p.slug}/`);
   }
   return PREFS.length;
+}
+
+// /shashin/ ＝ 議員の写真のクレジット一覧（最新のときだけ）
+function emitShashin() {
+  if (mode !== "latest") return;
+  const rows = period.members.filter((m) => photoOf(m.id));
+  if (!rows.length) return;
+  const title = "議員の写真について（クレジット） | 国会ウォッチ";
+  const li = (m) => {
+    const c = photoOf(m.id);
+    const lic = c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" rel="license">${esc(c.license)}</a>` : esc(c.license);
+    return `<li><a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>：${esc(c.artist)}（${esc(c.year)}年）／${lic}／<a href="${esc(c.page)}">Wikimedia Commons</a></li>`;
+  };
+  const html = tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc: "国会ウォッチに載せている議員の顔写真の出典・作者・ライセンスの一覧。Wikimedia Commons の自由ライセンスの写真だけを使っています。", path: "/shashin/", type: "website", noindex: true })}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root"><article><h1>議員の写真について</h1><p>議員の顔写真は、Wikimedia Commons にある自由に使えるライセンス（CC0・パブリックドメイン・CC BY・CC BY-SA）の写真のうち、撮影から10年以内のものだけを載せています。表示のため縮小し、一覧では顔のあたりを丸く切り抜いています。CC BY-SA の写真を加工したものは元と同じ CC BY-SA で提供します。</p><ul>${rows.map(li).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`);
+  mkdirSync("dist/shashin", { recursive: true });
+  writeFileSync("dist/shashin/index.html", html);
 }
 
 function emitNews() {
@@ -892,6 +923,7 @@ function emit(outDir) {
 let count = emit("dist");
 const liveCount = emitLive();
 emitNews();
+emitShashin();
 emitKen();
 emitKiji();
 emitTopics();
