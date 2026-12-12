@@ -3665,11 +3665,184 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-11",
    "name": "本会議",
-   "minutes": null,
+   "minutes": 184,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9379",
-   "agenda": [],
-   "speakers": [],
-   "answerers": [],
+   "agenda": [
+    "国務大臣の報告に関する件",
+    "フュージョンエネルギーの研究開発及び利用の推進に関する法律案（衆第４号）",
+    "特定タンカーに係る特定賠償義務履行担保契約等に関する特別措置法の一部を改正する法律案（閣法第１７号）",
+    "官公庁施設の建設等に関する法律の一部を改正する法律案（衆第５号）",
+    "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の一部を改正する法律案（閣法第１８号）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律案（閣法第１９号）",
+    "法人等の実質的支配者に係る情報の把握等に関する法律の施行に伴う関係法律の整備等に関する法律案（閣法第２０号）"
+   ],
+   "speakers": [
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "id": "san-7003005",
+     "offset": 1917.39
+    },
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "kind": "answer",
+     "id": "san-7010020",
+     "offset": 1934.11
+    },
+    {
+     "name": "若林洋平",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022043",
+     "offset": 2134.7
+    },
+    {
+     "name": "郡山りょう",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7025022",
+     "offset": 2874.61
+    },
+    {
+     "name": "礒崎哲史",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7013011",
+     "offset": 5126.99
+    },
+    {
+     "name": "竹谷とし子",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010033",
+     "offset": 6627.55
+    },
+    {
+     "name": "嘉田由紀子",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7019012",
+     "offset": 7625.96
+    },
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "id": "san-7003005",
+     "offset": 12720.37
+    },
+    {
+     "name": "櫻井祥子",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025028",
+     "offset": 12730.58
+    },
+    {
+     "name": "吉良よし子",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7013017",
+     "offset": 13844.7
+    },
+    {
+     "name": "天畠大輔",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7022026",
+     "offset": 14480.74
+    },
+    {
+     "name": "川合孝典",
+     "label": "経済産業委員長",
+     "kind": "chair",
+     "id": "san-7007022",
+     "offset": 15382.87
+    },
+    {
+     "name": "古賀之士",
+     "label": "国土交通委員長",
+     "kind": "chair",
+     "id": "san-7016018",
+     "offset": 15558.13
+    },
+    {
+     "name": "渡辺猛之",
+     "label": "内閣委員長",
+     "kind": "chair",
+     "id": "san-7010055",
+     "offset": 15860.81
+    }
+   ],
+   "answerers": [
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "id": "san-7010020"
+    }
+   ],
+   "keika": ""
+  },
+  {
+   "key": "san-9392",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-11",
+   "name": "決算委員会",
+   "minutes": 28,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9392",
+   "agenda": [
+    "理事補欠選任の件",
+    "国政調査に関する件",
+    "令和七年度一般会計歳入歳出決算、令和七年度特別会計歳入歳出決算、令和七年度国税収納金整理資金受払計算書、令和七年度政府関係機関決算書",
+    "令和七年度国有財産増減及び現在額総計算書",
+    "令和七年度国有財産無償貸付状況総計算書",
+    "国家財政の経理及び国有財産の管理に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "石井浩郎",
+     "label": "決算委員長",
+     "kind": "chair",
+     "id": "san-7010005",
+     "offset": 11275.17
+    },
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "kind": "answer",
+     "id": "san-7010020",
+     "offset": 11459.4
+    },
+    {
+     "name": "原田祐平",
+     "label": "会計検査院長",
+     "kind": "other",
+     "offset": 11688.34
+    },
+    {
+     "name": "原田祐平",
+     "label": "会計検査院長",
+     "kind": "other",
+     "offset": 12186.73
+    },
+    {
+     "name": "羽田次郎",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7021002",
+     "offset": 12355.77
+    }
+   ],
+   "answerers": [
+    {
+     "name": "片山さつき",
+     "label": "財務大臣、内閣府特命担当大臣（金融）、租税特別措置・補助金見直し担当、消費税・支援金法案担当",
+     "id": "san-7010020"
+    }
+   ],
    "keika": ""
   },
   {
@@ -3678,12 +3851,216 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-11",
    "name": "消費税・支援金法案に関する特別委員会",
-   "minutes": null,
+   "minutes": 237,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9402",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案（閣法第１号）",
+    "消費税の税率を当分の間の措置として引き下げる等のために講ずべき措置に関する法律案（参第２号）",
+    "就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案（参第３号）",
+    "生活負担軽減給付等の実施等のために講ずべき措置に関する法律案（参第８号）"
+   ],
+   "speakers": [
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 3322.89
+    },
+    {
+     "name": "徳永エリ",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010036",
+     "offset": 3375.53
+    },
+    {
+     "name": "上田清司",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019042",
+     "offset": 4459.51
+    },
+    {
+     "name": "里見隆治",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016020",
+     "offset": 5216.88
+    },
+    {
+     "name": "松田学",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025054",
+     "offset": 5976.89
+    },
+    {
+     "name": "小池晃",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-5998022",
+     "offset": 6628.25
+    },
+    {
+     "name": "大島九州男",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7007017",
+     "offset": 7018.15
+    },
+    {
+     "name": "石垣のりこ",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019003",
+     "offset": 7434.85
+    },
+    {
+     "name": "上田清司",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019042",
+     "offset": 9724.86
+    },
+    {
+     "name": "川村雄大",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025018",
+     "offset": 11030.64
+    },
+    {
+     "name": "秋野公造",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010003",
+     "offset": 11730.91
+    },
+    {
+     "name": "塩入清香",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025030",
+     "offset": 12386.91
+    },
+    {
+     "name": "小池晃",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-5998022",
+     "offset": 13516.74
+    },
+    {
+     "name": "大島九州男",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7007017",
+     "offset": 14455.2
+    },
+    {
+     "name": "松村祥史",
+     "label": "消費税・支援金法案に関する特別委員会",
+     "kind": "question",
+     "id": "san-7004057",
+     "offset": 20373.72
+    },
+    {
+     "name": "石橋通宏",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010007",
+     "offset": 20441.96
+    },
+    {
+     "name": "片山大介",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7016014",
+     "offset": 20840.91
+    },
+    {
+     "name": "上田清司",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019042",
+     "offset": 21054.23
+    },
+    {
+     "name": "原田大二郎",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025047",
+     "offset": 21324.36
+    },
+    {
+     "name": "塩入清香",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025030",
+     "offset": 21568.27
+    },
+    {
+     "name": "小池晃",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-5998022",
+     "offset": 21909.5
+    }
+   ],
    "answerers": [],
    "keika": ""
+  },
+  {
+   "key": "shu-56564",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-12-11",
+   "name": "本会議",
+   "minutes": 24,
+   "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56564",
+   "agenda": [
+    "会期延長の件"
+   ],
+   "speakers": [
+    {
+     "name": "森英介",
+     "label": "衆議院議長",
+     "kind": "chair",
+     "id": "shu-418",
+     "start": "22:32",
+     "minutes": 1,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56564&time=35517.7"
+    },
+    {
+     "name": "中川康洋",
+     "label": "中道",
+     "kind": "question",
+     "id": "shu-282",
+     "start": "22:32",
+     "minutes": 10,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56564&time=35536.7"
+    },
+    {
+     "name": "吉川里奈",
+     "label": "参政党",
+     "kind": "question",
+     "id": "shu-445",
+     "start": "22:42",
+     "minutes": 6,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56564&time=36112.9"
+    },
+    {
+     "name": "高山聡史",
+     "label": "チームみらい",
+     "kind": "question",
+     "id": "shu-239",
+     "start": "22:48",
+     "minutes": 5,
+     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56564&time=36458.7"
+    }
+   ],
+   "answerers": []
   }
  ]
 }
