@@ -418,6 +418,28 @@
      ]
     }
    ]
+  },
+  {
+   "id": "shu-026",
+   "from": "2026-11-29",
+   "until": "2026-11-29",
+   "peak": "2026-11-29",
+   "views": 1526,
+   "base": 117,
+   "ratio": 13.1,
+   "events": [
+    {
+     "date": "2026-11-29",
+     "type": "report",
+     "text": "公明党税制調査会副会長として11月29日のNHK「日曜討論」に出演し、各党の税制責任者と消費税減税や暮らしに関わる税制を議論した。",
+     "src": [
+      {
+       "name": "NHK",
+       "url": "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/4V48FU4GKY"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
