@@ -4235,6 +4235,94 @@
      "id": "shu-424"
     }
    ]
+  },
+  {
+   "key": "san-9409",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-16",
+   "name": "政治改革に関する特別委員会",
+   "minutes": 48,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9409",
+   "agenda": [
+    "理事補欠選任の件",
+    "政治資金規正法の一部を改正する法律案（参第９号）",
+    "政治改革に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 1961.27
+    },
+    {
+     "name": "石川博崇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010006",
+     "offset": 2032.83
+    },
+    {
+     "name": "滝波宏文",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7013032",
+     "offset": 2260.31
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 2569.75
+    },
+    {
+     "name": "竹詰仁",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7022024",
+     "offset": 2883.82
+    },
+    {
+     "name": "宮崎勝",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016037",
+     "offset": 3154.58
+    },
+    {
+     "name": "佐々木りえ",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025040",
+     "offset": 3464.72
+    },
+    {
+     "name": "宮出千慧",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025056",
+     "offset": 3728.38
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 4020.25
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 4324.2
+    }
+   ],
+   "answerers": [],
+   "keika": ""
   }
  ]
 }
