@@ -11,6 +11,7 @@ import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
 import { KIJI, speechUrl } from "./kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
+import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "./sonogo.js";
 
 // 時点アーカイブ（過去の画面用データ）。選ばれたときだけ読み込む。
 const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
@@ -25,7 +26,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.39.2";
+const VERSION = "v0.40.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -2551,6 +2552,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const hasMonthly = series && Object.keys(series).length > 0;
   const hasMeets = m.meetings.length > 0 || m.committees.length > 0;
   const hasWadai = !archived && !!(pr && pr.wadai && pr.wadai.length);
+  const sonogo = !archived && period === latest ? SONOGO[m.id] : null;
   // 最新の期間に発言の記録が無い議員は、直前の期間の発言をまとめて出す
   const prevP = !archived && period === latest && !m.active
     ? periods.find((p) => p !== period && p.members.some((x) => x.id === m.id && x.active)) : null;
@@ -2558,6 +2560,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const navItems = [
     { id: "sec-prev", label: prevP ? `${periodShort(prevP)}の発言` : "", show: !!prevM },
     { id: "sec-wadai", label: "最近の話題", show: hasWadai },
+    { id: "sec-sonogo", label: "過去の発言とその後", show: !!sonogo },
     { id: "sec-cohort", label: "当選回数別の比較", show: true },
     { id: "sec-monthly", label: "月別の推移", show: hasMonthly },
     { id: "sec-meetings", label: "委員会・会議", show: hasMeets },
@@ -2731,6 +2734,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
 
       {prevM && <PrevPeriodSection m={prevM} period={prevP} onPeriod={onPeriod} />}
       {hasWadai && <WadaiSection items={pr.wadai} name={m.name} />}
+      {sonogo && <SonogoSection d={sonogo} />}
 
       <section className="sec" id="sec-cohort">
         <h2>当選回数が同じ議員との比較</h2>
@@ -3332,6 +3336,28 @@ function WadaiSection({ items, name }) {
         ))}
       </ul>
       <p className="note">{WADAI_NOTE} <a href={newsSearchUrl(name)} target="_blank" rel="noreferrer">ほかのニュースを探す（Googleニュース）↗</a></p>
+    </section>
+  );
+}
+
+/* ───────── 過去の発言とその後 ───────── */
+// src/sonogo.js に書いた議員だけ。発言・その後・本人の説明を出典つきで並べる（評価はしない）
+function SonogoSection({ d }) {
+  return (
+    <section className="sec" id="sec-sonogo">
+      <h2>過去の発言とその後<span className="h2note">（会議録・報道から）</span><Info text={SONOGO_NOTE} /></h2>
+      {d.items.map((x) => (
+        <section key={x.title} className="sonogo">
+          <h3>{x.title}</h3>
+          {SONOGO_PARTS.map(([k, label]) => (
+            <div key={k} className={`sgpart sg-${k}`}>
+              <h4>{label}</h4>
+              <RefList items={x[k]} />
+            </div>
+          ))}
+        </section>
+      ))}
+      <p className="note">{SONOGO_NOTE}（更新 <time dateTime={d.updated}>{fmtJDate(d.updated)}</time>）</p>
     </section>
   );
 }
