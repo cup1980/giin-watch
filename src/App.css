@@ -1428,3 +1428,16 @@ td.nm .nmface { float: left; margin: 2px 10px 0 0; }
 .pface figcaption { overflow-wrap: normal; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
 .phcredit { display: flex; flex-direction: column; gap: 3px; text-align: left; }
 .phcredit a { color: inherit; text-decoration: underline; }
+
+/* 過去の発言とその後（議員ページ。src/sonogo.js） */
+.sonogo { margin: 10px 0 14px; padding: 14px 18px 8px; min-width: 0; background: #fff; border: 1px solid #e3e1d9; border-radius: 12px; }
+.sonogo h3 { margin: 0 0 4px; font-size: 16.5px; }
+.sgpart { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.sonogo h3 + .sgpart { border-top: 0; }
+.sgpart h4 { margin: 0; padding-top: 7px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sgpart .wadai { margin: 0; }
+.sgpart .wadai li { padding: 5px 0; border-top: 0; font-size: 14.5px; }
+@media (max-width: 700px) {
+  .sonogo { padding: 12px 14px 6px; }
+  .sgpart { grid-template-columns: minmax(0, 1fr); }
+}

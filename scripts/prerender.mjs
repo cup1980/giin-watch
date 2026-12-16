@@ -22,6 +22,7 @@ import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/pr
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
+import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "../src/sonogo.js";
 import { topicMeetings } from "./topic_meetings.mjs";
 import { cleanTerms } from "../src/terms_stop.js";
 import { pageDates } from "./page_hashes.mjs";
@@ -520,6 +521,7 @@ function memberHtml(m) {
        ${m.partyRank != null ? `同じ会派（${esc(partyOf(m))}・${esc(m.house)}議院${esc(m.partySize)}名）の中では${esc(m.partyRank)}位。` : ""}</p>`}
     ${quietHtml(m)}
     ${wadaiHtml(m)}
+    ${sonogoHtml(m)}
     ${memberTopicsHtml(m)}
     ${spikesHtml(m)}
     ${qs ? `<h2>質疑の記録（抜粋）</h2>${qs}` : ""}
@@ -754,6 +756,12 @@ function emitTopics() {
       .replace('<div id="root"></div>', `<div id="root"><article><p><a href="/wadai/">話題のまとめ</a></p><h1>${esc(t.title)}</h1><p>${esc(t.kind)}・${esc(jdate(t.date))}〜（更新 ${esc(jdate(t.updated))}）</p>${topicBody(t)}<p><a href="/wadai/">話題のまとめの一覧へ</a></p></article></div>`));
     urls.push(`${ORIGIN}${path}`);
   }
+}
+// 議員ページ：過去の発言とその後（src/sonogo.js）。最新のページだけに載せる
+function sonogoHtml(m) {
+  const d = mode === "latest" ? SONOGO[m.id] : null;
+  if (!d) return "";
+  return `<h2>過去の発言とその後（会議録・報道から）</h2>${d.items.map((x) => `<h3>${esc(x.title)}</h3>${SONOGO_PARTS.map(([k, label]) => `<h4>${esc(label)}</h4>${refsHtml(x[k])}`).join("")}`).join("")}<p>${esc(SONOGO_NOTE)}（更新 ${esc(jdate(d.updated))}）</p>`;
 }
 // 議員ページ：この議員が関係する話題（投票しただけの議員には出さない）
 function memberTopicsHtml(m) {
