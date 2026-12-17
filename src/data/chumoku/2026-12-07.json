@@ -79,7 +79,7 @@
   {
    "id": "san-7010024",
    "from": "2026-12-07",
-   "until": "2026-12-14",
+   "until": "2026-12-16",
    "peak": "2026-12-09",
    "views": 6210,
    "base": 224,
@@ -117,6 +117,12 @@
        "url": "https://cdp-japan.jp/news/20261207_0835"
       }
      ]
+    },
+    {
+     "date": "2026-12-16",
+     "type": "kokkai",
+     "text": "参 政治改革に関する特別委員会で質疑（政治資金規正法の改正案 ほか1件）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9409"
     },
     {
      "date": "2026-12-08",
