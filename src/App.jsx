@@ -25,7 +25,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.39.1";
+const VERSION = "v0.39.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -105,7 +105,7 @@ function PhotoCredits({ byId, onPick }) {
         <p>写真の差し替えや掲載の停止のご希望は、Wikimedia Commons の各ファイルのページ、またはこのサイトの運営者までお知らせください。</p>
       </div>
       {!rows ? <p className="note">読み込み中…</p> : (
-        <div className="tablewrap">
+        <div className="tablewrap credwrap">
           <table className="ptable credits">
             <thead><tr><th>議員</th><th>作者・出典</th><th>ライセンス</th><th>撮影年</th><th>元ファイル</th></tr></thead>
             <tbody>
@@ -1853,9 +1853,11 @@ function PopularBox({ byId, onPick, onChumoku }) {
               <Face m={r.m} size={32} className="pvface" />
               <span className="ecm">
                 <span className="ect">
-                  <a className="pvname" href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}><b>{r.m.name}</b></a>
-                  <PartyChip g={partyOf(r.m)} />
-                  {mv && <span className={`pvmv ${mv.c}`} title={mv.l} aria-label={mv.l}>{mv.t}</span>}
+                  <span className="pvhead">
+                    <a className="pvname" href={`/giin/${r.m.id}/`} onClick={(e) => { e.preventDefault(); onPick(r.m); }}><b>{r.m.name}</b></a>
+                    <PartyChip g={partyOf(r.m)} />
+                    {mv && <span className={`pvmv ${mv.c}`} title={mv.l} aria-label={mv.l}>{mv.t}</span>}
+                  </span>
                   {tab === 1 && (
                     <span className="pvicons">
                       <a className="pvic" href={newsUrl(r.m.name, span0(2), until)} target="_blank" rel="noreferrer"

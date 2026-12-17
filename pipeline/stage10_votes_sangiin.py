@@ -265,6 +265,17 @@ def main():
         "unmatched": [{"name": k, "count": c} for k, c in unmatched.most_common()],
         "sources": ["参議院 本会議投票結果"],
     }
+    # 投票の中身が前回と同じなら取得日時も前回のままにする（毎日の定期実行で、差分の無いコミット・デプロイを出さないため）
+    if OUT.exists():
+        try:
+            old = json.loads(OUT.read_text(encoding="utf-8"))
+            now = json.loads(json.dumps({"votes": votes, "members": dict(members), "raw": raw}, ensure_ascii=False))
+            same = all(old.get(k) == now[k] for k in ("votes", "members", "raw"))
+            if same and old.get("meta", {}).get("collectedAt"):
+                meta["collectedAt"] = old["meta"]["collectedAt"]
+                print("投票の中身は前回と同じ（取得日時は前回のまま）")
+        except (ValueError, OSError):
+            pass
     OUT.write_text(json.dumps({"meta": meta, "votes": votes, "members": dict(members), "raw": raw},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"\n投票 {len(votes)}件／議員に紐づけ {len(members)}名（参議院議員 {len(master)}名）")

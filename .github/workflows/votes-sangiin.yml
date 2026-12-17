@@ -23,7 +23,7 @@ on:
         required: false
         default: "false"
   schedule:
-    - cron: "41 3 * * 6"   # 毎週土曜 12:41（JST）
+    - cron: "41 9,14 * * 1-5"   # 平日の18:41・23:41（JST）。本会議の採決をその日のうちに入れる（新しい投票が無い日はコミットしない）
 
 permissions:
   contents: write

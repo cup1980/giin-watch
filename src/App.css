@@ -1424,6 +1424,38 @@ td.nm .nmface { float: left; margin: 2px 10px 0 0; }
 /* クレジット一覧 */
 .ptable.credits { font-size: 13px; }
 .ptable.credits td { vertical-align: top; }
+/* v0.39.2 クレジット一覧：表を画面の幅に収める。長い作者名は折り返し、スマホは1人を3行（氏名と元ファイル／作者・出典／ライセンスと撮影年）で見せる */
+.credwrap { overflow-x: auto; }
+.ptable.credits th, .ptable.credits tbody tr { cursor: default; }
+.ptable.credits td { white-space: normal; overflow-wrap: break-word; }
+.ptable.credits td:first-child, .ptable.credits td.mono, .ptable.credits td:last-child { white-space: nowrap; }
+@media (max-width: 560px) {
+  .ptable.credits thead { display: none; }
+  .ptable.credits, .ptable.credits tbody { display: block; }
+  .ptable.credits tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 10px 2px; border-bottom: 1px solid var(--hair); }
+  .ptable.credits td { display: block; padding: 0; border: 0; }
+  .ptable.credits td:nth-child(1) { grid-area: 1 / 1; }
+  .ptable.credits td:nth-child(5) { grid-area: 1 / 2; text-align: right; }
+  .ptable.credits td:nth-child(2) { grid-area: 2 / 1 / 3 / -1; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .ptable.credits td:nth-child(2)::before { content: "作者・出典："; }
+  .ptable.credits td:nth-child(3) { grid-area: 3 / 1; font-size: 12.5px; }
+  .ptable.credits td:nth-child(4) { grid-area: 3 / 2; font-size: 12.5px; text-align: right; color: var(--muted); }
+  .ptable.credits td:nth-child(4)::before { content: "撮影 "; }
+  .ptable.credits td:nth-child(4)::after { content: "年"; }
+}
+/* v0.39.2 いま注目：氏名・会派・順位の変化をひとまとめに。スマホは2段（上＝氏名と倍率、下＝棒とリンク）にして倍率が枠からはみ出さないように */
+.pvhead { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+@media (max-width: 560px) {
+  .ecl.pvlist li { gap: 10px; }
+  .ecl.pvlist .ecm { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 4px; }
+  .ecl.pvlist .ect { display: contents; }
+  .ecl.pvlist .pvhead { grid-column: 1; grid-row: 1; flex-wrap: wrap; gap: 3px 6px; }
+  .ecl.pvlist .ecv { grid-column: 2; grid-row: 1; margin-left: 0; }
+  .ecl.pvlist .ecbar { grid-column: 1; grid-row: 2; }
+  .ecl.pvlist .pvicons { grid-column: 2; grid-row: 2; justify-self: end; margin-left: 0; }
+  .ecl.pvlist .ecm:not(:has(.pvicons)) .ecbar { grid-column: 1 / -1; }
+  .ecl.pscroll.pvlist:has(.pvicons) { max-height: 336px; }   /* 2段の行（約64px）でも5位まで見えるように */
+}
 /* 写真のクレジット：写真の下はライセンス名の1行だけ、詳しくは ⓘ の吹き出し */
 .pface figcaption { overflow-wrap: normal; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
 .phcredit { display: flex; flex-direction: column; gap: 3px; text-align: left; }
