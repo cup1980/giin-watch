@@ -1,13 +1,13 @@
 {
  "meta": {
-  "fetchedAt": "2026-12-17T14:44:46+09:00",
+  "fetchedAt": "2026-12-18T14:11:52+09:00",
   "source": "Wikipedia日本語版の編集履歴（MediaWiki API）。理由を探す手がかりで、サイトには載せない"
  },
  "members": {
-  "shu-261": {
-   "title": "田村憲久",
-   "from": "2026-12-10",
-   "until": "2026-12-14",
+  "shu-016": {
+   "title": "阿部圭史",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -16,7 +16,7 @@
   "san-7021002": {
    "title": "羽田次郎",
    "from": "2026-12-16",
-   "until": "2026-12-16",
+   "until": "2026-12-17",
    "edits": 2,
    "comments": [
     "/* 経歴 */"
@@ -31,10 +31,28 @@
     "https://www.nikkei.com/article/DGXZQOUA163390W6A211C2000000/"
    ]
   },
+  "shu-161": {
+   "title": "小泉進次郎",
+   "from": "2026-12-15",
+   "until": "2026-12-17",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "shu-106": {
+   "title": "小渕優子",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
   "san-7010024": {
    "title": "小西洋之",
    "from": "2026-12-07",
-   "until": "2026-12-16",
+   "until": "2026-12-17",
    "edits": 1,
    "comments": [
     "/* 発言・行動等 */"
@@ -45,19 +63,44 @@
     "https://x.com/konishihiroyuki/status/1751887335967584759"
    ]
   },
-  "shu-161": {
-   "title": "小泉進次郎",
-   "from": "2026-12-15",
-   "until": "2026-12-16",
+  "san-7022025": {
+   "title": "辻元清美",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
    "edits": 0,
    "comments": [],
    "added": "",
    "refs": []
   },
+  "san-7025012": {
+   "title": "奥田芙美代",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
+   "edits": 7,
+   "comments": [
+    "登録者数・総再生回数の更新",
+    "/* 人物 */",
+    "/* 経歴 */",
+    "/* 人物 */",
+    "/* 人物 */ 誤植訂正",
+    "/* */ YouTubeにて離党と政治団体設立を発表"
+   ],
+   "added": "| 所属政党 = （れいわ新選組→）<br>（[[いのちの党 (2026)|いのちの党]]→）<br>[[なんてたって公助組]] | channel_display_name = 奥田ふみよ🔥参議院議員🔥 | subscribers = 2.44万人 | views = 868万回 | stats_update =  | silver_year = | gold_button = no | gold_year = '''奥田 芙美代'''（おくだ ふみよ、本名：'''遠藤 芙美代'''〈えんどう ふみよ〉2025年（令和7年）7月25日『[[官報]]』特別号外 第20号「[https://www.kanpo.go.jp/20250725/20250725t00020/20250725t00020full00010004f.html 中央選挙管理会告示第二十号]」、[[1977年]][[6月11日]] - ）は、[[日本]]の[[政治家]]。[[日本の国会議員#参議院議員|参議院議員]]（1期）。 [[2026年]]2月16日、党共同代表に就任。同年8月5日、党副代表に就任。同年10月5日、副代表の辞任届を4日付で提出したことを明かした。これ以降、奥田は執行部への批判を強め、「政策審議会から締め出された」と主張。さらに地方公務員災害補償法改正などを巡り、所属議員が賛成した中で反対するなど独自の行動をとり、奥田を支持する地方議員らとともに執行部との溝が生じていると報じられた[https://www.tokyo-sports.co.jp/articles/-/410985 いのち・奥田ふみよ氏 党の政策審議会に出席できず「締め出された」執行部とのミゾ深まる] - 東スポWEB 2026年11月24日。その後同年12月17日、奥田はいのちの党へ離党届を提出した事を自身のX投稿で明ら",
+   "refs": [
+    "https://www.kanpo.go.jp/20250725/20250725t00020/20250725t00020full00010004f.html",
+    "https://www.sankei.com/article/20260218-O5DVNBNKUROYFGIE5F4WR63NGI/",
+    "https://mainichi.jp/articles/20260805/k00/00m/010/271000c",
+    "https://www.tokyo-sports.co.jp/articles/-/405640",
+    "https://www.tokyo-sports.co.jp/articles/-/410985",
+    "https://www.fnn.jp/articles/-/1173548",
+    "https://www.tokyo-sports.co.jp/articles/-/413565",
+    "https://www.jprime.jp/articles/-/40547?display=b"
+   ]
+  },
   "shu-289": {
    "title": "中谷元",
    "from": "2026-12-16",
-   "until": "2026-12-16",
+   "until": "2026-12-17",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -72,10 +115,19 @@
    "added": "",
    "refs": []
   },
+  "san-7019024": {
+   "title": "田島麻衣子",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
   "san-7007006": {
    "title": "青木愛 (政治家)",
    "from": "2026-12-16",
-   "until": "2026-12-16",
+   "until": "2026-12-17",
    "edits": 1,
    "comments": [
     "/* 参議院議員 (2016年-) */"
@@ -85,41 +137,28 @@
     "https://www.nikkei.com/article/DGXZQOUA163390W6A211C2000000/"
    ]
   },
-  "san-7016033": {
-   "title": "平山佐知子",
-   "from": "2026-12-14",
-   "until": "2026-12-14",
-   "edits": 1,
-   "comments": [
-    "/* 略歴 */"
-   ],
-   "added": "同年12月14日には、政府が提出した飲食料品の消費税減税関連法案の参議院本会議での採決で賛成票を投じた。採決後に記者団の取材を受け、自民党の「補完勢力」との指摘に対し「私自身はしっかり理由を持って票を投じている」と反論した。",
-   "refs": [
-    "https://www.sankei.com/article/20261214-CBBVCR2OLVDRFNT3OZO5BUL5N4/?outputType=asynd"
-   ]
-  },
-  "san-7025008": {
-   "title": "伊勢崎賢治",
-   "from": "2026-12-16",
-   "until": "2026-12-16",
+  "shu-335": {
+   "title": "葉梨康弘",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
    "edits": 0,
    "comments": [],
    "added": "",
    "refs": []
   },
-  "san-7025032": {
-   "title": "尾辻朋実",
-   "from": "2026-12-14",
-   "until": "2026-12-14",
-   "edits": 2,
+  "san-7025008": {
+   "title": "伊勢崎賢治",
+   "from": "2026-12-16",
+   "until": "2026-12-17",
+   "edits": 0,
    "comments": [],
-   "added": "| 所属政党 = （[[自由民主党 (日本)|自由民主党]]→）<br>（[[立憲民主党 (日本 2020)|立憲民主党]]→）<br>無所属 （ →）<br>無所属",
+   "added": "",
    "refs": []
   },
   "san-7001047": {
    "title": "森裕子",
    "from": "2026-12-16",
-   "until": "2026-12-16",
+   "until": "2026-12-17",
    "edits": 1,
    "comments": [
     "/* 第27回参院選以降 */"
@@ -129,10 +168,19 @@
     "https://www.nikkei.com/article/DGXZQOUA163390W6A211C2000000/"
    ]
   },
-  "san-7025050": {
-   "title": "百田尚樹",
-   "from": "2026-12-14",
-   "until": "2026-12-14",
+  "san-7016042": {
+   "title": "山添拓",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "san-5998049": {
+   "title": "福島瑞穂",
+   "from": "2026-12-17",
+   "until": "2026-12-17",
    "edits": 0,
    "comments": [],
    "added": "",
