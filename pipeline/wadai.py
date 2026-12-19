@@ -60,7 +60,7 @@ ALLOW = [
     "nhk.or.jp", "web.nhk", "news.tbs.co.jp", "newsdig.tbs.co.jp", "news.ntv.co.jp", "fnn.jp",
     "news.tv-asahi.co.jp", "tv-asahi.co.jp", "txbiz.tv-tokyo.co.jp", "tv-tokyo.co.jp", "bsfuji.tv", "mbs.jp", "ktv.jp",
     "ytv.co.jp", "abc-tv.co.jp", "tokai-tv.com", "ctv.co.jp", "nagoyatv.com", "rkb.jp", "hbc.co.jp", "stv.jp",
-    "satv.co.jp",
+    "satv.co.jp", "chiba-tv.com",
     # 地方紙・ブロック紙
     "chunichi.co.jp", "nishinippon.co.jp", "hokkaido-np.co.jp", "kahoku.co.jp", "kobe-np.co.jp",
     "shinmai.co.jp", "niigata-nippo.co.jp", "kyoto-np.co.jp", "chugoku-np.co.jp", "ehime-np.co.jp",
