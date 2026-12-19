@@ -79,7 +79,7 @@
   {
    "id": "san-7010024",
    "from": "2026-12-07",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "peak": "2026-12-09",
    "views": 6210,
    "base": 224,
@@ -119,6 +119,12 @@
      ]
     },
     {
+     "date": "2026-12-18",
+     "type": "kokkai",
+     "text": "参 政治改革に関する特別委員会で質疑（政治資金規正法の改正案 ほか1件）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9416"
+    },
+    {
      "date": "2026-12-17",
      "type": "kokkai",
      "text": "参 政治改革に関する特別委員会で質疑（政治資金規正法の改正案）",
@@ -129,12 +135,6 @@
      "type": "kokkai",
      "text": "参 政治改革に関する特別委員会で質疑（政治資金規正法の改正案 ほか1件）",
      "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9409"
-    },
-    {
-     "date": "2026-12-08",
-     "type": "kokkai",
-     "text": "参 内閣委員会で質疑（重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の改正案 ほか2件）",
-     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9368"
     }
    ]
   },
