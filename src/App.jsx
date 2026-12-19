@@ -7,6 +7,7 @@ import archiveIndex from "./data/archive/index.json";
 import "./App.css";
 import { THEMES, THEME_NOTE } from "./themes.js";
 import { NEWS } from "./news.js";
+import { RELATED_SITES } from "./related_sites.js";
 import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
 import { KIJI, speechUrl } from "./kiji.js";
@@ -26,7 +27,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.40.0";
+const VERSION = "v0.40.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -4343,6 +4344,9 @@ export default function App() {
             : "会派・選挙区は議員名簿の時点のものです。集計期間の当時とは所属が異なる議員がいます。"}</p>
         )}
         <p>出典：{shown.meta.sources.join("／")}。本サイトは公開情報を整理した非公式のものです。</p>
+        <p>関連サイト：{RELATED_SITES.map((s, i) => (
+          <span key={s.url}>{i > 0 && "／"}<a href={s.url} target="_blank" rel="noopener">{s.name}</a>（{s.note}）</span>
+        ))}</p>
         <p className="ver">{VERSION}</p>
       </footer>
 

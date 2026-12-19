@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { THEME_NOTE } from "../src/themes.js";
 import { NEWS } from "../src/news.js";
+import { RELATED_SITES } from "../src/related_sites.js";
 import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
@@ -825,6 +826,7 @@ function topHtml() {
 ${rows}
     </ul>
     <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本サイトは公開情報を整理した非公式のものです。</p>
+    ${mode === "latest" ? `<p>関連サイト：${RELATED_SITES.map((s) => `<a href="${esc(s.url)}">${esc(s.name)}</a>（${esc(s.note)}）`).join("／")}</p>` : ""}
   </article>`;
 }
 
