@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collectedAt": "2026-12-13T16:15:39+00:00",
+  "collectedAt": "2026-12-20T08:28:11+00:00",
   "fromSession": 217,
   "sessions": {
    "217": {
@@ -36,12 +36,12 @@
    "222": {
     "from": "2026-10-05",
     "until": "",
-    "衆": 41,
-    "参": 91
+    "衆": 47,
+    "参": 98
    }
   },
-  "total": 1242,
-  "matched": 531,
+  "total": 1255,
+  "matched": 544,
   "unmatched": [
    {
     "name": "参・浜田 聡君",
@@ -640,6 +640,38 @@
    {
     "h": "参",
     "s": 222,
+    "n": 96,
+    "t": "自衛官死亡事案に係る虚偽報告及び文民統制に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222096.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 95,
+    "t": "高市内閣総理大臣と国家安全保障局長、防衛事務次官及び統合幕僚長との面会に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222095.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 93,
+    "t": "部外者主催の「私的訓練」への自衛隊員の参加と自衛隊の規律・統制及び防衛監察に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222093.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
+    "n": 92,
+    "t": "陸上自衛隊員の死亡事案に係る防衛省の報告及び公表等の対応に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222092.htm"
+   },
+   {
+    "h": "参",
+    "s": 222,
     "n": 59,
     "t": "日米共同統合演習における基地警備訓練に関する質問主意書",
     "a": false,
@@ -650,7 +682,7 @@
     "s": 222,
     "n": 42,
     "t": "ＣＥＶ補助金の申請受付終了に伴う購入者への影響と制度の運用に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222042.htm"
    },
    {
@@ -2252,6 +2284,14 @@
    {
     "h": "衆",
     "s": 222,
+    "n": 44,
+    "t": "幾つかの国土交通省所管法令に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222044.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
     "n": 25,
     "t": "公務員の政治的行為に関する質問主意書",
     "a": true,
@@ -2726,7 +2766,7 @@
     "s": 222,
     "n": 39,
     "t": "有料職業紹介手数料の明示義務の実効性確保及び関連調査の検証と公表に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222039.htm"
    },
    {
@@ -2986,6 +3026,14 @@
    {
     "h": "衆",
     "s": 222,
+    "n": 42,
+    "t": "政府備蓄米の無償交付におけるこども食堂の対象者及び交付要件の見直しに関する再質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222042.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
     "n": 31,
     "t": "政府備蓄米の無償交付におけるこども食堂の対象者及び交付要件の見直しに関する質問主意書",
     "a": true,
@@ -3137,6 +3185,14 @@
    }
   ],
   "san-7025008": [
+   {
+    "h": "参",
+    "s": 222,
+    "n": 97,
+    "t": "ガザ地区の医療従事者の拘束及び即時解放に向けた日本政府の対応に関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222097.htm"
+   },
    {
     "h": "参",
     "s": 221,
@@ -3946,7 +4002,7 @@
     "s": 222,
     "n": 43,
     "t": "陸上自衛隊・現地情報隊による「個人ＢＳＤ報告書」に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222043.htm"
    },
    {
@@ -4044,7 +4100,7 @@
     "s": 222,
     "n": 41,
     "t": "沖縄県北部やんばる地域における米軍北部訓練場跡地の廃棄物等の調査及び回収に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222041.htm"
    },
    {
@@ -4052,7 +4108,7 @@
     "s": 222,
     "n": 40,
     "t": "日米地位協定に基づく米軍人等の入国管理及び基地外居住者の把握に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222040.htm"
    },
    {
@@ -4060,7 +4116,7 @@
     "s": 222,
     "n": 39,
     "t": "「キーン・ソード二七」における伊江島での演習の実施内容等に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222039.htm"
    },
    {
@@ -4068,7 +4124,7 @@
     "s": 222,
     "n": 38,
     "t": "米軍の航空機騒音規制措置の履行状況及び伊江島における夜間飛行と騒音対策に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222038.htm"
    },
    {
@@ -4185,6 +4241,14 @@
    }
   ],
   "san-7004045": [
+   {
+    "h": "参",
+    "s": 222,
+    "n": 94,
+    "t": "独立行政法人地域医療機能推進機構による船橋中央病院の移転用地取得における審議に関する再質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222094.htm"
+   },
    {
     "h": "参",
     "s": 222,
@@ -4368,7 +4432,7 @@
     "s": 222,
     "n": 38,
     "t": "有料老人ホーム入居者の権利保護に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222038.htm"
    },
    {
@@ -4376,7 +4440,7 @@
     "s": 222,
     "n": 34,
     "t": "育児休業給付金と育児休業手当金の支給要件の官民格差に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222034.htm"
    },
    {
@@ -4384,7 +4448,7 @@
     "s": 222,
     "n": 33,
     "t": "化学物質過敏症の療養環境改善に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222033.htm"
    },
    {
@@ -4392,7 +4456,7 @@
     "s": 222,
     "n": 32,
     "t": "入院時の病院都合による差額ベッド代徴収に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222032.htm"
    },
    {
@@ -4405,6 +4469,14 @@
    }
   ],
   "shu-326": [
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 43,
+    "t": "出入国在留管理局の退去強制手続に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222043.htm"
+   },
    {
     "h": "衆",
     "s": 221,
@@ -4420,7 +4492,7 @@
     "s": 222,
     "n": 37,
     "t": "ＴＨＥ ＰＡＲＬＩＡＭＥＮＴＡＲＹ ＣＯＮＦＥＲＥＮＣＥ〝ＰＡＲＬＩＡＭＥＮＴＡＲＩＡＮＳ ＦＯＲ ＴＨＥ ＴＰＮＷ〟に関する再質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222037.htm"
    },
    {
@@ -4428,7 +4500,7 @@
     "s": 222,
     "n": 36,
     "t": "住民基本台帳データの漏えいに関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222036.htm"
    },
    {
@@ -4436,7 +4508,7 @@
     "s": 222,
     "n": 35,
     "t": "国税総合管理システムの移行に伴う納税者への影響に関する質問主意書",
-    "a": false,
+    "a": true,
     "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222035.htm"
    },
    {
@@ -4547,6 +4619,30 @@
    }
   ],
   "shu-095": [
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 47,
+    "t": "フリースクールを利用する児童生徒の実態把握及び経済的支援に関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222047.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 46,
+    "t": "放課後等デイサービスの利用者負担上限月額の見直しに関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222046.htm"
+   },
+   {
+    "h": "衆",
+    "s": 222,
+    "n": 45,
+    "t": "低所得の共働き世帯における被用者社会保険の被扶養者認定基準の見直しに関する質問主意書",
+    "a": false,
+    "u": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222045.htm"
+   },
    {
     "h": "衆",
     "s": 222,
@@ -4674,6 +4770,16 @@
     "t": "各省大臣の権限の行使に係る行政文書の作成、変更及び施行並びに決裁手続の在り方に関する質問主意書",
     "a": false,
     "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222062.htm"
+   }
+  ],
+  "san-7025004": [
+   {
+    "h": "参",
+    "s": 222,
+    "n": 98,
+    "t": "飲食料品の消費税率引下げに伴う便乗値上げ情報消費者受付ウェブ窓口の設置及び収集情報の取扱いに関する質問主意書",
+    "a": false,
+    "u": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/222/meisai/m222098.htm"
    }
   ],
   "shu-260": [
