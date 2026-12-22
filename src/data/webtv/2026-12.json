@@ -5156,6 +5156,405 @@
      "id": "shu-097"
     }
    ]
+  },
+  {
+   "key": "san-9419",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-22",
+   "name": "外交防衛委員会",
+   "minutes": 159,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9419",
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "外交、防衛等に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "三浦信祐",
+     "label": "外交防衛委員長",
+     "kind": "chair",
+     "id": "san-7016036",
+     "offset": 1850.95
+    },
+    {
+     "name": "岩本剛人",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7019005",
+     "offset": 1903.35
+    },
+    {
+     "name": "田島麻衣子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019024",
+     "offset": 2809.57
+    },
+    {
+     "name": "辻元清美",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022025",
+     "offset": 3860.71
+    },
+    {
+     "name": "山田吉彦",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025060",
+     "offset": 4901.58
+    },
+    {
+     "name": "平木大作",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7013046",
+     "offset": 6292.07
+    },
+    {
+     "name": "石平",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025019",
+     "offset": 7617.64
+    },
+    {
+     "name": "山中泉",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025061",
+     "offset": 8388.17
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 9354.23
+    },
+    {
+     "name": "福島みずほ",
+     "label": "社会民主党",
+     "kind": "question",
+     "id": "san-5998049",
+     "offset": 10286.7
+    }
+   ],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9420",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-22",
+   "name": "文教科学委員会",
+   "minutes": 124,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9420",
+   "agenda": [
+    "理事補欠選任の件",
+    "政府参考人の出席要求に関する件",
+    "教育、文化、スポーツ、学術及び科学技術に関する調査",
+    "公立学校の学校医、学校歯科医及び学校薬剤師の公務災害補償に関する法律の一部を改正する法律案（閣法第８号）"
+   ],
+   "speakers": [
+    {
+     "name": "塩村あやか",
+     "label": "文教科学委員長",
+     "kind": "chair",
+     "id": "san-7019020",
+     "offset": 1866.33
+    },
+    {
+     "name": "小島とも子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7025023",
+     "offset": 2088.15
+    },
+    {
+     "name": "伊藤孝恵",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7016006",
+     "offset": 4622.07
+    },
+    {
+     "name": "下野六太",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7019021",
+     "offset": 5819.64
+    },
+    {
+     "name": "後藤翔太",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025024",
+     "offset": 7067.53
+    },
+    {
+     "name": "吉良よし子",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7013017",
+     "offset": 8028.92
+    },
+    {
+     "name": "関芳弘",
+     "label": "文部科学大臣",
+     "kind": "answer",
+     "offset": 9026.84
+    }
+   ],
+   "answerers": [
+    {
+     "name": "関芳弘",
+     "label": "文部科学大臣"
+    }
+   ],
+   "keika": ""
+  },
+  {
+   "key": "san-9421",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-22",
+   "name": "国土交通委員会",
+   "minutes": 137,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9421",
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "国土の整備、交通政策の推進等に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "古賀之士",
+     "label": "国土交通委員長",
+     "kind": "chair",
+     "id": "san-7016018",
+     "offset": 3522.22
+    },
+    {
+     "name": "蓮舫",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7004060",
+     "offset": 3584.95
+    },
+    {
+     "name": "堂込麻紀子",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7022027",
+     "offset": 5689.32
+    },
+    {
+     "name": "司隆史",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025036",
+     "offset": 7192.68
+    },
+    {
+     "name": "初鹿野裕樹",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025046",
+     "offset": 8260.83
+    },
+    {
+     "name": "木村英子",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7019015",
+     "offset": 9314.68
+    },
+    {
+     "name": "ながえ孝子",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7019031",
+     "offset": 10102.57
+    },
+    {
+     "name": "平山佐知子",
+     "label": "各派に属しない議員",
+     "kind": "question",
+     "id": "san-7016033",
+     "offset": 10787.69
+    }
+   ],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9422",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-22",
+   "name": "政治改革に関する特別委員会",
+   "minutes": 254,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9422",
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "参考人の出席要求に関する件",
+    "現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案（衆第３号）"
+   ],
+   "speakers": [
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 4307.14
+    },
+    {
+     "name": "加藤勝信",
+     "label": "衆議院議員",
+     "kind": "other",
+     "offset": 4417.58
+    },
+    {
+     "name": "越智俊之",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022008",
+     "offset": 4736.84
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 5623.13
+    },
+    {
+     "name": "広田一",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7004050",
+     "offset": 6920.02
+    },
+    {
+     "name": "塩村あやか",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019020",
+     "offset": 8912.95
+    },
+    {
+     "name": "後藤斎",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025025",
+     "offset": 10233.0
+    },
+    {
+     "name": "宮崎勝",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7016037",
+     "offset": 11182.72
+    },
+    {
+     "name": "佐々木りえ",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025040",
+     "offset": 13864.0
+    },
+    {
+     "name": "神谷宗幣",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7022014",
+     "offset": 14814.54
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 16878.53
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 18279.34
+    }
+   ],
+   "answerers": [],
+   "keika": ""
+  },
+  {
+   "key": "san-9423",
+   "house": "参",
+   "source": "参議院インターネット審議中継",
+   "date": "2026-12-22",
+   "name": "消費者問題に関する特別委員会",
+   "minutes": 110,
+   "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9423",
+   "agenda": [
+    "政府参考人の出席要求に関する件",
+    "消費者問題に関しての総合的な対策樹立に関する調査"
+   ],
+   "speakers": [
+    {
+     "name": "松沢成文",
+     "label": "消費者問題に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7013050",
+     "offset": 1852.17
+    },
+    {
+     "name": "村田享子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7022039",
+     "offset": 1934.89
+    },
+    {
+     "name": "田村まみ",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7019025",
+     "offset": 3768.41
+    },
+    {
+     "name": "川村雄大",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7025018",
+     "offset": 5049.05
+    },
+    {
+     "name": "串田誠一",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022016",
+     "offset": 6362.31
+    },
+    {
+     "name": "後藤翔太",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025024",
+     "offset": 7067.7
+    },
+    {
+     "name": "大門実紀史",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7001001",
+     "offset": 7793.74
+    }
+   ],
+   "answerers": [],
+   "keika": ""
   }
  ]
 }
