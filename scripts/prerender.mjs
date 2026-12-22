@@ -66,6 +66,7 @@ const LATEST = data.periods[0];
 // 審議中継（速報）。split_data.mjs が core.json と public/live/ に書き出したものを使う
 const LIVE = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).live || null) : null;
 const POPULAR = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).popular || null) : null;
+const SHIN = existsSync("src/data/gen/core.json") ? (JSON.parse(readFileSync("src/data/gen/core.json", "utf8")).shinchaku || null) : null;
 const KIND = KIND_LABEL;
 // 質問主意書（pipeline/stage8_shuisho.py の出力）。期間への振り分けは split_data.mjs と同じ（回の開始日による）
 const SHUISHO = existsSync("src/data/shuisho.json") ? JSON.parse(readFileSync("src/data/shuisho.json", "utf8")) : null;
@@ -145,7 +146,7 @@ const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).re
 // パンくず（BreadcrumbList）。途中の階層はURLの区切りから名前を当て、最後はそのページの名前にする。
 // 過去の期間（/2025/…）は期間名の階層を挟む。トップ（/）には付けない
 const CRUMB = { giin: "国会議員一覧", kaigi: "委員会・会議", theme: "政策テーマ", ken: "都道府県", kiji: "読みもの", wadai: "話題のまとめ",
-  chumoku: "今週の注目議員", shingi: "国会の質疑（速報）", news: "お知らせ" };
+  chumoku: "今週の注目議員", shingi: "国会の質疑（速報）", news: "お知らせ", shinchaku: "最近の話題" };
 const pageName = (title) => String(title).replace(/\s*[|｜]\s*国会ウォッチ.*$/, "").trim();
 function crumbLd(path, title, crumb) {
   const segs = path.split("/").filter(Boolean);
@@ -656,6 +657,33 @@ function kijiBody(k) {
     : b.bars ? `<table><caption>${esc(b.bars.title)}（${esc(b.bars.unit)}）</caption><thead><tr><th></th>${b.bars.series.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.bars.rows.map((r) => `<tr><td>${esc(r.label)}</td>${r.v.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`
     : "").join("\n");
 }
+// 話題の4つのコーナー（最近の話題・今週の注目議員・話題のまとめ・読みもの）を互いにつなぐ行。
+// 画面ではページの上のタブ（App.jsx の TalkTabs）。それぞれの一覧ページだけに置く
+const TALK = [["/shinchaku/", "最近の話題"], ["/chumoku/", "今週の注目議員"], ["/wadai/", "話題のまとめ"], ["/kiji/", "読みもの"]];
+const talkHtml = (on) => `<p>話題のコーナー：${TALK.map(([href, l]) => (href === on ? l : `<a href="${href}">${l}</a>`)).join("／")}</p>`;
+
+// 最近の話題（/shinchaku/）。全議員の話題を新しい順に並べる。split_data.mjs が public/shinchaku.json に書き出したもの。最新のときだけ作る
+const SHIN_NOTE = "報道をもとに国会ウォッチが自動で要約したものです。内容は各報道でご確認ください。";
+const shinLi = (x, date) => {
+  const m = LATEST.members.find((y) => y.id === x.id);
+  return m ? `<li>${date ? `${esc(jdate(date))} ` : ""}<a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}・${esc(m.house)}議院）${esc(x.t)}（${x.s.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join("、")}）</li>` : "";
+};
+function emitShinchaku() {
+  if (mode !== "latest" || !SHIN || !SHIN.top.length || !existsSync("public/shinchaku.json")) return;
+  const groups = JSON.parse(readFileSync("public/shinchaku.json", "utf8"));
+  const days = [...new Set(groups.map((g) => g.d))];
+  const title = "国会議員の最近の話題（報道から） | 国会ウォッチ";
+  const desc = "報道された国会議員の動きを新しい順に並べています。新聞社・通信社・放送局・公的機関の報道や発表を1〜2文に要約し、出典へのリンクを付けました。毎日夜に更新します。";
+  const body = `<article><h1>最近の話題</h1><p>${esc(desc)}</p>${talkHtml("/shinchaku/")}
+    ${days.map((d) => `<h2>${esc(jdate(d))}</h2><ul>${groups.filter((g) => g.d === d).flatMap((g) => g.items).map((x) => shinLi(x)).join("")}</ul>`).join("\n    ")}
+    <p>${SHIN_NOTE}</p><p><a href="/">トップへ</a></p></article>`;
+  mkdirSync("dist/shinchaku", { recursive: true });
+  writeFileSync("dist/shinchaku/index.html", tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace("</head>", `${metaBlock({ title, desc, path: "/shinchaku/", type: "website" })}\n</head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`));
+  urls.push(`${ORIGIN}/shinchaku/`);
+}
 // 今週の注目議員（/chumoku/）。最新のときだけ作る
 function emitChumoku() {
   if (mode !== "latest" || !existsSync("public/chumoku")) return;
@@ -684,7 +712,7 @@ function emitChumoku() {
   writeFileSync("dist/chumoku/index.html", tpl
     .replace(/<title>[^<]*<\/title>/, `<title>今週の注目議員 | 国会ウォッチ</title>`)
     .replace("</head>", `${metaBlock({ title: "今週の注目議員 | 国会ウォッチ", desc, path: "/chumoku/", type: "website" })}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${body}<ul>${weeks.map((w) => `<li><a href="/chumoku/${esc(w.week)}/">${esc(jdate(w.week))}〜${esc(jdate(w.until))}（${w.items.length}名）</a></li>`).join("")}</ul></div>`));
+    .replace('<div id="root"></div>', `<div id="root">${body}${talkHtml("/chumoku/")}<ul>${weeks.map((w) => `<li><a href="/chumoku/${esc(w.week)}/">${esc(jdate(w.week))}〜${esc(jdate(w.until))}（${w.items.length}名）</a></li>`).join("")}</ul></div>`));
   urls.push(`${ORIGIN}/chumoku/`);
 }
 
@@ -737,7 +765,7 @@ function emitTopics() {
   writeFileSync("dist/wadai/index.html", tpl
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace("</head>", `${metaBlock({ title, desc, path: "/wadai/", type: "website" })}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root"><article><h1>話題のまとめ</h1><p>${esc(desc)}</p><ul>${TOPICS.map(topicLi).join("")}</ul>${KIJI.length ? `<h2>読みもの</h2><ul>${KIJI.map((k) => `<li><a href="/kiji/${esc(k.slug)}/">${esc(k.title)}</a>（${esc(jdate(k.date))}）</li>`).join("")}</ul>` : ""}<p><a href="/">トップへ</a></p></article></div>`));
+    .replace('<div id="root"></div>', `<div id="root"><article><h1>話題のまとめ</h1><p>${esc(desc)}</p>${talkHtml("/wadai/")}<ul>${TOPICS.map(topicLi).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`));
   urls.push(`${ORIGIN}/wadai/`);
   for (const t of TOPICS) {
     const path = `/wadai/${t.slug}/`;
@@ -779,7 +807,7 @@ function emitKiji() {
   writeFileSync("dist/kiji/index.html", tpl
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace("</head>", `${metaBlock({ title, desc, path: "/kiji/", type: "website" })}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root"><article><h1>読みもの</h1><p>${esc(desc)}</p><ul>${KIJI.map(kijiLi).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`));
+    .replace('<div id="root"></div>', `<div id="root"><article><h1>読みもの</h1><p>${esc(desc)}</p>${talkHtml("/kiji/")}<ul>${KIJI.map(kijiLi).join("")}</ul><p><a href="/">トップへ</a></p></article></div>`));
   urls.push(`${ORIGIN}/kiji/`);
   for (const k of KIJI) {
     const path = `/kiji/${k.slug}/`;
@@ -812,13 +840,14 @@ function topHtml() {
     <p>${esc(mode === "latest" ? topDesc : `国会議員${period.members.length}名の質疑・答弁の記録。`)}</p>
     ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/">最新の一覧を見る</a></p>` : ""}
     ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
-    ${mode === "latest" && TOPICS.length ? `<h2>話題のまとめ</h2><ul>${TOPICS.slice(0, 3).map(topicLi).join("")}</ul><p><a href="/wadai/">話題のまとめの一覧</a></p>` : ""}
-    ${mode === "latest" && KIJI.length ? `<h2>読みもの</h2><ul>${KIJI.slice(0, 3).map(kijiLi).join("")}</ul><p><a href="/kiji/">読みものの一覧</a></p>` : ""}
-    ${mode === "latest" && NEWS.length ? `<h2>お知らせ</h2><ul>${NEWS.slice(0, 3).map(newsLi).join("")}</ul><p><a href="/news/">お知らせの一覧</a></p>` : ""}
-    ${mode === "latest" ? archiveLinks() : ""}
-    ${(period.committees || []).length && mode !== "archive" ? `<p><a href="${base}/theme/">政策テーマ・キーワードから探す</a>／<a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}
+    ${mode === "latest" && SHIN && SHIN.top.length ? `<h2>最近の話題（報道から）</h2><ul>${SHIN.top.map((x) => shinLi(x, x.d)).join("")}</ul><p>${SHIN_NOTE}<a href="/shinchaku/">最近の話題をすべて見る</a></p>` : ""}
     ${mode === "latest" && POPULAR && POPULAR.top.length ? `<h2>いま注目されている議員（Wikipediaの閲覧数、${esc(POPULAR.until)}まで7日間）</h2><ol>${POPULAR.top.map((r) => { const m = LATEST.members.find((x) => x.id === r.id); return m ? `<li><a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}）${fmt(r.v7)}回</li>` : ""; }).join("")}</ol><p>Wikipedia日本語版の閲覧数による関心の目安で、人気や評価を示すものではありません。</p>` : ""}
     ${mode === "latest" && LIVE && LIVE.meetings.length ? `<h2>最近の国会の質疑（速報）</h2>${liveListHtml(LIVE.meetings, 2)}<p>${LIVE_NOTE}<a href="/shingi/">直近1か月分を見る</a></p>` : ""}
+    ${mode === "latest" && TOPICS.length ? `<h2>話題のまとめ</h2><ul>${TOPICS.slice(0, 3).map(topicLi).join("")}</ul><p><a href="/wadai/">話題のまとめの一覧</a></p>` : ""}
+    ${mode === "latest" && KIJI.length ? `<h2>読みもの</h2><ul>${KIJI.slice(0, 3).map(kijiLi).join("")}</ul><p><a href="/kiji/">読みものの一覧</a></p>` : ""}
+    ${(period.committees || []).length && mode !== "archive" ? `<p>${mode === "latest" ? `<a href="/ken/">都道府県から探す</a>／` : ""}<a href="${base}/theme/">政策テーマ・キーワードから探す</a>／<a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}
+    ${mode === "latest" && NEWS.length ? `<h2>お知らせ</h2><ul>${NEWS.slice(0, 3).map(newsLi).join("")}</ul><p><a href="/news/">お知らせの一覧</a></p>` : ""}
+    ${mode === "latest" ? archiveLinks() : ""}
     ${PAST.length ? `<p>期間：${data.periods.map((p) => `<a href="${urlIn(p, "/")}">${esc(periodName(p))}${p === LATEST ? "（最新）" : ""}</a>`).join("／")}</p>` : ""}
     <p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))}の会議／データ取得日 ${esc((period.collectedAt || "").slice(0, 10))}</p>
     <h2>議員一覧（質疑の発言が多い順）</h2>
@@ -937,6 +966,7 @@ emitShashin();
 emitKen();
 emitKiji();
 emitTopics();
+emitShinchaku();
 emitChumoku();
 
 // ── 過去の期間（/{期間}/ の別URL） ──

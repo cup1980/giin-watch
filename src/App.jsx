@@ -27,7 +27,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.41.0";
+const VERSION = "v0.42.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -211,13 +211,14 @@ function sittingsOf(m) {
 //   /archive/{YYYY-MM-DD}/giin/{id}/
 //   /kaigi/  /kaigi/{会議ID}/          会議（委員会等）の一覧・詳細（過去の期間は /{期間}/kaigi/…）。アーカイブには無い
 //   /shingi/                           最近の質疑（審議中継の速報）。最新の期間だけ
+//   /shinchaku/                        最近の話題（全議員を新しい順に）。最新だけ
 //   /wadai/  /wadai/{slug}/            話題のまとめ（src/topics.js）。最新だけ
 const PERIOD_RE = "\\d{4}|\\d{4}-\\d{2}-\\d{2}_\\d{4}-\\d{2}-\\d{2}";
-const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null, ken: null, wadai: null, shashin: false };
+const EMPTY_ROUTE = { asOf: null, per: null, id: null, cmt: null, live: false, list: false, theme: null, news: false, kiji: null, chumoku: null, ken: null, wadai: null, shashin: false, shin: false };
 function parsePath() {
   if (typeof window === "undefined") return EMPTY_ROUTE;
   const mt = window.location.pathname.match(
-    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?|(/ken)(?:/([a-z]+))?|(/wadai)(?:/([^/]+))?|(/shashin))?/?$`));
+    new RegExp(`^(?:/archive/(\\d{4}-\\d{2}-\\d{2}))?(?:/(${PERIOD_RE}))?(?:/giin/([^/]+)|(/giin)|(/kaigi)(?:/([^/]+))?|(/shingi)|(/theme)(?:/([^/]+))?|(/news)|(/kiji)(?:/([^/]+))?|(/chumoku)(?:/([^/]+))?|(/ken)(?:/([a-z]+))?|(/wadai)(?:/([^/]+))?|(/shashin)|(/shinchaku))?/?$`));
   if (!mt) return EMPTY_ROUTE;
   return {
     asOf: mt[1] || null, per: mt[2] || null, id: mt[3] ? decodeURIComponent(mt[3]) : null,
@@ -231,10 +232,11 @@ function parsePath() {
     ken: mt[15] ? (mt[16] || "") : null,                             // /ken/{都道府県}/ ＝都道府県の議員（""＝一覧）
     wadai: mt[17] ? (mt[18] ? decodeURIComponent(mt[18]) : "") : null,  // /wadai/{slug}/ ＝話題のまとめ（""＝一覧）
     shashin: !!mt[19],                                                // /shashin/ ＝議員の写真のクレジット一覧
+    shin: !!mt[20],                                                   // /shinchaku/ ＝最近の話題（全議員を新しい順に）
   };
 }
 const baseOf = (r) => `${r.asOf ? `/archive/${r.asOf}` : ""}${r.per ? `/${r.per}` : ""}`;
-const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : r.ken != null ? (r.ken ? `/ken/${r.ken}/` : "/ken/") : r.wadai != null ? (r.wadai ? `/wadai/${r.wadai}/` : "/wadai/") : r.shashin ? "/shashin/" : "/"}`;
+const urlOf = (r) => `${baseOf(r)}${r.id ? `/giin/${r.id}/` : r.list ? "/giin/" : r.cmt != null ? (r.cmt ? `/kaigi/${r.cmt}/` : "/kaigi/") : r.live ? "/shingi/" : r.theme != null ? (r.theme ? `/theme/${r.theme}/` : "/theme/") : r.news ? "/news/" : r.kiji != null ? (r.kiji ? `/kiji/${r.kiji}/` : "/kiji/") : r.chumoku != null ? (r.chumoku ? `/chumoku/${r.chumoku}/` : "/chumoku/") : r.ken != null ? (r.ken ? `/ken/${r.ken}/` : "/ken/") : r.wadai != null ? (r.wadai ? `/wadai/${r.wadai}/` : "/wadai/") : r.shashin ? "/shashin/" : r.shin ? "/shinchaku/" : "/"}`;
 // 期間のURL上の名前と表示名。暦年（1/1開始）は年だけにする
 const periodSlug = (p) => (/-01-01$/.test(p.dateFrom) ? p.dateFrom.slice(0, 4) : p.label);
 // ヘッダー・要約文用の短い期間名（例：2026年1〜7月 / 2025年）
@@ -1441,11 +1443,40 @@ function MemberCards({ rows, base, onPick }) {
   );
 }
 
+/* ───────── 全コーナーの一覧（フッターと、スマホのメニュー） ───────── */
+// 話題の4つのコーナー。ページの上のタブ（TalkTabs）とフッターの一覧で使う
+const TALK = [["shin", "/shinchaku/", "最近の話題"], ["chumoku", "/chumoku/", "今週の注目議員"], ["wadai", "/wadai/", "話題のまとめ"], ["kiji", "/kiji/", "読みもの"]];
+const SITEMAP = [
+  ["話題", TALK.map(([, href, l]) => [l, href])],
+  ["国会の審議", [["審議速報", "/shingi/"], ["委員会・会議", "/kaigi/"], ["テーマ・発言検索", "/theme/"]]],
+  // 過去の期間（2025年など）は、期間が増えたら自動で並ぶ
+  ["議員", [["議員一覧", "/giin/"], ["都道府県から探す", "/ken/"], ...data.periods.slice(1).map((p) => [`${periodName(p)}の記録`, `/${periodSlug(p)}/`])]],
+  ["このサイト", [["お知らせ", "/news/"], ["データの見方", "?data"], ["このサイトについて", "?about"]]],
+];
+function SiteMap({ onLink, onHelp }) {
+  return (
+    <nav className="smap" aria-label="すべてのコーナー">
+      {SITEMAP.map(([h, xs]) => (
+        <div key={h}>
+          <p className="smh">{h}</p>
+          <ul>
+            {xs.map(([l, href]) => (
+              <li key={l}>{href[0] === "?"
+                ? <button type="button" onClick={() => onHelp(href.slice(1))}>{l}</button>
+                : <a href={href} onClick={(e) => { e.preventDefault(); onLink(href); }}>{l}</a>}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
 /* ───────── 全ページ共通のヘッダー ───────── */
 
 // 期間・時点の切替は、ヘッダー右の1つのメニューにまとめる
 function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, listHref, cbase, hasCommittees,
-  onHome, onList, onCommittees, onLive, onPeriod, onAsOf, onHelp, onFind, onThemes, onTopics, isTop }) {
+  onHome, onList, onCommittees, onLive, onPeriod, onAsOf, onHelp, onFind, onThemes, onShin, onLink, isTop }) {
   const ref = useRef(null);
   const close = () => { if (ref.current) ref.current.open = false; };
   useEffect(() => {
@@ -1454,12 +1485,12 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
     return () => document.removeEventListener("click", onDoc);
   }, []);
   const [mopen, setMopen] = useState(false);
-  // いま開いているページに当たるナビ。都道府県は「議員一覧」、話題・読みものは「話題・読みもの」。
-  // 今週の注目・お知らせはナビに無いので、どれも選択中にしない（「ホーム」と誤って見えないように）
+  // いま開いているページに当たるナビ。都道府県は「議員一覧」、今週の注目議員・話題のまとめ・読みものは「最近の話題」
+  // （同じ話題の仲間で、ページの上のタブで行き来する）。お知らせはナビに無いので、どれも選択中にしない
   const on = route.live ? "live" : route.cmt != null ? "cmt" : route.theme != null ? "theme"
     : route.id || route.list || route.ken != null ? "find"
-    : route.wadai != null || route.kiji != null ? "yomu"
-    : route.chumoku != null || route.news || route.shashin ? "" : "home";
+    : route.shin || route.wadai != null || route.kiji != null || route.chumoku != null ? "wadai"
+    : route.news || route.shashin ? "" : "home";
   const cur = route.asOf ? `${periodShort(period)}・${fmtDate(route.asOf)}時点` : periodShort(period);
   const nav = (fn) => (e) => { e.preventDefault(); setMopen(false); fn(); };
   const pmenu = !route.live && (
@@ -1499,6 +1530,14 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
   );
   return (
     <>
+    {/* スマホの上の帯：主なコーナーを1行で（PCの帯は下の .ubar） */}
+    <nav className="mband" aria-label="主なコーナー">
+      {onShin && <a href="/shinchaku/" className={on === "wadai" ? "on" : ""} onClick={nav(onShin)}>最近の話題</a>}
+      <a href={listHref} className={on === "find" ? "on" : ""} onClick={nav(onFind)}>議員一覧</a>
+      {hasCommittees && <a href={`${cbase}/theme/`} className={on === "theme" ? "on" : ""} onClick={nav(onThemes)}>テーマ</a>}
+      {hasCommittees && <a href={`${cbase}/kaigi/`} className={on === "cmt" ? "on" : ""} onClick={nav(onCommittees)}>委員会</a>}
+      {LIVE && <a href="/shingi/" className={on === "live" ? "on" : ""} onClick={nav(onLive)}>審議速報</a>}
+    </nav>
     <div className="ubar">
       <div className="ubin">
         <span className="ubl">国会での発言の記録</span>
@@ -1533,12 +1572,13 @@ function GlobalHeader({ route, period, latest, periods, asOfList, rosterAsOf, li
         <div id="gmenu" className={`gmenu ${mopen ? "open" : ""}`}>
         <nav className="gnav" aria-label="サイト内">
           <a href="/" className={on === "home" ? "on" : ""} onClick={nav(onHome)}>ホーム</a>
+          {onShin && <a href="/shinchaku/" className={on === "wadai" ? "on" : ""} onClick={nav(onShin)}>最近の話題</a>}
           <a href={listHref} className={on === "find" ? "on" : ""} onClick={nav(onFind)}>議員一覧</a>
-          {onTopics && <a href="/wadai/" className={on === "yomu" ? "on" : ""} onClick={nav(onTopics)}>話題・読みもの</a>}
           {hasCommittees && <a href={`${cbase}/theme/`} className={on === "theme" ? "on" : ""} onClick={nav(onThemes)}>テーマ・発言検索</a>}
           {hasCommittees && <a href={`${cbase}/kaigi/`} className={on === "cmt" ? "on" : ""} onClick={nav(onCommittees)}>委員会・会議</a>}
           {LIVE && <a href="/shingi/" className={on === "live" ? "on" : ""} onClick={nav(onLive)}>審議速報</a>}
         </nav>
+        <div className="gall"><SiteMap onLink={(p) => { setMopen(false); onLink(p); }} onHelp={(t) => { setMopen(false); onHelp(t); }} /></div>
         </div>
       </div>
     </header>
@@ -1561,6 +1601,7 @@ const ICON = {
   signal: <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" /><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>,
   doc: <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M9 11h6M9 14.5h6M9 18h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>,
   cal: <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>,
+  pin: <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>,
   play: <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M8.5 7.5v5l4-2.5z" fill="currentColor" /></svg>,
 };
 
@@ -1612,12 +1653,12 @@ function HomeHero({ count, dq, onSearch, filters, setFilters, groups, period, sh
 }
 
 // 探し方の入口
-function HomeEntries({ onFind, onCommittees, onLive, onThemes, hasCommittees, cbase, listHref }) {
+function HomeEntries({ onFind, onCommittees, onKen, onThemes, hasCommittees, cbase, listHref }) {
   const items = [
     { t: "議員を探す", d: "会派・当選回数・質疑の発言数で比べる", href: listHref, on: onFind, icon: ICON.person },
+    { t: "都道府県から探す", d: "地元の小選挙区・選挙区・比例の議員", href: "/ken/", on: onKen, icon: ICON.pin },
     hasCommittees && { t: "テーマ・発言から探す", d: "政策分野ごとの質疑者と、会議録の発言検索", href: `${cbase}/theme/`, on: onThemes, icon: ICON.doc },
     hasCommittees && { t: "委員会から探す", d: "衆議院・参議院の会議ごとの質疑者", href: `${cbase}/kaigi/`, on: onCommittees, icon: ICON.layers },
-    LIVE && { t: "最近の質疑を見る", d: "審議中継の速報", href: "/shingi/", on: onLive, icon: ICON.signal },
   ].filter(Boolean);
   return (
     <nav className="hentries" aria-label="探し方">
@@ -2349,26 +2390,33 @@ function ChumokuSection({ period, onPick, listHref, onList }) {
   const topChair = active.filter((m) => m.procedureCount > 0)
     .sort((a, b) => b.procedureCount - a.procedureCount).slice(0, 5)
     .map((m) => ({ m, v: m.procedureCount }));
+  // PCは4枚を2×2で並べる。スマホは縦に長くなるので、1枚ずつタブで切り替える
+  const narrow = useNarrow();
+  const [k, setK] = useState(0);
+  const cards = [
+    ["質疑", <RankCard key="q" title="質疑の発言が多い議員"
+      subtitle="質疑での発言数。1回の質疑で質問・再質問を重ねるため、質問に立った回数よりも多くなります"
+      rows={topQ} onPick={onPick} base={base} render={(r) => num(r.m.questionCount)} />],
+    ["当選回数別", <EcCard key="ec" active={active} onPick={onPick} base={base} />],
+    topA.length > 0 && ["答弁", <RankCard key="a" title="答弁が多い議員（政府側）"
+      subtitle="大臣・副大臣・政務官などとしての答弁。質疑の比較には含めていません"
+      rows={topA} onPick={onPick} base={base} render={(r) => num(r.m.answerCount)} />],
+    topChair.length > 0 && ["議事進行", <RankCard key="c" title="議事進行が多い議員"
+      subtitle="委員長など議事を進める発言。質疑には含めていません"
+      rows={topChair} onPick={onPick} base={base} render={(r) => num(r.m.procedureCount)} />],
+  ].filter(Boolean);
   return (
     <>
       <section className="sec listsec chumoku homechumoku">
         <div className="listhead"><h2 className="hbt">発言数で見る議員</h2><span className="hcsub">{fmtSpan(period)}の会議録から集計</span></div>
-        <div className="cards">
-          <RankCard title="質疑の発言が多い議員"
-            subtitle="質疑での発言数。1回の質疑で質問・再質問を重ねるため、質問に立った回数よりも多くなります"
-            rows={topQ} onPick={onPick} base={base} render={(r) => num(r.m.questionCount)} />
-          <EcCard active={period.members.filter((m) => m.active)} onPick={onPick} base={base} />
-          {topA.length > 0 && (
-            <RankCard title="答弁が多い議員（政府側）"
-              subtitle="大臣・副大臣・政務官などとしての答弁。質疑の比較には含めていません"
-              rows={topA} onPick={onPick} base={base} render={(r) => num(r.m.answerCount)} />
-          )}
-          {topChair.length > 0 && (
-            <RankCard title="議事進行が多い議員"
-              subtitle="委員長など議事を進める発言。質疑には含めていません"
-              rows={topChair} onPick={onPick} base={base} render={(r) => num(r.m.procedureCount)} />
-          )}
-        </div>
+        {narrow && (
+          <div className="ectabs" role="tablist" aria-label="発言の種類">
+            {cards.map(([l], i) => (
+              <button key={l} type="button" role="tab" aria-selected={k === i} className={k === i ? "on" : ""} onClick={() => setK(i)}>{l}</button>
+            ))}
+          </div>
+        )}
+        <div className="cards">{narrow ? (cards[k] || cards[0])[1] : cards.map(([, c]) => c)}</div>
       </section>
       <div className="homecta">
         <a href={listHref} className="hbtn" onClick={(e) => { e.preventDefault(); onList(); }}>議員一覧を見る（{num(period.members.length)}名） <span aria-hidden="true">›</span></a>
@@ -2520,7 +2568,7 @@ function ShuishoSection({ m, period, list }) {
   );
 }
 
-function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji, onTopic, onCredits }) {
+function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji, onTopic, onCredits, onLink }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
   const exGov = period.govSideCount != null ? "（答弁側を除く）" : "";
@@ -2734,7 +2782,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       <div key={period.label} className="pfade">
 
       {prevM && <PrevPeriodSection m={prevM} period={prevP} onPeriod={onPeriod} />}
-      {hasWadai && <WadaiSection items={pr.wadai} name={m.name} />}
+      {hasWadai && <WadaiSection items={pr.wadai} name={m.name} onAll={onLink} />}
       {sonogo && <SonogoSection d={sonogo} />}
 
       <section className="sec" id="sec-cohort">
@@ -3320,7 +3368,7 @@ function NewsPage({ onLink }) {
 // pipeline/wadai.py が取り込んだ、Claude の定期タスクによる報道の要約。見出し・本文は載せず、要約と出典へのリンクだけ
 const WADAI_NOTE = "新聞社・通信社・放送局などの報道をもとに国会ウォッチが自動で要約しています。内容は各報道でご確認ください。Wikipediaの閲覧数が急に増えた議員を中心に、毎日調べています。";
 const newsSearchUrl = (name) => `https://news.google.com/search?${new URLSearchParams({ q: `"${name.replace(/\s/g, "")}"`, hl: "ja", gl: "JP", ceid: "JP:ja" })}`;
-function WadaiSection({ items, name }) {
+function WadaiSection({ items, name, onAll }) {
   return (
     <section className="sec" id="sec-wadai">
       <h2>最近の話題<span className="h2note">（報道から）</span><Info text={WADAI_NOTE} /></h2>
@@ -3337,7 +3385,103 @@ function WadaiSection({ items, name }) {
         ))}
       </ul>
       <p className="note">{WADAI_NOTE} <a href={newsSearchUrl(name)} target="_blank" rel="noreferrer">ほかのニュースを探す（Googleニュース）↗</a></p>
+      {onAll && <a href="/shinchaku/" className="wdall" onClick={(e) => { e.preventDefault(); onAll("/shinchaku/"); }}>ほかの議員の最近の話題を見る <span aria-hidden="true">›</span></a>}
     </section>
+  );
+}
+
+// 全議員の最近の話題（split_data.mjs → core.json の shinchaku と public/shinchaku.json）
+const SHIN = data.shinchaku && data.shinchaku.top.length ? data.shinchaku : null;
+function ShinItem({ x, m, onPick, date, size = 44 }) {
+  return (
+    <div className="rti">
+      <Face m={m} size={size} />
+      <div className="rtm">
+        <p className="rth">
+          <a href={`/giin/${m.id}/`} onClick={(e) => { e.preventDefault(); onPick(m); }}><b>{m.name}</b></a>
+          <PartyChip g={partyOf(m)} />
+          {date && <time className="mono" dateTime={date}>{shortMD(date)}</time>}
+        </p>
+        {/* 要約は途中で切らない。疑惑への説明や反論が落ちて意味が変わるのを防ぐ */}
+        <p className="rtt">{x.t}</p>
+        <p className="rts">{x.s.map(([n, u], i) => <a key={i} href={u} target="_blank" rel="noreferrer nofollow">{n} ↗</a>)}</p>
+      </div>
+    </div>
+  );
+}
+// トップ：新しい順に4件（スマホは3件）。同じ出典の話題は1件だけ
+function RecentBox({ byId, onPick, onAll }) {
+  if (!SHIN) return null;
+  return (
+    <section className="hbox rtbox">
+      <div className="hbh">
+        <h2 className="hbt">最近の話題</h2>
+        <span className="hbadge">報道から / {fmtDot(SHIN.at)}</span>
+      </div>
+      <ul className="rtl">
+        {SHIN.top.filter((x) => byId.get(x.id)).map((x) => <li key={x.id}><ShinItem x={x} m={byId.get(x.id)} onPick={onPick} date={x.d} /></li>)}
+      </ul>
+      <a href="/shinchaku/" className="hbtn" onClick={(e) => { e.preventDefault(); onAll(); }}>最近の話題をすべて見る <span aria-hidden="true">›</span></a>
+    </section>
+  );
+}
+// 話題の4つのコーナーを行き来するタブ
+function TalkTabs({ on, onLink }) {
+  return (
+    <nav className="tktabs" aria-label="話題のコーナー">
+      {TALK.map(([k, href, l]) => (
+        <a key={k} href={href} className={k === on ? "on" : ""} aria-current={k === on ? "page" : undefined}
+          onClick={(e) => { e.preventDefault(); onLink(href); }}>{l}</a>
+      ))}
+    </nav>
+  );
+}
+// /shinchaku/：全議員の話題を新しい順に。同じ出典の話題は、最初の1人の下に畳んで並べる
+// 読み込んだデータと表示件数は、ページを離れても覚えておく（議員ページから戻ったときに同じ位置へ戻すため）
+const shinKeep = { gs: null, n: 20 };
+function ShinchakuView({ byId, onPick, onLink }) {
+  const [gs, setGs] = useState(shinKeep.gs);
+  const [n, setN] = useState(shinKeep.n);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    if (shinKeep.gs) return;
+    let alive = true;
+    fetch("/shinchaku.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => { shinKeep.gs = d; if (alive) setGs(d); }).catch(() => { if (alive) setErr(true); });
+    return () => { alive = false; };
+  }, []);
+  const list = (gs || []).map((g) => ({ ...g, items: g.items.filter((x) => byId.get(x.id)) })).filter((g) => g.items.length);
+  const shown = list.slice(0, n);
+  const dates = [...new Set(shown.map((g) => g.d))];
+  return (
+    <div className="detail kiji">
+      <TalkTabs on="shin" onLink={onLink} />
+      <h1 className="ptitle">最近の話題</h1>
+      <p className="lead">報道された議員の動きを新しい順に並べています。毎日夜に更新します。<Info text={WADAI_NOTE} /></p>
+      {!gs ? <p className="note">{err ? "話題を読み込めませんでした。時間をおいてお試しください。" : "読み込み中…"}</p> : !list.length ? <p className="note">話題はまだありません。</p> : (
+        <>
+        {dates.map((d) => (
+          <section key={d} className="shday">
+            <h2>{fmtMD(d)}</h2>
+            <ul className="rtl">
+              {shown.filter((g) => g.d === d).map((g) => (
+                <li key={g.items[0].id + g.items[0].t}>
+                  <ShinItem x={g.items[0]} m={byId.get(g.items[0].id)} onPick={onPick} />
+                  {g.items.length > 1 && (
+                    <details className="shsame">
+                      <summary>同じ出典の話題：{g.items.slice(1).map((x) => byId.get(x.id).name).join("・")}</summary>
+                      {g.items.slice(1).map((x) => <ShinItem key={x.id} x={x} m={byId.get(x.id)} onPick={onPick} size={32} />)}
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {list.length > n && <button type="button" className="more" onClick={() => { shinKeep.n = n + 20; setN(n + 20); }}>さらに表示</button>}
+        </>
+      )}
+    </div>
   );
 }
 
@@ -3365,7 +3509,7 @@ function SonogoSection({ d }) {
 
 /* ───────── 今週の注目議員（/chumoku/） ───────── */
 // 閲覧数の山（scripts/spikes.mjs）と、その時期の出来事（scripts/attention.mjs）。週ごとの JSON を読み込む
-function ChumokuView({ week, byId, onPick, onWeek }) {
+function ChumokuView({ week, byId, onPick, onWeek, onLink }) {
   const [w, setW] = useState(null);
   useEffect(() => {
     if (!week) { setW({}); return; }
@@ -3381,6 +3525,7 @@ function ChumokuView({ week, byId, onPick, onWeek }) {
   const isCurrent = CHUMOKU && week && dayOf(week, 6) > CHUMOKU.until;
   return (
     <div className="detail kiji chumoku">
+      <TalkTabs on="chumoku" onLink={onLink} />
       <h1 className="ptitle">今週の注目議員</h1>
       <div className="wknav">
         {older ? <a href={`/chumoku/${older.week}/`} onClick={(e) => { e.preventDefault(); onWeek(older.week); }}>◀ 前の週</a> : <span />}
@@ -3644,21 +3789,14 @@ function TopicList({ items, onOpen }) {
     </ul>
   );
 }
-// ナビの「話題・読みもの」の行き先。話題のまとめの下に読みものの一覧も出す
-function TopicIndex({ onOpen, onKiji }) {
+function TopicIndex({ onOpen, onLink }) {
   return (
     <div className="detail kiji">
+      <TalkTabs on="wadai" onLink={onLink} />
       <h1 className="ptitle">話題のまとめ</h1>
       <p className="lead">大きく報道された件ごとに、経過と関係する議員をまとめています。国会で取り上げた議員や採決での賛否を、会議録・投票結果・報道の出典つきでたどれます。</p>
       <TopicList items={TOPICS} onOpen={onOpen} />
       <p className="note">{TOPICS_NOTE}</p>
-      {onKiji && KIJI.length > 0 && (
-        <section className="idxsub" aria-label="読みもの">
-          <h2 className="ptitle2">読みもの</h2>
-          <p className="lead">国会の質疑を1つの話題で読み解く記事です。</p>
-          <KijiList items={KIJI} onOpen={onKiji} />
-        </section>
-      )}
     </div>
   );
 }
@@ -3668,9 +3806,9 @@ function HomeTopics({ onOpen }) {
     <section className="homenews homekiji" aria-label="話題のまとめ">
       <div className="hnhead">
         <h2>話題のまとめ</h2>
-        {TOPICS.length > 2 && <a href="/wadai/" onClick={(e) => { e.preventDefault(); onOpen(""); }}>一覧へ</a>}
+        <a href="/wadai/" onClick={(e) => { e.preventDefault(); onOpen(""); }}>一覧へ</a>
       </div>
-      <TopicList items={TOPICS.slice(0, 2)} onOpen={onOpen} />
+      <TopicList items={TOPICS.slice(0, 3)} onOpen={onOpen} />
     </section>
   );
 }
@@ -3793,7 +3931,7 @@ function KijiView({ slug, byId, onLink, onIndex }) {
           : b.links ? <ul key={i} className="klinks">{b.links.map((x, j) => <li key={j}><Inline parts={[x]} onLink={onLink} /></li>)}</ul>
           : b.note ? <p key={i} className="note">{b.note}</p>
           : b.src ? <p key={i} className="ksrc">出典：{b.src.map((x, j) => <span key={j}>{j ? "、" : ""}<a href={x.href} target="_blank" rel="noreferrer nofollow">{x.t} ↗</a></span>)}</p>
-          : b.table ? <div key={i} className="tablewrap"><table className="ktable"><thead><tr>{b.table.head.map((x, j) => <th key={j}>{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k}>{x}</td>)}</tr>)}</tbody></table></div>
+          : b.table ? <div key={i} className="tablewrap"><table className="ktable"><thead><tr>{b.table.head.map((x, j) => <th key={j}>{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={String(x).length > 16 ? "long" : undefined}>{x}</td>)}</tr>)}</tbody></table></div>
           : b.bars ? <KijiBars key={i} b={b.bars} />
           : null)}
       </div>
@@ -3814,13 +3952,13 @@ function KijiList({ items, onOpen }) {
     </ul>
   );
 }
-function KijiIndex({ onOpen, onTopics }) {
+function KijiIndex({ onOpen, onLink }) {
   return (
     <div className="detail kiji">
+      <TalkTabs on="kiji" onLink={onLink} />
       <h1 className="ptitle">読みもの</h1>
       <p className="lead">国会の質疑を1つの話題で読み解きます。議員の質問と大臣の答弁を並べ、原文は国会会議録で確かめられます。</p>
       <KijiList items={KIJI} onOpen={onOpen} />
-      {TOPICS.length > 0 && <p className="note">大きく報道された件の経過と関係する議員は<a href="/wadai/" onClick={(e) => { e.preventDefault(); onTopics && onTopics(""); }}>話題のまとめ</a>にあります。</p>}
     </div>
   );
 }
@@ -3830,9 +3968,9 @@ function HomeKiji({ onOpen }) {
     <section className="homenews homekiji" aria-label="読みもの">
       <div className="hnhead">
         <h2>読みもの</h2>
-        {KIJI.length > 2 && <a href="/kiji/" onClick={(e) => { e.preventDefault(); onOpen(""); }}>一覧へ</a>}
+        <a href="/kiji/" onClick={(e) => { e.preventDefault(); onOpen(""); }}>一覧へ</a>
       </div>
-      <KijiList items={KIJI.slice(0, 2)} onOpen={onOpen} />
+      <KijiList items={KIJI.slice(0, 3)} onOpen={onOpen} />
     </section>
   );
 }
@@ -3983,6 +4121,12 @@ export default function App() {
     setRoute(parsePath());
   };
 
+  // コーナーの一覧・話題のタブから。トップや過去の期間（/2025/）へ移るときも、いつもページの上から見せる
+  const goCorner = (path) => {
+    if (path !== window.location.pathname) goPath(path);
+    window.scrollTo({ top: 0 });
+  };
+
   // 起動時：ブラウザの自動復元を止め、器（.boot）を外す。離脱時に位置を保存しておく
   useLayoutEffect(() => {
     document.querySelector(".boot")?.remove();
@@ -4068,8 +4212,8 @@ export default function App() {
 
   useEffect(() => {
     if (navRef.current !== "push") return;   // 戻る/進む・初回表示は下の復元に任せる
-    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null || route.chumoku != null || route.ken != null || route.wadai != null) window.scrollTo({ top: 0 });
-  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai]);
+    if (route.id || route.cmt != null || route.live || route.list || route.theme != null || route.news || route.kiji != null || route.chumoku != null || route.ken != null || route.wadai != null || route.shin) window.scrollTo({ top: 0 });
+  }, [route.id, route.cmt, route.live, route.list, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai, route.shin]);
 
   // 戻る/進む・再読み込み時の位置の復元。描画や追加読み込みでページが伸びるのを待ちながら、
   // 目標位置に届くまで最大2秒くり返す。利用者が自分で動かしたらやめる。
@@ -4112,11 +4256,12 @@ export default function App() {
       : route.kiji === "" ? "読みもの | 国会ウォッチ"
       : topicInfo ? `${topicInfo.title}｜経過と関係する議員 | 国会ウォッチ`
       : route.wadai === "" ? "話題のまとめ | 国会ウォッチ"
+      : route.shin ? "国会議員の最近の話題（報道から） | 国会ウォッチ"
       : route.ken ? `${prefBySlug(route.ken) ? prefLong(prefBySlug(route.ken).name) : ""}の国会議員（小選挙区・選挙区・比例） | 国会ウォッチ`
       : route.ken === "" ? "都道府県から探す | 国会ウォッチ"
       : route.chumoku != null ? `今週の注目議員${route.chumoku ? `（${fmtJSpan(route.chumoku, dayOf(route.chumoku, 6))}）` : ""} | 国会ウォッチ`
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, themeInfo, kijiInfo, topicInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai]);
+  }, [sel, comInfo, themeInfo, kijiInfo, topicInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai, route.shin]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {
@@ -4131,6 +4276,7 @@ export default function App() {
   const openNews = () => go({ ...EMPTY_ROUTE, news: true });
   const openKiji = (slug) => go({ ...EMPTY_ROUTE, kiji: slug || "" });
   const openTopic = (slug) => go({ ...EMPTY_ROUTE, wadai: slug || "" });
+  const openShin = () => go({ ...EMPTY_ROUTE, shin: true });
   const openChumoku = (week) => go({ ...EMPTY_ROUTE, chumoku: week || "" });
   const openKen = (slug) => go({ ...EMPTY_ROUTE, ken: slug || "" });
   const openCommittee = (cid) => go({ asOf: null, per: route.per, id: null, cmt: cid });
@@ -4213,7 +4359,7 @@ export default function App() {
     if (window.history.state && window.history.state.back === "list") window.history.back();
     else goList();
   };
-  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null && route.ken == null && route.wadai == null && !route.shashin;
+  const isHome = !sel && route.cmt == null && !route.live && !route.list && route.theme == null && !route.news && route.kiji == null && route.chumoku == null && route.ken == null && route.wadai == null && !route.shashin && !route.shin;
   // トップの検索・絞り込みは、条件を入れて議員一覧へ移る
   const searchFromHome = (q) => { setDq(q); goList(); };
   const filterFromHome = (f) => { setFilters(f); goList(); };
@@ -4231,7 +4377,7 @@ export default function App() {
       hasCommittees={(period.committeeIndex || []).length > 0}
       onHome={() => { go(EMPTY_ROUTE); window.scrollTo({ top: 0 }); }} onList={goList}
       onCommittees={() => openCommittee("")} onThemes={() => openTheme("")} onLive={openLive} onPeriod={goPeriod} onAsOf={setAsOf}
-      onHelp={setHelp} onFind={onFind} onTopics={TOPICS.length ? () => openTopic("") : null} />
+      onHelp={setHelp} onFind={onFind} onShin={SHIN ? openShin : null} onLink={goCorner} />
     <HelpDialog tab={help} setTab={setHelp} rosterAsOf={data.meta.rosterAsOf} />
     {!loading && isHome && (
       <HomeHero count={period.members.length} dq={dq} onSearch={searchFromHome}
@@ -4267,18 +4413,20 @@ export default function App() {
         <NewsPage onLink={goPath} />
       ) : route.shashin ? (
         <PhotoCredits byId={latestById} onPick={openLatestMember} />
+      ) : route.shin ? (
+        <ShinchakuView byId={latestById} onPick={openLatestMember} onLink={goCorner} />
       ) : route.ken === "" ? (
         <KenIndex onOpen={openKen} />
       ) : route.ken ? (
         <KenView slug={route.ken} onPick={openLatestMember} onIndex={() => openKen("")} onLive={openLive} />
       ) : route.chumoku != null ? (
-        <ChumokuView week={route.chumoku || (CHUMOKU && CHUMOKU.weeks[0] && CHUMOKU.weeks[0].week)} byId={latestById} onPick={openLatestMember} onWeek={openChumoku} />
+        <ChumokuView week={route.chumoku || (CHUMOKU && CHUMOKU.weeks[0] && CHUMOKU.weeks[0].week)} byId={latestById} onPick={openLatestMember} onWeek={openChumoku} onLink={goCorner} />
       ) : route.wadai === "" ? (
-        <TopicIndex onOpen={openTopic} onKiji={openKiji} />
+        <TopicIndex onOpen={openTopic} onLink={goCorner} />
       ) : route.wadai ? (
         <TopicView slug={route.wadai} byId={latestById} onLink={goPath} onIndex={() => openTopic("")} />
       ) : route.kiji === "" ? (
-        <KijiIndex onOpen={openKiji} onTopics={openTopic} />
+        <KijiIndex onOpen={openKiji} onLink={goCorner} />
       ) : route.kiji ? (
         <KijiView slug={route.kiji} byId={latestById} onLink={goPath} onIndex={() => openKiji("")} />
       ) : route.theme === "" ? (
@@ -4307,18 +4455,27 @@ export default function App() {
         </>
       ) : !sel ? (
         <>
-        <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onLive={openLive} onThemes={() => openTheme("")}
+        {/* 上半分＝いま（毎日変わるもの）。下半分＝調べる（データ）。お知らせは最後 */}
+        {!route.per && !route.asOf && (
+          <>
+          <div className="homecols even">
+            <RecentBox byId={latestById} onPick={openLatestMember} onAll={openShin} />
+            {POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} onChumoku={openChumoku} />}
+          </div>
+          <div className="homecols even">
+            {LIVE && LIVE.meetings.length > 0 && <LiveBox byId={latestById} onPick={openLatestMember} onAll={openLive} />}
+            <div className="homeside">
+              <HomeTopics onOpen={openTopic} />
+              <HomeKiji onOpen={openKiji} />
+            </div>
+          </div>
+          </>
+        )}
+        <HomeEntries onFind={goList} onCommittees={() => openCommittee("")} onThemes={() => openTheme("")}
+          onKen={() => openKen("")}
           hasCommittees={(period.committeeIndex || []).length > 0} cbase={cbase} listHref={listHref} />
-        {!route.per && !route.asOf && <HomeTopics onOpen={openTopic} />}
-        {!route.per && !route.asOf && <HomeKiji onOpen={openKiji} />}
-        {!route.per && !route.asOf && <HomeNews onLink={goPath} onAll={openNews} />}
-        <div className="homecols">
-          {!route.per && !route.asOf && LIVE && LIVE.meetings.length > 0 && (
-            <LiveBox byId={latestById} onPick={openLatestMember} onAll={openLive} />
-          )}
-          {!route.per && !route.asOf && POPULAR && <PopularBox byId={latestById} onPick={openLatestMember} onChumoku={openChumoku} />}
-        </div>
         <ChumokuSection period={period} onPick={openMember} listHref={listHref} onList={goList} />
+        {!route.per && !route.asOf && <HomeNews onLink={goPath} onAll={openNews} />}
         <p className="databar">
           {ICON.doc}
           <span><b>データについて：</b>国会会議録検索システム（国立国会図書館）の会議録を基に集計しています。審議速報は、衆議院・参議院のインターネット審議中継の発言者一覧に基づきます。</span>
@@ -4329,10 +4486,11 @@ export default function App() {
           onLatest={() => go({ ...EMPTY_ROUTE, id: sel.id })}
           cbase={cbase} onCommittee={openCommittee} listHref={listHref} onList={backToList}
           periods={data.periods} latest={latest} asOf={route.asOf} onPeriod={goPeriod} onKiji={openKiji} onTopic={openTopic}
-          onCredits={() => go({ ...EMPTY_ROUTE, shashin: true })} />
+          onCredits={() => go({ ...EMPTY_ROUTE, shashin: true })} onLink={goPath} />
       )}
 
       <footer className="foot">
+        <SiteMap onLink={goCorner} onHelp={setHelp} />
         {!(route.live || route.news || route.kiji != null || route.chumoku != null || route.wadai != null) && <p>
           集計期間 <span className="mono">{fmtDate(period.dateFrom)}〜{fmtDate(untilOf(period))}</span>の会議
           ／ データ取得日 <span className="mono">{fmtDate((period.collectedAt || "").slice(0, 10))}</span>

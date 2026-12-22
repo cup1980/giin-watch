@@ -179,6 +179,39 @@ if (WADAI && data.popular) {
   }
 }
 
+// 最近の話題の一覧（/shinchaku/）とトップの「最近の話題」。全議員の話題を新しい順に並べる。
+// 同じ日・同じ出典の話題は1つのまとまりにする。賛成と反対のように中身が議員ごとに違うことがあるので、
+// 文は混ぜずに議員ごとに残す。年間の番組一覧のように複数の日付で使われている出典URLは、まとまりの目印にしない
+if (WADAI) {
+  const known = new Set(data.periods[0].members.map((m) => m.id));
+  const cut = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  const rows = Object.entries(WADAI.members).filter(([id]) => known.has(id))
+    .flatMap(([id, xs]) => xs.filter((x) => x.date >= cut).map((x) => ({ id, ...x })))
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.added || "").localeCompare(a.added || ""));
+  const days = new Map();   // 出典URL → 使われている日付
+  for (const x of rows) { const u = x.sources[0].url; days.set(u, (days.get(u) || new Set()).add(x.date)); }
+  const groups = new Map();
+  for (const x of rows) {
+    const u = x.sources[0].url;
+    const k = days.get(u).size > 1 ? `${x.date} ${x.id} ${u}` : `${x.date} ${u}`;
+    if (!groups.has(k)) groups.set(k, { d: x.date, items: [] });
+    groups.get(k).items.push({ id: x.id, t: x.text, s: x.sources.map((y) => [y.name, y.url]) });
+  }
+  const list = [...groups.values()];
+  writeFileSync("public/shinchaku.json", JSON.stringify(list));
+  // トップには新しいまとまりから4件。同じ議員が続かないように1人1件
+  const seen = new Set();
+  const top = [];
+  for (const g of list) {
+    const x = g.items[0];
+    if (seen.has(x.id)) continue;
+    seen.add(x.id);
+    top.push({ d: g.d, ...x });
+    if (top.length === 4) break;
+  }
+  data.shinchaku = { at: rows.reduce((a, x) => ((x.added || "") > a ? x.added : a), ""), n: rows.length, members: new Set(rows.map((x) => x.id)).size, top };
+}
+
 // 注目の理由：閲覧数の山とその時期の出来事（scripts/attention.mjs）
 const ATT = PV ? (await import("./attention.mjs")).buildAttention() : null;
 rmSync("public/chumoku", { recursive: true, force: true });
