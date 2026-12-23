@@ -9,6 +9,7 @@ import { THEMES, THEME_NOTE } from "./themes.js";
 import { NEWS } from "./news.js";
 import { RELATED_SITES } from "./related_sites.js";
 import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
+import { byYomi, kanaRows } from "./names.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
 import { KIJI, speechUrl } from "./kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
@@ -28,7 +29,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.43.0";
+const VERSION = "v0.44.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -1429,7 +1430,7 @@ function MemberCards({ rows, base, onPick }) {
                 </span>
                 <span className="mnum">
                   <span className="mq"><b>{num(m.questionCount)}</b> 件</span>
-                  <span className="mband">{m.govSide ? "答弁側" : b ? `同当選回数内 ${b.label}` : ""}</span>
+                  <span className="mcband">{m.govSide ? "答弁側" : b ? `同当選回数内 ${b.label}` : ""}</span>
                 </span>
                 <span className="mchev" aria-hidden="true">›</span>
               </a>
@@ -2138,6 +2139,37 @@ function PeriodTabs({ periods, latest, period, asOf, onPeriod, isAvail }) {
 
 /* ───────── 一覧 ───────── *//* ───────── 一覧 ───────── */
 
+// 五十音から探す（議員一覧の下）。全員の名前をリンクで置く。
+// スマホの一覧は先頭の30名だけを描くため、残りの議員へのリンクがページに無かった（検索エンジンは「さらに表示」を押さない）。
+// 選んでいない行も hidden にするだけで、リンクはページの中に残しておく
+function NameIndex({ members, base, onPick }) {
+  const rows = useMemo(() => kanaRows(members, yomiOf), [members]);
+  // あ行だけで169名いて縦に長いので、スマホは閉じた状態から始める。選んでいる行をもう一度押すと閉じる
+  const narrow = useNarrow();
+  const [k, setK] = useState(null);
+  const cur = k == null ? (narrow ? -1 : 0) : k;
+  return (
+    <section className="sec nmidx" id="names">
+      <h2>五十音から探す</h2>
+      <div className="ectabs" role="tablist" aria-label="名前の行">
+        {rows.map(([l], i) => (
+          <button key={l} type="button" role="tab" id={`nmt-${i}`} aria-controls={`nmp-${i}`} aria-selected={cur === i}
+            className={cur === i ? "on" : ""} onClick={() => setK(cur === i ? -1 : i)}>{l}</button>
+        ))}
+      </div>
+      {cur < 0 && <p className="note nmn">行を選ぶと、その行の議員の名前を読みの順に表示します。</p>}
+      {rows.map(([l, xs], i) => (
+        <div key={l} role="tabpanel" id={`nmp-${i}`} aria-labelledby={`nmt-${i}`} hidden={cur !== i}>
+          <p className="note nmn">{l}の議員 {num(xs.length)}名（読みの順）</p>
+          <ul className="nmlist">
+            {xs.map((m) => <li key={m.id}><a href={`${base}/giin/${m.id}/`} onClick={linkTo(() => onPick(m))}>{m.name}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, filters, setFilters, dq, onSearch, onReset, onPick,
   periods, latest, asOf, onPeriod, asOfList, onAsOf, asPage, searchBox }) {
   const narrow = useNarrow();
@@ -2187,7 +2219,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
       <section className="sec listsec">
         <div className="listhead">
           {(() => {
-            const t = byArea ? `${dq.trim()}の選挙区の議員` : "議員一覧";
+            const t = byArea ? `${dq.trim()}の選挙区の議員` : asPage ? "国会議員一覧" : "議員一覧";
             const c = <>{t} <span className="cpill">{num(rows.length)}名</span></>;
             return asPage ? <h1 className="lph1">{c}</h1> : <h2>{c}</h2>;
           })()}
@@ -2374,7 +2406,7 @@ function ListView({ period, meta, base, rows, sort, toggle, setSort, groups, fil
           </p>
         </details>
       </section>
-
+      {asPage && <NameIndex members={period.members} base={base} onPick={onPick} />}
     </>
   );
 }
@@ -2569,9 +2601,90 @@ function ShuishoSection({ m, period, list }) {
   );
 }
 
+// 修飾キーつきのクリック（別タブ・別ウィンドウで開く）はブラウザに任せ、ふつうのクリックは画面の中で移る
+const linkTo = (f) => (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  f();
+};
+
+// 当選回数が同じ議員の比較の1行。本人の行はリンクにしない
+function PeerRow({ self, href, onPick, children }) {
+  return self
+    ? <div className="peer self">{children}</div>
+    : <a className="peer" href={href} onClick={linkTo(onPick)}>{children}</a>;
+}
+
+/* ───────── 関連する議員（議員ページのいちばん下） ─────────
+   同じ地域・会派・当選回数の議員へのリンク。発言の多い順に選ぶと上位の議員ばかりになるので、
+   名前の五十音順に並べて本人の次の人から順に出す（どの議員もほぼ同じ回数ずつ紹介される）。
+   検索エンジンは描画後のページを読むので、議員どうしのつながりを画面にも出しておく */
+const REL_N = 12;
+const YOMI = new Map(data.periods[0].members.map((m) => [m.id, m.yomi || ""]));
+const yomiOf = (m) => m.yomi || YOMI.get(m.id) || "";   // 古い時点アーカイブの名簿には読みが無い
+function relatedGroups(m, members) {
+  const seen = new Set([m.id]);
+  const pick = (list) => {
+    const xs = [...list.filter((x) => x.id !== m.id), m].sort(byYomi(yomiOf));
+    const i = xs.findIndex((x) => x.id === m.id);
+    const ys = [...xs.slice(i + 1), ...xs.slice(0, i)].filter((x) => !seen.has(x.id)).slice(0, REL_N);
+    ys.forEach((x) => seen.add(x.id));
+    return ys;
+  };
+  const out = [];
+  const g = partyOf(m);
+  const house = `${m.house}議院`;
+  // 地域：小選挙区と参院の選挙区は同じ都道府県、比例は同じブロック（参院の比例は全国）
+  const prefs = (m.house === "衆" && m.districtType === "小選挙区" ? [String(m.district).replace(/\d+$/, "")]
+    : m.house === "参" && m.districtType === "選挙区" ? String(m.district).split("・") : []).map(prefByName).filter(Boolean);
+  if (prefs.length) {
+    const xs = new Map(prefs.flatMap((p) => { const r = membersOfPref(members, p.name); return [...r.smd, ...r.san]; }).map((x) => [x.id, x]));
+    out.push({ key: "area", title: `${prefs.map((p) => prefLong(p.name)).join("・")}の議員`, list: pick([...xs.values()]), kens: prefs });
+  } else if (m.house === "衆") {
+    out.push({ key: "area", title: `比例代表 ${m.district}ブロックの議員`, list: pick(members.filter((x) => x.house === "衆" && x.districtType !== "小選挙区" && x.district === m.district)) });
+  } else {
+    out.push({ key: "area", title: "参議院 比例代表の議員", list: pick(members.filter((x) => x.house === "参" && x.districtType === "比例")) });
+  }
+  // 会派：同じ院の議員。人数の少ない会派は衆参をあわせる。無所属は会派ではないので出さない
+  if (g !== "無所属") {
+    const same = members.filter((x) => partyOf(x) === g);
+    const inHouse = same.filter((x) => x.house === m.house);
+    const few = inHouse.length <= 6 && same.length > inHouse.length;
+    out.push({ key: "party", title: `同じ会派（${g}${few ? "" : `・${house}`}）の議員`, list: pick(few ? same : inHouse), noChip: true });
+  }
+  if (m.electionCount != null) {
+    out.push({ key: "cohort", title: `当選回数が同じ議員（${house}・${m.electionCount}回）`, list: pick(members.filter((x) => x.house === m.house && x.electionCount === m.electionCount)) });
+  }
+  return out.filter((x) => x.list.length > 0);
+}
+function RelatedMembers({ m, period, past, archived, base, onPick }) {
+  // 過去の期間で発言の記録が無い議員のページは検索に出していないので、過去の期間では外す
+  const groups = useMemo(() => relatedGroups(m, period.members.filter((x) => !past || x.active)), [m, period, past]);
+  if (!groups.length) return null;
+  return (
+    <section className="sec" id="sec-rel">
+      <h2>関連する議員</h2>
+      {groups.map((x) => (
+        <div key={x.key} className="relg">
+          <h3 className="relh">{x.title}
+            {!archived && (x.kens || []).map((p) => <a key={p.slug} className="kenlink" href={`/ken/${p.slug}/`}>{prefLong(p.name)}の国会議員をまとめて見る</a>)}
+          </h3>
+          <div className="rellist">
+            {x.list.map((y) => (
+              <a key={y.id} href={`${base}/giin/${y.id}/`} onClick={linkTo(() => onPick(y))}>{!x.noChip && <PartyChip g={partyOf(y)} />}{y.name}</a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="note">名前の五十音順で{m.name}議員の次に来る人から、それぞれ{REL_N}名まで載せています。</p>
+    </section>
+  );
+}
+
 function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee, listHref, onList, periods, latest, asOf, onPeriod, onKiji, onTopic, onCredits, onLink }) {
   const [allMeets, setAllMeets] = useState(false);
   const [allPeers, setAllPeers] = useState(false);
+  const mbase = listHref.replace(/\/giin\/$/, "");   // 議員ページどうしのリンクの接頭辞（時点アーカイブの中ではその時点のページへ）
   const exGov = period.govSideCount != null ? "（答弁側を除く）" : "";
   const cohort = period.cohorts.find((c) => c.house === m.house && c.electionCount === m.electionCount);
   const peers = period.members
@@ -2814,8 +2927,8 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
                 return (
                   <div key={p.id}>
                     {gap && <div className="pgap" aria-hidden="true">⋮</div>}
-                    <div className={`peer ${p.id === m.id ? "self" : ""}`}
-                      onClick={() => p.id !== m.id && onPick(p)}>
+                    {/* 本人以外の行は実リンク（キーボード操作・別タブ・クローラ用） */}
+                    <PeerRow self={p.id === m.id} href={`${mbase}/giin/${p.id}/`} onPick={() => onPick(p)}>
                       <span className="prank" title={peerTied(p) ? `同率${peerRank(p)}位` : undefined}>{peerTied(p) ? "同" : ""}{peerRank(p)}位</span>
                       <span className="pname">{p.name}</span>
                       <PartyChip g={partyOf(p)} />
@@ -2824,7 +2937,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
                           style={{ width: `${(p.questionCount / peerMax) * 100}%`, background: p.id === m.id ? "var(--accent)" : rgba(partyOf(p), 0.45) }} />
                       </span>
                       <span className="pval">{num(p.questionCount)}</span>
-                    </div>
+                    </PeerRow>
                   </div>
                 );
               })}
@@ -2948,6 +3061,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       {shobun && <ShobunSection items={shobun} />}
       {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} spikes={pr.spikes} />}
       {pr && pr.x && <XSection x={pr.x} name={m.name} />}
+      <RelatedMembers m={m} period={period} past={!archived && period !== latest} archived={archived} base={mbase} onPick={onPick} />
       </div>
     </div>
   );
@@ -4300,9 +4414,10 @@ export default function App() {
       : route.shin ? "国会議員の最近の話題（報道から） | 国会ウォッチ"
       : route.ken ? `${prefBySlug(route.ken) ? prefLong(prefBySlug(route.ken).name) : ""}の国会議員（小選挙区・選挙区・比例） | 国会ウォッチ`
       : route.ken === "" ? "都道府県から探す | 国会ウォッチ"
+      : route.list ? `国会議員一覧${tail}｜質疑の発言数・当選回数・会派 | 国会ウォッチ`
       : route.chumoku != null ? `今週の注目議員${route.chumoku ? `（${fmtJSpan(route.chumoku, dayOf(route.chumoku, 6))}）` : ""} | 国会ウォッチ`
       : (tail ? `国会ウォッチ${tail}` : "国会ウォッチ｜国会議員の質疑・発言データベース");
-  }, [sel, comInfo, themeInfo, kijiInfo, topicInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai, route.shin]);
+  }, [sel, comInfo, themeInfo, kijiInfo, topicInfo, route.asOf, route.per, route.cmt, route.live, route.theme, route.news, route.kiji, route.chumoku, route.ken, route.wadai, route.shin, route.list]);
 
   // 戻る/進むはURLから復元する
   useEffect(() => {

@@ -27,6 +27,7 @@ import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "../src/sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "../src/shobun.js";
 import { topicMeetings } from "./topic_meetings.mjs";
 import { cleanTerms } from "../src/terms_stop.js";
+import { kanaRows } from "../src/names.js";
 import { pageDates } from "./page_hashes.mjs";
 
 // 公開URL（sitemap・canonical・OGPに使われる）。実際に配信しているURLと一致させること。
@@ -221,7 +222,9 @@ function careerHtml(m) {
 
 const stripGrad = (s) => s.replace(/(卒業|修了|中退|満期退学|単位取得退学)$/, "").trim();
 
-// ProfilePage＋Person（schema.org）。経歴データがあれば生年月日・出身・学歴・関連URLも載せる
+// WebPage＋Person（schema.org）。経歴データがあれば生年月日・出身・学歴・関連URLも載せる。
+// ProfilePage は使わない。Google の決まりでは「サイトに所属する人・組織」のページ（投稿者の紹介など）だけが対象で、
+// 第三者として議員の記録をまとめるページには当てはまらない
 function memberLd(m, path) {
   const pr = profiles[m.id] || {};
   const links = pr.links || {};
@@ -242,7 +245,7 @@ function memberLd(m, path) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "ProfilePage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: `${m.name}の${recordWord(m)}`,
+      { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: `${m.name}の${recordWord(m)}`,
         inLanguage: "ja", isPartOf: { "@type": "WebSite", name: "国会ウォッチ", url: `${ORIGIN}/` }, mainEntity: person },
     ],   // パンくずは metaBlock が付ける
   };
@@ -871,6 +874,27 @@ ${rows}
   </article>`;
 }
 
+// 議員一覧（/giin/）の静的ページ。以前はトップと同じ中身を入れていて、見出しも本文もトップと重なっていた。
+// こちらは名前の五十音順にする（画面の「五十音から探す」と同じ並び。src/names.js）
+const YOMI = new Map(LATEST.members.map((m) => [m.id, m.yomi || ""]));
+function listHtml() {
+  const count = (h) => period.members.filter((m) => m.house === h).length;
+  const dist = (m) => (m.house === "衆" && m.districtType !== "小選挙区" ? `比例${m.district}` : `${m.district}${/\d$/.test(m.district) ? "区" : ""}`);
+  const li = (m) => `<li><a href="${base}/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}・${esc(m.house)}議院・${esc(dist(m))}・当選${esc(m.electionCount)}回）${m.govSide ? `答弁${fmt(m.answerCount)}件` : `質疑の発言${fmt(m.questionCount)}件`}</li>`;
+  return `
+  <article>
+    <h1>国会議員一覧${esc(asOfNote)}</h1>
+    <p>国会議員${period.members.length}名（衆議院${count("衆")}名・参議院${count("参")}名）を名前の五十音順に並べています。件数は${esc(period.dateFrom)}〜${esc(shownUntil(period))}の国会会議録から数えた質疑の発言数です。政府の役職に就いている議員は答弁の件数を載せています。</p>
+    ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。<a href="/giin/">最新の一覧を見る</a></p>` : ""}
+    ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/giin/">最新の期間の一覧を見る</a></p>` : ""}
+    ${mode === "latest" ? `<p><a href="/ken/">都道府県から探す</a>／<a href="/kaigi/">委員会・会議から探す</a>／<a href="/theme/">政策テーマ・キーワードから探す</a></p>` : ""}
+    ${kanaRows(period.members, (m) => m.yomi || YOMI.get(m.id) || "").map(([k, xs]) => `<h2>${k}（${xs.length}名）</h2><ul>${xs.map(li).join("")}</ul>`).join("\n    ")}
+    ${mode === "latest" && PAST.length ? `<p>過去の期間の一覧：${PAST.map((p) => `<a href="${urlIn(p, "/giin/")}">${esc(periodName(p))}</a>`).join("／")}</p>` : ""}
+    <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧。本サイトは公開情報を整理した非公式のものです。</p>
+    <p><a href="${base}/">トップへ</a></p>
+  </article>`;
+}
+
 // 最新の期間に発言の記録が無い議員の説明文。前の期間の発言があればそれを入れる
 function quietDesc(m) {
   const p = PAST.find((q) => q.members.some((x) => x.id === m.id && x.active));
@@ -936,12 +960,12 @@ function emit(outDir) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/index.html`, top);
   if (mode !== "archive") urls.push(`${ORIGIN}${base}/`);   // アーカイブはサイトマップに載せない
-  // 議員一覧（/giin/）。中身はトップと同じ議員の一覧
+  // 議員一覧（/giin/）。中身は名前の五十音順の一覧（listHtml）
   const listTitle = `国会議員一覧${asOfNote}｜質疑の発言数・当選回数・会派 | 国会ウォッチ`;
-  const listDesc = `国会議員${period.members.length}名の一覧。質疑の発言数を、当選回数が同じ議員どうし・同じ会派の議員どうしで比べられます。`;
+  const listDesc = `国会議員${period.members.length}名の一覧${asOfNote}。質疑の発言数を、当選回数が同じ議員どうし・同じ会派の議員どうしで比べられます。`;
   const lst = tpl
     .replace("</head>", `${metaBlock({ title: listTitle, desc: listDesc, path: `${base}/giin/`, type: "website" })}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${topHtml()}</div>`)
+    .replace('<div id="root"></div>', `<div id="root">${listHtml()}</div>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(listTitle)}</title>`);
   mkdirSync(`${outDir}/giin`, { recursive: true });
   writeFileSync(`${outDir}/giin/index.html`, lst);
