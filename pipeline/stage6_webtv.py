@@ -8,9 +8,11 @@ stage6_webtv.py — 審議中継（衆・参）の発言者一覧から「その
 
 取得元:
   衆議院インターネット審議中継
-    日付ごとの会議一覧 https://www.shugiintv.go.jp/jp/index.php?ex=VL&u_day=YYYYMMDD
-    会議のページ       https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=N
-      → 説明・質疑者等（発言順）：氏名(会派または役職)・開始時刻・所要時間、答弁者等（大臣等）
+    日付ごとの会議一覧 https://www.shugiintv.go.jp/index.php?ex=VL&u_day=YYYYMMDD
+    会議のページ       https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=N
+      → 発言者一覧（発言順）：氏名(会派または役職)・開始時刻・所要時間、案件、答弁者一覧（大臣等）
+    2026年12月20日ごろに作り直され、URL（/jp/ が無くなった）・文字コード（EUC-JP → UTF-8）・HTMLが変わった。
+    古い /jp/ のURLは新しいURLへ転送される。
   参議院インターネット審議中継
     会議のページ       https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=N
       → 開会日・会議名・審議時間・案件・会議の経過・発言者一覧（氏名(会派または役職)と映像上の位置）
@@ -33,12 +35,14 @@ stage6_webtv.py — 審議中継（衆・参）の発言者一覧から「その
 import argparse
 import datetime
 import json
+import os
 import pathlib
 import re
 import sys
 sys.stdout.reconfigure(line_buffering=True)  # Actionsのログに進捗を逐次出す
 import time
 import unicodedata
+from html import unescape
 
 import requests
 
@@ -48,12 +52,16 @@ OUT_DIR = ROOT / "src" / "data" / "webtv"
 STATE = OUT_DIR / "state.json"
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
-SHU_BASE = "https://www.shugiintv.go.jp/jp/index.php"
+SHU_BASE = "https://www.shugiintv.go.jp/index.php"
 SAN_DETAIL = "https://www.webtv.sangiin.go.jp/webtv/detail.php"
 UA = "giin-watch/1.0 (+https://pl.giin-watch.com; public statistics of Diet questioning)"
 WAIT = 2.0
 SAN_DEFAULT_SID = 9330      # state.json が無いときの起点（2026-11-16の会議）
 SAN_GAP = 25                # これだけ続けて欠番なら打ち切る（会期の切れ目は --san-from-sid で指定）
+
+# 読み取りの異常。ページの作りが変わると、エラーにならないまま0件になることがある（2026年12月の衆議院の作り直し）。
+# 読めた分は保存したうえで、最後に webtv.yml の「Check」で実行を失敗にして気づけるようにする
+PROBLEMS = []
 
 session = requests.Session()
 session.headers.update({"User-Agent": UA, "Accept-Language": "ja"})
@@ -147,72 +155,73 @@ def hhmm(s):
     return f"{int(m[1]):02d}:{int(m[2]):02d}" if m else None
 
 
-def text_lines(html):
-    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", html, flags=re.S | re.I)
-    t = re.sub(r"<br\s*/?>|</(tr|li|p|div|dd|dt|h\d)>", "\n", t, flags=re.I)
-    t = re.sub(r"<[^>]+>", "", t)
-    t = t.replace("&nbsp;", " ").replace("&amp;", "&")
-    return [x.strip(" \t　") for x in t.split("\n") if x.strip(" \t　")]
-
-
 # ───────── 衆議院 ─────────
 
 def shu_day(day, roster):
-    html = get(SHU_BASE, {"ex": "VL", "u_day": day.strftime("%Y%m%d")}, encoding="euc_jp")
+    # 1ページの既定は20件。会期末のように会議の多い日があるので100件にする
+    html = get(SHU_BASE, {"ex": "VL", "u_day": day.strftime("%Y%m%d"), "per_page": 100}, encoding="utf-8")
     ids = list(dict.fromkeys(re.findall(r"deli_id=(\d+)", html)))
+    n = re.search(r"検索結果[^\d]{0,40}(\d+)", re.sub(r"<[^>]+>", "", html))
+    if not n:
+        PROBLEMS.append(f"衆 {day}: 会議の一覧を読めません（ページの作りが変わった可能性）")
+    elif int(n[1]) != len(ids):
+        PROBLEMS.append(f"衆 {day}: 一覧の表示は{n[1]}件なのに{len(ids)}会議しか読めていません")
     out = []
     for did in ids:
         try:
             out.append(shu_meeting(did, roster))
         except Exception as e:  # noqa: BLE001
             print(f"  衆 deli_id={did} 解析できず: {e}", file=sys.stderr)
+    if len(out) < len(ids):
+        PROBLEMS.append(f"衆 {day}: {len(ids)}会議のうち{len(ids) - len(out)}会議を読めません（ページの作りが変わった可能性）")
     return out
 
 
-ROW_RE = re.compile(
-    r"<TR[^>]*>\s*<TD[^>]*>\s*<IMG[^>]*>\s*</TD>\s*"
-    r"<TD[^>]*>(?P<who>.*?)</TD>\s*<TD[^>]*>(?P<start>[^<]*)</TD>\s*<TD[^>]*>(?P<dur>[^<]*)</TD>\s*</TR>",
-    re.S | re.I)
-ANS_RE = re.compile(r"<TD[^>]*colspan=\"3\"[^>]*>(?P<who>[^<]+)</TD>", re.I)
+def plain(html):
+    """タグを外して1行の文字にする"""
+    t = re.sub(r"<[^>]+>", "", html or "")
+    return re.sub(r"\s+", " ", unescape(t)).strip(" \u3000")
+
+
+def cls(html, name):
+    """class に name を含む要素の中身（最初の1つ）"""
+    m = re.search(rf"<(\w+)[^>]*class=\"[^\"]*\b{name}\b[^\"]*\"[^>]*>(.*?)</\1>", html, re.S)
+    return m[2] if m else ""
+
+
+def items(html, sect):
+    """右側の欄（id=sect）の箇条書き。欄は次の見出しの欄か、右側の終わりまで"""
+    m = re.search(rf"<div[^>]*id=\"{sect}\"[^>]*>(.*?)(?=<div[^>]*class=\"vs-sect\"|<!--end \.vside-->|</main>)", html, re.S)
+    return [x for x in (plain(v) for v in re.findall(r"<li[^>]*>(.*?)</li>", m[1], re.S)) if x] if m else []
 
 
 def shu_meeting(did, roster):
     url = f"{SHU_BASE}?ex=VL&deli_id={did}"
-    html = get(SHU_BASE, {"ex": "VL", "deli_id": did, "media_type": ""}, encoding="euc_jp")
-    lines = text_lines(html)
-    joined = "\n".join(lines)
-    d = re.search(r"開会日\s*\n?：?\s*\n?(\d{4})年(\d{1,2})月(\d{1,2})日", joined)
-    nm = re.search(r"会議名\s*\n?：?\s*\n?(.+?)\s*[(（](.+?)[)）]\s*\n", joined)
-    agenda = []
-    if "案件：" in joined:
-        seg = joined.split("案件：", 1)[1].split("発言者一覧", 1)[0]
-        agenda = [x for x in seg.split("\n") if x and x not in ("はじめから再生",)]
-    q_part = html.split("説明・質疑者等", 1)[1] if "説明・質疑者等" in html else ""
-    a_part = ""
-    if "答弁者等" in q_part:
-        q_part, a_part = q_part.split("答弁者等", 1)
+    html = get(SHU_BASE, {"ex": "VL", "deli_id": did}, encoding="utf-8")
+    name = plain(cls(html, "v-meta-ttl"))
+    d = re.search(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日", plain(cls(html, "v-meta-date")))
+    if not name or not d:
+        raise ValueError("会議名か開会日が見つかりません")
     speakers = []
-    for r in ROW_RE.finditer(q_part):
-        who_html = r["who"]
-        t = re.search(r"time=([\d.]+)", who_html)
-        raw = re.sub(r"<[^>]+>", "", who_html)
+    for row in re.findall(r"<li[^>]*class=\"[^\"]*\bsp-row\b[^\"]*\"[^>]*>(.*?)</li>", html, re.S):
+        raw = plain(cls(row, "sp-nm"))
+        if not raw:
+            continue
         p = person("衆", raw, roster)
-        p.update({"start": hhmm(r["start"]), "minutes": minutes_of(r["dur"])})
+        p.update({"start": hhmm(plain(cls(row, "sp-time"))), "minutes": minutes_of(plain(cls(row, "sp-dur")))})
+        t = re.search(r"time=([\d.]+)", row)
         if t:
             p["url"] = f"{url}&time={t[1]}"
         speakers.append(p)
     answerers = []
-    for r in ANS_RE.finditer(a_part.split("戻る", 1)[0]):
-        raw = r["who"].strip(" 　")
-        if not raw or raw.endswith("："):
-            continue
+    for raw in items(html, "tobenSect"):
         p = person("衆", raw, roster)
         answerers.append({k: v for k, v in p.items() if k != "kind"})
     return {
         "key": f"shu-{did}", "house": "衆", "source": "衆議院インターネット審議中継",
-        "date": f"{d[1]}-{int(d[2]):02d}-{int(d[3]):02d}" if d else None,
-        "name": nm[1].strip() if nm else None, "minutes": minutes_of(nm[2]) if nm else None,
-        "url": url, "agenda": agenda, "speakers": speakers, "answerers": answerers,
+        "date": f"{d[1]}-{int(d[2]):02d}-{int(d[3]):02d}",
+        "name": name, "minutes": minutes_of(plain(cls(html, "v-meta-dur"))),
+        "url": url, "agenda": items(html, "caseKeikaSect"), "speakers": speakers, "answerers": answerers,
     }
 
 
@@ -365,6 +374,11 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     state["updatedAt"] = datetime.datetime.now(JST).isoformat(timespec="seconds")
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if PROBLEMS:
+        print("\n■ 読み取りの異常:\n" + "\n".join(f"    {x}" for x in PROBLEMS))
+        tmp = os.environ.get("RUNNER_TEMP")
+        if tmp:
+            pathlib.Path(tmp, "webtv_problems.txt").write_text("\n".join(PROBLEMS) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
