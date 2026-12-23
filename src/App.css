@@ -594,7 +594,7 @@ td.b .bcell { width: 9px; height: 6px; border-radius: 1.5px; }
 .mnum { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-left: 10px; border-left: 1px solid var(--hair); }
 .mq { font-size: 12px; color: #4a4a54; }
 .mq b { font-size: 18px; color: var(--ink); font-family: var(--mono); }
-.mband { font-size: 11px; color: var(--accent); }
+.mcband { font-size: 11px; color: var(--accent); }   /* .mband はスマホの上の帯（v0.42.0）と重なるので別の名前にする */
 .mchev { color: var(--dim); font-size: 20px; }
 .more.wide { width: 100%; min-height: 44px; }
 
@@ -1577,4 +1577,30 @@ td.nm .nmface { float: left; margin: 2px 10px 0 0; }
   .hentry .het span, .hentry .hechev { display: none; }
   .homechumoku .ectabs { margin: 0 0 10px; }
   .pvbox .hbt { font-size: 18.5px; padding-left: 12px; white-space: nowrap; }   /* 見出しが2行に折れないように */
+}
+
+/* ── 議員どうしのつながり（v0.44.0） ── */
+/* 当選回数の比較の行（本人以外はリンク） */
+a.peer { color: inherit; text-decoration: none; }
+a.peer:hover .pname { color: var(--accent); }
+a.peer:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* 関連する議員（議員ページのいちばん下） */
+.relg { margin-top: 18px; }
+.relg:first-of-type { margin-top: 6px; }
+.relh { margin: 0 0 8px; font-size: 14.5px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.relh .kenlink { margin-left: 0; }
+.rellist { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 2px 14px; }
+.rellist a { display: flex; align-items: center; gap: 7px; min-height: 34px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.rellist a:hover { color: var(--accent); text-decoration: underline; }
+.rellist .pchip { flex: none; min-width: 3.6em; text-align: center; }
+/* 五十音から探す（議員一覧の下） */
+.nmidx { margin: 26px auto 0; max-width: 960px; }   /* 上の一覧の表と左右の位置をそろえる */
+.nmn { margin: 12px 0 6px; }
+.nmlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0 14px; }
+.nmlist a { display: flex; align-items: center; min-height: 34px; font-size: 14px; color: var(--ink); text-decoration: none; }
+.nmlist a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 560px) {
+  .rellist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .nmlist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+  .rellist a, .nmlist a { min-height: 40px; font-size: 13.5px; }
 }
