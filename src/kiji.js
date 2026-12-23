@@ -232,7 +232,7 @@ export const KIJI = [
           "今年度の負担軽減の交付金は公会計化を条件にしていない",
           "令和9年度以降もデジタル化と一体で支援を続けるべきだと質問",
         ],
-        video: "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56519&time=11315.4",
+        video: "https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=56519&time=11315.4",
       } },
 
       { h: "答弁：「必要」だが続けるかは「予定していない」" },

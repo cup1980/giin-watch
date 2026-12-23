@@ -31,7 +31,7 @@ const kaigiroku = (issue, no) => `https://kokkai.ndl.go.jp/txt/${issue}/${no}`;
 const KYODO = (n) => ({ name: "共同通信", url: `https://kumanichi.com/articles/${n}` });
 const VOTE_1127 = { name: "参議院 投票結果", url: "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1127-v001.htm" };
 const WEBTV_1127 = { name: "参議院インターネット審議中継", url: "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9352" };
-const SHU_TV = (id) => ({ name: "衆議院インターネット審議中継", url: `https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=${id}` });
+const SHU_TV = (id) => ({ name: "衆議院インターネット審議中継", url: `https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=${id}` });
 const SAN_TV = (id) => ({ name: "参議院インターネット審議中継", url: `https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=${id}` });
 const NHK_TOURON_1129 = { name: "NHK「日曜討論」", url: "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/4V48FU4GKY" };
 const NHK_TOURON_1206 = { name: "NHK「日曜討論」", url: "https://www.web.nhk/tv/an/touron/pl/series-tep-GG149Z2M64/ep/XWJIM9BIKD" };

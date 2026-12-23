@@ -247,6 +247,9 @@ export function slotKinds(m, agenda, keika) {
   return out;
 }
 
+// 衆議院の中継サイトは2026年12月に作り直され、URLの /jp/ が無くなった。以前に取り込んだ会議も新しいURLで開く
+const newUrl = (u) => (u ? u.replace("shugiintv.go.jp/jp/index.php", "shugiintv.go.jp/index.php") : null);
+
 // 審議中継の会議1件（stage6 の出力）を画面用にまとめる。
 // 参議院は同じ議員が複数回並ぶので役割ごとに1枠にまとめる。
 export function compactMeeting(m) {
@@ -293,7 +296,7 @@ export function compactMeeting(m) {
       kind = roles.get(s.name) || (ans.has(s.id) ? "explain" : null) || rest || slots[i] || "question";
     } else continue;
     const k = `${s.id}|${kind}`;
-    const cur = qs.get(k) || { id: s.id, name: s.name, label: s.label, kind, min: null, start: s.start || null, url: s.url || null };
+    const cur = qs.get(k) || { id: s.id, name: s.name, label: s.label, kind, min: null, start: s.start || null, url: newUrl(s.url) };
     if (s.minutes != null) cur.min = (cur.min || 0) + s.minutes;
     if (qs.has(k)) cur.n = (cur.n || 1) + 1;   // 午前と午後など、枠が2回以上あったとき（時間は合計）
     qs.set(k, cur);
@@ -301,7 +304,7 @@ export function compactMeeting(m) {
   const answerers = (m.answerers || []).filter((a) => a.id && ![...qs.values()].some((q) => q.id === a.id))
     .map((a) => ({ id: a.id, name: a.name, label: a.label, kind: plenary ? "gov" : "answer" }));
   const out = {
-    key: m.key, house: m.house, date: m.date, name: m.name, minutes: m.minutes, url: m.url,
+    key: m.key, house: m.house, date: m.date, name: m.name, minutes: m.minutes, url: newUrl(m.url),
     agenda: agenda.filter((x) => !PROC_RE.test(nfkc(x))).slice(0, 3),
     people: [...qs.values(), ...answerers],
   };
