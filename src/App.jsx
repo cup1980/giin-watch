@@ -13,6 +13,7 @@ import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
 import { KIJI, speechUrl } from "./kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "./sonogo.js";
+import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "./shobun.js";
 
 // 時点アーカイブ（過去の画面用データ）。選ばれたときだけ読み込む。
 const ARCHIVE_LOADERS = import.meta.glob("./data/archive/*/site_data.json");
@@ -27,7 +28,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.42.0";
+const VERSION = "v0.43.0";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -2602,6 +2603,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
   const hasMeets = m.meetings.length > 0 || m.committees.length > 0;
   const hasWadai = !archived && !!(pr && pr.wadai && pr.wadai.length);
   const sonogo = !archived && period === latest ? SONOGO[m.id] : null;
+  const shobun = !archived && period === latest ? SHOBUN[m.id] : null;
   // 最新の期間に発言の記録が無い議員は、直前の期間の発言をまとめて出す
   const prevP = !archived && period === latest && !m.active
     ? periods.find((p) => p !== period && p.members.some((x) => x.id === m.id && x.active)) : null;
@@ -2620,6 +2622,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
     { id: "sec-shuisho", label: "質問主意書", show: !!period.hasShuisho },
     { id: "sec-votes", label: "本会議の賛否", show: showVotes },
     { id: "sec-career", label: "経歴・選挙歴", show: hasCareer },
+    { id: "sec-shobun", label: "過去の処分・辞職など", show: !!shobun },
     { id: "sec-pv", label: "閲覧数", show: !!(pr && pr.pv) },
     { id: "sec-x", label: "Xでの言及", show: !!(pr && pr.x) },
   ].filter((x) => x.show);
@@ -2942,6 +2945,7 @@ function DetailView({ m, period, archived, onPick, onLatest, cbase, onCommittee,
       {showVotes && <VotesSection m={m} period={period} rows={votes} />}
 
       {hasCareer && <CareerSection pr={pr} dinfo={dinfo} houseFull={houseFull} />}
+      {shobun && <ShobunSection items={shobun} />}
       {pr && pr.pv && <PvSection pv={pr.pv} name={m.name} spikes={pr.spikes} />}
       {pr && pr.x && <XSection x={pr.x} name={m.name} />}
       </div>
@@ -3503,6 +3507,43 @@ function SonogoSection({ d }) {
         </section>
       ))}
       <p className="note">{SONOGO_NOTE}（更新 <time dateTime={d.updated}>{fmtJDate(d.updated)}</time>）</p>
+    </section>
+  );
+}
+
+/* ───────── 過去の処分・辞職など ───────── */
+// src/shobun.js に書いた議員だけ。内容・結果・本人や党の説明を出典つきで並べる（評価はしない）
+function ShobunSection({ items }) {
+  return (
+    <section className="sec" id="sec-shobun">
+      <h2>過去の処分・辞職など<span className="h2note">（報道・公式記録から）</span><Info text={SHOBUN_NOTE} /></h2>
+      {SHOBUN_GROUPS.map(([g, glabel]) => {
+        const xs = items.filter((x) => x.g === g);
+        return !xs.length ? null : (
+          <div key={g} className="sbgroup">
+            <h3 className="sbh">{glabel}</h3>
+            {g === "b" && <p className="note">{SHOBUN_BNOTE}</p>}
+            {xs.map((x) => (
+              <section key={x.t} className="sonogo">
+                <h4 className="sbt">{x.t}</h4>
+                {SHOBUN_PARTS.map(([k, label]) => (
+                  <div key={k} className="sgpart">
+                    <h5>{label}</h5>
+                    {x[k].length ? (
+                      <ul className="wadai">
+                        {x[k].map((r, i) => (
+                          <li key={i}><span className="sbwhen">{r.when}</span><span className="wtext">{r.text}<SrcLinks src={r.src} /></span></li>
+                        ))}
+                      </ul>
+                    ) : <p className="note sbno">{SHOBUN_NOSAY}</p>}
+                  </div>
+                ))}
+              </section>
+            ))}
+          </div>
+        );
+      })}
+      <p className="note">{SHOBUN_NOTE}（更新 <time dateTime={SHOBUN_UPDATED}>{fmtJDate(SHOBUN_UPDATED)}</time>）</p>
     </section>
   );
 }

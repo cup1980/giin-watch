@@ -24,6 +24,7 @@ import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "../src/sonogo.js";
+import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "../src/shobun.js";
 import { topicMeetings } from "./topic_meetings.mjs";
 import { cleanTerms } from "../src/terms_stop.js";
 import { pageDates } from "./page_hashes.mjs";
@@ -534,6 +535,7 @@ function memberHtml(m) {
     ${votesHtml(m)}
     ${mode !== "archive" ? kenLinkHtml(m) : ""}
     ${careerHtml(m)}
+    ${shobunHtml(m)}
     ${relatedHtml(m)}
     <p>出典：国会会議録検索システム（国立国会図書館）／衆議院・参議院 議員一覧${SHUISHO ? "・質問主意書" : ""}。本ページは公開情報を整理した非公式のものです。</p>
     ${mode === "archive" ? `<p>これは${esc(asOfNote.slice(1, -1))}のアーカイブです。会派・順位は当時のものです。<a href="/giin/${esc(m.id)}/">最新の情報を見る</a></p>` : ""}
@@ -791,6 +793,16 @@ function sonogoHtml(m) {
   const d = mode === "latest" ? SONOGO[m.id] : null;
   if (!d) return "";
   return `<h2>過去の発言とその後（会議録・報道から）</h2>${d.items.map((x) => `<h3>${esc(x.title)}</h3>${SONOGO_PARTS.map(([k, label]) => `<h4>${esc(label)}</h4>${refsHtml(x[k])}`).join("")}`).join("")}<p>${esc(SONOGO_NOTE)}（更新 ${esc(jdate(d.updated))}）</p>`;
+}
+// 議員ページ：過去の処分・辞職など（src/shobun.js）。最新のページだけに載せる
+function shobunHtml(m) {
+  const d = mode === "latest" ? SHOBUN[m.id] : null;
+  if (!d) return "";
+  const list = (xs) => xs.length ? `<ul>${xs.map((x) => `<li>${esc(x.when)} ${esc(x.text)}${srcHtml(x.src)}</li>`).join("")}</ul>` : `<p>${esc(SHOBUN_NOSAY)}</p>`;
+  return `<h2>過去の処分・辞職など（報道・公式記録から）</h2>${SHOBUN_GROUPS.map(([g, gl]) => {
+    const xs = d.filter((x) => x.g === g);
+    return xs.length ? `<h3>${esc(gl)}</h3>${g === "b" ? `<p>${esc(SHOBUN_BNOTE)}</p>` : ""}${xs.map((x) => `<h4>${esc(x.t)}</h4>${SHOBUN_PARTS.map(([k, label]) => `<h5>${esc(label)}</h5>${list(x[k])}`).join("")}`).join("")}` : "";
+  }).join("")}<p>${esc(SHOBUN_NOTE)}（更新 ${esc(jdate(SHOBUN_UPDATED))}）</p>`;
 }
 // 議員ページ：この議員が関係する話題（投票しただけの議員には出さない）
 function memberTopicsHtml(m) {
