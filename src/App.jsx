@@ -29,7 +29,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.44.0";
+const VERSION = "v0.44.1";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -3839,7 +3839,7 @@ function TopicMeetings({ slug, onLink }) {
           </li>
         ))}
       </ul>
-      <p className="note">衆参の審議中継の発言者一覧から作っています。質疑と討論、答弁と趣旨説明は区別していません。参議院の委員会は答弁者の一覧がありません。衆議院で答弁者の一覧が無い回は「発言した議員」にまとめて出しています（法案の提出者が含まれることがあります）。</p>
+      <p className="note">衆参の審議中継の発言者一覧から作っています。質疑と討論、答弁と趣旨説明は区別していません。参議院の委員会は答弁者の一覧がありません。衆議院で答弁者の一覧が無い回は「発言した議員」にまとめて出しています（法案の提出者が含まれることがあります）。本会議では、同じ日のほかの議題で発言した議員が含まれることがあります。</p>
     </>
   );
 }
@@ -4042,7 +4042,7 @@ function KijiBars({ b }) {
             <span className="kbpair">
               {r.v.map((v, i) => (
                 <span key={i} className="kbline">
-                  <span className={`kbbar kbs${i + 1}`} style={{ width: `${(v / max) * 100}%` }}
+                  <span className={`kbbar kbs${i + 1}`} style={{ width: `calc((100% - 2.5em) * ${(v / max).toFixed(4)})` }}
                     tabIndex={0} aria-label={`${r.label} ${b.series[i]} ${v}${b.unit}`}
                     onMouseEnter={() => setTip(`${r.label}：${b.series.map((s, j) => `${s} ${r.v[j]}${b.unit}`).join("・")}`)}
                     onFocus={() => setTip(`${r.label}：${b.series.map((s, j) => `${s} ${r.v[j]}${b.unit}`).join("・")}`)} />
