@@ -5544,11 +5544,93 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-23",
    "name": "本会議",
-   "minutes": null,
+   "minutes": 73,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9424",
-   "agenda": [],
-   "speakers": [],
-   "answerers": [],
+   "agenda": [
+    "我が国の国連加盟七十周年にあたり更なる国際平和の構築への貢献を誓約する決議案",
+    "公立学校の学校医、学校歯科医及び学校薬剤師の公務災害補償に関する法律の一部を改正する法律案（閣法第８号）",
+    "スポーツ競技不正対策の推進に関する法律案（衆第７号）",
+    "現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案（衆第３号）",
+    "請願に関する件",
+    "委員会及び調査会の審査及び調査を閉会中も継続するの件"
+   ],
+   "speakers": [
+    {
+     "name": "関口昌一",
+     "label": "参議院議長",
+     "kind": "chair",
+     "id": "san-7003005",
+     "offset": 8519.03
+    },
+    {
+     "name": "藤川政人",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7010046",
+     "offset": 8568.27
+    },
+    {
+     "name": "茂木敏充",
+     "label": "外務大臣",
+     "kind": "answer",
+     "offset": 8890.24
+    },
+    {
+     "name": "塩村あやか",
+     "label": "文教科学委員長",
+     "kind": "chair",
+     "id": "san-7019020",
+     "offset": 8991.39
+    },
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 9227.16
+    },
+    {
+     "name": "田島麻衣子",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7019024",
+     "offset": 9430.42
+    },
+    {
+     "name": "後藤斎",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7025025",
+     "offset": 10137.39
+    },
+    {
+     "name": "石川博崇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7010006",
+     "offset": 10636.25
+    },
+    {
+     "name": "佐々木りえ",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7025040",
+     "offset": 11184.51
+    },
+    {
+     "name": "神谷宗幣",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7022014",
+     "offset": 11627.71
+    }
+   ],
+   "answerers": [
+    {
+     "name": "茂木敏充",
+     "label": "外務大臣"
+    }
+   ],
    "keika": ""
   },
   {
@@ -5904,10 +5986,21 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-23",
    "name": "予算委員会",
-   "minutes": null,
+   "minutes": 4,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9436",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "継続調査要求に関する件",
+    "委員派遣に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "有村治子",
+     "label": "予算委員長",
+     "kind": "chair",
+     "id": "san-7001006",
+     "offset": 31783.96
+    }
+   ],
    "answerers": [],
    "keika": ""
   },
@@ -6039,10 +6132,146 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-23",
    "name": "政治改革に関する特別委員会",
-   "minutes": null,
+   "minutes": 300,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9442",
-   "agenda": [],
-   "speakers": [],
+   "agenda": [
+    "現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案（衆第３号）",
+    "請願の審査",
+    "継続審査要求に関する件",
+    "継続調査要求に関する件"
+   ],
+   "speakers": [
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 2592.46
+    },
+    {
+     "name": "真鍋雅史",
+     "label": "参考人　嘉悦大学副学長・教授",
+     "kind": "other",
+     "offset": 2711.25
+    },
+    {
+     "name": "竹中治堅",
+     "label": "参考人　政策研究大学院大学教授",
+     "kind": "other",
+     "offset": 3392.95
+    },
+    {
+     "name": "善教将大",
+     "label": "参考人　関西学院大学法学部教授",
+     "kind": "other",
+     "offset": 4111.78
+    },
+    {
+     "name": "臼井正一",
+     "label": "自由民主党・無所属の会",
+     "kind": "question",
+     "id": "san-7022007",
+     "offset": 4803.43
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 5446.9
+    },
+    {
+     "name": "竹詰仁",
+     "label": "国民民主党・新緑風会",
+     "kind": "question",
+     "id": "san-7022024",
+     "offset": 6070.94
+    },
+    {
+     "name": "上田勇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022006",
+     "offset": 6725.3
+    },
+    {
+     "name": "猪瀬直樹",
+     "label": "日本維新の会",
+     "kind": "question",
+     "id": "san-7022005",
+     "offset": 7341.86
+    },
+    {
+     "name": "宮出千慧",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7025056",
+     "offset": 7884.85
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 8521.89
+    },
+    {
+     "name": "伊勢崎賢治",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7025008",
+     "offset": 9155.65
+    },
+    {
+     "name": "小西洋之",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010024",
+     "offset": 10010.42
+    },
+    {
+     "name": "石橋通宏",
+     "label": "立憲民主・無所属",
+     "kind": "question",
+     "id": "san-7010007",
+     "offset": 10795.71
+    },
+    {
+     "name": "上田勇",
+     "label": "公明党",
+     "kind": "question",
+     "id": "san-7022006",
+     "offset": 13266.76
+    },
+    {
+     "name": "神谷宗幣",
+     "label": "参政党",
+     "kind": "question",
+     "id": "san-7022014",
+     "offset": 15125.05
+    },
+    {
+     "name": "山添拓",
+     "label": "日本共産党",
+     "kind": "question",
+     "id": "san-7016042",
+     "offset": 16763.52
+    },
+    {
+     "name": "天畠大輔",
+     "label": "いのちの党",
+     "kind": "question",
+     "id": "san-7022026",
+     "offset": 17845.88
+    },
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 32386.1
+    }
+   ],
    "answerers": [],
    "keika": ""
   },
@@ -6304,6 +6533,32 @@
    ],
    "answerers": [],
    "keika": ""
+  },
+  {
+   "key": "shu-56639",
+   "house": "衆",
+   "source": "衆議院インターネット審議中継",
+   "date": "2026-12-23",
+   "name": "本会議",
+   "minutes": 5,
+   "url": "https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=56639",
+   "agenda": [
+    "請願",
+    "閉会中審査に関する件",
+    "会期終了の挨拶"
+   ],
+   "speakers": [
+    {
+     "name": "森英介",
+     "label": "衆議院議長",
+     "kind": "chair",
+     "id": "shu-418",
+     "start": "19:12",
+     "minutes": 2,
+     "url": "https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=56639&time=24168.9"
+    }
+   ],
+   "answerers": []
   },
   {
    "key": "shu-56640",
