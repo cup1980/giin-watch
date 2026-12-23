@@ -5,7 +5,7 @@
   {
    "id": "san-7021002",
    "from": "2026-12-16",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "peak": "2026-12-18",
    "views": 15604,
    "base": 76,
@@ -130,7 +130,7 @@
      "date": "2026-12-18",
      "type": "kokkai",
      "text": "衆 安全保障委員会で答弁（陸上自衛隊員の私的活動に係る死亡事案等）",
-     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56589"
+     "url": "https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=56589"
     }
    ]
   },
@@ -159,12 +159,23 @@
   {
    "id": "san-7022025",
    "from": "2026-12-17",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "peak": "2026-12-17",
    "views": 6147,
    "base": 333,
    "ratio": 18.5,
    "events": [
+    {
+     "date": "2026-12-22",
+     "type": "report",
+     "text": "12月22日の参院外交防衛委員会で、陸自3尉の死亡事件への対応をめぐり、小泉防衛相は大臣として不適格だと批判した。小泉氏は同委員会で、報告メール3通の内容からは重大な事態と判断できなかったと説明した。",
+     "src": [
+      {
+       "name": "神奈川新聞",
+       "url": "https://www.kanaloco.jp/news/government/article-1331173.html"
+      }
+     ]
+    },
     {
      "date": "2026-12-17",
      "type": "report",
@@ -175,6 +186,12 @@
        "url": "https://cdp-japan.jp/news/20261217_10873"
       }
      ]
+    },
+    {
+     "date": "2026-12-22",
+     "type": "kokkai",
+     "text": "参 外交防衛委員会で質疑（弘前駐屯地所属隊員の私的活動における死亡事案について ほか3件）",
+     "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9419"
     },
     {
      "date": "2026-12-17",
@@ -209,7 +226,7 @@
   {
    "id": "shu-289",
    "from": "2026-12-16",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "peak": "2026-12-17",
    "views": 4829,
    "base": 128,
@@ -365,7 +382,7 @@
      "date": "2026-12-18",
      "type": "kokkai",
      "text": "衆 安全保障委員会で質疑（陸上自衛隊員の私的活動に係る死亡事案等）",
-     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56589&time=4362.5"
+     "url": "https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=56589&time=4362.5"
     }
    ]
   },
@@ -606,7 +623,7 @@
      "date": "2026-12-18",
      "type": "kokkai",
      "text": "衆 安全保障委員会で質疑（陸上自衛隊員の私的活動に係る死亡事案等）",
-     "url": "https://www.shugiintv.go.jp/jp/index.php?ex=VL&deli_id=56589&time=2821.2"
+     "url": "https://www.shugiintv.go.jp/index.php?ex=VL&deli_id=56589&time=2820.9"
     }
    ]
   }
