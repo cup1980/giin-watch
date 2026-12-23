@@ -12,6 +12,8 @@
 //   answer   … 答弁            委員会での大臣・副大臣・政務官など
 //   gov      … 答弁・説明      本会議での大臣など（演説・趣旨説明・答弁を区別できない）
 // 速報では確かめられない役割を「質疑」と書かないことを優先する。
+// 委員会の発言者一覧には、質疑のあとの討論・附帯決議の説明なども同じ形で並ぶ。会議の経過（参）・案件（衆）と、
+// 枠の長さ・並び方から「質疑」と言えるものだけを question にする（slotKinds。会議録と突き合わせて決めた規則）。
 
 export const KIND_ORDER = ["question", "explain", "debate", "report", "speak", "answer", "gov"];
 export const KIND_LABEL = {
@@ -27,6 +29,8 @@ const PROC_RE = /(出席要求|出頭要求|出席を求める|補欠選任|理�
 const WEAK_RE = /^大臣、副大臣及び大臣政務官の発言$|あいさつ|挨拶/;
 
 const nfkc = (s) => String(s || "").normalize("NFKC").replace(/\s+/g, "");
+// 委員長なのに肩書きが「〇〇特別委員会」で終わっている人がいる（参議院の中継サイト。2026年の消費税・支援金法案の特別委員会）
+const CHAIR_LABEL = /(委員会|調査会|審査会)$/;
 
 // 議題を短い見出しにする
 //   「豪雪地帯対策特別措置法の一部を改正する法律案起草の件」→「豪雪地帯対策特別措置法の改正案を起草」
@@ -178,11 +182,76 @@ export function keikaRoles(text, names) {
   return roles;
 }
 
+// 委員会の発言枠ごとの役割。戻り値は speakers と同じ並び（議員の質疑の枠以外は null）。"skip" は載せない枠
+//   ・委員長の枠より前の短い枠：委員長を選ぶまでの進行役なので載せない
+//   ・参の経過に「質疑」が無い会議：討論だけなら討論、ほかは発言（意見の交換・派遣の報告など）。質疑と意見の交換が両方ある会議も発言
+//   ・質疑のあとに続く短い枠：討論・附帯決議案や起草案の説明・派遣の報告など。参の経過が討論だけなら討論、ほかは発言
+//   ・衆で案件に法案があり、どの枠も短い会議：各会派の意見表明や趣旨説明のことがあるので発言
+// 会議録と突き合わせて決めた（2026年10〜11月の114会議で、質疑とした460枠はすべて会議録にも質疑の記録がある）
+const SHORT_AGAIN = 8;     // 一度質疑に立った議員がもう一度出てくる枠は、これ以下なら質疑のあとの発言とみる（分）
+const SHORT_FIRST = 5;     // 初めて出てくる議員の枠は、これ以下のときだけ（少数会派の質疑は6〜8分のことがある）
+const BILL_RE = /法律案|法案|起草|承認を求める|決議案|予算案/;
+export function slotKinds(m, agenda, keika) {
+  const sp = m.speakers || [];
+  const isQ = (s) => s.kind === "question" && s.id && !CHAIR_LABEL.test(s.label || "");
+  const out = sp.map((s) => (isQ(s) ? "question" : null));
+  const qi = out.flatMap((k, i) => (k ? [i] : []));
+  if (!qi.length) return out;
+  const ks = nfkc(keika), ag = nfkc(agenda.join("／"));
+  // 枠の長さ（分）。衆は中継サイトの所要時間、参は次の枠までの映像の長さ。
+  // 参の最後の枠と、委員長の枠の前で長く空く枠（休憩を含むことがある）は、長さが分からないので null
+  const len = sp.map((s, i) => {
+    if (s.minutes != null) return s.minutes;
+    const nx = sp[i + 1];
+    if (s.offset == null || !nx || nx.offset == null) return null;
+    const v = (nx.offset - s.offset) / 60;
+    return v > SHORT_AGAIN && !out[i + 1] ? null : v;
+  });
+  // 委員長の最初の枠より前にある短い枠は、委員長の選任までの進行役（年長の委員）なので載せない
+  const ch = sp.findIndex((s) => s.kind === "chair" || CHAIR_LABEL.test(s.label || ""));
+  while (qi.length && qi[0] < ch && len[qi[0]] != null && len[qi[0]] <= 3) out[qi.shift()] = "skip";
+  if (!qi.length) return out;
+  const all = (kind) => out.map((k) => (k && k !== "skip" ? kind : k));
+  if (ks && !/質疑/.test(ks)) return all(/討論/.test(ks) && !/附帯決議を行った|意見の交換/.test(ks) ? "debate" : "speak");
+  if (/意見の交換/.test(ks)) return all("speak");   // 質疑と意見の交換の両方があった会議は、どの枠がどちらなのか分からない
+  // 派遣の報告：質疑より前なら最初の短い枠、あとなら最後の枠（附帯決議案の説明と同じ扱い）
+  const rp = ks.indexOf("派遣委員から報告");
+  if (rp >= 0 && rp < ks.indexOf("質疑") && len[qi[0]] != null && len[qi[0]] <= SHORT_AGAIN) out[qi.shift()] = "speak";
+  const toron = /討論の後/.test(ks), futai = /附帯決議を行った/.test(ks) || rp > ks.lastIndexOf("質疑を行");
+  if (ks ? !toron && !futai : !BILL_RE.test(ag) && (m.house === "衆" || qi.length > 2)) return out;
+  if (m.house === "衆" && qi.every((i) => len[i] != null && len[i] <= SHORT_AGAIN)) return all("speak");
+  if (m.house === "衆" && len[qi[0]] <= SHORT_FIRST) out[qi.shift()] = "speak";   // 最初の短い枠は、提出者の趣旨説明のことが多い
+  if (!ks && m.house === "参" && qi.length <= 2) return all("speak");   // 経過がまだ無く、発言が1〜2名だけの会議
+  const kind = toron && !futai ? "debate" : "speak";
+  const lim = toron ? SHORT_AGAIN : SHORT_FIRST;
+  const last = qi[qi.length - 1];
+  const seen = new Set();
+  let tail = false;        // 質疑のあとの発言が続いているところか
+  for (const i of qi) {
+    const again = seen.has(sp[i].id);
+    // 休憩をはさんで同じ議員が続けた質疑（委員長の枠をはさんで同じ名前）は、もとの質疑の続き
+    const cont = again && i > 1 && !out[i - 1] && sp[i - 2].id === sp[i].id;
+    seen.add(sp[i].id);
+    const end = len[i] == null && i === last;
+    // 附帯決議を行った会議の最後の枠は、附帯決議案を読み上げた議員。経過がまだ無い参の会議も、法案があれば同じ扱いにしておく
+    const short = (x) => len[i] != null && len[i] <= x;
+    const hit = again ? !cont && (end || short(SHORT_AGAIN)) : (tail && (end || short(lim))) || (end && (futai || !ks));
+    if (!hit) { tail = false; continue; }
+    // 続きの先頭なら、直前に続く初めて出てきた議員の短い枠も同じ扱い（討論だけに立った議員）
+    if (!tail) for (let j = i - 1; j >= 0 && out[j] === "question" && len[j] != null && len[j] <= lim; j--) out[j] = kind;
+    tail = true;
+    out[i] = kind;
+  }
+  // 名前がくり返し出てこなくても、衆の会議の終わりに続く短い枠は質疑と言い切らない
+  if (m.house === "衆") for (let j = qi.length - 1; j >= 0 && len[qi[j]] != null && len[qi[j]] <= SHORT_FIRST; j--) out[qi[j]] = kind;
+  return out;
+}
+
 // 審議中継の会議1件（stage6 の出力）を画面用にまとめる。
 // 参議院は同じ議員が複数回並ぶので役割ごとに1枠にまとめる。
 export function compactMeeting(m) {
   const plenary = /本会議/.test(m.name || "");
-  const shinsa = /審査会/.test(m.name || "");
+  const shinsa = /審査会/.test(m.name || "") && !/連合審査会/.test(m.name || "");   // 連合審査会は委員会どうしの合同の質疑
   const keika = m.keika || "";
   let agenda = (m.agenda || []).filter(Boolean);
   let items = [];
@@ -209,21 +278,24 @@ export function compactMeeting(m) {
     rest = /討議|意見表明|意見の交換/.test(src) ? "speak"
       : /質疑/.test(kText) || (m.speakers || []).some((s) => /参考人/.test(s.label || "")) ? "question" : "speak";
   }
+  const slots = plenary ? [] : slotKinds(m, agenda, keika);
   const qs = new Map();
-  for (const s of m.speakers || []) {
+  for (const [i, s] of (m.speakers || []).entries()) {
     if (!s.id) continue;
     let kind;
     if (s.kind === "answer") kind = plenary ? "gov" : "answer";
-    else if (s.kind === "chair") {
+    else if (s.kind === "chair" || CHAIR_LABEL.test(s.label || "")) {
       // 本会議で議長以外の委員長が発言するのは委員長報告
-      if (plenary && /委員長$/.test(s.label || "") && !/議長/.test(s.label || "")) kind = "report";
+      if (plenary && /(委員長|委員会)$/.test(s.label || "") && !/議長/.test(s.label || "")) kind = "report";
       else continue;
     } else if (s.kind === "question") {
-      kind = roles.get(s.name) || (s.kind === "question" && ans.has(s.id) ? "explain" : null) || rest || "question";
+      if (slots[i] === "skip") continue;
+      kind = roles.get(s.name) || (ans.has(s.id) ? "explain" : null) || rest || slots[i] || "question";
     } else continue;
     const k = `${s.id}|${kind}`;
     const cur = qs.get(k) || { id: s.id, name: s.name, label: s.label, kind, min: null, start: s.start || null, url: s.url || null };
     if (s.minutes != null) cur.min = (cur.min || 0) + s.minutes;
+    if (qs.has(k)) cur.n = (cur.n || 1) + 1;   // 午前と午後など、枠が2回以上あったとき（時間は合計）
     qs.set(k, cur);
   }
   const answerers = (m.answerers || []).filter((a) => a.id && ![...qs.values()].some((q) => q.id === a.id))
@@ -241,3 +313,54 @@ export function compactMeeting(m) {
 export function groupPeople(people, kinds = KIND_ORDER) {
   return kinds.map((k) => [k, people.filter((p) => p.kind === k)]).filter(([, xs]) => xs.length);
 }
+
+// ── 国会の質問者一覧（/shingi/・/shingi/{日付}/・/kaigi/{会議ID}/）で使う共通の処理 ──
+
+// 委員会ページは会議録の会議名から作っている。衆議院の特別委員会は中継サイトだけ短い名前なので、会議録の名前に読み替えてつなぐ
+const RECORD_NAME = {
+  "地域・こども・デジタル特別委員会": "地域活性化・こども政策・デジタル社会形成に関する特別委員会",
+  "拉致問題特別委員会": "北朝鮮による拉致問題等に関する特別委員会",
+  "政治改革特別委員会": "政治改革に関する特別委員会",
+  "沖縄北方特別委員会": "沖縄及び北方問題に関する特別委員会",
+  "消費者問題特別委員会": "消費者問題に関する特別委員会",
+  "震災復興・原子力特別委員会": "東日本大震災復興及び原子力問題調査特別委員会",
+};
+export const recordName = (m) => (m.house === "衆" && RECORD_NAME[m.name]) || m.name;
+
+// 議員として立った人（質疑・趣旨説明・討論・発言）。答弁と委員長報告は含めない
+export const askersOf = (m) => m.people.filter((p) => MEMBER_KINDS.has(p.kind));
+// 種類ごとの見出しと補足。委員会で質疑のあとにあった発言は、速報では中身まで分からない
+export function askHead(groups, kind) {
+  const order = groups.some(([k, xs]) => k === kind && xs.length > 1) ? "発言順" : "";
+  if (kind === "question") return ["質問者", order];
+  if (kind === "explain" || kind === "debate") return [KIND_LABEL[kind], order];
+  return groups.some(([k]) => k === "question") ? ["そのほかの発言", "討論や附帯決議案の説明など"] : ["発言した議員", order];
+}
+
+export const ASK_TITLE = "国会の質問者一覧（日付別・委員会別）";
+export const COM_ASK_TITLE = "委員会ごとの質問者一覧（衆議院・参議院）";
+
+const DOW = "日月火水木金土";
+export const mdJ = (d) => `${+d.slice(5, 7)}月${+d.slice(8, 10)}日（${DOW[new Date(`${d}T00:00:00Z`).getUTCDay()]}）`;
+export const ymdJ = (d) => `${d.slice(0, 4)}年${mdJ(d)}`;
+
+// 1日分の会議を並べる順：衆→参。院の中では予算委員会・党首討論・本会議（追悼演説など1〜2名だけの日を除く）を先に、あとは発言した議員の多い順
+const weight = (m) => (/予算委員会|国家基本政策委員会/.test(m.name) ? 2 : /本会議/.test(m.name) && askersOf(m).length > 2 ? 1 : 0);
+export function dayMeetings(ms) {
+  const n = (m) => askersOf(m).length;
+  const h = (m) => (m.house === "衆" ? 0 : 1);
+  const ask = ms.filter(n).sort((a, b) => h(a) - h(b) || weight(b) - weight(a) || n(b) - n(a) || a.key.localeCompare(b.key));
+  return { ask, rest: ms.filter((m) => !n(m)).sort((a, b) => h(a) - h(b) || a.key.localeCompare(b.key)) };
+}
+// 1日のまとめ：[日付, 議員の発言があった会議の数, 質問者の数, 発言した議員の数（質問者を含む）, 主な会議]。同じ議員は1名と数える
+export function daySummary(date, ms) {
+  const { ask } = dayMeetings(ms);
+  const q = new Set(), all = new Set();
+  for (const m of ask) for (const p of askersOf(m)) { all.add(p.id); if (p.kind === "question") q.add(p.id); }
+  const lead = [...ask].sort((a, b) => weight(b) - weight(a) || askersOf(b).length - askersOf(a).length)[0];
+  return [date, ask.length, q.size, all.size, lead ? `${lead.house === "衆" ? "衆院" : "参院"} ${lead.name}` : ""];
+}
+// 日付ページの名前。質疑が無い日（討論だけの本会議など）は「発言した議員の一覧」
+export const dayName = ([date, , q]) => `${ymdJ(date)}の国会${q ? "の質問者一覧" : "で発言した議員の一覧"}`;
+export const dayTitle = (x) => `${dayName(x)}（${x[4]}${x[1] > 1 ? "ほか" : ""}）`;
+export const dayCount = ([, n, q, all]) => `${n}会議・${q ? `質問者${q}名` : `発言した議員${all}名`}`;

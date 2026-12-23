@@ -20,7 +20,7 @@ import { THEME_NOTE } from "../src/themes.js";
 import { NEWS } from "../src/news.js";
 import { RELATED_SITES } from "../src/related_sites.js";
 import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
-import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
+import { KIND_LABEL, groupPeople, shortAgenda, askersOf, askHead, dayMeetings, dayName, dayTitle, dayCount, mdJ, ymdJ, ASK_TITLE, COM_ASK_TITLE } from "../src/live.js";
 import { KIJI, speechUrl } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "../src/sonogo.js";
@@ -148,7 +148,7 @@ const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).re
 // パンくず（BreadcrumbList）。途中の階層はURLの区切りから名前を当て、最後はそのページの名前にする。
 // 過去の期間（/2025/…）は期間名の階層を挟む。トップ（/）には付けない
 const CRUMB = { giin: "国会議員一覧", kaigi: "委員会・会議", theme: "政策テーマ", ken: "都道府県", kiji: "読みもの", wadai: "話題のまとめ",
-  chumoku: "今週の注目議員", shingi: "国会の質疑（速報）", news: "お知らせ", shinchaku: "最近の話題" };
+  chumoku: "今週の注目議員", shingi: "国会の質問者一覧", news: "お知らせ", shinchaku: "最近の話題" };
 const pageName = (title) => String(title).replace(/\s*[|｜]\s*国会ウォッチ.*$/, "").trim();
 function crumbLd(path, title, crumb) {
   const segs = path.split("/").filter(Boolean);
@@ -264,17 +264,39 @@ function relatedHtml(m) {
   ].join("\n");
 }
 
-// ── 審議中継（速報） ──
-function liveListHtml(meetings, days) {
-  const byId = new Map(LATEST.members.map((m) => [m.id, m]));
-  const dates = [...new Set(meetings.map((m) => m.date))].slice(0, days || undefined);
-  const who = (q) => { const m = byId.get(q.id); return m ? `<a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>` : esc(q.name); };
-  return dates.map((d) => `<h3>${esc(d)}</h3><ul>${meetings.filter((m) => m.date === d).map((m) => {
-    const ppl = groupPeople(m.people).map(([k, xs]) => `${KIND_LABEL[k]} ${xs.map((q) => `${who(q)}${q.min != null ? `（${q.min}分）` : ""}`).join("、")}`).join("／");
-    const ag = (m.agenda || []).length ? `（${esc(m.agenda.map(shortAgenda).join("／"))}）` : "";
-    return `<li>${esc(m.house)}議院 ${esc(m.name)}${ag}：${ppl || "議員の発言なし"}（<a href="${esc(m.url)}">中継映像</a>）</li>`;
-  }).join("")}</ul>`).join("\n");
+// ── 国会の質問者一覧（審議中継の速報） ──
+const LIVE_DAYS = (LIVE && LIVE.days) || [];
+const LIVE_BY = new Map(LATEST.members.map((m) => [m.id, m]));
+const liveWho = (q) => { const m = LIVE_BY.get(q.id); return m ? `<a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>` : esc(q.name); };
+const liveName = (q) => (LIVE_BY.get(q.id) || q).name.replace(/\s/g, "");
+const liveOf = (q) => { const m = LIVE_BY.get(q.id); return esc(m ? partyOf(m) : q.label); };
+const meetName = (m) => (m.cid ? `<a href="/kaigi/${esc(m.cid)}/">${esc(m.name)}</a>` : esc(m.name));
+const dayLink = (d, t) => `<a href="/shingi/${d}/">${esc(t || mdJ(d))}</a>`;
+// 日付ごとの短い一覧（画面の LiveList と同じ中身）
+function liveListHtml(days) {
+  return days.map((x) => {
+    const { ask } = dayMeetings(LIVE.meetings.filter((m) => m.date === x[0]));
+    return `<h3>${dayLink(x[0])}（${esc(dayCount(x))}）</h3><ul>${ask.map((m) => {
+      const gs = groupPeople(askersOf(m));
+      const ppl = gs.map(([k, xs]) => `${askHead(gs, k)[0]} ${xs.map((q) => `${liveWho(q)}（${liveOf(q)}）`).join("、")}`).join("／");
+      const ag = (m.agenda || []).length ? `（${esc(m.agenda.map(shortAgenda).join("／"))}）` : "";
+      return `<li>${esc(m.house)}議院 ${meetName(m)}${ag}：${ppl}</li>`;
+    }).join("")}</ul>`;
+  }).join("\n");
 }
+// 1つの会議の質問者を発言順に（画面の MeetCard と同じ中身）
+function meetHtml(m, head) {
+  const gs = groupPeople(askersOf(m));
+  const lists = gs.map(([k, xs]) => {
+    const [h, sub] = askHead(gs, k);
+    return `<p>${h} ${xs.length}名${sub ? `（${sub}）` : ""}</p><ol>${xs.map((q) =>
+      `<li>${q.start ? `${esc(q.start)} ` : ""}${liveWho(q)}（${liveOf(q)}${q.min != null ? `・${q.min}分` : ""}）</li>`).join("")}</ol>`;
+  }).join("");
+  const more = groupPeople(m.people, ["report", "answer", "gov"]).map(([k, xs]) => `<p>${KIND_LABEL[k]}：${xs.map(liveWho).join("、")}</p>`).join("");
+  return `<h3>${head}</h3>${(m.agenda || []).length ? `<p>${esc(m.agenda.map(shortAgenda).join("／"))}</p>` : ""}${lists}${more}<p><a href="${esc(m.url)}">中継映像</a>${m.minutes != null ? `（${m.minutes}分）` : ""}</p>`;
+}
+const dayIndexHtml = (cur) => [...new Set(LIVE_DAYS.map(([d]) => d.slice(0, 7)))].map((ym) =>
+  `<p>${Number(ym.slice(0, 4))}年${Number(ym.slice(5))}月：${LIVE_DAYS.filter(([d]) => d.startsWith(ym)).map(([d]) => (d === cur ? esc(mdJ(d)) : dayLink(d))).join("／")}</p>`).join("\n");
 const LIVE_NOTE = "衆議院・参議院のインターネット審議中継の発言者一覧による速報です。正式な記録は会議録です。";
 
 function memberLiveHtml(m) {
@@ -286,23 +308,52 @@ function memberLiveHtml(m) {
 }
 
 function emitLive() {
-  if (!LIVE || !LIVE.meetings.length) return 0;
-  const title = "最近の国会の質疑（審議中継の速報） | 国会ウォッチ";
-  const desc = `${LIVE.from}〜${LIVE.latest}に開かれた国会の会議と、質疑・答弁に立った議員の一覧（審議中継による速報）。`;
-  const body = `
+  if (!LIVE || !LIVE_DAYS.length) return 0;
+  const page = ({ title, desc, path, crumb, body }) => {
+    mkdirSync(`dist${path}`, { recursive: true });
+    writeFileSync(`dist${path}index.html`, tpl
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+      .replace("</head>", `${metaBlock({ title, desc, path, type: "website", crumb, feed: { title: "国会の質疑（審議中継の速報）RSS", path: "/feed/shingi.xml" } })}\n</head>`)
+      .replace('<div id="root"></div>', `<div id="root">${body}</div>`));
+    urls.push(`${ORIGIN}${path}`);
+  };
+  const newest = mdJ(LIVE_DAYS[0][0]);
+  page({
+    title: `${ASK_TITLE} | 国会ウォッチ`, path: "/shingi/",
+    desc: `国会の委員会や本会議で質問に立った議員の一覧。会議ごとに発言順・会派・持ち時間と中継映像へのリンクを、開催日別・委員会別にまとめています。最新は${newest}。`,
+    body: `
   <article>
-    <h1>最近の国会の質疑（速報）</h1>
-    <p>${esc(desc)}${LIVE_NOTE}</p>
-    ${liveListHtml(LIVE.meetings)}
-    <p><a href="/">議員一覧へ</a></p>
-  </article>`;
-  mkdirSync("dist/shingi", { recursive: true });
-  writeFileSync("dist/shingi/index.html", tpl
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-    .replace("</head>", `${metaBlock({ title, desc, path: "/shingi/", type: "website", feed: { title: "国会の質疑（審議中継の速報）RSS", path: "/feed/shingi.xml" } })}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`));
-  urls.push(`${ORIGIN}/shingi/`);
-  return 1;
+    <h1>国会の質問者一覧（速報）</h1>
+    <p>国会の委員会や本会議で質問に立った議員を開催日ごとにまとめています。最新は${newest}です。${LIVE_NOTE}</p>
+    <p><a href="/kaigi/">委員会から探す</a></p>
+    ${liveListHtml(LIVE_DAYS.filter(([d]) => d >= LIVE.from).slice(0, 3))}
+    <h2>開催日から探す</h2>
+    ${dayIndexHtml()}
+    <p><a href="/giin/">議員一覧へ</a></p>
+  </article>`,
+  });
+  LIVE_DAYS.forEach((x, i) => {
+    const [d, n, q, all] = x;
+    const { ask, rest } = dayMeetings(JSON.parse(readFileSync(`public/live-day/${d}.json`, "utf8")));
+    const near = [LIVE_DAYS[i + 1] && `前の開催日 ${dayLink(LIVE_DAYS[i + 1][0])}`, i > 0 && `次の開催日 ${dayLink(LIVE_DAYS[i - 1][0])}`].filter(Boolean).join("／");
+    const lead = `${ymdJ(d)}に開かれた国会の会議${n}件で${q ? `質問に立った議員${q}名${all > q ? `と、討論などで発言した議員${all - q}名` : ""}` : `発言した議員${all}名`}の一覧。`;
+    const names = ask.map((m) => `${m.house === "衆" ? "衆院" : "参院"}${m.name}：${askersOf(m).map(liveName).join("、")}。`).join("");
+    page({
+      title: `${dayTitle(x)} | 国会ウォッチ`, path: `/shingi/${d}/`, crumb: ymdJ(d), desc: (lead + names).slice(0, 120),
+      body: `
+  <article>
+    <h1>${esc(dayName(x))}（速報）</h1>
+    <p>${esc(lead)}${LIVE_NOTE}</p>
+    ${near ? `<p>${near}</p>` : ""}
+    ${["衆", "参"].map((h) => { const xs = ask.filter((m) => m.house === h); return xs.length ? `<h2>${HOUSE_NAME[h]}</h2>${xs.map((m) => meetHtml(m, meetName(m))).join("\n")}` : ""; }).join("\n")}
+    ${rest.length ? `<p>議員の発言が無い会議（委員長の進行だけ）：${rest.map((m) => `<a href="${esc(m.url)}">${esc(m.house)} ${esc(m.name)}</a>`).join("／")}</p>` : ""}
+    <h2>ほかの開催日</h2>
+    ${dayIndexHtml(d)}
+    <p><a href="/shingi/">国会の質問者一覧へ</a>／<a href="/kaigi/">委員会から探す</a></p>
+  </article>`,
+    });
+  });
+  return 1 + LIVE_DAYS.length;
 }
 
 // ── 会議（委員会等）のページ ──
@@ -330,23 +381,29 @@ function meetingsHtml(m) {
 const comQ = (c) => (c.questioners || []).reduce((a, q) => a + q.count, 0) + (c.formerQuestioners || []).reduce((a, f) => a + f.count, 0);
 const comN = (c) => (c.questioners || []).length + (c.formerQuestioners || []).length;
 
+// 審議中継の速報での、その委員会の最近の会議（新しい順）。最新の期間のページだけに出す
+const comLive = (c) => { const f = `public/live-kaigi/${c.id}.json`; return mode === "latest" && existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []; };
+const comLast = (c) => { const [m] = comLive(c); return m ? `最近の質疑 ${mdJ(m.date)}${askersOf(m).length}名・` : ""; };
+const isAsk = (c) => mode === "latest" && (comLive(c).length > 0 || comN(c) > 0);   // 名前を「質問者一覧」にするか（App.jsx の comPageName と同じ）
+
 function committeeIndexHtml(coms) {
   const sec = ["衆", "参", "両院"].map((h) => {
     const xs = coms.filter((c) => c.house === h);
     if (!xs.length) return "";
     return `<h2>${HOUSE_NAME[h]}</h2><ul>${xs.map((c) =>
-      `<li><a href="${base}/kaigi/${esc(c.id)}/">${esc(c.name)}</a>（開催${fmt(c.sittingCount)}回・質疑の発言${fmt(comQ(c))}件・質疑した議員${fmt(comN(c))}名）</li>`).join("")}</ul>`;
+      `<li><a href="${base}/kaigi/${esc(c.id)}/">${esc(c.name)}</a>（${comLast(c)}開催${fmt(c.sittingCount)}回・質疑の発言${fmt(comQ(c))}件・質疑した議員${fmt(comN(c))}名）</li>`).join("")}</ul>`;
   }).join("\n");
   return `
   <article>
-    <h1>委員会・会議から探す${esc(asOfNote)}</h1>
-    <p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))} に開かれた国会の会議と、質疑した議員の数。</p>
+    <h1>${mode === "latest" && LIVE ? "委員会ごとの質問者一覧" : `委員会・会議から探す${esc(asOfNote)}`}</h1>
+    ${mode === "latest" && LIVE ? `<p><a href="/shingi/">日付から探す</a></p>` : ""}<p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))} に開かれた国会の会議と、質疑した議員の数。</p>
     ${sec}
     <p><a href="${base}/">議員一覧へ</a></p>
   </article>`;
 }
 
 function committeeHtml(c) {
+  const live = comLive(c);
   const byId = new Map(period.members.map((m) => [m.id, m]));
   const who = (q) => { const m = q.id && byId.get(q.id); return m ? `<a href="${base}/giin/${esc(m.id)}/">${esc(m.name)}</a>` : esc(q.name || q.id); };
   const qs = (c.questioners || []).map((q) => { const m = byId.get(q.id);
@@ -355,8 +412,8 @@ function committeeHtml(c) {
     `<li>${esc(g.date)} ${esc(g.issue || "")}：${g.questioners.length ? g.questioners.map(who).join("、") : "議員の質疑なし"}${g.url ? `（<a href="${esc(g.url)}">会議録</a>）` : ""}</li>`).join("");
   return `
   <article>
-    <h1>${esc(comTitle(c))}で質疑した議員${esc(asOfNote)}</h1>
-    <p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))}：会議の開催${fmt(c.sittingCount)}回、議員の質疑の発言${fmt(comQ(c))}件、質疑した議員${fmt(comN(c))}名。</p>
+    <h1>${esc(comTitle(c))}${isAsk(c) ? "の質問者一覧" : `で質疑した議員${esc(asOfNote)}`}</h1>
+    ${live.length ? `<h2>最近の質問者（速報）</h2>${live.map((g) => meetHtml(g, dayLink(g.date))).join("\n")}<p>${LIVE_NOTE}</p><h2>会議録の集計</h2>` : ""}<p>集計期間 ${esc(period.dateFrom)}〜${esc(shownUntil(period))}：会議の開催${fmt(c.sittingCount)}回、議員の質疑の発言${fmt(comQ(c))}件、質疑した議員${fmt(comN(c))}名。</p>
     ${qs ? `<h2>質疑した議員（発言の多い順）</h2><ul>${qs}</ul>` : ""}
     ${sits ? `<h2>開催ごとの発言者（新しい順）</h2><ul>${sits}</ul>` : ""}
     <p>出典：国会会議録検索システム（国立国会図書館）。本ページは公開情報を整理した非公式のものです。</p>
@@ -374,17 +431,21 @@ function emitCommittees(outDir) {
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   mkdirSync(`${outDir}/kaigi`, { recursive: true });
   const ipath = `${base}/kaigi/`;
-  writeFileSync(`${outDir}/kaigi/index.html`, page(`委員会・会議から探す${asOfNote} | 国会ウォッチ`,
+  writeFileSync(`${outDir}/kaigi/index.html`, page(`${mode === "latest" && LIVE ? COM_ASK_TITLE : `委員会・会議から探す${asOfNote}`} | 国会ウォッチ`,
     `国会の委員会・会議ごとに、質疑した議員と開催ごとの発言者をまとめた一覧（${period.dateFrom}〜${shownUntil(period)}）。`, ipath, committeeIndexHtml(coms)));
   urls.push(`${ORIGIN}${ipath}`);
   for (const c of coms) {
     const path = `${base}/kaigi/${c.id}/`;
     const top = (c.questioners || []).slice(0, 3).map((q) => (period.members.find((m) => m.id === q.id) || {}).name).filter(Boolean);
-    const desc = `${comTitle(c)}（${period.dateFrom}〜${shownUntil(period)}）：開催${c.sittingCount}回、質疑した議員${comN(c)}名。` +
-      (top.length ? `${top.join("・")}ほか。` : "");
+    const [g] = comLive(c);
+    const ask = g ? askersOf(g) : [];
+    const desc = g
+      ? `${comTitle(c)}の質問者を開催日ごとにまとめた一覧。直近の${mdJ(g.date)}は${ask.slice(0, 5).map(liveName).join("、")}${ask.length > 5 ? `ほか${ask.length - 5}名` : ""}。${comN(c) >= 5 ? `${period.dateFrom.slice(0, 4)}年の会議録では${c.sittingCount}回の開催で${comN(c)}名が質疑。` : ""}`
+      : `${comTitle(c)}（${period.dateFrom}〜${shownUntil(period)}）：開催${c.sittingCount}回、質疑した議員${comN(c)}名。` +
+        (top.length ? `${top.join("・")}ほか。` : "");
     mkdirSync(`${outDir}/kaigi/${c.id}`, { recursive: true });
     writeFileSync(`${outDir}/kaigi/${c.id}/index.html`,
-      page(`${comTitle(c)}で質疑した議員${asOfNote} | 国会ウォッチ`, desc.slice(0, 120), path, committeeHtml(c)));
+      page(`${comTitle(c)}${isAsk(c) ? "の質問者一覧（開催日別）" : `で質疑した議員${asOfNote}`} | 国会ウォッチ`, desc.slice(0, 120), path, committeeHtml(c)));
     urls.push(`${ORIGIN}${path}`);
   }
   return coms.length;
@@ -857,7 +918,7 @@ function topHtml() {
     ${mode === "period" ? `<p>これは${esc(periodName(period))}の期間の記録です。<a href="/">最新の期間を見る</a></p>` : ""}
     ${mode === "latest" && SHIN && SHIN.top.length ? `<h2>最近の話題（報道から）</h2><ul>${SHIN.top.map((x) => shinLi(x, x.d)).join("")}</ul><p>${SHIN_NOTE}<a href="/shinchaku/">最近の話題をすべて見る</a></p>` : ""}
     ${mode === "latest" && POPULAR && POPULAR.top.length ? `<h2>いま注目されている議員（Wikipediaの閲覧数、${esc(POPULAR.until)}まで7日間）</h2><ol>${POPULAR.top.map((r) => { const m = LATEST.members.find((x) => x.id === r.id); return m ? `<li><a href="/giin/${esc(m.id)}/">${esc(m.name)}</a>（${esc(partyOf(m))}）${fmt(r.v7)}回</li>` : ""; }).join("")}</ol><p>Wikipedia日本語版の閲覧数による関心の目安で、人気や評価を示すものではありません。</p>` : ""}
-    ${mode === "latest" && LIVE && LIVE.meetings.length ? `<h2>最近の国会の質疑（速報）</h2>${liveListHtml(LIVE.meetings, 2)}<p>${LIVE_NOTE}<a href="/shingi/">直近1か月分を見る</a></p>` : ""}
+    ${mode === "latest" && LIVE && LIVE.meetings.length ? `<h2>最近の国会の質疑（速報）</h2>${liveListHtml(LIVE_DAYS.slice(0, 2))}<p>${LIVE_NOTE}<a href="/shingi/">国会の質問者一覧</a></p>` : ""}
     ${mode === "latest" && TOPICS.length ? `<h2>話題のまとめ</h2><ul>${TOPICS.slice(0, 3).map(topicLi).join("")}</ul><p><a href="/wadai/">話題のまとめの一覧</a></p>` : ""}
     ${mode === "latest" && KIJI.length ? `<h2>読みもの</h2><ul>${KIJI.slice(0, 3).map(kijiLi).join("")}</ul><p><a href="/kiji/">読みものの一覧</a></p>` : ""}
     ${(period.committees || []).length && mode !== "archive" ? `<p>${mode === "latest" ? `<a href="/ken/">都道府県から探す</a>／` : ""}<a href="${base}/theme/">政策テーマ・キーワードから探す</a>／<a href="${base}/kaigi/">委員会・会議から探す</a></p>` : ""}

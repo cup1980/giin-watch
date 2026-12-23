@@ -8,6 +8,8 @@ Claude outputs/
 public/profiles/
 public/kaigi-data/
 public/live/
+public/live-day/
+public/live-kaigi/
 public/sittings/
 public/kuwari.json
 public/shuisho/

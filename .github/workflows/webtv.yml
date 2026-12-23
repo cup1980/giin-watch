@@ -2,7 +2,8 @@ name: webtv
 
 # 審議中継（衆・参）の発言者一覧から、その日に質疑に立った議員を集める（速報。正式な記録は会議録）。
 # 出力: src/data/webtv/{YYYY-MM}.json と state.json
-# 平日・土曜の夜に自動実行し、コミットする（Vercelが自動で再デプロイ）。手動実行も可。
+# 平日・土曜の夜（直近7日分）と平日の日中（前日と当日だけ）に自動実行し、中身が変わったときだけコミットする
+# （Vercelが自動で再デプロイ）。GitHubの定期実行は何時間も遅れることがあるので、日中は3回に分けている。手動実行も可。
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +24,8 @@ on:
         required: false
         default: "false"
   schedule:
-    - cron: "37 13 * * 1-6"   # 平日・土曜の22:37（JST）。直近7日分を取り直す
+    - cron: "37 13 * * 1-6"       # 平日・土曜の22:37（JST）。直近7日分を取り直す
+    - cron: "7 4,7,10 * * 1-5"    # 平日の13:07・16:07・19:07（JST）。前日と当日だけ（国会の質問者一覧にその日のうちに載せるため）
 
 permissions:
   contents: write
@@ -48,6 +50,7 @@ jobs:
         run: |
           ARGS="--house ${{ github.event.inputs.house || '両' }}"
           if [ -n "${{ github.event.inputs.date_from }}" ]; then ARGS="$ARGS --from ${{ github.event.inputs.date_from }}"; fi
+          if [ "${{ github.event.schedule }}" = "7 4,7,10 * * 1-5" ]; then ARGS="$ARGS --from $(TZ=Asia/Tokyo date -d yesterday +%F)"; fi
           if [ -n "${{ github.event.inputs.date_until }}" ]; then ARGS="$ARGS --until ${{ github.event.inputs.date_until }}"; fi
           python pipeline/stage6_webtv.py $ARGS
 

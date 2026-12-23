@@ -340,12 +340,12 @@ td.nm a:hover, td.nm a:focus-visible { color: var(--accent); text-decoration: un
 /* 会議（委員会等）ページ */
 .ptitle { font-size: 24px; font-weight: 800; margin: 8px 0 6px; }
 .ctable { border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
-.crow { display: grid; grid-template-columns: 1fr 5em 7em 7em; gap: 8px; padding: 8px 12px;
+.crow { display: grid; grid-template-columns: 1fr 68px 94px 94px; gap: 8px; padding: 8px 12px;
   border-bottom: 1px solid var(--line); font-size: 13.5px; align-items: baseline; }
 .crow:last-child { border-bottom: none; }
 .crow.chead { font-size: 12px; color: var(--muted); background: #faf9f6; font-weight: 600; }
 .crow .n { text-align: right; }
-.crow.qrow { grid-template-columns: 2.4em 1fr 9em 4.5em 4.5em; }
+.crow.qrow { grid-template-columns: 32px 1fr 122px 60px 60px; }
 .sharebar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: #f0efe9; }
 .sharebar span { display: block; height: 100%; }
 .sharelist { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
@@ -360,17 +360,16 @@ td.nm a:hover, td.nm a:focus-visible { color: var(--accent); text-decoration: un
   color: var(--accent); font-size: 13px; cursor: pointer; }
 .more:hover { border-color: var(--accent); }
 @media (max-width: 560px) {
-  .crow { grid-template-columns: 1fr 4em 5.5em; }
+  .crow { grid-template-columns: 1fr 54px 74px; }
   .crow > :nth-child(4) { display: none; }
-  .crow.qrow { grid-template-columns: 2em 1fr 4em 4em; }
+  .crow.qrow { grid-template-columns: 27px 1fr 54px 54px; }
   .crow.qrow > :nth-child(3) { display: none; }
   .crow.qrow > :nth-child(4) { display: block; }
 }
 
 /* 審議中継（速報） */
 .livebadge { font-size: 11px; font-weight: 600; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; vertical-align: 3px; }
-.live { display: flex; flex-direction: column; gap: 14px; }
-.livedate { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
+.live { display: flex; flex-direction: column; gap: 28px; }
 .livemeet { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 9px 12px; font-size: 13.5px; line-height: 1.75; margin-bottom: 8px; }
 .livehead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .liveagenda { font-size: 13px; line-height: 1.6; margin: 2px 0 4px; color: #3d3d46; }
@@ -1603,4 +1602,81 @@ a.peer:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .rellist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
   .nmlist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
   .rellist a, .nmlist a { min-height: 40px; font-size: 13.5px; }
+}
+
+/* ───────── 国会の質問者一覧（/shingi/・/shingi/{日付}/・/kaigi/{会議ID}/） ───────── */
+.lvdh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 8px; font-size: 13px; }
+.lvdh h2 { font-size: 19px; font-weight: 800; margin: 0; }
+.lvdh h2 a { color: inherit; text-decoration: none; }
+.lvdh h2 a:hover { color: var(--accent); text-decoration: underline; }
+.lvdl { margin-left: auto; }
+.mquiet { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.mquiet summary { cursor: pointer; padding: 6px 0; }
+.mquiet p { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; line-height: 1.8; }
+/* 日付のページ */
+.daynav { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0; }
+.daynav a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.daynav a:hover { border-color: var(--accent); }
+.mjump .chip { padding: 6px 10px; font-size: 12.5px; }
+.mjump .chip b { margin-left: 4px; }
+.dayh { margin-top: 26px; }
+.dayh > h2 { font-size: 20px; font-weight: 800; margin: 0 0 10px; }
+.askcard { background: #fff; border: 1px solid #e3e1d9; border-radius: 12px; padding: 16px 22px 18px; margin-bottom: 12px; }
+.mch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 13px; }
+.mch h3, .detail .sec .mch h3 { font-size: 17px; font-weight: 800; margin: 0; }
+.askcard .liveagenda, .sec .liveagenda { margin: 4px 0 0; }
+/* 発言した順の番号つきの一覧。幅があれば2列（時刻の無い参議院は3列）に流す */
+.askh { margin: 12px 0 2px; font-size: 13.5px; }
+.askh b { margin-right: 8px; }
+.askl { list-style: none; counter-reset: ask; margin: 0; padding: 0; columns: 2 330px; column-gap: 36px; }
+.askl.nt { columns: 3 220px; }
+.askl li { counter-increment: ask; break-inside: avoid; display: flex; align-items: center; gap: 10px; min-height: 38px; border-bottom: 1px solid var(--hair); font-size: 14.5px; }
+.askl li::before { content: counter(ask); flex: none; width: 1.7em; text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.askt { flex: none; font-size: 13px; color: var(--muted); }
+.askw { font-weight: 600; white-space: nowrap; }
+.askm { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.askv { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; }
+.mans { font-size: 13px; line-height: 1.8; color: #4a4a54; margin: 10px 0 0; }
+.mans > span { display: inline-block; }
+/* 委員会のページ：最近の質問者 */
+.mday { border-top: 1px solid var(--line); }
+.sec .mch + .liveagenda + .askg, .sec .mch + .askg { margin-top: 0; }
+.askg + .mday, .mans + .mday { margin-top: 14px; }
+#sec-ask .mday:first-of-type { margin-top: 18px; }
+.mday summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 11px 0; cursor: pointer; font-size: 13.5px; list-style: none; }
+.mday summary::-webkit-details-marker { display: none; }
+.mday summary::before { content: "＋"; color: var(--accent); font-weight: 700; }
+.mday[open] summary::before { content: "－"; }
+.mday > div { padding: 0 0 16px 24px; }
+.nb { display: inline-block; }
+.dhead.ask h1 { font-size: clamp(20px, 5.8vw, 27px); }
+.dhead.sub { margin-top: 34px; }
+.dhead.sub h2 { font-size: 21px; font-weight: 800; margin: 0; }
+/* 開催日の一覧 */
+.dayrow { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hair); }
+.dayrow:first-child { border-top: 0; padding-top: 0; }
+.daym { flex: none; width: 6.4em; padding-top: 7px; font-size: 13.5px; font-weight: 700; }
+.dayds { display: flex; flex-wrap: wrap; gap: 6px; }
+.dayds a, .dayds b { display: inline-flex; align-items: baseline; justify-content: center; gap: 3px; min-width: 50px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14.5px; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+.dayds a:hover { border-color: var(--accent); }
+.dayds b { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dayds small { font-size: 11px; font-weight: 400; }
+/* 委員会の一覧：最近の質疑の列 */
+.crow.ask { grid-template-columns: 1fr 100px 56px 88px 88px; }
+.crow.ask small { margin-left: 6px; font-size: 12px; color: var(--muted); }
+@media (max-width: 560px) {
+  .lvdl { margin-left: 0; }
+  .tktabs.two { justify-content: flex-start; gap: 22px; }
+  .daynav a { padding: 6px 10px; font-size: 13px; }
+  .askcard { padding: 14px 14px 16px; }
+  .mday > div { padding-left: 0; }
+  .dayrow { flex-direction: column; gap: 4px; }
+  .daym { width: auto; padding-top: 0; }
+  .crow.ask { grid-template-columns: 1fr 88px 46px; }
+  .crow.ask > :nth-child(4), .crow.ask > :nth-child(5) { display: none; }
+}
+@media (max-width: 359px) {
+  .askl li { gap: 6px; font-size: 14px; }
+  .askt { font-size: 12px; }
+  .askv { width: 22px; }
 }

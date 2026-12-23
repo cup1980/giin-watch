@@ -6,7 +6,9 @@
 //   public/profiles/{議員ID}.json             … 経歴・選挙歴（src/data/profiles.json がある場合）。同上
 //   public/kaigi-data/{期間ラベル}/{会議ID}.json    … 会議（委員会等）ごとの詳細。会議ページを開いたときだけ読み込む
 //   public/live/{議員ID}.json                 … 審議中継（速報）での、その議員の質疑・答弁の一覧。議員詳細で読み込む
-//   core.json の live                         … 直近31日分の審議中継（速報）。トップと /shingi/ で使う
+//   core.json の live                         … 直近31日分の審議中継（速報）。トップと /shingi/ で使う。days は質問者一覧の日付（全期間）
+//   public/live-day/{日付}.json               … 1日分の会議（速報）。31日より前の /shingi/{日付}/ で読み込む
+//   public/live-kaigi/{会議ID}.json           … 委員会ごとの直近の開催（速報）。/kaigi/{会議ID}/ で読み込む
 //   core.json の popular                      … Wikipediaの閲覧数による「よく見られている」「急上昇」（src/data/pageviews.json がある場合）
 //                                               急上昇にはXの言及数（src/data/x_counts.json）も添える
 //                                              議員ごとの日別閲覧数は public/profiles/{議員ID}.json の pv に入れる
@@ -250,7 +252,7 @@ if (existsSync("src/data/profiles.json")) {
 
 // ── 審議中継（速報。pipeline/stage6_webtv.py の出力 src/data/webtv/*.json） ──
 // 発言者を会議ごと・議員ごとにまとめる。役割（質疑・趣旨説明・討論・発言など）の決め方は src/live.js を参照。
-rmSync("public/live", { recursive: true, force: true });
+for (const d of ["live", "live-day", "live-kaigi"]) rmSync(`public/${d}`, { recursive: true, force: true });
 let liveFiles = 0;
 const WEBTV = "src/data/webtv";
 if (existsSync(WEBTV)) {
@@ -259,13 +261,37 @@ if (existsSync(WEBTV)) {
     .filter((m) => m.date)
     .sort((a, b) => (b.date + b.key).localeCompare(a.date + a.key));
   // 会議ごとのまとめ（発言者の役割・議題の見出し）は src/live.js の compactMeeting
-  const { compactMeeting } = await import("../src/live.js");
+  const { compactMeeting, recordName, askersOf, daySummary } = await import("../src/live.js");
   const all = meetings.map(compactMeeting);
+  // 委員会ページ（最新の期間）の会議ID。会議録に記録がまだ無い会議（公聴会・歓迎会など）には付かない
+  const comOf = new Map((data.periods[0].committeeIndex || []).map((c) => [`${c.house}|${c.name}`, c]));
+  const noPage = new Set();
+  for (const m of all) {
+    const c = comOf.get(`${m.house}|${recordName(m)}`);
+    if (c) m.cid = c.id; else if (askersOf(m).length) noPage.add(`${m.house} ${m.name}`);
+  }
+  if (noPage.size) console.log(`split_data: 委員会ページにつながらない会議（速報） ${[...noPage].join("、")}`);
   const latest = all.length ? all[0].date : null;
   if (latest) {
     const from = new Date(new Date(latest).getTime() - 30 * 864e5).toISOString().slice(0, 10);
     const st = existsSync(`${WEBTV}/state.json`) ? JSON.parse(readFileSync(`${WEBTV}/state.json`, "utf8")) : {};
     data.live = { latest, from, updatedAt: st.updatedAt || null, meetings: all.filter((m) => m.date >= from) };
+    // 国会の質問者一覧：議員の発言があった日（新しい順）と、日ごと・委員会ごとの会議
+    const byDay = new Map(), byCom = new Map();
+    for (const m of all) {
+      (byDay.get(m.date) || byDay.set(m.date, []).get(m.date)).push(m);
+      if (m.cid && askersOf(m).length) (byCom.get(m.cid) || byCom.set(m.cid, []).get(m.cid)).push(m);
+    }
+    data.live.days = [...byDay].map(([d, ms]) => daySummary(d, ms)).filter((x) => x[1] > 0);
+    mkdirSync("public/live-day", { recursive: true });
+    for (const [d] of data.live.days) writeFileSync(`public/live-day/${d}.json`, JSON.stringify(byDay.get(d)));
+    mkdirSync("public/live-kaigi", { recursive: true });
+    for (const [cid, ms] of byCom) {
+      writeFileSync(`public/live-kaigi/${cid}.json`, JSON.stringify(ms.slice(0, 12)));   // 新しい順。それより前は会議録の一覧で見られる
+      // 委員会の一覧に出す直近の質疑：[日付, 人数]
+      const c = data.periods[0].committeeIndex.find((x) => x.id === cid);
+      c.live = [ms[0].date, askersOf(ms[0]).length];
+    }
     // 議員ごとの一覧（全期間）
     const by = new Map();
     for (const m of all) for (const q of m.people) {

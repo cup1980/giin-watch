@@ -125,7 +125,8 @@ def classify(label, matched):
     """question=質疑 / answer=答弁（大臣等）/ chair=議事進行 / other=参考人・提出者・政府参考人など"""
     if ANSWER_RE.search(label):
         return "answer"
-    if CHAIR_RE.search(label):
+    # 参議院では、委員長の肩書きが「〇〇特別委員会」で終わっていることがある（2026年の消費税・支援金法案の特別委員会）
+    if CHAIR_RE.search(label) or (matched and re.search(r"(委員会|調査会|審査会)$", label)):
         return "chair"
     if matched:
         return "question"
@@ -297,6 +298,8 @@ def san_collect(dfrom, duntil, start_sid, roster):
 # ───────── 保存 ─────────
 
 def save(meetings):
+    """月ごとのファイルに書く。中身が前回と違うファイルがあれば True"""
+    changed = False
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     by_month = {}
     for m in meetings:
@@ -308,8 +311,14 @@ def save(meetings):
         for m in ms:
             keep[m["key"]] = m
         rows = sorted(keep.values(), key=lambda x: (x["date"], x["house"], x["key"]))
-        f.write_text(json.dumps({"meetings": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        text = json.dumps({"meetings": rows}, ensure_ascii=False, indent=1) + "\n"
+        if f.exists() and f.read_text(encoding="utf-8") == text:
+            print(f"前回と同じ: {f.relative_to(ROOT)}（{len(rows)}会議）")
+            continue
+        f.write_text(text, encoding="utf-8")
+        changed = True
         print(f"書き出し: {f.relative_to(ROOT)}（{len(rows)}会議）")
+    return changed
 
 
 def report(meetings):
@@ -349,7 +358,7 @@ def main():
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     print(f"期間: {dfrom} 〜 {duntil}")
 
-    meetings = []
+    meetings, changed = [], False
     if a.house in ("衆", "両"):
         d = dfrom
         while d <= duntil:
@@ -364,16 +373,19 @@ def main():
         got, last = san_collect(dfrom, duntil, start, roster)
         print(f"  参: {len(got)}会議（確認した最新の会議番号 {last}）")
         meetings += got
-        if last:
-            state["sangiinLastSid"] = max(last, state.get("sangiinLastSid", 0))
+        if last and last > state.get("sangiinLastSid", 0):
+            state["sangiinLastSid"] = last
+            changed = True
 
     meetings = [m for m in meetings if m.get("date")]
     report(meetings)
     if meetings:
-        save(meetings)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    state["updatedAt"] = datetime.datetime.now(JST).isoformat(timespec="seconds")
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        changed = save(meetings) or changed
+    # 中身が前回と同じなら何も書かない（日中の実行のたびにコミットとデプロイが出ないように）
+    if changed or not STATE.exists():
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        state["updatedAt"] = datetime.datetime.now(JST).isoformat(timespec="seconds")
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if PROBLEMS:
         print("\n■ 読み取りの異常:\n" + "\n".join(f"    {x}" for x in PROBLEMS))
         tmp = os.environ.get("RUNNER_TEMP")
