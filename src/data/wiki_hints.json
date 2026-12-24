@@ -1,13 +1,13 @@
 {
  "meta": {
-  "fetchedAt": "2026-12-23T14:54:49+09:00",
+  "fetchedAt": "2026-12-24T14:58:55+09:00",
   "source": "Wikipedia日本語版の編集履歴（MediaWiki API）。理由を探す手がかりで、サイトには載せない"
  },
  "members": {
   "san-7021002": {
    "title": "羽田次郎",
    "from": "2026-12-16",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "edits": 14,
    "comments": [
     "/* 経歴 */",
@@ -37,7 +37,7 @@
   "san-7019024": {
    "title": "田島麻衣子",
    "from": "2026-12-22",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -46,12 +46,21 @@
   "san-7022025": {
    "title": "辻元清美",
    "from": "2026-12-17",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "edits": 1,
    "comments": [
     "/* */"
    ],
    "added": "| 画像サイズ = 220px 220px",
+   "refs": []
+  },
+  "san-7025012": {
+   "title": "奥田芙美代",
+   "from": "2026-12-23",
+   "until": "2026-12-23",
+   "edits": 0,
+   "comments": [],
+   "added": "",
    "refs": []
   },
   "shu-289": {
@@ -60,6 +69,28 @@
    "until": "2026-12-22",
    "edits": 0,
    "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "san-7010018": {
+   "title": "大家敏志",
+   "from": "2026-12-23",
+   "until": "2026-12-23",
+   "edits": 13,
+   "comments": [
+    "{{pp-vandalism}}を追加 ([[:User:Syunsyunminmin/Twinkle|Twinkle]]使用)",
+    "「[[大家敏志]]」を保護しました: 仮アカウント・新規利用者による問題投稿の繰り返し ([編集=自動承認された利用者のみ許可] (2026年12月31日 (木) 04:30(UTC)で自動的に解除))",
+    "[[Special:Contributions/Syunsyunminmin|Syunsyunminmin]] ([[User talk:Syunsyunminmin|会話]])さんによる ID:112266826の版を復元 ([[:User:Syunsyunminmin/Twinkle|Twinkle]]使用)",
+    "/* */",
+    "/* */",
+    "/* */",
+    "[[Special:Contributions/20041027 tatsu|20041027 tatsu]] ([[User talk:20041027 tatsu|会話]])さんによる ID:112263071の版を復元 ([[:User:Syunsyunminmin/Twinkle|Twinkle]]使用)",
+    "/* */",
+    "/* */ 実際に日本のせいじが変わったしゅんかんの原因となったひとである",
+    "/* */",
+    "[[Special:Contributions/~2026-66407-56|~2026-66407-56]] ([[User talk:~2026-66407-56|会話]]) による版を Aiueo-forest-taro による版へ[[H:RV|巻き戻し]]",
+    "/* */"
+   ],
    "added": "",
    "refs": []
   },
@@ -84,7 +115,7 @@
   "san-7016042": {
    "title": "山添拓",
    "from": "2026-12-22",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "edits": 1,
    "comments": [
     "/* 外交・安全保障 */"
@@ -97,6 +128,29 @@
     "https://www.yamazoetaku.com/kokkai/9000",
     "https://news.yahoo.co.jp/articles/48ee52539b1f98c689d56312b7acc51f95825758"
    ]
+  },
+  "san-7007006": {
+   "title": "青木愛 (政治家)",
+   "from": "2026-12-23",
+   "until": "2026-12-23",
+   "edits": 1,
+   "comments": [
+    "/* 参議院議員 (2016年-) */"
+   ],
+   "added": "同年12月16日、一清会系の青木、[[木戸口英司]]、[[羽田次郎]]、[[森裕子]]、[[横澤高徳]]の5名は立憲民主党に離党届を提出した。年内の新党結成を前提とし、羽田を代表、小沢一郎を幹事長とする新党[[自由党_(日本_2026)|自由党]]」の結党が発表され、[[民主改革の会]]を離党した衆議院議員の[[野間健]]とともに一清会の現役国会議員6名全員が新党に参加することとなった。これを受けて、立憲民主党は同月23日の常任幹事会で青木ら5名の離党届を受理せず、除籍（[[除名]]）とすることを決定した[https://www.sankei.com/article/20261223-NLRIBI736BJ7VAMNNWW63QI4EA/ 立民、羽田氏ら5人除名 小沢G、離党届受理せず] - 産経ニュース 2026年12月23日。青木は2012年の旧民主党除籍以来、2度目の除籍処分となる。 一清会系の 、[[木戸口英司]]、[[羽田次郎]]、[[森裕子]]、[[横澤高徳]]の 名 前提と 、羽田を代表、小沢一郎を幹事長とする新党[[自由党_(日本_2026)|自由党]]」の結党が発表され、[[民主改革の会]]を離党した衆議院議員の[[野間健]]とともに一清会の現役国会議員6名全員が新党に参加することとなった。これを受けて、立憲民主党は同月23日の常任幹事会で青木ら5名の離党届を受理せず、除籍（[[除名]]）とすることを決定した[https://www.sankei.com/article/20261223-NLRIBI736BJ7VAMNNWW63QI4EA/ 立民、羽田氏ら5人除名 小沢G、離党届受理せず] - 産経ニュース 2026年12月23日。青木は2012年の旧民主党除籍以来、2度目の除籍処分となる",
+   "refs": [
+    "https://www.nikkei.com/article/DGXZQOUA163390W6A211C2000000/",
+    "https://www.sankei.com/article/20261223-NLRIBI736BJ7VAMNNWW63QI4EA/"
+   ]
+  },
+  "shu-412": {
+   "title": "村井英樹",
+   "from": "2026-12-23",
+   "until": "2026-12-23",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
   },
   "shu-326": {
    "title": "野間健",
@@ -115,6 +169,15 @@
     "https://newsdig.tbs.co.jp/articles/-/2965279?display=1",
     "https://www.jiji.com/jc/article?k=2026122200608&g=pol"
    ]
+  },
+  "shu-080": {
+   "title": "英利アルフィヤ",
+   "from": "2026-12-22",
+   "until": "2026-12-23",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
   },
   "san-5998049": {
    "title": "福島瑞穂",
@@ -145,10 +208,19 @@
     "https://www.nhk.or.jp/politics/articles/statement/102062.html"
    ]
   },
-  "shu-080": {
-   "title": "英利アルフィヤ",
-   "from": "2026-12-22",
-   "until": "2026-12-22",
+  "shu-125": {
+   "title": "金村龍那",
+   "from": "2026-12-23",
+   "until": "2026-12-23",
+   "edits": 0,
+   "comments": [],
+   "added": "",
+   "refs": []
+  },
+  "san-7025040": {
+   "title": "佐々木理江",
+   "from": "2026-12-23",
+   "until": "2026-12-23",
    "edits": 0,
    "comments": [],
    "added": "",
