@@ -1,0 +1,50 @@
+name: data-probe
+
+# 首相の予算委員会での答弁を会議録APIから順番に読み、文字数と語の数だけをこのブランチの out/ に置く。
+# 本文は保存しない。main とサイトには触れない。このブランチへスクリプトを送ったときに1回だけ動く。
+on:
+  push:
+    branches: [data-probe]
+    paths: ["scripts/**", ".github/workflows/data-probe.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -q "requests>=2.31" "fugashi==1.*" "unidic-lite==1.*"
+
+      - name: Read answers in order and count
+        env:
+          SLEEP: "3"
+        shell: bash   # pipefail を効かせ、途中の失敗を見逃さない
+        run: python scripts/pm_answers.py | tee run.log
+
+      - name: Summary
+        if: always()
+        run: tail -n 14 run.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save numbers to this branch
+        if: always()
+        run: |
+          [ -d out ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp run.log out/run.log
+          git add out
+          git commit -q -m "data-probe: ${{ github.run_id }}"
+          git push -q origin HEAD:data-probe
