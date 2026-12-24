@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 // 数値だけの軽量データ（scripts/split_data.mjs がビルド前に site_data.json から生成）。
 // 質疑の抜粋は同梱せず、議員詳細を開いたときに /excerpts/ から読み込む。
@@ -11,7 +11,7 @@ import { RELATED_SITES } from "./related_sites.js";
 import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
 import { byYomi, kanaRows } from "./names.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
-import { KIJI, speechUrl } from "./kiji.js";
+import { KIJI, speechUrl, barNum } from "./kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "./sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "./shobun.js";
@@ -29,7 +29,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.44.1";
+const VERSION = "v0.44.2";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -4027,14 +4027,18 @@ function KijiSpeech({ s, byId, onLink }) {
     </figure>
   );
 }
-// 読みものの横棒グラフ：2つの値（いま／法案など）を項目ごとに並べる。数値は棒の先に出し、「表で見る」で表にもなる
+// 読みものの横棒グラフ：1つか2つの値（いま／法案など）を項目ごとに並べる。数値は棒の先に出し、「表で見る」で表にもなる
 function KijiBars({ b }) {
   const [tip, setTip] = useState(null);
   const max = Math.max(...b.rows.flatMap((r) => r.v), 1);
+  const diff = b.series.length === 2 && b.diff !== false;      // 表の「増減」は、同じものの前と後を比べるときだけ
+  const legend = b.mark ? [b.mark.rest, b.mark.name] : b.series;
+  const color = (r, i) => (b.mark ? (b.mark.labels.includes(r.label) ? 2 : 1) : i + 1);
+  const tipOf = (r) => `${r.label}：${b.series.map((s, j) => `${s} ${barNum(b, r.v[j])}${b.unit}`).join("・")}`;
   return (
     <figure className="kbars">
       <figcaption>{b.title}</figcaption>
-      <p className="kbleg">{b.series.map((s, i) => <span key={s}><i className={`kbsw kbs${i + 1}`} />{s}</span>)}</p>
+      <p className="kbleg">{legend.map((s, i) => <span key={s}><i className={`kbsw kbs${i + 1}`} />{s}</span>)}</p>
       <div className="kbrows" onMouseLeave={() => setTip(null)}>
         {b.rows.map((r) => (
           <div key={r.label} className="kbrow">
@@ -4042,11 +4046,11 @@ function KijiBars({ b }) {
             <span className="kbpair">
               {r.v.map((v, i) => (
                 <span key={i} className="kbline">
-                  <span className={`kbbar kbs${i + 1}`} style={{ width: `calc((100% - 2.5em) * ${(v / max).toFixed(4)})` }}
-                    tabIndex={0} aria-label={`${r.label} ${b.series[i]} ${v}${b.unit}`}
-                    onMouseEnter={() => setTip(`${r.label}：${b.series.map((s, j) => `${s} ${r.v[j]}${b.unit}`).join("・")}`)}
-                    onFocus={() => setTip(`${r.label}：${b.series.map((s, j) => `${s} ${r.v[j]}${b.unit}`).join("・")}`)} />
-                  <span className="kbval mono">{v}</span>
+                  <span className={`kbbar kbs${color(r, i)}`} style={{ width: `calc((100% - 2.5em) * ${(v / max).toFixed(4)})` }}
+                    tabIndex={0} aria-label={`${r.label} ${b.series[i]} ${barNum(b, v)}${b.unit}`}
+                    onMouseEnter={() => setTip(tipOf(r))}
+                    onFocus={() => setTip(tipOf(r))} />
+                  <span className="kbval mono">{barNum(b, v)}</span>
                 </span>
               ))}
             </span>
@@ -4056,11 +4060,47 @@ function KijiBars({ b }) {
       <p className="kbtip" aria-live="polite">{tip || " "}</p>
       <details className="kbtable">
         <summary>表で見る</summary>
-        <table className="ktable"><thead><tr><th></th>{b.series.map((s) => <th key={s}>{s}</th>)}<th>増減</th></tr></thead>
-          <tbody>{b.rows.map((r) => <tr key={r.label}><td>{r.label}</td>{r.v.map((v, i) => <td key={i} className="mono">{v}</td>)}<td className="mono">{r.v[1] - r.v[0] === 0 ? "0" : r.v[1] - r.v[0] > 0 ? `+${r.v[1] - r.v[0]}` : `−${r.v[0] - r.v[1]}`}</td></tr>)}</tbody>
+        <table className="ktable"><thead><tr><th></th>{b.series.map((s) => <th key={s}>{s}</th>)}{diff && <th>増減</th>}</tr></thead>
+          <tbody>{b.rows.map((r) => <tr key={r.label}><td>{r.label}</td>{r.v.map((v, i) => <td key={i} className="mono">{barNum(b, v)}</td>)}{diff && <td className="mono">{r.v[1] - r.v[0] === 0 ? "0" : r.v[1] - r.v[0] > 0 ? `+${r.v[1] - r.v[0]}` : `−${r.v[0] - r.v[1]}`}</td>}</tr>)}</tbody>
         </table>
       </details>
     </figure>
+  );
+}
+// 題と見出しは半角スペースのところ（「問い？ 副題」の境目）を優先して折り返す
+function Parts({ t }) {
+  return t.split(" ").map((x, i) => <Fragment key={i}>{i ? " " : ""}<span className="kpart">{x}</span></Fragment>);
+}
+// 「イメージ」と「数えると」を1組ずつ並べる
+function KijiGaps({ rows }) {
+  return (
+    <dl className="kgaps">
+      {rows.map(([img, num]) => (
+        <div key={img}>
+          <dt><span className="kgtag">イメージ</span><span>{img}</span></dt>
+          <dd><span className="kgtag">数えると</span><span>{num}</span></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+// 口ぐせのカード：1人に1枚。本人の答弁に出てくる割合（own）と、ほかの人の答弁に出てくる割合（rest）を同じ目盛りの棒で並べる
+function KijiKuse({ items, onLink }) {
+  const max = Math.max(...items.map((x) => x.own));
+  return (
+    <ul className="kkuse">
+      {items.map((x) => (
+        <li key={x.name}>
+          <span className="kkwho">{x.id
+            ? <a href={`/giin/${x.id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${x.id}/`); }}>{x.name}</a>
+            : x.name}</span>
+          <b className="kksay">「{x.say}」</b>
+          {[["本人", x.own, 1], ["ほか", x.rest, 0]].map(([l, v, own]) => (
+            <span key={l} className="kkn">{l}<span className="kktrack"><i className={own ? "kbs1" : "kkrest"} style={{ width: `${((v / max) * 100).toFixed(2)}%` }} /></span><span className="mono">{v < 0.1 ? v : v.toFixed(1)}%</span></span>
+          ))}
+        </li>
+      ))}
+    </ul>
   );
 }
 function KijiView({ slug, byId, onLink, onIndex }) {
@@ -4076,10 +4116,10 @@ function KijiView({ slug, byId, onLink, onIndex }) {
   return (
     <article className="detail kiji">
       <p className="kcrumb"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みもの</a></p>
-      <h1 className="ptitle">{k.title}</h1>
+      <h1 className="ptitle"><Parts t={k.title} /></h1>
       <p className="kdate"><time dateTime={k.date}>{fmtJDate(k.date)}</time>{k.updated && <>（更新 <time dateTime={k.updated}>{fmtJDate(k.updated)}</time>）</>}</p>
       <div className="kbody">
-        {k.blocks.map((b, i) => b.h ? <h2 key={i}>{b.h}</h2>
+        {k.blocks.map((b, i) => b.h ? <h2 key={i}><Parts t={b.h} /></h2>
           : b.p ? <p key={i}><Inline parts={b.p} onLink={onLink} /></p>
           : b.ol ? <ol key={i}>{b.ol.map((x, j) => <li key={j}>{x}</li>)}</ol>
           : b.speech ? <KijiSpeech key={i} s={b.speech} byId={byId} onLink={onLink} />
@@ -4088,6 +4128,8 @@ function KijiView({ slug, byId, onLink, onIndex }) {
           : b.src ? <p key={i} className="ksrc">出典：{b.src.map((x, j) => <span key={j}>{j ? "、" : ""}<a href={x.href} target="_blank" rel="noreferrer nofollow">{x.t} ↗</a></span>)}</p>
           : b.table ? <div key={i} className="tablewrap"><table className="ktable"><thead><tr>{b.table.head.map((x, j) => <th key={j}>{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={String(x).length > 16 ? "long" : undefined}>{x}</td>)}</tr>)}</tbody></table></div>
           : b.bars ? <KijiBars key={i} b={b.bars} />
+          : b.gaps ? <KijiGaps key={i} rows={b.gaps} />
+          : b.kuse ? <KijiKuse key={i} items={b.kuse} onLink={onLink} />
           : null)}
       </div>
       <p className="kfoot"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みものの一覧へ</a></p>
