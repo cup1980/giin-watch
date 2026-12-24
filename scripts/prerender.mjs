@@ -21,7 +21,7 @@ import { NEWS } from "../src/news.js";
 import { RELATED_SITES } from "../src/related_sites.js";
 import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
-import { KIJI, speechUrl } from "../src/kiji.js";
+import { KIJI, speechUrl, barNum } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "../src/sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "../src/shobun.js";
@@ -659,7 +659,9 @@ function kijiBody(k) {
     : b.note ? `<p>${esc(b.note)}</p>`
     : b.src ? `<p>出典：${b.src.map((x) => `<a href="${esc(x.href)}" rel="nofollow">${esc(x.t)}</a>`).join("、")}</p>`
     : b.table ? `<table><thead><tr>${b.table.head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
-    : b.bars ? `<table><caption>${esc(b.bars.title)}（${esc(b.bars.unit)}）</caption><thead><tr><th></th>${b.bars.series.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.bars.rows.map((r) => `<tr><td>${esc(r.label)}</td>${r.v.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+    : b.bars ? `<table><caption>${esc(b.bars.title)}（${esc(b.bars.unit)}）</caption><thead><tr><th></th>${b.bars.series.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.bars.rows.map((r) => `<tr><td>${esc(r.label)}</td>${r.v.map((v) => `<td>${barNum(b.bars, v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+    : b.gaps ? `<table><thead><tr><th>イメージ</th><th>数えると</th></tr></thead><tbody>${b.gaps.map(([img, num]) => `<tr><td>${esc(img)}</td><td>${esc(num)}</td></tr>`).join("")}</tbody></table>`
+    : b.kuse ? `<ul>${b.kuse.map((x) => `<li>${x.id ? `<a href="/giin/${esc(x.id)}/">${esc(x.name)}</a>` : esc(x.name)}「${esc(x.say)}」：本人の答弁の${x.own}%、ほかの人の答弁の${x.rest}%</li>`).join("")}</ul>`
     : "").join("\n");
 }
 // 話題の4つのコーナー（最近の話題・今週の注目議員・話題のまとめ・読みもの）を互いにつなぐ行。
