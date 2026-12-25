@@ -26,6 +26,10 @@ stage3_collect_speech.py
     - 答弁     : speakerPosition あり（大臣・副大臣・政務官）
     - 質疑     : 上記以外（平場の議員）
   ※議事進行を質疑に含めると、委員長を務める議員の質疑数だけ不当に膨らむため必ず分離する。
+    - 議事進行（職務代行）: 委員長・会長が決まるまで（または欠けている間・席を外している間）に進行した議員の発言。
+                       決まるまでの進行役はラベルが平場の議員と同じ「○○委員」「○○君」なので、会議の冒頭の宣言で判定する。
+                       参議院で委員長の代わりに進行する理事は「○理事（○○君）」と記録される（acting_chairs）。
+                       議事進行に数えるが、委員長ではないので chairOf・chairs には入れない。
     - 委員長報告など : 本会議での委員長報告・趣旨説明・提出者の答弁、短い動議。
                        ラベルは平場の議員と同じ「○○○君」で speakerPosition も空のため、本文で判定する（is_formal）。
                        質疑には数えず formalCount に分ける。
@@ -204,6 +208,46 @@ def is_procedure(label):
     return core.endswith(PROC_SUFFIX)
 
 
+# 委員長・会長が決まるまで（または欠けている間）の進行役が、会議の冒頭で述べる宣言。
+#   衆：「これより会議を開きます。衆議院規則第百一条第四項の規定によりまして、委員長が選任されるまで、私が委員長の職務を行います」
+#   参：「ただいまから…特別委員会を開会いたします。本院規則第八十条第二項の規定により、年長のゆえをもちまして私が委員長の選任につきその議事を主宰いたします」
+#   欠員：「ただいまから議院運営委員会を開会いたします。委員長が欠員となっておりますので、私が委員長の職務を行います」
+OPENING_RE = re.compile(r"(会議を開きます|開会いたします|開会します)")
+#   情報監視審査会（休憩のあと）：「休憩前に引き続き会議を開きます。これより会長の互選を行います」
+ACTING_RE = re.compile(r"(私が[^。]{0,20}(委員長|会長|座長|主査)(の職務を行|の選任につき[^。]{0,10}議事を主宰|の互選[^。]{0,10}主宰)"
+                       r"|これより(委員長|会長)の互選を行います)")
+
+
+# 参議院で委員長の代わりに進行する理事。質疑に立つ理事は「○○○君」と記録されるので、このラベルは進行中だけに付く
+DEPUTY_LABEL_RE = re.compile(r"^理事[（(].+[）)]$")
+
+
+def acting_chairs(recs):
+    """委員長・会長の職務を代わりに行った発言 → {(issueID, speechOrder)}。
+    1. ラベルが「理事（○○君）」の発言。
+    2. 会議の最初の発言者が冒頭でその旨を宣言した場合に、委員長・会長が発言を始めるまでの同じ人の発言
+       （同じ会議のあとの質疑や、質疑の中で定型句に触れただけの発言を巻き込まないため）。"""
+    by_meeting = defaultdict(list)
+    for r in recs:
+        if r.get("issueID") and (r.get("speaker") or "") not in NON_PERSON:
+            by_meeting[r["issueID"]].append(r)
+    out = set()
+    for iid, rows in by_meeting.items():
+        rows.sort(key=lambda r: int(r.get("speechOrder") or 0))
+        out.update((iid, r.get("speechOrder")) for r in rows if DEPUTY_LABEL_RE.match(speech_label(r.get("speech"))))
+        first = rows[0]
+        head = re.sub(r"[\s　]+", "", first.get("speech") or "")[:300]
+        if is_procedure(speech_label(first.get("speech"))) or not (OPENING_RE.search(head) and ACTING_RE.search(head)):
+            continue
+        who = norm_name(first.get("speaker"))
+        for r in rows:
+            if is_procedure(speech_label(r.get("speech"))):
+                break
+            if norm_name(r.get("speaker")) == who:
+                out.add((iid, r.get("speechOrder")))
+    return out
+
+
 # 質疑以外の定型の発言（formal）：最初の1文の結びで判定する。ラベルは平場の議員と同じ「○○○君」、
 # speakerPosition も空のため、本文で見るしかない。2025年4〜6月の本会議307件で確認すると146件が該当した
 # （委員会では916件中1件＝附帯決議の趣旨説明のみ）。
@@ -220,8 +264,9 @@ FORMAL_FIRST = [
     # 提出者（発議者）の答弁：「…についてお尋ねをいただきました」
     re.compile("(お尋ね|御質問|御質疑|質問)を?いただきました$"),
 ]
-# 短い動議：「委員長の選任は、主宰者の指名に一任することの動議を提出いたします」など
-MOTION_RE = re.compile(r"動議を提出(いた|し)")
+# 短い動議：「委員長の選任は、主宰者の指名に一任することの動議を提出いたします」、
+# 衆議院本会議の「質疑は延期し、…本日はこれにて散会されることを望みます」など
+MOTION_RE = re.compile(r"(動議を提出(いた|し)|散会されることを望みます)")
 MOTION_MAX_CHARS = 200
 
 
@@ -354,6 +399,7 @@ def main():
     unmatched = Counter()
     former = {}              # 名簿にない発言者＝元議員等。過去を遡る際に使うので捨てない
     sessions = Counter()     # 国会回次の内訳
+    acting = acting_chairs(recs)   # 委員長が決まるまでの進行役などの発言
 
     for r in recs:
         raw = r.get("speaker", "")
@@ -374,7 +420,7 @@ def main():
                                         "questionCount": 0, "procedureCount": 0, "formalCount": 0})
             f["count"] += 1
             body_ = r.get("speech") or ""
-            if is_procedure(speech_label(body_)):
+            if is_procedure(speech_label(body_)) or (r.get("issueID"), r.get("speechOrder")) in acting:
                 f["procedureCount"] += 1
             elif (r.get("speakerPosition") or "").strip():
                 pass
@@ -412,6 +458,9 @@ def main():
             s["_chair"][meeting] += 1
             com["_chair"][m["id"]] += 1
             diag["議事進行"] += 1
+        elif (r.get("issueID"), r.get("speechOrder")) in acting:
+            s["procedureCount"] += 1
+            diag["議事進行（委員長の職務代行）"] += 1
         elif position:
             com["_a"][m["id"]] += 1
             sit["_a"].add(m["id"])
