@@ -32,6 +32,7 @@ stage3_collect_speech.py
                        議事進行に数えるが、委員長ではないので chairOf・chairs には入れない。
     - 委員長報告など : 本会議での委員長報告・趣旨説明・提出者の答弁、短い動議。
                        ラベルは平場の議員と同じ「○○○君」で speakerPosition も空のため、本文で判定する（is_formal）。
+                       委員会で法案の提出者・発議者・修正案提出者として答弁した発言は、ラベルと出席者欄で判定する（sponsor_answers）。
                        質疑には数えず formalCount に分ける。
 
 【発言明細】議員ごとに直近10件の質疑を「400字抜粋＋公式リンク」で保持する。
@@ -248,6 +249,37 @@ def acting_chairs(recs):
     return out
 
 
+# 委員会で法案の提出者・発議者・修正案提出者として答弁する議員のラベル（speakerPosition は空）
+#   参議院の委員会に来た衆議院議員：「衆議院議員（○○君）」（衆議院の委員会に来た参議院議員も同じ形とみて拾う）
+#   衆議院の委員会：「○○議員」（委員として質疑に立つ人は「○○委員」）
+OTHER_HOUSE_RE = re.compile(r"^(衆議院|参議院)議員[（(].+[）)]$")
+#   参議院の委員会に来たほかの参議院議員：「委員以外の議員（○○君）」。質疑に立つ人も同じラベルなので、
+#   会議録の出席者欄に「発議者　○○君」「修正案提出者　○○君」とある人だけを対象にする
+NON_MEMBER_RE = re.compile(r"^委員以外の議員[（(].+[）)]$")
+SPONSOR_LIST_RE = re.compile(r"(?:発議者|提出者)[\s　]+([^\r\n（(]+?)君")
+
+
+def sponsor_answers(recs):
+    """法案の提出者などとしての答弁・説明 → {(issueID, speechOrder)}。
+    2026年6〜7月の会議録では、この形のラベルの発言（衆502件・参495件）はすべて答弁か説明だった。
+    提出者が自分の所属する委員会で「○○委員」「○○○君」として答えた発言は、質疑と見分けられないので対象外。"""
+    sponsors = defaultdict(set)
+    for r in recs:
+        if (r.get("speaker") or "") in NON_PERSON:
+            sponsors[r.get("issueID")].update(norm_name(x) for x in SPONSOR_LIST_RE.findall(r.get("speech") or ""))
+    out = set()
+    for r in recs:
+        if (r.get("speaker") or "") in NON_PERSON:
+            continue
+        label = speech_label(r.get("speech"))
+        core = re.sub(r"[（(][^）)]*[）)]", "", label)
+        if (OTHER_HOUSE_RE.match(label)
+                or (r.get("nameOfHouse") == "衆議院" and core.endswith("議員") and not core.startswith("委員"))
+                or (NON_MEMBER_RE.match(label) and norm_name(r.get("speaker")) in sponsors[r.get("issueID")])):
+            out.add((r.get("issueID"), r.get("speechOrder")))
+    return out
+
+
 # 質疑以外の定型の発言（formal）：最初の1文の結びで判定する。ラベルは平場の議員と同じ「○○○君」、
 # speakerPosition も空のため、本文で見るしかない。2025年4〜6月の本会議307件で確認すると146件が該当した
 # （委員会では916件中1件＝附帯決議の趣旨説明のみ）。
@@ -400,6 +432,7 @@ def main():
     former = {}              # 名簿にない発言者＝元議員等。過去を遡る際に使うので捨てない
     sessions = Counter()     # 国会回次の内訳
     acting = acting_chairs(recs)   # 委員長が決まるまでの進行役などの発言
+    sponsor = sponsor_answers(recs)   # 法案の提出者などとしての答弁
 
     for r in recs:
         raw = r.get("speaker", "")
@@ -424,7 +457,7 @@ def main():
                 f["procedureCount"] += 1
             elif (r.get("speakerPosition") or "").strip():
                 pass
-            elif is_formal(body_):
+            elif (r.get("issueID"), r.get("speechOrder")) in sponsor or is_formal(body_):
                 f["formalCount"] += 1
                 diag["委員長報告など"] += 1
             else:
@@ -468,6 +501,9 @@ def main():
             s["speechCount"] += 1
             s["_amonthly"][(r.get("date") or "")[:7]] += 1
             diag["答弁"] += 1
+        elif (r.get("issueID"), r.get("speechOrder")) in sponsor:
+            s["formalCount"] += 1
+            diag["法案の提出者などの答弁"] += 1
         elif is_formal(body):
             s["formalCount"] += 1
             diag["委員長報告など"] += 1
