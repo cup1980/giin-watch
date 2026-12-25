@@ -1,0 +1,31 @@
+name: probe-acting
+# 使い捨て：委員長の職務代行の判定を会議録で確かめる（作業ブランチだけ）
+on:
+  push:
+    branches: [shukei-kaiha-1225]
+    paths: ["pipeline/probe_acting.py", ".github/workflows/probe-acting.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      max-parallel: 1
+      matrix:
+        include:
+          - { from: "2026-10-01", until: "2026-12-25", year: "2026b" }
+          - { from: "2026-01-01", until: "2026-07-31", year: "2026a" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r pipeline/requirements.txt
+      - run: python pipeline/probe_acting.py && mv out/acting_*.json /tmp/${{ matrix.year }}.json
+        env: { DATE_FROM: "${{ matrix.from }}", DATE_UNTIL: "${{ matrix.until }}" }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p out && mv /tmp/${{ matrix.year }}.json out/acting_${{ matrix.year }}.json
+          git checkout -- . ; git add out && git commit -m "probe: acting ${{ matrix.year }}"
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
