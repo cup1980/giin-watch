@@ -1,0 +1,33 @@
+name: probe-teian
+# 使い捨て：提出者の答弁の数え方を会議録で確かめる（作業ブランチだけ）
+on:
+  push:
+    branches: [shukei-teishutsusha]
+    paths: ["pipeline/probe_teian.py", ".github/workflows/probe-teian.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 1
+      matrix:
+        include:
+          - { from: "2026-06-01", until: "2026-07-31" }
+          - { from: "2026-10-01", until: "2026-12-25" }
+          - { from: "2026-01-01", until: "2026-05-31" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r pipeline/requirements.txt && mkdir -p /tmp/raw
+      - uses: actions/cache@v4
+        with: { path: /tmp/raw, key: "raw-${{ matrix.from }}-${{ matrix.until }}" }
+      - run: python pipeline/probe_teian.py
+        env: { DATE_FROM: "${{ matrix.from }}", DATE_UNTIL: "${{ matrix.until }}" }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add out && git commit -m "probe: teian ${{ matrix.from }}"
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
