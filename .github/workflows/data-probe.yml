@@ -28,11 +28,11 @@ jobs:
       - name: Install deps
         run: pip install -q "requests>=2.31"
 
-      - name: Read speeches in order and count
+      - name: Check the list of budget committee meetings
         env:
           SLEEP: "3"
         shell: bash   # pipefail を効かせ、途中の失敗を見逃さない
-        run: python scripts/noto.py | tee run.log
+        run: python scripts/yosan.py | tee run.log
 
       - name: Save numbers to this branch
         if: always()
@@ -40,7 +40,7 @@ jobs:
           [ -d out ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp run.log out/run.log
+          cp run.log out/run-yosan.log
           git add out
           git commit -q -m "data-probe-noto: ${{ github.run_id }}"
           git push -q origin HEAD:data-probe-noto

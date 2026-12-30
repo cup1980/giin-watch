@@ -6,3 +6,4 @@
 - `scripts/noto.py`：取得と集計
 - `out/noto.csv.gz`：発言ごとの記録（語の出現数と公式のリンク）
 - `out/months.json`：月ごとの全発言数・「能登」を含む発言数・Wikipedia の記事の閲覧数
+- `scripts/yosan.py`：2026年の衆参の予算委員会の会議の一覧（集計に抜けている会議がないかの確認用）
