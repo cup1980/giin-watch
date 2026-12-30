@@ -1639,3 +1639,57 @@ a.peer:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .nmlist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
   .rellist a, .nmlist a { min-height: 40px; font-size: 13.5px; }
 }
+/* ── 読みもの：内訳の点・4つのマス・月ごとの縦棒・濃さの表（2026-12-30） ── */
+.kbody > figure { margin-left: 0; margin-right: 0; }
+.ktable.ktext th, .ktable.ktext td { text-align: left; vertical-align: top; }
+.ktable.ktext td:first-child { min-width: 9.5em; }
+.ktable.ktext td:last-child, .ktable.ktext td.long { white-space: normal; min-width: 11em; }
+.kd1 { background: #257de0; }
+.kd2 { background: #8ebcf0; }
+.kd3 { background: #c5cbd1; }
+.kd4 { background: #f47230; }
+.kdwrap { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 14px; }
+.kdwrap i { width: 13px; height: 13px; border-radius: 50%; }
+.kdleg { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.kdleg li { display: grid; grid-template-columns: 12px 1fr auto; align-items: baseline; gap: 8px; }
+.kdleg i { width: 11px; height: 11px; border-radius: 50%; }
+.kquad table { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; }
+.kquad th { font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.4; background: transparent; position: static; white-space: normal; border: 0; padding: 2px 4px; }
+.kquad thead td { height: auto; border: 0; }
+.kquad tbody th { text-align: right; padding-right: 4px; }
+.kquad td { height: 72px; text-align: center; border-radius: 8px; font-size: 13px; }
+.kquad tbody td { border: 1px solid var(--line); }
+.kquad td b { font-size: 24px; margin-right: 2px; }
+.kmser + .kmser { margin-top: 18px; }
+.kmname { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; }
+.kmname span { color: var(--muted); font-size: 12.5px; }
+.kmcols { display: flex; gap: 2px; height: 96px; border-bottom: 1px solid var(--line); }
+.kmcols > span { flex: 1 1 0; display: flex; align-items: flex-end; min-width: 0; }
+.kmcols > span:hover { background: var(--hair); }
+.kmcols i { width: 100%; min-height: 1px; border-radius: 2px 2px 0 0; }
+.kmna { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--hair) 3px 5px); }
+.kmaxis { display: flex; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.kmaxis span { flex: 1 1 0; border-left: 1px solid var(--line); padding-left: 5px; }
+.kheat table { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 13.5px; }
+.kheat .tablewrap { overflow-x: auto; }
+.kheat th { background: transparent; position: static; font-weight: 400; }
+.kheat thead th { color: var(--muted); font-size: 12px; text-align: center; white-space: nowrap; padding: 2px; border: 0; }
+.kheat tbody th { text-align: left; white-space: nowrap; padding: 4px 6px 4px 0; line-height: 1.35; }
+.kheat tbody th small { display: block; font-size: 11.5px; color: var(--muted); }
+.kheat th, .kheat td { border: 0; }
+.kheat td { min-width: 34px; text-align: center; border-radius: 4px; color: var(--ink); }
+.kheat td.khsum { font-weight: 700; white-space: nowrap; padding-left: 6px; }
+@media (max-width: 600px) {
+  .kdwrap i { width: 11px; height: 11px; }
+  .kdwrap { gap: 4px; }
+  .kdleg { font-size: 13px; }
+  .kquad table { border-spacing: 4px; }
+  .kquad th { font-size: 12px; }
+  .kquad td { height: 62px; }
+  .kquad td b { font-size: 20px; }
+  .kmcols { gap: 1px; height: 84px; }
+  .kheat table { font-size: 12.5px; }
+  .kheat thead th { font-size: 10.5px; white-space: normal; line-height: 1.25; }
+  .kheat td { min-width: 26px; }
+}
+/* ── ここまで（2026-12-30） ── */

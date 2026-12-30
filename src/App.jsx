@@ -11,7 +11,7 @@ import { RELATED_SITES } from "./related_sites.js";
 import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
 import { byYomi, kanaRows } from "./names.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
-import { KIJI, speechUrl, barNum } from "./kiji.js";
+import { KIJI, speechUrl, barNum, monthNum } from "./kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "./sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "./shobun.js";
@@ -4103,6 +4103,92 @@ function KijiKuse({ items, onLink }) {
     </ul>
   );
 }
+// 内訳を点で並べる。1つの点が1人。色は見出しの4つまで
+function KijiDots({ b }) {
+  return (
+    <figure className="kbars kdots">
+      <figcaption>{b.title}</figcaption>
+      <div className="kdwrap" role="img" aria-label={b.groups.map((g) => `${g.name}${g.n}人`).join("、")}>
+        {b.groups.flatMap((g, i) => Array.from({ length: g.n }, (_, j) => <i key={`${i}-${j}`} className={`kd${i + 1}`} />))}
+      </div>
+      <ul className="kdleg">{b.groups.map((g, i) => <li key={g.name}><i className={`kd${i + 1}`} /><span>{g.name}</span><b className="mono">{g.n}人</b></li>)}</ul>
+    </figure>
+  );
+}
+// 2つの条件の組み合わせで人数を見る4つのマス。人数が多いほど色を濃くする
+function KijiQuad({ b }) {
+  const max = Math.max(...b.cells.flat());
+  return (
+    <figure className="kbars kquad">
+      <figcaption>{b.title}</figcaption>
+      <table>
+        <thead><tr><td />{b.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <tbody>{b.rows.map((r, i) => (
+          <tr key={r}><th scope="row">{r}</th>{b.cells[i].map((v, j) => (
+            <td key={j} style={{ background: v ? `rgba(37, 125, 224, ${(0.08 + 0.27 * Math.sqrt(v / max)).toFixed(3)})` : undefined }}><b>{v.toLocaleString()}</b>{b.unit}</td>
+          ))}</tr>
+        ))}</tbody>
+      </table>
+    </figure>
+  );
+}
+// 月ごとの縦棒。目盛りの違う数を上下に並べる（値が null の月は空ける）
+const monthAt = (from, i) => { const [y, m] = from.split("-").map(Number); const n = m - 1 + i; return { y: y + Math.floor(n / 12), m: (n % 12) + 1 }; };
+function KijiMonths({ b }) {
+  const [tip, setTip] = useState(null);
+  const n = b.series[0].v.length;
+  const label = (i) => { const t = monthAt(b.from, i); return `${t.y}年${t.m}月`; };
+  const text = (i) => `${label(i)}：${b.series.map((s) => s.v[i] == null ? b.na : `${monthNum(s, s.v[i])}${s.unit}`).join("・")}`;
+  const years = [...new Set(Array.from({ length: n }, (_, i) => monthAt(b.from, i).y))];
+  return (
+    <figure className="kbars kmonths">
+      <figcaption>{b.title}</figcaption>
+      {b.series.map((s, k) => {
+        const max = Math.max(...s.v.map((v) => v ?? 0));
+        const top = s.v.indexOf(max);
+        return (
+          <div key={s.name} className="kmser">
+            <p className="kmname">{s.name}<span>（最も多い月は{label(top)}の{monthNum(s, max)}{s.unit}）</span></p>
+            <div className="kmcols" onMouseLeave={() => setTip(null)}>
+              {s.v.map((v, i) => (
+                <span key={i} className={v == null ? "kmna" : undefined} onMouseEnter={() => setTip(text(i))} onClick={() => setTip(text(i))}>
+                  {v != null && <i className={`kbs${k + 1}`} style={{ height: `${((v / max) * 100).toFixed(2)}%` }} />}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <div className="kmaxis">{years.map((y) => <span key={y}>{y}年</span>)}</div>
+      <p className="kbtip" aria-live="polite">{tip || `空いているのは${b.na}`}</p>
+      <details className="kbtable">
+        <summary>表で見る</summary>
+        <div className="tablewrap"><table className="ktable"><thead><tr><th></th>{b.series.map((s) => <th key={s.name} className="long">{s.name}</th>)}</tr></thead>
+          <tbody>{Array.from({ length: n }, (_, i) => <tr key={i}><td>{label(i)}</td>{b.series.map((s) => <td key={s.name} className="mono">{s.v[i] == null ? "–" : monthNum(s, s.v[i])}</td>)}</tr>)}</tbody>
+        </table></div>
+      </details>
+    </figure>
+  );
+}
+// 人ごと・期間ごとの数を色の濃さで見る表
+function KijiHeat({ b, onLink }) {
+  const max = Math.max(...b.rows.flatMap((r) => r.v));
+  return (
+    <figure className="kbars kheat">
+      <figcaption>{b.title}</figcaption>
+      <div className="tablewrap"><table>
+        <thead><tr><th></th>{b.cols.map((c) => <th key={c} scope="col">{c}</th>)}<th scope="col">合計</th></tr></thead>
+        <tbody>{b.rows.map((r) => (
+          <tr key={r.label}>
+            <th scope="row">{r.id ? <a href={`/giin/${r.id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${r.id}/`); }}>{r.label}</a> : r.label}<small>{r.sub}</small></th>
+            {r.v.map((v, i) => <td key={i} style={v ? { background: `rgba(37, 125, 224, ${(0.1 + 0.6 * (v / max)).toFixed(3)})` } : undefined}>{v || "–"}</td>)}
+            <td className="khsum">{r.v.reduce((a, x) => a + x, 0)}{b.unit}</td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+    </figure>
+  );
+}
 function KijiView({ slug, byId, onLink, onIndex }) {
   const k = KIJI.find((x) => x.slug === slug);
   if (!k) {
@@ -4126,10 +4212,14 @@ function KijiView({ slug, byId, onLink, onIndex }) {
           : b.links ? <ul key={i} className="klinks">{b.links.map((x, j) => <li key={j}><Inline parts={[x]} onLink={onLink} /></li>)}</ul>
           : b.note ? <p key={i} className="note">{b.note}</p>
           : b.src ? <p key={i} className="ksrc">出典：{b.src.map((x, j) => <span key={j}>{j ? "、" : ""}<a href={x.href} target="_blank" rel="noreferrer nofollow">{x.t} ↗</a></span>)}</p>
-          : b.table ? <div key={i} className="tablewrap"><table className="ktable"><thead><tr>{b.table.head.map((x, j) => <th key={j}>{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={String(x).length > 16 ? "long" : undefined}>{x}</td>)}</tr>)}</tbody></table></div>
+          : b.table ? <div key={i} className="tablewrap"><table className={b.table.text ? "ktable ktext" : "ktable"}><thead><tr>{b.table.head.map((x, j) => <th key={j}>{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={String(x).length > 16 ? "long" : undefined}>{x}</td>)}</tr>)}</tbody></table></div>
           : b.bars ? <KijiBars key={i} b={b.bars} />
           : b.gaps ? <KijiGaps key={i} rows={b.gaps} />
           : b.kuse ? <KijiKuse key={i} items={b.kuse} onLink={onLink} />
+          : b.dots ? <KijiDots key={i} b={b.dots} />
+          : b.quad ? <KijiQuad key={i} b={b.quad} />
+          : b.months ? <KijiMonths key={i} b={b.months} />
+          : b.heat ? <KijiHeat key={i} b={b.heat} onLink={onLink} />
           : null)}
       </div>
       <p className="kfoot"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みものの一覧へ</a></p>

@@ -21,7 +21,7 @@ import { NEWS } from "../src/news.js";
 import { RELATED_SITES } from "../src/related_sites.js";
 import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
-import { KIJI, speechUrl, barNum } from "../src/kiji.js";
+import { KIJI, speechUrl, barNum, monthNum } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "../src/sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "../src/shobun.js";
@@ -662,6 +662,10 @@ function kijiBody(k) {
     : b.bars ? `<table><caption>${esc(b.bars.title)}（${esc(b.bars.unit)}）</caption><thead><tr><th></th>${b.bars.series.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.bars.rows.map((r) => `<tr><td>${esc(r.label)}</td>${r.v.map((v) => `<td>${barNum(b.bars, v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
     : b.gaps ? `<table><thead><tr><th>イメージ</th><th>数えると</th></tr></thead><tbody>${b.gaps.map(([img, num]) => `<tr><td>${esc(img)}</td><td>${esc(num)}</td></tr>`).join("")}</tbody></table>`
     : b.kuse ? `<ul>${b.kuse.map((x) => `<li>${x.id ? `<a href="/giin/${esc(x.id)}/">${esc(x.name)}</a>` : esc(x.name)}「${esc(x.say)}」：本人の答弁の${x.own}%、ほかの人の答弁の${x.rest}%</li>`).join("")}</ul>`
+    : b.dots ? `<table><caption>${esc(b.dots.title)}</caption><tbody>${b.dots.groups.map((g) => `<tr><td>${esc(g.name)}</td><td>${g.n}人</td></tr>`).join("")}</tbody></table>`
+    : b.quad ? `<table><caption>${esc(b.quad.title)}</caption><thead><tr><th></th>${b.quad.cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.quad.rows.map((r, i) => `<tr><td>${esc(r)}</td>${b.quad.cells[i].map((v) => `<td>${v}${esc(b.quad.unit)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+    : b.months ? `<table><caption>${esc(b.months.title)}</caption><thead><tr><th>月</th>${b.months.series.map((x) => `<th>${esc(x.name)}（${esc(x.unit)}）</th>`).join("")}</tr></thead><tbody>${b.months.series[0].v.map((_, i) => { const [y, m] = b.months.from.split("-").map(Number); const n = m - 1 + i; return `<tr><td>${y + Math.floor(n / 12)}年${(n % 12) + 1}月</td>${b.months.series.map((x) => `<td>${x.v[i] == null ? "–" : monthNum(x, x.v[i])}</td>`).join("")}</tr>`; }).join("")}</tbody></table>`
+    : b.heat ? `<table><caption>${esc(b.heat.title)}（${esc(b.heat.unit)}）</caption><thead><tr><th></th>${b.heat.cols.map((x) => `<th>${esc(x)}</th>`).join("")}<th>合計</th></tr></thead><tbody>${b.heat.rows.map((r) => `<tr><td>${r.id ? `<a href="/giin/${esc(r.id)}/">${esc(r.label)}</a>` : esc(r.label)}（${esc(r.sub)}）</td>${r.v.map((v) => `<td>${v}</td>`).join("")}<td>${r.v.reduce((a, x) => a + x, 0)}</td></tr>`).join("")}</tbody></table>`
     : "").join("\n");
 }
 // 話題の4つのコーナー（最近の話題・今週の注目議員・話題のまとめ・読みもの）を互いにつなぐ行。
