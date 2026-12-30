@@ -1,0 +1,46 @@
+name: data-probe-noto
+
+# 「能登」を含む国会での発言を会議録APIから順番に読み、発言者と語の数だけをこのブランチの out/ に置く。
+# 本文は保存しない。main とサイトには触れない。このブランチへスクリプトを送ったときに1回だけ動く。
+on:
+  push:
+    branches: [data-probe-noto]
+    paths: ["scripts/**", ".github/workflows/data-probe.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-probe-noto
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -q "requests>=2.31"
+
+      - name: Read speeches in order and count
+        env:
+          SLEEP: "3"
+        shell: bash   # pipefail を効かせ、途中の失敗を見逃さない
+        run: python scripts/noto.py | tee run.log
+
+      - name: Save numbers to this branch
+        if: always()
+        run: |
+          [ -d out ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp run.log out/run.log
+          git add out
+          git commit -q -m "data-probe-noto: ${{ github.run_id }}"
+          git push -q origin HEAD:data-probe-noto
