@@ -6058,7 +6058,7 @@
    "source": "参議院インターネット審議中継",
    "date": "2026-12-23",
    "name": "政治改革に関する特別委員会",
-   "minutes": 300,
+   "minutes": 338,
    "url": "https://www.webtv.sangiin.go.jp/webtv/detail.php?sid=9442",
    "agenda": [],
    "speakers": [
@@ -6184,6 +6184,13 @@
      "kind": "question",
      "id": "san-7022026",
      "offset": 17845.88
+    },
+    {
+     "name": "大家敏志",
+     "label": "政治改革に関する特別委員長",
+     "kind": "chair",
+     "id": "san-7010018",
+     "offset": 24666.16
     },
     {
      "name": "大家敏志",
