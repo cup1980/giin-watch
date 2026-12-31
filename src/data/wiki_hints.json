@@ -1,15 +1,16 @@
 {
  "meta": {
-  "fetchedAt": "2026-12-30T15:08:47+09:00",
+  "fetchedAt": "2026-12-31T15:08:19+09:00",
   "source": "Wikipedia日本語版の編集履歴（MediaWiki API）。理由を探す手がかりで、サイトには載せない"
  },
  "members": {
   "shu-231": {
    "title": "髙階恵美子",
    "from": "2026-12-28",
-   "until": "2026-12-29",
-   "edits": 16,
+   "until": "2026-12-30",
+   "edits": 17,
    "comments": [
+    "/* 人物 */",
     "文言修正・来歴に厚労副大臣就任を加筆",
     "学歴を修正加筆",
     "/* 来歴 */",
@@ -32,7 +33,8 @@
     "https://news.web.nhk/senkyo/database/shugiin/32/",
     "https://news.web.nhk/senkyo/database/shugiin/00/hmb09_1.html",
     "https://www.yomiuri.co.jp/election/shugiin/YC89XXXXXX000/",
-    "https://www.jiji.com/sp/article?k=2026122800189&g=pol"
+    "https://www.jiji.com/sp/article?k=2026122800189&g=pol",
+    "https://www.kyobun.co.jp/article/2026122801"
    ]
   },
   "shu-224": {
@@ -82,55 +84,10 @@
     "https://www.sankei.com/article/20261228-NNASSL57FFJ7BBIRGRY4QGYC4Q/"
    ]
   },
-  "san-7022025": {
-   "title": "辻元清美",
-   "from": "2026-12-17",
-   "until": "2026-12-27",
-   "edits": 1,
-   "comments": [
-    "/* */"
-   ],
-   "added": "| 画像サイズ = 220px 220px",
-   "refs": []
-  },
-  "shu-106": {
-   "title": "小渕優子",
-   "from": "2026-12-27",
-   "until": "2026-12-27",
-   "edits": 5,
-   "comments": [
-    "/* 2000年衆議院議員選挙 */",
-    "出典不備を除去（ネットならURL、紙媒体ならページを記載してください）日付はマニュアルに沿って正しく入力してください",
-    "出典不備につき差し戻し（ネット媒体ならURL、紙媒体ならページ数が必要です）また日付の入力方法もマニュアル通りにしてください[[Special:Contributions/Dx4g5gvolte|Dx4g5gvolte]] ([[User talk:Dx4g5gvolte|会話]]) による ID:112318759 の版を[[H:RV|取り消し]]",
-    "/* その他 */"
-   ],
-   "added": "[[2000年]]4月3日に、父・小渕恵三は[[脳梗塞]]により緊急入院、翌5月に逝去。同年6月の[[第42回衆議院議員総選挙]]に[[群馬県第5区|群馬5区]]から[[自由民主党 (日本)|自由民主党]]公認で出馬、この出馬に関しては世襲である事から「お姫様選挙」と一部のマスコミが揶揄する声もあったが、16万票超を獲得。26歳で初当選した（当選同期に[[竹下亘]]・[[梶山弘志]]・[[後藤田正純]]らがいる）。当選後、かつて小渕恵三が会長を務めた小渕派の流れを汲む[[平成研究会]]に入会。 [[2002年]]には、[[例外的に夫婦の別姓を実現させる会]]の活動に参加。[[2003年]]、[[衆議院]][[議事進行係]]に任命された。[[2004年]]12月7日に、TBSの同期入社でもあった[[瀬戸口克陽]]と結婚した女性自身、2014年9月12日。[[2005年]]の、[[郵政国会]]では投票を棄権し、直後の[[第44回衆議院議員総選挙]]においても自民党からの公認を得るために必要な[[郵政民営化]]賛成の誓約書になかなか署名をしなかったため、一時は[[無所属]]での出馬の可能性も取り沙汰された。しかし、最終的には誓約書に署名し、自民党の公認を受けて群馬5区で3選。 衆議院議員を務める傍ら、[[2005年]]9月、[[早稲田大学]][[大学院]][[公共経営研究科]]専門職学位課程に入学した。[[少子化]]について学び、[[2006年]]9月に修了した。同年に発足した[[第1次安倍内閣|安倍内閣]]において[[文部科学大臣政務官]]に任命された。[[2007年]]4月、[[群馬県]][[高崎市]]内で[[記者会見]]を開き、[[妊娠]]を報告。同年9月23日の[[2007年自由民主党総裁選挙]]では[[不在者投票]]を行った後、25日に[[河野洋平]][[衆議院議長]]",
-   "refs": [
-    "https://warp.ndl.go.jp/web/20140405000000/www.mof.go.jp/public_relations/conference/my20121228fukudaijin.htm",
-    "https://healthnet.jp/medipaper/medipaper-6798/%E6%83%85%E5%8B%A2%E3%83%88%E3%83%94%E3%83%83%E3%82%AF%E3%82%B9%EF%BC%8F%E5%8C%BB%E7%99%82%E3%83%BB%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%9A%9C%E7%B7%A8-8/%E5%B0%8F%E6%B8%95%E5%B0%91%E5%AD%90%E5%8C%96%E6%8B%85%E5%BD%93%E7%9B%B8%E3%80%81%E5%B0%91%E5%AD%90%E5%8C%96%EF%BD%90%EF%BD%94%E3%82%92%E7%AB%8B%E3%81%A1%E4%B8%8A%E3%81%92%EF%BC%8F%E5%91%A8%E7%94%A3/",
-    "https://www8.cao.go.jp/shoushi/shoushika/meeting/zero_pro/opinion/gakusei100/index.html",
-    "https://diamond.jp/articles/-/11457",
-    "https://www.shugiin.go.jp/internet/itdb_kaigirokua.nsf/html/kaigirokua/000217120090313003.htm",
-    "https://news.yahoo.co.jp/articles/cf3f808ddae7afa1bb349bb025ef784291d9fa53",
-    "https://news.yahoo.co.jp/articles/20828d8971129be1da843c43e0a3c9c3588ba9f4",
-    "https://www.gender.go.jp/public/kyodosankaku/2008/200901/pdf/200901.pdf",
-    "https://www.shugiin.go.jp/internet/itdb_kaigiroku.nsf/html/kaigiroku/001820020191010001.htm{{Bare",
-    "https://news.yahoo.co.jp/articles/1bd0e2d4a53976eb6b919d0ee33c6396619a94f1"
-   ]
-  },
-  "shu-104": {
-   "title": "小野寺五典",
-   "from": "2026-12-26",
-   "until": "2026-12-27",
-   "edits": 0,
-   "comments": [],
-   "added": "",
-   "refs": []
-  },
-  "shu-427": {
-   "title": "山際大志郎",
-   "from": "2026-12-27",
-   "until": "2026-12-27",
+  "shu-035": {
+   "title": "石原宏高",
+   "from": "2026-12-30",
+   "until": "2026-12-30",
    "edits": 0,
    "comments": [],
    "added": "",
@@ -151,21 +108,6 @@
     "https://www.sankei.com/article/20261224-ESUFZGO7NVBADFYJPNXJU4HJY4/?outputType=asynd",
     "https://www.sankei.com/article/20261228-5JU5XTZKMRDEDF2FZ4ECNVTTP4/?outputType=asynd",
     "https://hakusyo1.moj.go.jp/jp/72/nfm/n72_2_7_2_1_2.html"
-   ]
-  },
-  "san-7025008": {
-   "title": "伊勢崎賢治",
-   "from": "2026-12-24",
-   "until": "2026-12-27",
-   "edits": 3,
-   "comments": [
-    "/* 政治活動 */ 離党届"
-   ],
-   "added": "| 所属政党 = （れいわ新選組→）<br>（[[いのちの党 (2026)|いのちの党]]→）<br>無所属 | 退任日6 = 2026年[[12月24日]] | 退任日7 = 2026年12月24日 | 退任日8 = 2026年12月24日 '''伊勢崎 賢治'''（いせざき けんじ、[[1957年]][[7月6日]] - ）は、[[日本]]の[[政治家]]。[[日本の国会議員#参議院議員|参議院議員]]（1期）。[[任意団体]]、[[自衛隊を活かす:21世紀の憲法と防衛を考える会]]呼びかけ人伊勢崎賢治『国際貢献のウソ』 筑摩書房、2010年、pp204-207{{Cite web |title=れ新 東京 伊勢崎賢治  第50回衆院選 |url=https://mainichi.jp/senkyo/50shu/meikan/?mid=D05059003001 |website=毎日新聞 |access-date=2024-11-19 |language=ja}}。 れいわ新選組副代表兼政策審議会長（第2代）兼国会対策委員長（第4代）兼参議院国会対策委員長などを歴任。 同年12月24日には、同年8月にれいわ新選組から党名変更したいのちの党に対し、離党届を提出した。 | years = 第2代：2026年 | after = （空席） | years = 第4代：2026年 | after = （空席） （ →）<br>無所属 2026年[[12月24日]] 2026年12月24日 2026年12月24日 など （空席） （空席）",
-   "refs": [
-    "https://mainichi.jp/senkyo/50shu/meikan/?mid=D05059003001",
-    "https://mainichi.jp/articles/20261224/k00/00m/010/080000c",
-    "https://isezakikenji.com/2026/12/24/party-withdrawal/"
    ]
   },
   "shu-049": {
@@ -190,15 +132,6 @@
    "title": "上川陽子",
    "from": "2026-12-28",
    "until": "2026-12-28",
-   "edits": 0,
-   "comments": [],
-   "added": "",
-   "refs": []
-  },
-  "shu-373": {
-   "title": "古川禎久",
-   "from": "2026-12-27",
-   "until": "2026-12-27",
    "edits": 0,
    "comments": [],
    "added": "",
