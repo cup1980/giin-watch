@@ -28,11 +28,11 @@ jobs:
       - name: Install deps
         run: pip install -q "requests>=2.31"
 
-      - name: Collect government answers with a year-end deadline
+      - name: Collect headlines of ministry press releases
         env:
           SLEEP: "2.5"
         shell: bash   # pipefail を効かせ、途中の失敗を見逃さない
-        run: python scripts/nennai.py | tee run.log
+        run: python scripts/houdou.py | tee run.log
 
       - name: Save numbers to this branch
         if: always()
@@ -40,7 +40,7 @@ jobs:
           [ -d out ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp run.log out/run-nennai.log
+          cp run.log out/run-houdou.log
           git add out
           git commit -q -m "data-probe-noto: ${{ github.run_id }}"
           git push -q origin HEAD:data-probe-noto
