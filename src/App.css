@@ -1666,10 +1666,11 @@ a.peer:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .kheat td { min-width: 26px; }
 }
 /* ── ここまで（2026-12-31） ── */
-/* ── 読みもの：内訳の点・4つのマス・文字の多い表（下書きの記事で使う） ── */
+/* 読みもの：文字の多い表（table に text: true） */
 .ktable.ktext th, .ktable.ktext td { text-align: left; vertical-align: top; }
 .ktable.ktext td:first-child { min-width: 9.5em; }
 .ktable.ktext td:last-child, .ktable.ktext td.long { white-space: normal; min-width: 11em; }
+/* ── 読みもの：内訳の点・4つのマス（下書きの記事で使う） ── */
 .kd1 { background: #257de0; }
 .kd2 { background: #8ebcf0; }
 .kd3 { background: #c5cbd1; }
