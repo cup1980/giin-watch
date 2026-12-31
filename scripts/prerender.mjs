@@ -170,7 +170,7 @@ function crumbLd(path, title, crumb) {
 const LATEST_IDS = new Set(data.periods[0].members.map((m) => m.id));
 const ogImage = (id) => `${ORIGIN}/og/${id && LATEST_IDS.has(id) ? id : "default"}.png`;
 
-function metaBlock({ title, desc, path, type = "article", jsonld = null, image = null, feed = null, noindex = false, crumb = null }) {
+function metaBlock({ title, desc, path, type = "article", jsonld = null, image = null, coverAlt = null, feed = null, noindex = false, crumb = null }) {
   const bc = mode !== "archive" ? crumbLd(path, title, crumb) : null;
   return [
     // 更新を受け取るRSS（scripts/feeds.mjs が dist/feed/ に生成）
@@ -187,8 +187,9 @@ function metaBlock({ title, desc, path, type = "article", jsonld = null, image =
     `<meta property="og:url" content="${ORIGIN}${path}">`,
     `<meta property="og:site_name" content="国会ウォッチ">`,
     `<meta property="og:image" content="${image || ogImage(null)}">`,
-    `<meta property="og:image:width" content="1200">`,
-    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:width" content="${coverAlt ? 1440 : 1200}">`,
+    `<meta property="og:image:height" content="${coverAlt ? 810 : 630}">`,
+    ...(coverAlt ? [`<meta property="og:image:alt" content="${esc(coverAlt)}">`] : []),
     `<meta name="twitter:card" content="summary_large_image">`,
     ...(jsonld && mode !== "archive" ? [ld(jsonld)] : []),
     ...(bc ? [ld(bc)] : []),
@@ -647,7 +648,7 @@ function emitNews() {
 }
 
 // 読みもの（src/kiji.js）。/kiji/ と /kiji/{slug}/ は最新のときだけ作る
-const kijiLi = (k) => `<li><a href="/kiji/${esc(k.slug)}/">${esc(k.title)}</a>（${esc(k.date)}）${esc(k.desc)}</li>`;
+const kijiLi = (k) => `<li><a href="/kiji/${esc(k.slug)}/">${k.cover ? `<img src="${esc(k.cover)}-640.jpg" alt="" width="192" height="108" style="max-width:100%;height:auto;display:block" loading="lazy">${k.coverNote ? `<small>${esc(k.coverNote)}</small> ` : ""}` : ""}${esc(k.title)}</a>（${esc(k.date)}）${esc(k.desc)}</li>`;
 const inlineHtml = (parts) => parts.map((x) => typeof x === "string" ? esc(x) : `<a href="${esc(x.href)}">${esc(x.t)}</a>`).join("");
 function kijiBody(k) {
   const memberName = (id) => { const m = LATEST.members.find((x) => x.id === id); return m ? `${m.name}（${partyOf(m)}・${m.house}議院）` : id; };
@@ -831,8 +832,10 @@ function emitKiji() {
   for (const k of KIJI) {
     const path = `/kiji/${k.slug}/`;
     const t = `${k.title} | 国会ウォッチ`;
+    const image = k.cover ? `${ORIGIN}${k.cover}-1440.jpg` : null;
     const jsonld = {
       "@context": "https://schema.org", "@type": "Article", headline: k.title, description: k.desc,
+      ...(image ? { image } : {}),
       datePublished: k.date, dateModified: k.updated || k.date, inLanguage: "ja",
       mainEntityOfPage: `${ORIGIN}${path}`,
       author: { "@type": "Organization", name: "国会ウォッチ", url: `${ORIGIN}/` },
@@ -842,7 +845,7 @@ function emitKiji() {
     mkdirSync(`dist${path}`, { recursive: true });
     writeFileSync(`dist${path}index.html`, tpl
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`)
-      .replace("</head>", `${metaBlock({ title: t, desc: k.desc, path, type: "article", jsonld })}\n</head>`)
+      .replace("</head>", `${metaBlock({ title: t, desc: k.desc, path, type: "article", jsonld, image, coverAlt: k.coverAlt })}\n</head>`)
       .replace('<div id="root"></div>', `<div id="root"><article><p><a href="/kiji/">読みもの</a></p><h1>${esc(k.title)}</h1><p>${esc(jdate(k.date))}</p>${kijiBody(k)}<p><a href="/kiji/">読みものの一覧へ</a></p></article></div>`));
     urls.push(`${ORIGIN}${path}`);
   }
