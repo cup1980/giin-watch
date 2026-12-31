@@ -1,7 +1,7 @@
 name: data-probe-noto
 
-# 「能登」を含む国会での発言を会議録APIから順番に読み、発言者と語の数だけをこのブランチの out/ に置く。
-# 本文は保存しない。main とサイトには触れない。このブランチへスクリプトを送ったときに1回だけ動く。
+# 記事の材料を国会会議録検索システムのAPIから順番に読み、集計をこのブランチの out/ に置く。
+# 発言の全文は保存しない（確かめるために短い抜き出しと公式のリンクを残すことがある）。main とサイトには触れない。このブランチへスクリプトを送ったときに1回だけ動く。
 on:
   push:
     branches: [data-probe-noto]
@@ -28,11 +28,11 @@ jobs:
       - name: Install deps
         run: pip install -q "requests>=2.31"
 
-      - name: Count words close to seikatsu-hogo
+      - name: Collect government answers with a year-end deadline
         env:
           SLEEP: "2.5"
         shell: bash   # pipefail を効かせ、途中の失敗を見逃さない
-        run: python scripts/seiho2.py | tee run.log
+        run: python scripts/nennai.py | tee run.log
 
       - name: Save numbers to this branch
         if: always()
@@ -40,7 +40,7 @@ jobs:
           [ -d out ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp run.log out/run-seiho2.log
+          cp run.log out/run-nennai.log
           git add out
           git commit -q -m "data-probe-noto: ${{ github.run_id }}"
           git push -q origin HEAD:data-probe-noto
