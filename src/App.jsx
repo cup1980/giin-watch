@@ -29,7 +29,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.44.4";
+const VERSION = "v0.44.5";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -4183,7 +4183,7 @@ function KijiView({ slug, byId, onLink, onIndex }) {
           : b.links ? <ul key={i} className="klinks">{b.links.map((x, j) => <li key={j}><Inline parts={[x]} onLink={onLink} /></li>)}</ul>
           : b.note ? <p key={i} className="note">{b.note}</p>
           : b.src ? <p key={i} className="ksrc">出典：{b.src.map((x, j) => <span key={j}>{j ? "、" : ""}<a href={x.href} target="_blank" rel="noreferrer nofollow">{x.t} ↗</a></span>)}</p>
-          : b.table ? <div key={i} className="tablewrap"><table className="ktable"><thead><tr>{b.table.head.map((x, j) => <th key={j}>{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={String(x).length > 16 ? "long" : undefined}>{x}</td>)}</tr>)}</tbody></table></div>
+          : b.table ? <div key={i} className="tablewrap"><table className={b.table.text ? "ktable ktext" : "ktable"}><thead><tr>{b.table.head.map((x, j) => <th key={j}>{x}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={String(x).length > 16 ? "long" : undefined}>{x}</td>)}</tr>)}</tbody></table></div>
           : b.bars ? <KijiBars key={i} b={b.bars} />
           : b.gaps ? <KijiGaps key={i} rows={b.gaps} />
           : b.kuse ? <KijiKuse key={i} items={b.kuse} onLink={onLink} />
