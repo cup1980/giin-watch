@@ -11,7 +11,7 @@ import { RELATED_SITES } from "./related_sites.js";
 import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
 import { byYomi, kanaRows } from "./names.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
-import { KIJI, speechUrl, barNum } from "./kiji.js";
+import { KIJI, speechUrl, barNum, monthNum } from "./kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "./sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "./shobun.js";
@@ -29,7 +29,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.44.3";
+const VERSION = "v0.44.4";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -4103,6 +4103,63 @@ function KijiKuse({ items, onLink }) {
     </ul>
   );
 }
+// 月ごとの縦棒。目盛りの違う数を上下に並べる（値が null の月は空ける）
+const monthAt = (from, i) => { const [y, m] = from.split("-").map(Number); const n = m - 1 + i; return { y: y + Math.floor(n / 12), m: (n % 12) + 1 }; };
+function KijiMonths({ b }) {
+  const [tip, setTip] = useState(null);
+  const n = b.series[0].v.length;
+  const label = (i) => { const t = monthAt(b.from, i); return `${t.y}年${t.m}月`; };
+  const text = (i) => `${label(i)}：${b.series.map((s) => s.v[i] == null ? b.na : `${monthNum(s, s.v[i])}${s.unit}`).join("・")}`;
+  const years = [...new Set(Array.from({ length: n }, (_, i) => monthAt(b.from, i).y))];
+  return (
+    <figure className="kbars kmonths">
+      <figcaption>{b.title}</figcaption>
+      {b.series.map((s, k) => {
+        const max = Math.max(...s.v.map((v) => v ?? 0));
+        const top = s.v.indexOf(max);
+        return (
+          <div key={s.name} className="kmser">
+            <p className="kmname">{s.name}<span>（最も多い月は{label(top)}の{monthNum(s, max)}{s.unit}）</span></p>
+            <div className="kmcols" onMouseLeave={() => setTip(null)}>
+              {s.v.map((v, i) => (
+                <span key={i} className={v == null ? "kmna" : undefined} onMouseEnter={() => setTip(text(i))} onClick={() => setTip(text(i))}>
+                  {v != null && <i className={`kbs${k + 1}`} style={{ height: `${((v / max) * 100).toFixed(2)}%` }} />}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <div className="kmaxis">{years.map((y) => <span key={y}>{y}年</span>)}</div>
+      <p className="kbtip" aria-live="polite">{tip || `空いているのは${b.na}`}</p>
+      <details className="kbtable">
+        <summary>表で見る</summary>
+        <div className="tablewrap"><table className="ktable"><thead><tr><th></th>{b.series.map((s) => <th key={s.name} className="long">{s.name}</th>)}</tr></thead>
+          <tbody>{Array.from({ length: n }, (_, i) => <tr key={i}><td>{label(i)}</td>{b.series.map((s) => <td key={s.name} className="mono">{s.v[i] == null ? "–" : monthNum(s, s.v[i])}</td>)}</tr>)}</tbody>
+        </table></div>
+      </details>
+    </figure>
+  );
+}
+// 人ごと・期間ごとの数を色の濃さで見る表
+function KijiHeat({ b, onLink }) {
+  const max = Math.max(...b.rows.flatMap((r) => r.v));
+  return (
+    <figure className="kbars kheat">
+      <figcaption>{b.title}</figcaption>
+      <div className="tablewrap"><table>
+        <thead><tr><th></th>{b.cols.map((c) => <th key={c} scope="col">{c}</th>)}<th scope="col">合計</th></tr></thead>
+        <tbody>{b.rows.map((r) => (
+          <tr key={r.label}>
+            <th scope="row">{r.id ? <a href={`/giin/${r.id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${r.id}/`); }}>{r.label}</a> : r.label}<small>{r.sub}</small></th>
+            {r.v.map((v, i) => <td key={i} style={v ? { background: `rgba(37, 125, 224, ${(0.1 + 0.6 * (v / max)).toFixed(3)})` } : undefined}>{v || "–"}</td>)}
+            <td className="khsum">{r.v.reduce((a, x) => a + x, 0)}{b.unit}</td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+    </figure>
+  );
+}
 function KijiView({ slug, byId, onLink, onIndex }) {
   const k = KIJI.find((x) => x.slug === slug);
   if (!k) {
@@ -4130,6 +4187,8 @@ function KijiView({ slug, byId, onLink, onIndex }) {
           : b.bars ? <KijiBars key={i} b={b.bars} />
           : b.gaps ? <KijiGaps key={i} rows={b.gaps} />
           : b.kuse ? <KijiKuse key={i} items={b.kuse} onLink={onLink} />
+          : b.months ? <KijiMonths key={i} b={b.months} />
+          : b.heat ? <KijiHeat key={i} b={b.heat} onLink={onLink} />
           : null)}
       </div>
       <p className="kfoot"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みものの一覧へ</a></p>
