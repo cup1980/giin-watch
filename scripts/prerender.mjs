@@ -21,7 +21,7 @@ import { NEWS } from "../src/news.js";
 import { RELATED_SITES } from "../src/related_sites.js";
 import { PREFS, PR_BLOCKS, prefLong, prefByName, membersOfPref } from "../src/prefs.js";
 import { KIND_LABEL, groupPeople, shortAgenda } from "../src/live.js";
-import { KIJI, speechUrl, barNum, monthNum } from "../src/kiji.js";
+import { KIJI, YAKU_ST, yakuSt, speechUrl, barNum, monthNum } from "../src/kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "../src/topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "../src/sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "../src/shobun.js";
@@ -650,6 +650,8 @@ function emitNews() {
 // 読みもの（src/kiji.js）。/kiji/ と /kiji/{slug}/ は最新のときだけ作る
 const kijiLi = (k) => `<li><a href="/kiji/${esc(k.slug)}/">${k.cover ? `<img src="${esc(k.cover)}-640.jpg" alt="" width="192" height="108" style="max-width:100%;height:auto;display:block" loading="lazy">${k.coverNote ? `<small>${esc(k.coverNote)}</small> ` : ""}` : ""}${esc(k.title)}</a>（${esc(k.date)}）${esc(k.desc)}</li>`;
 const inlineHtml = (parts) => parts.map((x) => typeof x === "string" ? esc(x) : `<a href="${esc(x.href)}">${esc(x.t)}</a>`).join("");
+const kyHtml = (xs) => xs.map((l) => `<a href="${esc(l.href)}" rel="nofollow">${esc(l.t)}</a>`).join("、");
+const kwHtml = (w) => `<a href="/giin/${esc(w.id)}/">${esc(w.t)}</a>${esc(w.post)}`;
 function kijiBody(k) {
   const memberName = (id) => { const m = LATEST.members.find((x) => x.id === id); return m ? `${m.name}（${partyOf(m)}・${m.house}議院）` : id; };
   return k.blocks.map((b) => b.h ? `<h2>${esc(b.h)}</h2>`
@@ -665,8 +667,10 @@ function kijiBody(k) {
     : b.kuse ? `<ul>${b.kuse.map((x) => `<li>${x.id ? `<a href="/giin/${esc(x.id)}/">${esc(x.name)}</a>` : esc(x.name)}「${esc(x.say)}」：本人の答弁の${x.own}%、ほかの人の答弁の${x.rest}%</li>`).join("")}</ul>`
     : b.months ? `<table><caption>${esc(b.months.title)}</caption><thead><tr><th>月</th>${b.months.series.map((x) => `<th>${esc(x.name)}（${esc(x.unit)}）</th>`).join("")}</tr></thead><tbody>${b.months.series[0].v.map((_, i) => { const [y, m] = b.months.from.split("-").map(Number); const n = m - 1 + i; return `<tr><td>${y + Math.floor(n / 12)}年${(n % 12) + 1}月</td>${b.months.series.map((x) => `<td>${x.v[i] == null ? "–" : monthNum(x, x.v[i])}</td>`).join("")}</tr>`; }).join("")}</tbody></table>`
     : b.heat ? `<table><caption>${esc(b.heat.title)}（${esc(b.heat.unit)}）</caption><thead><tr><th></th>${b.heat.cols.map((x) => `<th>${esc(x)}</th>`).join("")}<th>合計</th></tr></thead><tbody>${b.heat.rows.map((r) => `<tr><td>${r.id ? `<a href="/giin/${esc(r.id)}/">${esc(r.label)}</a>` : esc(r.label)}（${esc(r.sub)}）</td>${r.v.map((v) => `<td>${v}</td>`).join("")}<td>${r.v.reduce((a, x) => a + x, 0)}</td></tr>`).join("")}</tbody></table>`
-    : b.kigen ? `<table><caption>${esc(b.kigen.title)}</caption><thead><tr><th>約束</th><th>国会で述べた日</th><th>結果</th></tr></thead><tbody>${b.kigen.rows.map((r) => `<tr><td>${esc(r.label)}</td><td>${esc(jdate(r.said))}</td><td>${esc(r.res)}</td></tr>`).join("")}</tbody></table>`
-    : b.yaku ? `<ul>${b.yaku.map((x) => `<li>${x.ok ? "実行" : "持ち越し"}：${esc(x.t)}<br>約束：${esc(x.say)}（${x.said.map((l) => `<a href="${esc(l.href)}" rel="nofollow">${esc(l.t)}</a>`).join("、")}）<br>結果：${esc(x.res)}（${x.src.map((l) => `<a href="${esc(l.href)}" rel="nofollow">${esc(l.t)}</a>`).join("、")}）</li>`).join("")}</ul>`
+    : b.kigen ? `<table><caption>${esc(b.kigen.title)}</caption><thead><tr><th>約束</th>${b.kigen.subName ? `<th>${esc(b.kigen.subName)}</th>` : ""}<th>国会で述べた日</th><th>結果</th></tr></thead><tbody>${b.kigen.rows.map((r) => `<tr><td>${esc(r.label)}</td>${b.kigen.subName ? `<td>${esc(r.sub)}</td>` : ""}<td>${esc(jdate(r.said))}</td><td>${esc(r.res)}</td></tr>`).join("")}</tbody></table>`
+    : b.yaku ? `<ul>${b.yaku.map((x) => `<li>${YAKU_ST[yakuSt(x)]}：${esc(x.t)}<br>約束：${x.who ? `${kwHtml(x.who)} ` : ""}${esc(x.say)}（${kyHtml(x.said)}）<br>結果：${esc(x.res)}（${kyHtml(x.src)}）</li>`).join("")}</ul>`
+    : b.yakuhyo ? `<table><thead><tr><th>約束</th><th>答えた人</th><th>結果</th></tr></thead>${b.yakuhyo.map((g) => `<tbody><tr><th colspan="3">${esc(g.name)}</th></tr>${g.rows.map((r) => `<tr><th>${esc(r.t)}</th><td>${kwHtml(r.who)}（${kyHtml([r.said])}）</td><td>${esc(r.res)}（${kyHtml(r.src)}）</td></tr>`).join("")}</tbody>`).join("")}</table>`
+    : b.masu ? `<table><caption>${esc(b.masu.title)}</caption><thead><tr><th></th>${Object.values(YAKU_ST).map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${b.masu.rows.map((r) => `<tr><td>${esc(r.label)}</td>${Object.keys(YAKU_ST).map((k) => `<td>${r.n[k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table>`
     : "").join("\n");
 }
 // 話題の4つのコーナー（最近の話題・今週の注目議員・話題のまとめ・読みもの）を互いにつなぐ行。
