@@ -33,6 +33,9 @@ export const KIJI = [
   {
     // 数字の出どころ：ブランチ data-probe-noto の out/（会議録APIから「能登」を含む発言の発言者と語の数だけを数えたもの。本文は保存していない）
     slug: "noto-shitsumon",
+    cover: "/images/kiji/noto-shitsumon",
+    coverAlt: "海沿いの集落を背景に「能登半島地震から3年」",
+    coverNote: "イメージ（AI生成）",
     date: "2026-12-31",
     title: "能登半島地震から3年 国会で取り上げ続けた議員は誰か",
     desc: "2024年1月から2026年12月までの国会会議録で「能登」が出てくる発言5,232件を数えました。最初の半年に質問で取り上げた議員は366人。2026年後半はこれまでに31人です。半年ごとの6つの期間すべてで取り上げた議員は1人だけでした。",
@@ -109,6 +112,8 @@ export const KIJI = [
   {
     // 数字の出どころ：src/data/webtv/（衆議院の審議中継の発言者一覧）。答弁者の一覧が付いた会議で、質疑者の所要時間を会派ごとに足した。数え直しは scripts/kiji_numbers.py
     slug: "shitsugi-jikan",
+    cover: "/images/kiji/shitsugi-jikan",
+    coverAlt: "ストップウォッチと「議席と質疑時間」",
     date: "2026-12-31",
     title: "議席の68%を持つ自民党 質疑の時間は10%だった",
     desc: "衆議院議員464人のうち315人が自民党です。国会で質問する時間も3分の2あるのでしょうか。臨時国会の審議中継268時間分を会派ごとに足すと自民党は10.3%でした。議員1人あたりでは自民党5分に対し共産党は172分です。",
@@ -176,6 +181,8 @@ export const KIJI = [
   {
     // 数字の出どころ：src/data/votes_sangiin.json（参議院本会議の投票結果、第217回〜第222回）。数え直しは scripts/kiji_numbers.py
     slug: "onaji-hyo",
+    cover: "/images/kiji/onaji-hyo",
+    coverAlt: "白と黒の投票札と「賛否が割れた22件」",
     date: "2026-12-31",
     title: "立憲民主党は法案の89%で自民党と同じ側だった 割れたのは22件",
     desc: "参議院本会議で行われた法案の採決199件を会派ごとに数えました。立憲民主党は177件で自民党と同じ側に投票しています。票が割れた22件の法案と、与党だけでは1件も通せない参議院の事情も並べます。",
@@ -253,6 +260,8 @@ export const KIJI = [
   {
     // 数字の出どころ：ブランチ data-probe の out/（予算委員会の首相の発言 44,333件を会議録APIから数えたもの）
     slug: "shusho-kuchiguse",
+    cover: "/images/kiji/shusho-kuchiguse",
+    coverAlt: "国会のマイクと「首相11人の口ぐせ」",
     date: "2026-12-24",
     title: "「検討使」岸田首相は「検討」1位じゃなかった!? 首相11人の口ぐせを数えてみた",
     desc: "「検討使」と呼ばれた岸田首相。でも予算委員会の答弁を数えると「検討」がいちばん多いのは別の首相でした。「指摘は当たらない」の菅義偉首相は就任後1回だけ。小泉首相から高市首相まで11人の口ぐせをイメージと数字で比べます。",
@@ -381,6 +390,8 @@ export const KIJI = [
   },
   {
     slug: "kaiha-ido-2026",
+    cover: "/images/kiji/kaiha-ido-2026",
+    coverAlt: "議席と矢印、「会派を移った議員」",
     date: "2026-12-18",
     updated: "2026-12-25",
     title: "2026年に会派を移った議員は？ 議員名簿の比較で見る1年の動き",
@@ -495,6 +506,8 @@ export const KIJI = [
   },
   {
     slug: "teisu-sakugen-suji",
+    cover: "/images/kiji/teisu-sakugen-suji",
+    coverAlt: "議席に重ねた「比例31削減」",
     date: "2026-12-10",
     updated: "2026-12-23",
     title: "比例31削減で何が変わる？ 衆院の定数削減を数字で見る",
@@ -592,6 +605,8 @@ export const KIJI = [
   },
   {
     slug: "kyushokuhi-kokaikeika",
+    cover: "/images/kiji/kyushokuhi-kokaikeika",
+    coverAlt: "給食のトレーと集金袋、「給食費 誰が集める？」",
     date: "2026-11-30",
     title: "学校給食費は誰が集める？ 国会で問われた「公会計化」",
     desc: "給食費を学校が集めるか自治体が集めるか。2026年11月11日の衆議院文部科学委員会で河合道雄議員が「公会計化」を取り上げ、関芳弘文部科学大臣が答えました。質問と答弁を並べて読みます。",

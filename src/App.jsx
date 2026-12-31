@@ -29,7 +29,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.44.5";
+const VERSION = "v0.44.6";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -4200,9 +4200,21 @@ function KijiList({ items, onOpen }) {
     <ul className="kijilist">
       {items.map((k) => (
         <li key={k.slug}>
-          <a href={`/kiji/${k.slug}/`} onClick={(e) => { e.preventDefault(); onOpen(k.slug); }}><b>{k.title}</b></a>
-          <span className="kdesc">{k.desc}</span>
-          <time className="mono" dateTime={k.date}>{fmtDate(k.date)}</time>
+          <a className={k.cover ? "kcard has-cover" : "kcard"} href={`/kiji/${k.slug}/`} onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            onOpen(k.slug);
+          }}>
+            {k.cover && <span className="kcover">
+              <img src={`${k.cover}-640.jpg`} alt="" width="640" height="360" loading="lazy" decoding="async" />
+              {k.coverNote && <small>{k.coverNote}</small>}
+            </span>}
+            <span className="kcopy">
+              <b>{k.title}</b>
+              <span className="kdesc">{k.desc}</span>
+              <time className="mono" dateTime={k.date}>{fmtDate(k.date)}</time>
+            </span>
+          </a>
         </li>
       ))}
     </ul>
