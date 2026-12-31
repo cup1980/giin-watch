@@ -11,7 +11,7 @@ import { RELATED_SITES } from "./related_sites.js";
 import { PREFS, prefLong, prefBySlug, prefByName, membersOfPref } from "./prefs.js";
 import { byYomi, kanaRows } from "./names.js";
 import { KIND_LABEL, MEMBER_KINDS, groupPeople, shortAgenda } from "./live.js";
-import { KIJI, speechUrl, barNum, monthNum } from "./kiji.js";
+import { KIJI, YAKU_ST, yakuSt, speechUrl, barNum, monthNum } from "./kiji.js";
 import { TOPICS, ROLE_ORDER, TOPICS_NOTE } from "./topics.js";
 import { SONOGO, SONOGO_PARTS, SONOGO_NOTE } from "./sonogo.js";
 import { SHOBUN, SHOBUN_GROUPS, SHOBUN_PARTS, SHOBUN_NOTE, SHOBUN_NOSAY, SHOBUN_BNOTE, SHOBUN_UPDATED } from "./shobun.js";
@@ -29,7 +29,7 @@ const currentFromOf = (a) =>
   a.currentFrom || (a.periods || []).map(fromOfLabel).filter(Boolean).sort().pop() || null;
 const archiveFits = (a, p) => !!a && currentFromOf(a) === p.dateFrom;
 
-const VERSION = "v0.44.7";
+const VERSION = "v0.44.8";
 
 // 会派の表示色（党派色を意識しない識別用。白文字が読める濃さで、明るさにも差をつける）
 const PARTY_RGBA = {
@@ -4160,7 +4160,8 @@ function KijiHeat({ b, onLink }) {
     </figure>
   );
 }
-// 期限つきの約束の線。国会で述べた日から終わった日まで線を引く。終わっていないものは期限の先まで伸ばして矢印にする
+// 期限つきの約束の線。国会で述べた日から終わった日まで線を引く。終わっていないものは期限の先まで伸ばして矢印にする。
+// 途中までのものは進んだ日で半分だけ塗り、そこから期限までは点線にする。確認できないものは期限まで灰色の点線を引いて「?」で止める
 const kgDay = (d) => Date.parse(`${d}T00:00:00Z`) / 864e5;
 function KijiKigen({ b }) {
   const [tip, setTip] = useState(null);
@@ -4169,28 +4170,36 @@ function KijiKigen({ b }) {
   const a1 = Date.UTC(y, m - 1 + b.months, 1) / 864e5;
   const pos = (v) => `${(((v - a0) / (a1 - a0)) * 100).toFixed(2)}%`;
   const at = (d) => pos(kgDay(d));
+  const from = (d) => `calc(100% - ${at(d)})`;
   const md = (d) => { const [, mm, dd] = d.split("-").map(Number); return `${mm}月${dd}日`; };
   const ticks = Array.from({ length: b.months }, (_, i) => monthAt(b.from, i)).map((t, i) => ({ t: `${t.m}月`, i })).filter((t) => t.i % 2 === 0);
   const tipOf = (r) => `${r.label}：${md(r.said)}に国会で述べる → ${r.res}`;
+  const used = Object.keys(YAKU_ST).filter((k) => b.rows.some((r) => yakuSt(r) === k));
+  const names = b.names ? { ok: b.names[0], over: b.names[1] } : YAKU_ST;
+  const wide = used.some((k) => k === "part" || k === "none");
+  const line = (r) => {
+    const st = yakuSt(r);
+    if (st === "ok") return <><i className="kgline kbs1" style={{ left: at(r.said), right: from(r.done) }} /><i className="kgask" style={{ left: at(r.said) }} /><i className="kgend kbs1" style={{ left: at(r.done) }} /></>;
+    if (st === "part") return <><i className="kgline kbs1" style={{ left: at(r.said), right: from(r.done) }} /><i className="kgline dots" style={{ left: at(r.done), right: from(b.due) }} /><i className="kgask" style={{ left: at(r.said) }} /><i className="kgend kgpart" style={{ left: at(r.done) }} /></>;
+    if (st === "none") return <><i className="kgline dots none" style={{ left: at(r.said), right: from(b.due) }} /><i className="kgask none" style={{ left: at(r.said) }} /><i className="kgend kgnone" style={{ left: at(b.due) }}>?</i></>;
+    return <><i className="kgline kbs2" style={{ left: at(r.said), right: "8px" }} /><i className="kgask over" style={{ left: at(r.said) }} /><i className="kgarrow" /></>;
+  };
+  const key = { ok: <i className="kgkey kbs1" />, part: <i className="kgkey kgpart" />, over: <i className="kgkey kgarrow" />, none: <i className="kgkey kgnone">?</i> };
   return (
-    <figure className="kbars kigen" style={{ "--due": at(b.due) }}>
+    <figure className={wide ? "kbars kigen wide" : "kbars kigen"} style={{ "--due": at(b.due) }}>
       <figcaption>{b.title}</figcaption>
       <p className="kbleg">
         <span><i className="kgkey kgask" />国会で述べた日</span>
-        <span><i className="kgkey kbs1" />{b.names[0]}</span>
-        <span><i className="kgkey kgarrow" />{b.names[1]}</span>
+        {used.map((k) => <span key={k}>{key[k]}{names[k]}</span>)}
       </p>
+      {b.subName && <p className="kgsubn">小さな字は{b.subName}</p>}
       <div className="kgrow kgtop" aria-hidden="true"><span className="kglab" /><span className="kgtrack"><small>{b.dueName}</small></span><span className="kgres" /></div>
       <ul className="kgrows" onMouseLeave={() => setTip(null)}>
         {b.rows.map((r) => (
           <li key={r.label} className="kgrow" tabIndex={0} aria-label={tipOf(r)} onMouseEnter={() => setTip(tipOf(r))} onFocus={() => setTip(tipOf(r))} onClick={() => setTip(tipOf(r))}>
-            <span className="kglab">{r.label}</span>
-            <span className="kgtrack">
-              <i className={r.done ? "kgline kbs1" : "kgline kbs2"} style={{ left: at(r.said), right: r.done ? `calc(100% - ${at(r.done)})` : "8px" }} />
-              <i className={r.done ? "kgask" : "kgask over"} style={{ left: at(r.said) }} />
-              {r.done ? <i className="kgend kbs1" style={{ left: at(r.done) }} /> : <i className="kgarrow" />}
-            </span>
-            <span className={r.done ? "kgres mono" : "kgres"}>{r.show}</span>
+            <span className="kglab">{r.label}{r.sub && <small>{r.sub}</small>}</span>
+            <span className="kgtrack">{line(r)}</span>
+            <span className={yakuSt(r) === "ok" ? "kgres mono" : "kgres"}>{r.show}</span>
           </li>
         ))}
       </ul>
@@ -4198,28 +4207,75 @@ function KijiKigen({ b }) {
       <p className="kbtip" aria-live="polite">{tip || "\u00a0"}</p>
       <details className="kbtable">
         <summary>表で見る</summary>
-        <div className="tablewrap"><table className="ktable ktext"><thead><tr><th>約束</th><th>述べた日</th><th>結果</th></tr></thead>
-          <tbody>{b.rows.map((r) => <tr key={r.label}><td>{r.label}</td><td>{md(r.said)}</td><td>{r.res}</td></tr>)}</tbody>
+        <div className="tablewrap"><table className="ktable ktext"><thead><tr><th>約束</th>{b.subName && <th>{b.subName}</th>}<th>述べた日</th><th>結果</th></tr></thead>
+          <tbody>{b.rows.map((r) => <tr key={r.label}><td>{r.label}</td>{b.subName && <td>{r.sub}</td>}<td>{md(r.said)}</td><td>{r.res}</td></tr>)}</tbody>
         </table></div>
       </details>
     </figure>
   );
 }
+// 約束の結果の内訳。1マスが約束1つ
+function KijiMasu({ b }) {
+  const keys = Object.keys(YAKU_ST).filter((k) => b.rows.some((r) => r.n[k]));
+  return (
+    <figure className="kbars kmasu">
+      <figcaption>{b.title}</figcaption>
+      <dl>
+        {b.rows.map((r) => {
+          const on = keys.filter((k) => r.n[k]);
+          return (
+            <div key={r.label}>
+              <dt>{r.label}<b className="mono">{on.reduce((a, k) => a + r.n[k], 0)}</b></dt>
+              <dd>
+                <span className="kmsq" aria-hidden="true">{on.flatMap((k) => Array.from({ length: r.n[k] }, (_, i) => <i key={k + i} className={`kmq ${k}`}>{k === "none" ? "?" : ""}</i>))}</span>
+                <span className="kmtx">{on.map((k) => <span key={k}><i className={`kmq ${k}`} aria-hidden="true">{k === "none" ? "?" : ""}</i>{YAKU_ST[k]} <b className="mono">{r.n[k]}</b></span>)}</span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </figure>
+  );
+}
 // 約束と結果を1件ずつ並べる。約束には会議録へのリンク、結果には確かめた資料へのリンクを付ける
-function KijiYaku({ items }) {
-  const links = (xs) => xs.map((x, i) => <span key={x.href + i}>{i ? "、" : ""}<a href={x.href} target="_blank" rel="noreferrer nofollow">{x.t}{"\u00a0↗"}</a></span>);
+const kyLinks = (xs) => xs.map((x, i) => <span key={x.href + i}>{i ? "、" : ""}<a href={x.href} target="_blank" rel="noreferrer nofollow">{x.t}{"\u00a0↗"}</a></span>);
+function KijiWho({ w, onLink }) {
+  return <><a href={`/giin/${w.id}/`} onClick={(e) => { e.preventDefault(); onLink(`/giin/${w.id}/`); }}>{w.t}</a>{w.post}</>;
+}
+function KijiYaku({ items, onLink }) {
   return (
     <ul className="kyaku">
       {items.map((x) => (
         <li key={x.t}>
-          <p className="kyhead"><span className={x.ok ? "kyst" : "kyst over"}>{x.ok ? "実行" : "持ち越し"}</span><b>{x.t}</b></p>
+          <p className="kyhead"><span className={`kyst ${yakuSt(x)}`}>{YAKU_ST[yakuSt(x)]}</span><b>{x.t}</b></p>
           <dl>
-            <div><dt>約束</dt><dd>{x.say}<small>{links(x.said)}</small></dd></div>
-            <div><dt>結果</dt><dd>{x.res}<small>{links(x.src)}</small></dd></div>
+            {x.who && <div><dt>答弁</dt><dd><KijiWho w={x.who} onLink={onLink} /><small className="in">{kyLinks(x.said)}</small></dd></div>}
+            <div><dt>約束</dt><dd>{x.say}{!x.who && <small>{kyLinks(x.said)}</small>}</dd></div>
+            <div><dt>結果</dt><dd>{x.res}<small>{kyLinks(x.src)}</small></dd></div>
           </dl>
         </li>
       ))}
     </ul>
+  );
+}
+// 約束・答えた人・結果の表。分野ごとに見出しの行を入れる。スマホでは1件ずつ縦に並べる
+function KijiYakuhyo({ groups, onLink }) {
+  return (
+    <table className="kyhyo">
+      <thead><tr><th scope="col">約束</th><th scope="col">答えた人</th><th scope="col">結果</th></tr></thead>
+      {groups.map((g) => (
+        <tbody key={g.name}>
+          <tr className="kygrp"><th colSpan={3} scope="rowgroup">{g.name}</th></tr>
+          {g.rows.map((r) => (
+            <tr key={r.t}>
+              <th scope="row">{r.t}</th>
+              <td className="kywho"><KijiWho w={r.who} onLink={onLink} /><small>{kyLinks([r.said])}</small></td>
+              <td>{r.res}<small>{kyLinks(r.src)}</small></td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
   );
 }
 function KijiView({ slug, byId, onLink, onIndex }) {
@@ -4252,7 +4308,9 @@ function KijiView({ slug, byId, onLink, onIndex }) {
           : b.months ? <KijiMonths key={i} b={b.months} />
           : b.heat ? <KijiHeat key={i} b={b.heat} onLink={onLink} />
           : b.kigen ? <KijiKigen key={i} b={b.kigen} />
-          : b.yaku ? <KijiYaku key={i} items={b.yaku} />
+          : b.yaku ? <KijiYaku key={i} items={b.yaku} onLink={onLink} />
+          : b.yakuhyo ? <KijiYakuhyo key={i} groups={b.yakuhyo} onLink={onLink} />
+          : b.masu ? <KijiMasu key={i} b={b.masu} />
           : null)}
       </div>
       <p className="kfoot"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みものの一覧へ</a></p>
