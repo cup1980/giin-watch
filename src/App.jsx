@@ -4160,6 +4160,68 @@ function KijiHeat({ b, onLink }) {
     </figure>
   );
 }
+// 期限つきの約束の線。国会で述べた日から終わった日まで線を引く。終わっていないものは期限の先まで伸ばして矢印にする
+const kgDay = (d) => Date.parse(`${d}T00:00:00Z`) / 864e5;
+function KijiKigen({ b }) {
+  const [tip, setTip] = useState(null);
+  const [y, m] = b.from.split("-").map(Number);
+  const a0 = Date.UTC(y, m - 1, 1) / 864e5;
+  const a1 = Date.UTC(y, m - 1 + b.months, 1) / 864e5;
+  const pos = (v) => `${(((v - a0) / (a1 - a0)) * 100).toFixed(2)}%`;
+  const at = (d) => pos(kgDay(d));
+  const md = (d) => { const [, mm, dd] = d.split("-").map(Number); return `${mm}月${dd}日`; };
+  const ticks = Array.from({ length: b.months }, (_, i) => monthAt(b.from, i)).map((t, i) => ({ t: `${t.m}月`, i })).filter((t) => t.i % 2 === 0);
+  const tipOf = (r) => `${r.label}：${md(r.said)}に国会で述べる → ${r.res}`;
+  return (
+    <figure className="kbars kigen" style={{ "--due": at(b.due) }}>
+      <figcaption>{b.title}</figcaption>
+      <p className="kbleg">
+        <span><i className="kgkey kgask" />国会で述べた日</span>
+        <span><i className="kgkey kbs1" />{b.names[0]}</span>
+        <span><i className="kgkey kgarrow" />{b.names[1]}</span>
+      </p>
+      <div className="kgrow kgtop" aria-hidden="true"><span className="kglab" /><span className="kgtrack"><small>{b.dueName}</small></span><span className="kgres" /></div>
+      <ul className="kgrows" onMouseLeave={() => setTip(null)}>
+        {b.rows.map((r) => (
+          <li key={r.label} className="kgrow" tabIndex={0} aria-label={tipOf(r)} onMouseEnter={() => setTip(tipOf(r))} onFocus={() => setTip(tipOf(r))} onClick={() => setTip(tipOf(r))}>
+            <span className="kglab">{r.label}</span>
+            <span className="kgtrack">
+              <i className={r.done ? "kgline kbs1" : "kgline kbs2"} style={{ left: at(r.said), right: r.done ? `calc(100% - ${at(r.done)})` : "8px" }} />
+              <i className={r.done ? "kgask" : "kgask over"} style={{ left: at(r.said) }} />
+              {r.done ? <i className="kgend kbs1" style={{ left: at(r.done) }} /> : <i className="kgarrow" />}
+            </span>
+            <span className={r.done ? "kgres mono" : "kgres"}>{r.show}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="kgrow kgaxis" aria-hidden="true"><span className="kglab" /><span className="kgtrack">{ticks.map((t) => <small key={t.i} style={{ left: pos(Date.UTC(y, m - 1 + t.i, 1) / 864e5) }}>{t.t}</small>)}</span><span className="kgres" /></div>
+      <p className="kbtip" aria-live="polite">{tip || "\u00a0"}</p>
+      <details className="kbtable">
+        <summary>表で見る</summary>
+        <div className="tablewrap"><table className="ktable ktext"><thead><tr><th>約束</th><th>述べた日</th><th>結果</th></tr></thead>
+          <tbody>{b.rows.map((r) => <tr key={r.label}><td>{r.label}</td><td>{md(r.said)}</td><td>{r.res}</td></tr>)}</tbody>
+        </table></div>
+      </details>
+    </figure>
+  );
+}
+// 約束と結果を1件ずつ並べる。約束には会議録へのリンク、結果には確かめた資料へのリンクを付ける
+function KijiYaku({ items }) {
+  const links = (xs) => xs.map((x, i) => <span key={x.href + i}>{i ? "、" : ""}<a href={x.href} target="_blank" rel="noreferrer nofollow">{x.t}{"\u00a0↗"}</a></span>);
+  return (
+    <ul className="kyaku">
+      {items.map((x) => (
+        <li key={x.t}>
+          <p className="kyhead"><span className={x.ok ? "kyst" : "kyst over"}>{x.ok ? "実行" : "年越し"}</span><b>{x.t}</b></p>
+          <dl>
+            <div><dt>約束</dt><dd>{x.say}<small>{links(x.said)}</small></dd></div>
+            <div><dt>結果</dt><dd>{x.res}<small>{links(x.src)}</small></dd></div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  );
+}
 function KijiView({ slug, byId, onLink, onIndex }) {
   const k = KIJI.find((x) => x.slug === slug);
   if (!k) {
@@ -4189,6 +4251,8 @@ function KijiView({ slug, byId, onLink, onIndex }) {
           : b.kuse ? <KijiKuse key={i} items={b.kuse} onLink={onLink} />
           : b.months ? <KijiMonths key={i} b={b.months} />
           : b.heat ? <KijiHeat key={i} b={b.heat} onLink={onLink} />
+          : b.kigen ? <KijiKigen key={i} b={b.kigen} />
+          : b.yaku ? <KijiYaku key={i} items={b.yaku} />
           : null)}
       </div>
       <p className="kfoot"><a href="/kiji/" onClick={(e) => { e.preventDefault(); onIndex(); }}>読みものの一覧へ</a></p>
