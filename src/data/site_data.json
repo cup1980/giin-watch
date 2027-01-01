@@ -1,7 +1,7 @@
 {
   "meta": {
-    "rosterAsOf": "2026-12-02",
-    "builtAt": "2026-12-03T21:01:05+00:00",
+    "rosterAsOf": "2027-01-01",
+    "builtAt": "2027-01-01T08:00:10+00:00",
     "memberCount": 710,
     "defaultPeriod": "2026-01-01_2026-12-04",
     "sources": [
@@ -45246,10 +45246,6 @@
             {
               "name": "国家基本政策委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998022.htm",
@@ -46108,7 +46104,7 @@
           "firstElected": 2001,
           "committees": [
             {
-              "name": "法務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
@@ -46850,9 +46846,9 @@
           "id": "san-7001047",
           "name": "森 ゆうこ",
           "house": "参",
-          "group": "立憲",
-          "groupFull": "立憲民主・無所属",
-          "party": "立憲",
+          "group": "自由",
+          "groupFull": "自由党",
+          "party": "自由",
           "groupSource": "roster",
           "govSide": false,
           "district": "比例",
@@ -46862,14 +46858,6 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": "理"
-            },
-            {
-              "name": "北朝鮮による拉致問題等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "情報監視審査会",
               "role": ""
             }
           ],
@@ -47105,10 +47093,10 @@
           "cohortPercentile": 88,
           "cohortMedian": 29.5,
           "cohortSize": 18,
-          "partyPercentile": 29,
-          "partyRank": 28,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 60,
+          "partyRank": 3,
+          "partyMedian": 89.0,
+          "partySize": 6,
           "cohortRank": 3
         },
         {
@@ -47185,7 +47173,7 @@
             },
             {
               "name": "懲罰委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "憲法審査会",
@@ -48056,7 +48044,7 @@
           "firstElected": 2004,
           "committees": [
             {
-              "name": "内閣委員会",
+              "name": "法務委員会",
               "role": ""
             },
             {
@@ -48643,10 +48631,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 29.5,
           "cohortSize": 18,
-          "partyPercentile": 79,
+          "partyPercentile": 76,
           "partyRank": 9,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 1
         },
         {
@@ -48724,7 +48712,7 @@
           "firstElected": 2004,
           "committees": [
             {
-              "name": "厚生労働委員会",
+              "name": "経済産業委員会",
               "role": ""
             },
             {
@@ -48734,10 +48722,6 @@
             {
               "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "長"
             },
             {
               "name": "政治倫理審査会",
@@ -48819,7 +48803,7 @@
           "firstElected": 2004,
           "committees": [
             {
-              "name": "環境委員会",
+              "name": "農林水産委員会",
               "role": ""
             },
             {
@@ -48941,9 +48925,9 @@
           "cohortMedian": 29.5,
           "cohortSize": 18,
           "partyPercentile": 0,
-          "partyRank": 39,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyRank": 34,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 10
         },
         {
@@ -49177,10 +49161,10 @@
           "cohortPercentile": 70,
           "cohortMedian": 11,
           "cohortSize": 11,
-          "partyPercentile": 55,
+          "partyPercentile": 48,
           "partyRank": 18,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 4
         },
         {
@@ -49240,9 +49224,9 @@
           "id": "san-7007006",
           "name": "青木 愛",
           "house": "参",
-          "group": "立憲",
-          "groupFull": "立憲民主・無所属",
-          "party": "立憲",
+          "group": "自由",
+          "groupFull": "自由党",
+          "party": "自由",
           "groupSource": "roster",
           "govSide": false,
           "district": "比例",
@@ -49253,14 +49237,6 @@
             {
               "name": "国土交通委員会",
               "role": ""
-            },
-            {
-              "name": "決算委員会",
-              "role": ""
-            },
-            {
-              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007006.htm",
@@ -49489,10 +49465,10 @@
           "cohortPercentile": 56,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 16,
-          "partyRank": 33,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 0,
+          "partyRank": 6,
+          "partyMedian": 89.0,
+          "partySize": 6,
           "cohortRank": 19
         },
         {
@@ -49572,9 +49548,9 @@
           "id": "san-7007017",
           "name": "大島 九州男",
           "house": "参",
-          "group": "い党",
-          "groupFull": "いのちの党",
-          "party": "い党",
+          "group": "自由",
+          "groupFull": "自由党",
+          "party": "自由",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -49598,18 +49574,6 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": ""
-            },
-            {
-              "name": "行政監視委員会",
-              "role": ""
-            },
-            {
-              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             }
           ],
@@ -49881,10 +49845,10 @@
           "cohortPercentile": 85,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 50,
-          "partyRank": 3,
-          "partyMedian": 164,
-          "partySize": 5,
+          "partyPercentile": 100,
+          "partyRank": 1,
+          "partyMedian": 89.0,
+          "partySize": 6,
           "cohortRank": 7
         },
         {
@@ -50200,7 +50164,7 @@
           "firstElected": 2007,
           "committees": [
             {
-              "name": "環境委員会",
+              "name": "国土交通委員会",
               "role": ""
             },
             {
@@ -50401,9 +50365,9 @@
           "cohortMedian": 29.5,
           "cohortSize": 18,
           "partyPercentile": 3,
-          "partyRank": 38,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyRank": 33,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 6
         },
         {
@@ -50422,10 +50386,6 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             }
           ],
@@ -51207,10 +51167,10 @@
           "cohortPercentile": 94,
           "cohortMedian": 29.5,
           "cohortSize": 18,
-          "partyPercentile": 68,
+          "partyPercentile": 64,
           "partyRank": 13,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 2
         },
         {
@@ -51676,10 +51636,10 @@
           "cohortPercentile": 76,
           "cohortMedian": 29.5,
           "cohortSize": 18,
-          "partyPercentile": 11,
-          "partyRank": 35,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 12,
+          "partyRank": 30,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 4
         },
         {
@@ -51785,10 +51745,6 @@
             },
             {
               "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -52425,12 +52381,16 @@
               "role": ""
             },
             {
+              "name": "災害対策及び東日本大震災復興特別委員会",
+              "role": ""
+            },
+            {
               "name": "政治改革に関する特別委員会",
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
+              "name": "資源エネルギー・持続可能社会に関する調査会",
+              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010007.htm",
@@ -52687,10 +52647,10 @@
           "cohortPercentile": 98,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 92,
+          "partyPercentile": 91,
           "partyRank": 3,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 2
         },
         {
@@ -53077,7 +53037,7 @@
             },
             {
               "name": "政治改革に関する特別委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "憲法審査会",
@@ -53334,10 +53294,10 @@
           "cohortPercentile": 93,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 71,
+          "partyPercentile": 67,
           "partyRank": 12,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 4
         },
         {
@@ -53548,10 +53508,10 @@
           "cohortPercentile": 61,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 24,
-          "partyRank": 30,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 18,
+          "partyRank": 28,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 17
         },
         {
@@ -53972,10 +53932,6 @@
             {
               "name": "沖縄・北方問題及び地方に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010036.htm",
@@ -54226,10 +54182,10 @@
           "cohortPercentile": 73,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 50,
+          "partyPercentile": 42,
           "partyRank": 20,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 12
         },
         {
@@ -54378,10 +54334,6 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": "理"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": "理"
             },
             {
@@ -54774,10 +54726,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "情報監視審査会",
               "role": "長"
             }
@@ -54862,7 +54810,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010052.htm",
@@ -55390,10 +55338,10 @@
           "cohortPercentile": 71,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 47,
+          "partyPercentile": 39,
           "partyRank": 21,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 13
         },
         {
@@ -55503,10 +55451,6 @@
             },
             {
               "name": "消費者問題に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             }
           ],
@@ -55763,10 +55707,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "資源エネルギー・持続可能社会に関する調査会",
               "role": ""
             }
@@ -55895,10 +55835,6 @@
             },
             {
               "name": "沖縄・北方問題及び地方に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -59178,10 +59114,10 @@
           "cohortPercentile": 63,
           "cohortMedian": 55.5,
           "cohortSize": 42,
-          "partyPercentile": 32,
-          "partyRank": 27,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 24,
+          "partyRank": 26,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 16
         },
         {
@@ -59199,12 +59135,12 @@
           "firstElected": 2013,
           "committees": [
             {
-              "name": "総務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
@@ -59394,10 +59330,6 @@
             {
               "name": "国家基本政策委員会",
               "role": "長"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             },
             {
               "name": "憲法審査会",
@@ -61635,10 +61567,6 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "憲法審査会",
               "role": "幹"
             }
@@ -61908,9 +61836,9 @@
           "id": "san-7016015",
           "name": "木戸口 英司",
           "house": "参",
-          "group": "立憲",
-          "groupFull": "立憲民主・無所属",
-          "party": "立憲",
+          "group": "自由",
+          "groupFull": "自由党",
+          "party": "自由",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -61933,15 +61861,7 @@
           "firstElected": 2016,
           "committees": [
             {
-              "name": "内閣委員会",
-              "role": ""
-            },
-            {
-              "name": "議院運営委員会",
-              "role": "理"
-            },
-            {
-              "name": "憲法審査会",
+              "name": "法務委員会",
               "role": ""
             }
           ],
@@ -62155,10 +62075,10 @@
           "cohortPercentile": 46,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 18,
-          "partyRank": 32,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 20,
+          "partyRank": 5,
+          "partyMedian": 89.0,
+          "partySize": 6,
           "cohortRank": 28
         },
         {
@@ -62585,10 +62505,10 @@
           "cohortPercentile": 67,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 37,
+          "partyPercentile": 27,
           "partyRank": 24,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 17
         },
         {
@@ -62620,10 +62540,6 @@
             {
               "name": "北朝鮮による拉致問題等に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016019.htm",
@@ -62683,12 +62599,8 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "国民生活・経済に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016020.htm",
@@ -63569,8 +63481,8 @@
           "cohortSize": 53,
           "partyPercentile": 100,
           "partyRank": 1,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 2
         },
         {
@@ -63589,7 +63501,7 @@
           "committees": [
             {
               "name": "農林水産委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "国家基本政策委員会",
@@ -63802,10 +63714,10 @@
           "cohortPercentile": 37,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 5,
-          "partyRank": 37,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 6,
+          "partyRank": 32,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 34
         },
         {
@@ -65224,7 +65136,7 @@
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "政治改革に関する特別委員会",
@@ -66220,10 +66132,6 @@
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
               "role": "理"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019003.htm",
@@ -66490,10 +66398,10 @@
           "cohortPercentile": 94,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 92,
+          "partyPercentile": 91,
           "partyRank": 3,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 4
         },
         {
@@ -66795,6 +66703,10 @@
               "role": ""
             },
             {
+              "name": "決算委員会",
+              "role": ""
+            },
+            {
               "name": "沖縄・北方問題及び地方に関する特別委員会",
               "role": "長"
             },
@@ -67052,10 +66964,10 @@
           "cohortPercentile": 75,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 63,
+          "partyPercentile": 58,
           "partyRank": 15,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 14
         },
         {
@@ -67372,8 +67284,8 @@
               "role": ""
             },
             {
-              "name": "懲罰委員会",
-              "role": ""
+              "name": "議院運営委員会",
+              "role": "理"
             },
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
@@ -67632,10 +67544,10 @@
           "cohortPercentile": 67,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 37,
+          "partyPercentile": 27,
           "partyRank": 24,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 17
         },
         {
@@ -67880,7 +67792,7 @@
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
@@ -68174,11 +68086,15 @@
               "role": "理"
             },
             {
+              "name": "北朝鮮による拉致問題等に関する特別委員会",
+              "role": ""
+            },
+            {
               "name": "こども・子育て・若者活躍に関する特別委員会",
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
+              "name": "憲法審査会",
               "role": ""
             }
           ],
@@ -68439,19 +68355,19 @@
           "cohortPercentile": 73,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 53,
+          "partyPercentile": 45,
           "partyRank": 19,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 15
         },
         {
           "id": "san-7019015",
           "name": "木村 英子",
           "house": "参",
-          "group": "い党",
-          "groupFull": "いのちの党",
-          "party": "い党",
+          "group": "無所属",
+          "groupFull": "各派に属しない議員",
+          "party": "無所属",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -68739,10 +68655,10 @@
           "cohortPercentile": 27,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 0,
-          "partyRank": 5,
-          "partyMedian": 164,
-          "partySize": 5,
+          "partyPercentile": null,
+          "partyRank": null,
+          "partyMedian": null,
+          "partySize": null,
           "cohortRank": 38
         },
         {
@@ -68776,6 +68692,10 @@
             {
               "name": "内閣委員会",
               "role": "理"
+            },
+            {
+              "name": "決算委員会",
+              "role": ""
             },
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
@@ -69041,10 +68961,10 @@
           "cohortPercentile": 92,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 87,
+          "partyPercentile": 85,
           "partyRank": 6,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 5
         },
         {
@@ -69076,7 +68996,7 @@
           "firstElected": 2019,
           "committees": [
             {
-              "name": "法務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
@@ -69084,11 +69004,11 @@
               "role": "理"
             },
             {
-              "name": "消費者問題に関する特別委員会",
-              "role": ""
+              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+              "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
+              "name": "消費者問題に関する特別委員会",
               "role": ""
             }
           ],
@@ -69295,10 +69215,10 @@
           "cohortPercentile": 40,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 8,
-          "partyRank": 36,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 9,
+          "partyRank": 31,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 32
         },
         {
@@ -69387,7 +69307,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": "理"
+              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019020.htm",
@@ -69625,10 +69545,10 @@
           "cohortPercentile": 56,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 26,
-          "partyRank": 29,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 21,
+          "partyRank": 27,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 24
         },
         {
@@ -70480,10 +70400,10 @@
           "cohortPercentile": 90,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 84,
+          "partyPercentile": 82,
           "partyRank": 7,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 6
         },
         {
@@ -72020,10 +71940,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "資源エネルギー・持続可能社会に関する調査会",
               "role": "理"
             }
@@ -72292,9 +72208,9 @@
           "id": "san-7019040",
           "name": "横沢 高徳",
           "house": "参",
-          "group": "立憲",
-          "groupFull": "立憲民主・無所属",
-          "party": "立憲",
+          "group": "自由",
+          "groupFull": "自由党",
+          "party": "自由",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -72317,15 +72233,7 @@
           "firstElected": 2019,
           "committees": [
             {
-              "name": "農林水産委員会",
-              "role": "理"
-            },
-            {
-              "name": "災害対策及び東日本大震災復興特別委員会",
-              "role": ""
-            },
-            {
-              "name": "資源エネルギー・持続可能社会に関する調査会",
+              "name": "環境委員会",
               "role": ""
             }
           ],
@@ -72554,10 +72462,10 @@
           "cohortPercentile": 50,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 21,
-          "partyRank": 31,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 40,
+          "partyRank": 4,
+          "partyMedian": 89.0,
+          "partySize": 6,
           "cohortRank": 27
         },
         {
@@ -72580,10 +72488,6 @@
             },
             {
               "name": "決算委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -72856,9 +72760,9 @@
           "id": "san-7021002",
           "name": "羽田 次郎",
           "house": "参",
-          "group": "立憲",
-          "groupFull": "立憲民主・無所属",
-          "party": "立憲",
+          "group": "自由",
+          "groupFull": "自由党",
+          "party": "自由",
           "groupSource": "roster",
           "govSide": false,
           "district": "長野",
@@ -72867,15 +72771,7 @@
           "firstElected": 2021,
           "committees": [
             {
-              "name": "国土交通委員会",
-              "role": ""
-            },
-            {
-              "name": "決算委員会",
-              "role": "理"
-            },
-            {
-              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+              "name": "環境委員会",
               "role": ""
             }
           ],
@@ -73122,10 +73018,10 @@
           "cohortPercentile": 58,
           "cohortMedian": 83,
           "cohortSize": 53,
-          "partyPercentile": 34,
-          "partyRank": 26,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 80,
+          "partyRank": 2,
+          "partyMedian": 89.0,
+          "partySize": 6,
           "cohortRank": 23
         },
         {
@@ -74659,7 +74555,7 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
+              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
               "role": ""
             },
             {
@@ -74945,10 +74841,10 @@
           "cohortPercentile": 73,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 66,
+          "partyPercentile": 61,
           "partyRank": 14,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 25
         },
         {
@@ -75150,7 +75046,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022012.htm",
@@ -75862,10 +75758,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "憲法審査会",
               "role": ""
             }
@@ -76462,10 +76354,6 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "国民生活・経済に関する調査会",
               "role": "理"
             }
@@ -76748,12 +76636,16 @@
               "role": ""
             },
             {
+              "name": "懲罰委員会",
+              "role": ""
+            },
+            {
               "name": "消費者問題に関する特別委員会",
               "role": ""
             },
             {
               "name": "国民生活・経済に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022019.htm",
@@ -77004,10 +76896,10 @@
           "cohortPercentile": 83,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 74,
+          "partyPercentile": 70,
           "partyRank": 11,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 17
         },
         {
@@ -77325,7 +77217,7 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "行政監視委員会",
@@ -77334,10 +77226,6 @@
             {
               "name": "沖縄・北方問題及び地方に関する特別委員会",
               "role": "理"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022021.htm",
@@ -77581,10 +77469,10 @@
           "cohortPercentile": 31,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 13,
-          "partyRank": 34,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyPercentile": 15,
+          "partyRank": 29,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 64
         },
         {
@@ -77611,7 +77499,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022023.htm",
@@ -77874,10 +77762,10 @@
           "cohortPercentile": 68,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 61,
+          "partyPercentile": 55,
           "partyRank": 16,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 31
         },
         {
@@ -77901,10 +77789,6 @@
             {
               "name": "政治改革に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022024.htm",
@@ -78347,19 +78231,19 @@
           "cohortPercentile": 53,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 42,
+          "partyPercentile": 33,
           "partyRank": 22,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 44
         },
         {
           "id": "san-7022026",
           "name": "天畠 大輔",
           "house": "参",
-          "group": "い党",
-          "groupFull": "いのちの党",
-          "party": "い党",
+          "group": "無所属",
+          "groupFull": "各派に属しない議員",
+          "party": "無所属",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -78383,10 +78267,6 @@
           "committees": [
             {
               "name": "厚生労働委員会",
-              "role": ""
-            },
-            {
-              "name": "災害対策及び東日本大震災復興特別委員会",
               "role": ""
             }
           ],
@@ -78648,10 +78528,10 @@
           "cohortPercentile": 98,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 100,
-          "partyRank": 1,
-          "partyMedian": 164,
-          "partySize": 5,
+          "partyPercentile": null,
+          "partyRank": null,
+          "partyMedian": null,
+          "partySize": null,
           "cohortRank": 3
         },
         {
@@ -79716,12 +79596,8 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022035.htm",
@@ -80400,10 +80276,10 @@
           "cohortPercentile": 53,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 42,
+          "partyPercentile": 33,
           "partyRank": 22,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 44
         },
         {
@@ -80710,10 +80586,10 @@
           "cohortPercentile": 94,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 89,
+          "partyPercentile": 88,
           "partyRank": 5,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 7
         },
         {
@@ -81199,7 +81075,7 @@
           "committees": [
             {
               "name": "農林水産委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "予算委員会",
@@ -82162,10 +82038,6 @@
           "committees": [
             {
               "name": "国土交通委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             }
           ],
@@ -83348,9 +83220,9 @@
           "id": "san-7025008",
           "name": "伊勢崎 賢治",
           "house": "参",
-          "group": "い党",
-          "groupFull": "いのちの党",
-          "party": "い党",
+          "group": "無所属",
+          "groupFull": "各派に属しない議員",
+          "party": "無所属",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -83374,22 +83246,6 @@
           "committees": [
             {
               "name": "内閣委員会",
-              "role": ""
-            },
-            {
-              "name": "決算委員会",
-              "role": ""
-            },
-            {
-              "name": "沖縄・北方問題及び地方に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "政治改革に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "国際問題に関する調査会",
               "role": ""
             }
           ],
@@ -83685,10 +83541,10 @@
           "cohortPercentile": 87,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 75,
-          "partyRank": 2,
-          "partyMedian": 164,
-          "partySize": 5,
+          "partyPercentile": null,
+          "partyRank": null,
+          "partyMedian": null,
+          "partySize": null,
           "cohortRank": 11
         },
         {
@@ -84005,10 +83861,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "国民生活・経済に関する調査会",
               "role": ""
             },
@@ -84302,7 +84154,7 @@
             },
             {
               "name": "国民生活・経済に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025011.htm",
@@ -84576,9 +84428,9 @@
           "id": "san-7025012",
           "name": "奥田 ふみよ",
           "house": "参",
-          "group": "い党",
-          "groupFull": "いのちの党",
-          "party": "い党",
+          "group": "無所属",
+          "groupFull": "各派に属しない議員",
+          "party": "無所属",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -84602,14 +84454,6 @@
           "committees": [
             {
               "name": "環境委員会",
-              "role": ""
-            },
-            {
-              "name": "予算委員会",
-              "role": ""
-            },
-            {
-              "name": "憲法審査会",
               "role": ""
             }
           ],
@@ -84867,10 +84711,10 @@
           "cohortPercentile": 59,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 25,
-          "partyRank": 4,
-          "partyMedian": 164,
-          "partySize": 5,
+          "partyPercentile": null,
+          "partyRank": null,
+          "partyMedian": null,
+          "partySize": null,
           "cohortRank": 39
         },
         {
@@ -85786,10 +85630,6 @@
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
               "role": "理"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025016.htm",
@@ -86068,7 +85908,7 @@
           "firstElected": 2025,
           "committees": [
             {
-              "name": "経済産業委員会",
+              "name": "厚生労働委員会",
               "role": ""
             },
             {
@@ -86374,10 +86214,6 @@
             {
               "name": "消費者問題に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025018.htm",
@@ -86682,7 +86518,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025019.htm",
@@ -87428,7 +87264,7 @@
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
@@ -87700,10 +87536,10 @@
           "cohortPercentile": 90,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 82,
+          "partyPercentile": 79,
           "partyRank": 8,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 10
         },
         {
@@ -88001,10 +87837,10 @@
           "cohortPercentile": 84,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 76,
+          "partyPercentile": 73,
           "partyRank": 10,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 16
         },
         {
@@ -88613,10 +88449,6 @@
             },
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -89793,10 +89625,6 @@
             },
             {
               "name": "予算委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -91794,7 +91622,7 @@
           "firstElected": 2025,
           "committees": [
             {
-              "name": "内閣委員会",
+              "name": "総務委員会",
               "role": ""
             },
             {
@@ -91803,10 +91631,6 @@
             },
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -93460,10 +93284,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "憲法審査会",
               "role": ""
             }
@@ -94593,10 +94413,6 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "資源エネルギー・持続可能社会に関する調査会",
               "role": "理"
             }
@@ -94910,10 +94726,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "国際問題に関する調査会",
               "role": "理"
             }
@@ -95206,7 +95018,7 @@
           "committees": [
             {
               "name": "農林水産委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "議院運営委員会",
@@ -96215,10 +96027,10 @@
           "cohortPercentile": 66,
           "cohortMedian": 110.5,
           "cohortSize": 94,
-          "partyPercentile": 58,
+          "partyPercentile": 52,
           "partyRank": 17,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 32
         },
         {
@@ -96340,10 +96152,6 @@
             },
             {
               "name": "北朝鮮による拉致問題等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -96644,7 +96452,7 @@
             },
             {
               "name": "国民生活・経済に関する調査会",
-              "role": "理"
+              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025055.htm",
@@ -97246,10 +97054,6 @@
             },
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -98038,8 +97842,8 @@
           "cohortSize": 94,
           "partyPercentile": 97,
           "partyRank": 2,
-          "partyMedian": 124,
-          "partySize": 39,
+          "partyMedian": 139.0,
+          "partySize": 34,
           "cohortRank": 4
         },
         {
@@ -98963,10 +98767,6 @@
             },
             {
               "name": "政治改革に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -100471,10 +100271,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 5.0,
           "cohortSize": 6,
-          "partyPercentile": 9,
-          "partyRank": 42,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 12,
+          "partyRank": 29,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 1
         },
         {
@@ -102051,9 +101851,9 @@
           "id": "shu-020",
           "name": "有田 芳生",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -102333,10 +102133,10 @@
           "cohortPercentile": 98,
           "cohortMedian": 44,
           "cohortSize": 49,
-          "partyPercentile": 96,
-          "partyRank": 3,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 90,
+          "partyRank": 2,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 2
         },
         {
@@ -103628,10 +103428,10 @@
           "cohortPercentile": 89,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 78,
-          "partyRank": 11,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 85,
+          "partyRank": 6,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 4
         },
         {
@@ -107260,10 +107060,10 @@
           "cohortPercentile": 87,
           "cohortMedian": 15.0,
           "cohortSize": 100,
-          "partyPercentile": 61,
-          "partyRank": 19,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 70,
+          "partyRank": 11,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 14
         },
         {
@@ -108854,10 +108654,10 @@
           "cohortPercentile": 86,
           "cohortMedian": 9.0,
           "cohortSize": 36,
-          "partyPercentile": 13,
-          "partyRank": 41,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 18,
+          "partyRank": 28,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 6
         },
         {
@@ -110724,9 +110524,9 @@
           "id": "shu-085",
           "name": "大島 敦",
           "house": "衆",
-          "group": "中道",
+          "group": "無",
           "groupFull": "",
-          "party": "中道",
+          "party": "無所属",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -111009,10 +110809,10 @@
           "cohortPercentile": 78,
           "cohortMedian": 21.5,
           "cohortSize": 10,
-          "partyPercentile": 85,
-          "partyRank": 8,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": null,
+          "partyRank": null,
+          "partyMedian": null,
+          "partySize": null,
           "cohortRank": 3
         },
         {
@@ -111548,10 +111348,10 @@
           "cohortPercentile": 75,
           "cohortMedian": 44,
           "cohortSize": 49,
-          "partyPercentile": 59,
-          "partyRank": 20,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 67,
+          "partyRank": 12,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 13
         },
         {
@@ -112366,10 +112166,10 @@
           "cohortPercentile": 91,
           "cohortMedian": 9.0,
           "cohortSize": 36,
-          "partyPercentile": 35,
-          "partyRank": 31,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 36,
+          "partyRank": 22,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 4
         },
         {
@@ -112704,10 +112504,10 @@
           "cohortPercentile": 83,
           "cohortMedian": 17,
           "cohortSize": 13,
-          "partyPercentile": 15,
-          "partyRank": 40,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 21,
+          "partyRank": 27,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 3
         },
         {
@@ -113473,9 +113273,9 @@
           "id": "shu-102",
           "name": "落合 貴之",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -113748,10 +113548,10 @@
           "cohortPercentile": 81,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 67,
-          "partyRank": 16,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 50,
+          "partyRank": 6,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 6
         },
         {
@@ -114359,10 +114159,10 @@
           "cohortPercentile": 62,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 26,
-          "partyRank": 35,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 30,
+          "partyRank": 24,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 18
         },
         {
@@ -115642,9 +115442,9 @@
           "id": "shu-122",
           "name": "金子 恵美",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -115913,10 +115713,10 @@
           "cohortPercentile": 63,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 24,
-          "partyRank": 36,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 10,
+          "partyRank": 10,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 11
         },
         {
@@ -116376,9 +116176,9 @@
           "id": "shu-127",
           "name": "神谷 裕",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -116656,10 +116456,10 @@
           "cohortPercentile": 91,
           "cohortMedian": 16,
           "cohortSize": 23,
-          "partyPercentile": 65,
-          "partyRank": 17,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 40,
+          "partyRank": 7,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 3
         },
         {
@@ -117907,10 +117707,10 @@
           "cohortPercentile": 86,
           "cohortMedian": 15.0,
           "cohortSize": 100,
-          "partyPercentile": 57,
-          "partyRank": 21,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 64,
+          "partyRank": 13,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 15
         },
         {
@@ -118738,9 +118538,9 @@
           "id": "shu-140",
           "name": "菊田 真紀子",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -118977,10 +118777,10 @@
           "cohortPercentile": 92,
           "cohortMedian": 1,
           "cohortSize": 13,
-          "partyPercentile": 28,
-          "partyRank": 34,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 20,
+          "partyRank": 9,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 2
         },
         {
@@ -120082,10 +119882,10 @@
           "cohortPercentile": 76,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 39,
-          "partyRank": 29,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 42,
+          "partyRank": 20,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 12
         },
         {
@@ -120826,10 +120626,10 @@
           "cohortPercentile": 93,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 83,
-          "partyRank": 9,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 91,
+          "partyRank": 4,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 3
         },
         {
@@ -122142,10 +121942,10 @@
           "cohortPercentile": 59,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 17,
-          "partyRank": 39,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 24,
+          "partyRank": 26,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 12
         },
         {
@@ -122615,8 +122415,8 @@
           "cohortSize": 13,
           "partyPercentile": 100,
           "partyRank": 1,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 1
         },
         {
@@ -123853,10 +123653,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 89,
-          "partyRank": 6,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 97,
+          "partyRank": 2,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 1
         },
         {
@@ -124495,9 +124295,9 @@
           "cohortMedian": null,
           "cohortSize": null,
           "partyPercentile": 0,
-          "partyRank": 47,
-          "partyMedian": 114,
-          "partySize": 47
+          "partyRank": 34,
+          "partyMedian": 110.0,
+          "partySize": 34
         },
         {
           "id": "shu-186",
@@ -125500,9 +125300,9 @@
           "cohortMedian": 9.0,
           "cohortSize": 36,
           "partyPercentile": 33,
-          "partyRank": 32,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyRank": 23,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 5
         },
         {
@@ -126163,10 +125963,10 @@
           "cohortPercentile": 14,
           "cohortMedian": 9.0,
           "cohortSize": 36,
-          "partyPercentile": 2,
-          "partyRank": 45,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 3,
+          "partyRank": 32,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 30
         },
         {
@@ -126248,9 +126048,9 @@
           "id": "shu-200",
           "name": "階 猛",
           "house": "衆",
-          "group": "中道",
+          "group": "無",
           "groupFull": "",
-          "party": "中道",
+          "party": "無所属",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -126495,10 +126295,10 @@
           "cohortPercentile": 92,
           "cohortMedian": 17,
           "cohortSize": 13,
-          "partyPercentile": 30,
-          "partyRank": 33,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": null,
+          "partyRank": null,
+          "partyMedian": null,
+          "partySize": null,
           "cohortRank": 2
         },
         {
@@ -127253,10 +127053,10 @@
           "cohortPercentile": 82,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 50,
-          "partyRank": 23,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 55,
+          "partyRank": 15,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 9
         },
         {
@@ -131943,9 +131743,9 @@
           "id": "shu-244",
           "name": "田嶋 要",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -132211,10 +132011,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 1,
           "cohortSize": 13,
-          "partyPercentile": 70,
-          "partyRank": 15,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 60,
+          "partyRank": 5,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 1
         },
         {
@@ -135703,10 +135503,10 @@
           "cohortPercentile": 73,
           "cohortMedian": 16,
           "cohortSize": 23,
-          "partyPercentile": 20,
-          "partyRank": 38,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 27,
+          "partyRank": 25,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 7
         },
         {
@@ -137125,10 +136925,10 @@
           "cohortPercentile": 80,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 46,
-          "partyRank": 25,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 48,
+          "partyRank": 17,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 10
         },
         {
@@ -137315,10 +137115,10 @@
           "cohortPercentile": 64,
           "cohortMedian": 16,
           "cohortSize": 23,
-          "partyPercentile": 9,
-          "partyRank": 42,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 12,
+          "partyRank": 29,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 9
         },
         {
@@ -137944,9 +137744,9 @@
           "id": "shu-292",
           "name": "長妻 昭",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -138236,10 +138036,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 21.5,
           "cohortSize": 10,
-          "partyPercentile": 98,
-          "partyRank": 2,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 100,
+          "partyRank": 1,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 1
         },
         {
@@ -139000,10 +138800,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 9.0,
           "cohortSize": 36,
-          "partyPercentile": 50,
-          "partyRank": 23,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 55,
+          "partyRank": 15,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 1
         },
         {
@@ -140785,10 +140585,10 @@
           "cohortPercentile": 60,
           "cohortMedian": 44,
           "cohortSize": 49,
-          "partyPercentile": 37,
-          "partyRank": 30,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 39,
+          "partyRank": 21,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 20
         },
         {
@@ -141353,9 +141153,9 @@
           "id": "shu-313",
           "name": "西村 智奈美",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -141623,10 +141423,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 17,
           "cohortSize": 13,
-          "partyPercentile": 91,
-          "partyRank": 5,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 70,
+          "partyRank": 4,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 1
         },
         {
@@ -142303,10 +142103,10 @@
           "cohortPercentile": 81,
           "cohortMedian": 44,
           "cohortSize": 49,
-          "partyPercentile": 72,
-          "partyRank": 14,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 76,
+          "partyRank": 9,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 10
         },
         {
@@ -142544,10 +142344,10 @@
           "cohortPercentile": 60,
           "cohortMedian": 5.0,
           "cohortSize": 6,
-          "partyPercentile": 7,
-          "partyRank": 44,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 9,
+          "partyRank": 31,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 3
         },
         {
@@ -142650,9 +142450,9 @@
           "id": "shu-326",
           "name": "野間 健",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -142927,10 +142727,10 @@
           "cohortPercentile": 74,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 41,
-          "partyRank": 28,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 30,
+          "partyRank": 8,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 8
         },
         {
@@ -145210,10 +145010,10 @@
           "cohortPercentile": 94,
           "cohortMedian": 9.0,
           "cohortSize": 36,
-          "partyPercentile": 46,
-          "partyRank": 25,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 48,
+          "partyRank": 17,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 2
         },
         {
@@ -145818,10 +145618,10 @@
           "cohortPercentile": 88,
           "cohortMedian": 15.0,
           "cohortSize": 100,
-          "partyPercentile": 63,
-          "partyRank": 18,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 73,
+          "partyRank": 10,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 13
         },
         {
@@ -147162,10 +146962,10 @@
           "cohortPercentile": 84,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 54,
-          "partyRank": 22,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 61,
+          "partyRank": 14,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 8
         },
         {
@@ -147854,10 +147654,10 @@
           "cohortPercentile": 78,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 43,
-          "partyRank": 27,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 45,
+          "partyRank": 19,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 11
         },
         {
@@ -156035,10 +155835,10 @@
           "cohortPercentile": 85,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 76,
-          "partyRank": 12,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 82,
+          "partyRank": 7,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 5
         },
         {
@@ -156549,10 +156349,10 @@
           "cohortPercentile": 96,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 80,
-          "partyRank": 10,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 88,
+          "partyRank": 5,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 3
         },
         {
@@ -157480,10 +157280,10 @@
           "cohortPercentile": 93,
           "cohortMedian": 15.0,
           "cohortSize": 100,
-          "partyPercentile": 74,
-          "partyRank": 13,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 79,
+          "partyRank": 8,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 8
         },
         {
@@ -158849,10 +158649,10 @@
           "cohortPercentile": 96,
           "cohortMedian": 24.0,
           "cohortSize": 28,
-          "partyPercentile": 87,
-          "partyRank": 7,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 94,
+          "partyRank": 3,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 2
         },
         {
@@ -159190,10 +158990,10 @@
           "cohortPercentile": 25,
           "cohortMedian": 1,
           "cohortSize": 13,
-          "partyPercentile": 2,
-          "partyRank": 45,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 3,
+          "partyRank": 32,
+          "partyMedian": 110.0,
+          "partySize": 34,
           "cohortRank": 6
         },
         {
@@ -159744,9 +159544,9 @@
           "id": "shu-457",
           "name": "早稲田 ゆき",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "groupHistory": [
             {
@@ -160028,10 +159828,10 @@
           "cohortPercentile": 100,
           "cohortMedian": 16,
           "cohortSize": 23,
-          "partyPercentile": 93,
-          "partyRank": 4,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 80,
+          "partyRank": 3,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 1
         },
         {
@@ -160997,9 +160797,9 @@
           "id": "shu-464",
           "name": "渡辺 創",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "",
-          "party": "中道",
+          "party": "立憲",
           "groupSource": "roster",
           "govSide": false,
           "district": "宮崎1",
@@ -161213,10 +161013,10 @@
           "cohortPercentile": 58,
           "cohortMedian": 58.5,
           "cohortSize": 46,
-          "partyPercentile": 22,
-          "partyRank": 37,
-          "partyMedian": 114,
-          "partySize": 47,
+          "partyPercentile": 0,
+          "partyRank": 11,
+          "partyMedian": 152,
+          "partySize": 11,
           "cohortRank": 20
         },
         {
@@ -220063,10 +219863,6 @@
             {
               "name": "国家基本政策委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/5998022.htm",
@@ -221086,7 +220882,7 @@
           "firstElected": 2001,
           "committees": [
             {
-              "name": "法務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
@@ -222029,10 +221825,11 @@
           "id": "san-7001047",
           "name": "森 ゆうこ",
           "house": "参",
-          "group": "立憲",
+          "group": "自由",
           "groupFull": "立憲民主・社民・無所属",
           "party": "立憲",
           "groupSource": "speech",
+          "partyNow": "自由",
           "govSide": false,
           "district": "比例",
           "districtType": "比例",
@@ -222041,14 +221838,6 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": "理"
-            },
-            {
-              "name": "北朝鮮による拉致問題等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "情報監視審査会",
               "role": ""
             }
           ],
@@ -222184,7 +221973,7 @@
             },
             {
               "name": "懲罰委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "憲法審査会",
@@ -223007,7 +222796,7 @@
           "firstElected": 2004,
           "committees": [
             {
-              "name": "内閣委員会",
+              "name": "法務委員会",
               "role": ""
             },
             {
@@ -223729,7 +223518,7 @@
           "firstElected": 2004,
           "committees": [
             {
-              "name": "厚生労働委員会",
+              "name": "経済産業委員会",
               "role": ""
             },
             {
@@ -223739,10 +223528,6 @@
             {
               "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "長"
             },
             {
               "name": "政治倫理審査会",
@@ -223794,7 +223579,7 @@
           "firstElected": 2004,
           "committees": [
             {
-              "name": "環境委員会",
+              "name": "農林水産委員会",
               "role": ""
             },
             {
@@ -224287,10 +224072,11 @@
           "id": "san-7007006",
           "name": "青木 愛",
           "house": "参",
-          "group": "立憲",
+          "group": "自由",
           "groupFull": "立憲民主・社民・無所属",
           "party": "立憲",
           "groupSource": "speech",
+          "partyNow": "自由",
           "govSide": false,
           "district": "比例",
           "districtType": "比例",
@@ -224300,14 +224086,6 @@
             {
               "name": "国土交通委員会",
               "role": ""
-            },
-            {
-              "name": "決算委員会",
-              "role": ""
-            },
-            {
-              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007006.htm",
@@ -224585,11 +224363,11 @@
           "id": "san-7007017",
           "name": "大島 九州男",
           "house": "参",
-          "group": "い党",
+          "group": "自由",
           "groupFull": "れいわ新選組",
           "party": "れいわ",
           "groupSource": "speech",
-          "partyNow": "い党",
+          "partyNow": "自由",
           "govSide": false,
           "district": "比例",
           "districtType": "比例",
@@ -224598,18 +224376,6 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": ""
-            },
-            {
-              "name": "行政監視委員会",
-              "role": ""
-            },
-            {
-              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             }
           ],
@@ -225215,7 +224981,7 @@
           "firstElected": 2007,
           "committees": [
             {
-              "name": "環境委員会",
+              "name": "国土交通委員会",
               "role": ""
             },
             {
@@ -225296,10 +225062,6 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             }
           ],
@@ -226613,10 +226375,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "情報監視審査会",
               "role": ""
             }
@@ -227259,12 +227017,16 @@
               "role": ""
             },
             {
+              "name": "災害対策及び東日本大震災復興特別委員会",
+              "role": ""
+            },
+            {
               "name": "政治改革に関する特別委員会",
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
+              "name": "資源エネルギー・持続可能社会に関する調査会",
+              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010007.htm",
@@ -227960,7 +227722,7 @@
             },
             {
               "name": "政治改革に関する特別委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "憲法審査会",
@@ -229086,10 +228848,6 @@
             {
               "name": "沖縄・北方問題及び地方に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010036.htm",
@@ -229511,10 +229269,6 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "政治倫理審査会",
               "role": ""
             }
@@ -229810,10 +229564,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "情報監視審査会",
               "role": "長"
             }
@@ -229904,7 +229654,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010052.htm",
@@ -230371,10 +230121,6 @@
             {
               "name": "消費者問題に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7012005.htm",
@@ -230464,10 +230210,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "資源エネルギー・持続可能社会に関する調査会",
               "role": ""
             }
@@ -230554,10 +230296,6 @@
             },
             {
               "name": "沖縄・北方問題及び地方に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -234348,12 +234086,12 @@
           "firstElected": 2013,
           "committees": [
             {
-              "name": "総務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
@@ -234615,10 +234353,6 @@
             {
               "name": "国家基本政策委員会",
               "role": "長"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             },
             {
               "name": "憲法審査会",
@@ -236973,10 +236707,6 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "憲法審査会",
               "role": "幹"
             }
@@ -237254,10 +236984,11 @@
           "id": "san-7016015",
           "name": "木戸口 英司",
           "house": "参",
-          "group": "立憲",
+          "group": "自由",
           "groupFull": "立憲民主・社民・無所属",
           "party": "立憲",
           "groupSource": "speech",
+          "partyNow": "自由",
           "govSide": false,
           "district": "岩手",
           "districtType": "選挙区",
@@ -237265,15 +236996,7 @@
           "firstElected": 2016,
           "committees": [
             {
-              "name": "内閣委員会",
-              "role": ""
-            },
-            {
-              "name": "議院運営委員会",
-              "role": "理"
-            },
-            {
-              "name": "憲法審査会",
+              "name": "法務委員会",
               "role": ""
             }
           ],
@@ -237989,10 +237712,6 @@
             {
               "name": "北朝鮮による拉致問題等に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016019.htm",
@@ -238120,12 +237839,8 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "国民生活・経済に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7016020.htm",
@@ -239188,7 +238903,7 @@
           "committees": [
             {
               "name": "農林水産委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "国家基本政策委員会",
@@ -241122,7 +240837,7 @@
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "政治改革に関する特別委員会",
@@ -241920,10 +241635,6 @@
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
               "role": "理"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019003.htm",
@@ -242461,6 +242172,10 @@
           "committees": [
             {
               "name": "法務委員会",
+              "role": ""
+            },
+            {
+              "name": "決算委員会",
               "role": ""
             },
             {
@@ -243071,8 +242786,8 @@
               "role": ""
             },
             {
-              "name": "懲罰委員会",
-              "role": ""
+              "name": "議院運営委員会",
+              "role": "理"
             },
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
@@ -243590,7 +243305,7 @@
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
@@ -243911,11 +243626,15 @@
               "role": "理"
             },
             {
+              "name": "北朝鮮による拉致問題等に関する特別委員会",
+              "role": ""
+            },
+            {
               "name": "こども・子育て・若者活躍に関する特別委員会",
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
+              "name": "憲法審査会",
               "role": ""
             }
           ],
@@ -244188,11 +243907,11 @@
           "id": "san-7019015",
           "name": "木村 英子",
           "house": "参",
-          "group": "い党",
+          "group": "無所属",
           "groupFull": "れいわ新選組",
           "party": "れいわ",
           "groupSource": "speech",
-          "partyNow": "い党",
+          "partyNow": "無所属",
           "govSide": false,
           "district": "比例",
           "districtType": "比例",
@@ -244493,6 +244212,10 @@
               "role": "理"
             },
             {
+              "name": "決算委員会",
+              "role": ""
+            },
+            {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
               "role": ""
             },
@@ -244781,7 +244504,7 @@
           "firstElected": 2019,
           "committees": [
             {
-              "name": "法務委員会",
+              "name": "内閣委員会",
               "role": ""
             },
             {
@@ -244789,11 +244512,11 @@
               "role": "理"
             },
             {
-              "name": "消費者問題に関する特別委員会",
-              "role": ""
+              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+              "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
+              "name": "消費者問題に関する特別委員会",
               "role": ""
             }
           ],
@@ -245178,7 +244901,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": "理"
+              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7019020.htm",
@@ -248054,10 +247777,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "資源エネルギー・持続可能社会に関する調査会",
               "role": "理"
             }
@@ -248276,10 +247995,11 @@
           "id": "san-7019040",
           "name": "横沢 高徳",
           "house": "参",
-          "group": "立憲",
+          "group": "自由",
           "groupFull": "立憲民主・社民・無所属",
           "party": "立憲",
           "groupSource": "speech",
+          "partyNow": "自由",
           "govSide": false,
           "district": "岩手",
           "districtType": "選挙区",
@@ -248287,15 +248007,7 @@
           "firstElected": 2019,
           "committees": [
             {
-              "name": "農林水産委員会",
-              "role": "理"
-            },
-            {
-              "name": "災害対策及び東日本大震災復興特別委員会",
-              "role": ""
-            },
-            {
-              "name": "資源エネルギー・持続可能社会に関する調査会",
+              "name": "環境委員会",
               "role": ""
             }
           ],
@@ -248593,10 +248305,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "憲法審査会",
               "role": "幹"
             }
@@ -248885,10 +248593,11 @@
           "id": "san-7021002",
           "name": "羽田 次郎",
           "house": "参",
-          "group": "立憲",
+          "group": "自由",
           "groupFull": "立憲民主・社民・無所属",
           "party": "立憲",
           "groupSource": "speech",
+          "partyNow": "自由",
           "govSide": false,
           "district": "長野",
           "districtType": "選挙区",
@@ -248896,15 +248605,7 @@
           "firstElected": 2021,
           "committees": [
             {
-              "name": "国土交通委員会",
-              "role": ""
-            },
-            {
-              "name": "決算委員会",
-              "role": "理"
-            },
-            {
-              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
+              "name": "環境委員会",
               "role": ""
             }
           ],
@@ -250786,7 +250487,7 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
+              "name": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
               "role": ""
             },
             {
@@ -251231,7 +250932,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022012.htm",
@@ -252296,10 +251997,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "憲法審査会",
               "role": ""
             }
@@ -252906,10 +252603,6 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
-            },
-            {
               "name": "国民生活・経済に関する調査会",
               "role": "理"
             }
@@ -252967,12 +252660,16 @@
               "role": ""
             },
             {
+              "name": "懲罰委員会",
+              "role": ""
+            },
+            {
               "name": "消費者問題に関する特別委員会",
               "role": ""
             },
             {
               "name": "国民生活・経済に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022019.htm",
@@ -253562,7 +253259,7 @@
           "committees": [
             {
               "name": "財政金融委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "行政監視委員会",
@@ -253571,10 +253268,6 @@
             {
               "name": "沖縄・北方問題及び地方に関する特別委員会",
               "role": "理"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022021.htm",
@@ -253857,7 +253550,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022023.htm",
@@ -254158,10 +253851,6 @@
             {
               "name": "政治改革に関する特別委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022024.htm",
@@ -254626,11 +254315,11 @@
           "id": "san-7022026",
           "name": "天畠 大輔",
           "house": "参",
-          "group": "い党",
+          "group": "無所属",
           "groupFull": "れいわ新選組",
           "party": "れいわ",
           "groupSource": "speech",
-          "partyNow": "い党",
+          "partyNow": "無所属",
           "govSide": false,
           "district": "比例",
           "districtType": "比例",
@@ -254639,10 +254328,6 @@
           "committees": [
             {
               "name": "厚生労働委員会",
-              "role": ""
-            },
-            {
-              "name": "災害対策及び東日本大震災復興特別委員会",
               "role": ""
             }
           ],
@@ -256288,12 +255973,8 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7022035.htm",
@@ -257788,7 +257469,7 @@
           "committees": [
             {
               "name": "農林水産委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "予算委員会",
@@ -258735,10 +258416,6 @@
             {
               "name": "国土交通委員会",
               "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025004.htm",
@@ -259276,11 +258953,11 @@
           "id": "san-7025008",
           "name": "伊勢崎 賢治",
           "house": "参",
-          "group": "い党",
+          "group": "無所属",
           "groupFull": "れいわ新選組",
           "party": "れいわ",
           "groupSource": "speech",
-          "partyNow": "い党",
+          "partyNow": "無所属",
           "govSide": false,
           "district": "比例",
           "districtType": "比例",
@@ -259289,22 +258966,6 @@
           "committees": [
             {
               "name": "内閣委員会",
-              "role": ""
-            },
-            {
-              "name": "決算委員会",
-              "role": ""
-            },
-            {
-              "name": "沖縄・北方問題及び地方に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "政治改革に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "国際問題に関する調査会",
               "role": ""
             }
           ],
@@ -259678,10 +259339,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "国民生活・経済に関する調査会",
               "role": ""
             },
@@ -259797,7 +259454,7 @@
             },
             {
               "name": "国民生活・経済に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025011.htm",
@@ -259886,11 +259543,11 @@
           "id": "san-7025012",
           "name": "奥田 ふみよ",
           "house": "参",
-          "group": "い党",
+          "group": "無所属",
           "groupFull": "れいわ新選組",
           "party": "れいわ",
           "groupSource": "speech",
-          "partyNow": "い党",
+          "partyNow": "無所属",
           "govSide": false,
           "district": "比例",
           "districtType": "比例",
@@ -259899,14 +259556,6 @@
           "committees": [
             {
               "name": "環境委員会",
-              "role": ""
-            },
-            {
-              "name": "予算委員会",
-              "role": ""
-            },
-            {
-              "name": "憲法審査会",
               "role": ""
             }
           ],
@@ -260409,10 +260058,6 @@
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
               "role": "理"
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025016.htm",
@@ -260507,7 +260152,7 @@
           "firstElected": 2025,
           "committees": [
             {
-              "name": "経済産業委員会",
+              "name": "厚生労働委員会",
               "role": ""
             },
             {
@@ -260610,10 +260255,6 @@
             },
             {
               "name": "消費者問題に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             }
           ],
@@ -260839,7 +260480,7 @@
             },
             {
               "name": "国際問題に関する調査会",
-              "role": ""
+              "role": "理"
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025019.htm",
@@ -261146,7 +260787,7 @@
             },
             {
               "name": "決算委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
@@ -261694,10 +261335,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "国民生活・経済に関する調査会",
               "role": ""
             }
@@ -262088,10 +261725,6 @@
             },
             {
               "name": "予算委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -263035,7 +262668,7 @@
           "firstElected": 2025,
           "committees": [
             {
-              "name": "内閣委員会",
+              "name": "総務委員会",
               "role": ""
             },
             {
@@ -263044,10 +262677,6 @@
             },
             {
               "name": "デジタル社会の形成及び人工知能の活用等に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -263923,10 +263552,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "憲法審査会",
               "role": ""
             }
@@ -264313,10 +263938,6 @@
               "role": "理"
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "資源エネルギー・持続可能社会に関する調査会",
               "role": "理"
             }
@@ -264443,10 +264064,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "国際問題に関する調査会",
               "role": "理"
             }
@@ -264566,7 +264183,7 @@
           "committees": [
             {
               "name": "農林水産委員会",
-              "role": ""
+              "role": "理"
             },
             {
               "name": "議院運営委員会",
@@ -265088,10 +264705,6 @@
               "role": ""
             },
             {
-              "name": "消費税・支援金法案に関する特別委員会",
-              "role": ""
-            },
-            {
               "name": "政治倫理審査会",
               "role": ""
             }
@@ -265267,7 +264880,7 @@
             },
             {
               "name": "国民生活・経済に関する調査会",
-              "role": "理"
+              "role": ""
             }
           ],
           "profileUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025055.htm",
@@ -265478,10 +265091,6 @@
             },
             {
               "name": "災害対策及び東日本大震災復興特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -266191,10 +265800,6 @@
             },
             {
               "name": "政治改革に関する特別委員会",
-              "role": ""
-            },
-            {
-              "name": "消費税・支援金法案に関する特別委員会",
               "role": ""
             },
             {
@@ -269066,11 +268671,10 @@
           "id": "shu-020",
           "name": "有田 芳生",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "東北",
           "districtType": "比例",
@@ -275895,11 +275499,11 @@
           "id": "shu-085",
           "name": "大島 敦",
           "house": "衆",
-          "group": "中道",
+          "group": "無",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
+          "partyNow": "無所属",
           "govSide": false,
           "district": "北関東",
           "districtType": "比例",
@@ -278987,11 +278591,10 @@
           "id": "shu-102",
           "name": "落合 貴之",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "東京",
           "districtType": "比例",
@@ -280802,11 +280405,10 @@
           "id": "shu-122",
           "name": "金子 恵美",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "東北",
           "districtType": "比例",
@@ -281555,11 +281157,10 @@
           "id": "shu-127",
           "name": "神谷 裕",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "北海道10",
           "districtType": "小選挙区",
@@ -282890,11 +282491,10 @@
           "id": "shu-140",
           "name": "菊田 真紀子",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "北陸信越",
           "districtType": "比例",
@@ -290652,11 +290252,11 @@
           "id": "shu-200",
           "name": "階 猛",
           "house": "衆",
-          "group": "中道",
+          "group": "無",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
+          "partyNow": "無所属",
           "govSide": false,
           "district": "岩手1",
           "districtType": "小選挙区",
@@ -294795,11 +294395,10 @@
           "id": "shu-244",
           "name": "田嶋 要",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "南関東",
           "districtType": "比例",
@@ -300708,11 +300307,10 @@
           "id": "shu-292",
           "name": "長妻 昭",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "東京",
           "districtType": "比例",
@@ -303723,11 +303321,10 @@
           "id": "shu-313",
           "name": "西村 智奈美",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "北陸信越",
           "districtType": "比例",
@@ -305202,11 +304799,10 @@
           "id": "shu-326",
           "name": "野間 健",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "鹿児島3",
           "districtType": "小選挙区",
@@ -320265,11 +319861,10 @@
           "id": "shu-457",
           "name": "早稲田 ゆき",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "南関東",
           "districtType": "比例",
@@ -320792,11 +320387,10 @@
           "id": "shu-464",
           "name": "渡辺 創",
           "house": "衆",
-          "group": "中道",
+          "group": "立憲",
           "groupFull": "立憲民主党・無所属",
           "party": "立憲",
           "groupSource": "speech",
-          "partyNow": "中道",
           "govSide": false,
           "district": "宮崎1",
           "districtType": "小選挙区",
