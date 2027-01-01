@@ -96,12 +96,19 @@ export function buildAttention() {
       weeks.get(w).push({ id, ...s });
     }
   }
-  const firstFull = weekOf(addDays(from, 6 + 30));   // 「ふだん」を30日分とれるようになってからの週
-  const computed = [...weeks.entries()].filter(([w]) => w >= firstFull)
-    .map(([w, items]) => ({ week: w, until: addDays(w, 6), items: items.sort((a, b) => b.views - a.views).slice(0, 20) }));
-  // 保存済みの週（閲覧数のデータの範囲から外れたもの）
+  // 保存済みの週
   const SAVED = "src/data/chumoku";
   const saved = existsSync(SAVED) ? readdirSync(SAVED).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => read(`${SAVED}/${f}`)) : [];
+  const savedOf = new Map(saved.map((x) => [x.week, x]));
+  const firstFull = weekOf(addDays(from, 6 + 30));   // 「ふだん」を30日分とれるようになってからの週
+  // 計算し直す週でも、その日の閲覧数が取れなかった議員（pageviews.json に無い議員）は保存済みの項目を残す。
+  // 残さないと、取得の失敗だけで保存済みの週から山が消える（2027-01-01 に浜田靖一議員の 12/10 の山で起きた）
+  const computed = [...weeks.entries()].filter(([w]) => w >= firstFull)
+    .map(([w, items]) => {
+      const got = new Set(items.map((x) => x.id));
+      const keep = (savedOf.get(w)?.items || []).filter((x) => ids.has(x.id) && !(x.id in PV.members) && !got.has(x.id));
+      return { week: w, until: addDays(w, 6), items: [...items, ...keep].sort((a, b) => b.views - a.views).slice(0, 20) };
+    });
   const have = new Set(computed.map((x) => x.week));
   const all = [...computed, ...saved.filter((x) => !have.has(x.week))].sort((a, b) => b.week.localeCompare(a.week));
   return { until: PV.meta.until, byMember, weeks: all, rule: "閲覧数がふだん（その日より前の30日の中央値）の4倍以上かつ1,500回以上になった日が続く期間" };
