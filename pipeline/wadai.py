@@ -7,7 +7,7 @@ wadai.py — 議員ごとの「最近の話題（報道から）」の対象選�
                  山   … Wikipediaの閲覧数の山が直近3日にかかる議員（scripts/attention.mjs）。山の期間・自前の出来事・
                         Wikipedia記事のその時期の編集と足された出典URL（src/data/wiki_hints.json）・同じ日に山があった議員を添える
                  急上昇 … トップの「急上昇」の議員
-                 巡回 … 全議員を名簿順に7日で一巡（軽い確認）
+                 巡回 … 全議員を名簿順に14日で一巡（軽い確認。1日約50名）
                山・急上昇の議員には、leads ブランチの手がかり（pipeline/stage12_leads.py が集めた大臣会見・報道チャンネルの動画）も添える
   2) merge   : 定期タスクが書いた結果（JSON）を検査して src/data/wadai.json に取り込む
 
@@ -48,6 +48,7 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 KEEP = 10
 KEEP_DAYS = 180
 MAX_AGE = 21
+JUNKAI_DAYS = 14   # 巡回の周期。定期タスクのウェブ利用（検索＋閲覧）は1回の実行で100回までなので、7日（1日約100名）では回りきらない
 
 # 出典にしてよいドメイン（末尾一致）。新聞社・通信社・放送局・公的機関・政党
 ALLOW = [
@@ -173,14 +174,14 @@ def cmd_targets(a):
     for mid, xs in spikes.items():
         for x in xs:
             peaks.setdefault(x["peak"], []).append(names.get(mid, mid))
-    wd = day.weekday()   # 月=0 … 日=6
+    turn = (day.toordinal() - 1) % JUNKAI_DAYS   # 何日目の組か（14日なら、7で割った余りは曜日と同じ。月=0 … 日=6）
     rows = []
     for i, m in enumerate(ms):
         sp = spikes.get(m["id"])
         # 山があっても、その期間の報道の要約がすでにあれば調べない
         if sp and any(e["type"] == "report" for x in sp for e in x["events"]):
             sp = None
-        why = "山" if sp else "急上昇" if m["id"] in hot else ("巡回" if i % 7 == wd else None)
+        why = "山" if sp else "急上昇" if m["id"] in hot else ("巡回" if i % JUNKAI_DAYS == turn else None)
         if not why:
             continue
         row = {
